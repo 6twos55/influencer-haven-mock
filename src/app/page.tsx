@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Button from "../../components/Button";
+import Button from "../modules/Button";
 
 export default function Home() {
   return (
