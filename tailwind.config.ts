@@ -33,11 +33,11 @@ const config = {
         "accordion-up": "accordion-up 0.2s ease-out",
       },
       fontFamily: {
-        raleway: ["var(--raleway-poppins)"],
-        inter: ["var(--inter-poppins)"],
+        raleway: ["var(--font-raleway)"],
+        inter: ["var(--font-inter)"],
       },
       colors: {
-        primary: "#009933",
+        primary: "#9746FF",
       },
     },
   },
