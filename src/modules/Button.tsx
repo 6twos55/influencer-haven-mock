@@ -26,11 +26,11 @@ const Button = ({
   disable,
 }: ButtonProps) => {
   const buttonClass = classNames(
-    `px-4 py-2 justify-center flex gap-2 item-center rounded-[10px] font-inter px-6 py-2 font-medium shadow-2xl`,
+    `px-4 py-2 justify-center flex gap-2 item-center rounded-lg font-inter px-6 py-2 font-medium shadow-2xl transition duration-300`,
     {
-      "bg-blue-500 text-white border border-blue-500":
+      "bg-blue-500 text-white border-2 border-blue-500":
         variant === "solid" && !disable,
-      "bg-transparent text-blue-500 border border-blue-500":
+      "bg-transparent text-blue-500 border-2 border-blue-500":
         variant === "outline" && !disable,
       "bg-black text-white border-none w-full font-bold py-3":
         variant === "solidBlack" && !disable,
