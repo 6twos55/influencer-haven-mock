@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Button from "../modules/Button";
-import Navbar from "./components/Navbar";
-import logo from "../../public/Logo_Icon-01_RGB_Full_Color.jpg"
+import banner from "../../public/banner.png";
 
 export default function Home() {
   return (
     <main>
-      <Navbar />
-
-      
-      
+      <Image
+        src={banner}
+        alt="banner"
+        layout="responsive"
+        height={1280}
+        width={1680}
+        quality={100}
+      />
     </main>
 
     // <Button>run it up and more to this </Button>

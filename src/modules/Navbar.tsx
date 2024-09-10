@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import logo from "../../../public/Logo_Icon-01_RGB_Full_Color.jpg";
+import logo from "../../public/Logo_Icon-01_RGB_Full_Color.jpg";
 import Button from "@/modules/Button";
 
 export default function Navbar() {
