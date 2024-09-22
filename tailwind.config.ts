@@ -38,6 +38,7 @@ const config = {
       },
       colors: {
         primary: "#9746FF",
+        respondsFast: "rgba(56, 47, 47, 0.42)"
       },
     },
   },

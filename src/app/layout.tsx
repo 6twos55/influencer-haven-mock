@@ -4,14 +4,15 @@ import "./globals.css";
 import Navbar from "@/modules/Navbar";
 import Footer from "@/modules/Footer";
 
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+});
+
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "900"],
 });
 
 export const metadata: Metadata = {
@@ -28,9 +29,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} ${raleway.className}`}>
         <Navbar />
-
         {children}
-
         <Footer />
       </body>
     </html>
