@@ -42,7 +42,7 @@ const Button = ({
 
   const content = (
     <div
-      className={`flex items-center justify-center ${
+      className={`flex items-center ${
         variant === "solidBlack" && "w-full"
       }`}
     >
