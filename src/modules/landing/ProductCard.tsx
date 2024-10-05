@@ -24,7 +24,7 @@ export default function ProductCard({
   social,
   price,
   market,
-  stars, // A number like 3, 4.5, etc.
+  stars,
 }: ProductCardProps) {
   const [liked, setLiked] = useState(false);
 
@@ -33,27 +33,27 @@ export default function ProductCard({
   };
 
   return (
-    <div className="w-fit mr-5">
+    <div className="w-[270px] sm:w-[330px] md:w-[350px] lg:w-[370px] h-auto mr-4 sm:mr-5 flex-shrink-0">
       {/* Picture design */}
       <div
-        className="w-[370px] h-[16.6rem] bg-cover bg-center relative rounded-2xl"
+        className="w-full h-[200px] sm:h-[220px] lg:h-[16.6rem] bg-cover bg-center relative rounded-2xl"
         style={{ backgroundImage: `url(${coverImg})` }}
       >
         <div className="absolute inset-0 bg-black bg-opacity-20 h-full rounded-2xl"></div>
 
-        <div className="relative text-white p-[15px] h-full w-full rounded-2xl flex flex-col justify-between">
-          {/* top section */}
+        <div className="relative text-white p-2 sm:p-[15px] h-full w-full rounded-2xl flex flex-col justify-between">
+          {/* Top section */}
           <div className="flex justify-between">
             <div>
-              <h6 className="font-semibold">{name}</h6>
-              <p className="text-sm leading-snug">{location}</p>
+              <h6 className="font-semibold text-sm sm:text-base lg:text-lg">{name}</h6>
+              <p className="text-xs sm:text-sm lg:text-sm leading-snug">{location}</p>
             </div>
 
             <div onClick={handleLikedChange}>
               {liked ? (
-                <AiFillHeart className="text-[30px] text-red-600" />
+                <AiFillHeart className="text-[24px] sm:text-[30px] text-red-600" />
               ) : (
-                <AiOutlineHeart className="text-[30px]" />
+                <AiOutlineHeart className="text-[24px] sm:text-[30px]" />
               )}
             </div>
           </div>
@@ -61,8 +61,8 @@ export default function ProductCard({
           {respondsFast && (
             <div className="w-full flex justify-end">
               <span className="flex items-center bg-respondsFast py-1 px-[6px] rounded-md">
-                <FaBolt className="text-green-500" />
-                <small>Responds fast</small>
+                <FaBolt className="text-sm sm:text-base text-green-500" />
+                <small className="text-xs sm:text-sm">Responds fast</small>
               </span>
             </div>
           )}
@@ -74,18 +74,18 @@ export default function ProductCard({
         <span className="flex justify-between">
           <div>
             {social ? (
-              <h6 className="font-bold">{social}</h6>
+              <h6 className="font-bold text-sm sm:text-base">{social}</h6>
             ) : (
-              <p className="text-gray-500">{market}</p>
+              <p className="text-gray-500 text-sm sm:text-base">{market}</p>
             )}
           </div>
-          <p className="font-medium">${price}</p>
+          <p className="text-[15px] sm:text-base">${price}</p>
         </span>
-        
-        {social && <p className="text-gray-500">{market}</p>}
+
+        {social && <p className="text-gray-500 text-xs sm:text-sm">{market}</p>}
 
         {/* Render stars based on the rating */}
-        <span className="flex gap-1 mt-1">{RenderStars(stars)}</span>
+        <span className="flex gap-[2px] sm:gap-1 mt-1 text-sm sm:text-base">{RenderStars(stars)}</span>
       </div>
     </div>
   );

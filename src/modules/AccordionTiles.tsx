@@ -6,8 +6,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/modules/accordion";
-import { FiChevronDown } from "react-icons/fi";
+} from "@/components/ui/accordion";
 
 const faqs = [
   {
@@ -53,19 +52,19 @@ export default function AccordionTiles() {
     <Accordion
       type="single"
       collapsible
-      className="w-full space-y-8"
+      className="w-full space-y-4 sm:space-y-6 md:space-y-8"
       onValueChange={handleValueChange}
     >
       {faqs.map((faq) => (
         <AccordionItem value={faq.item} className="border-b border-gray-300" key={faq.item}>
           <AccordionTrigger
-            className={`w-full text-left text-[18px] font-semibold px-6 py-4 rounded-md transition-colors duration-200 ease-in-out flex justify-between items-center ${
+            className={`w-full text-left text-[14px] sm:text-[16px] md:text-[18px] font-semibold px-4 py-4 md:px-6 md:py-4 rounded-none sm:rounded-md transition-colors duration-200 ease-in-out flex justify-between items-center ${
               activeItem === faq.item ? "bg-[#DA95FF]" : ""
             }`}
           >
             {faq.question}
           </AccordionTrigger>
-          <AccordionContent className="px-6 py-4 mt-1">
+          <AccordionContent className="px-4 py-3 sm:px-6 sm:py-4 mt-0 sm:mt-1 text-sm sm:text-base">
             {faq.answer}
           </AccordionContent>
         </AccordionItem>
