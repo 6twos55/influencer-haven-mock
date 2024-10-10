@@ -1,6 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@layer utilities {
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    @apply appearance-none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
 
 :root {
   --foreground-rgb: 0, 0, 0;
@@ -16,8 +27,7 @@
   }
 }
 
-
-*{
+* {
   padding: 0;
   margin: 0;
 }
@@ -35,6 +45,14 @@
   }
 }
 
+.ant-radio-checked .ant-radio-inner {
+  border-color: #9746FF !important ;
+  background-color: #9746FF !important ;
+}
+
+.ant-radio-checked .ant-radio-inner:focus {
+  border-color: #9746FF;
+}
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
