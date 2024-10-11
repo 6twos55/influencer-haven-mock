@@ -29,7 +29,7 @@ const Button: React.FC<ButtonProps> = ({
   const buttonClass = classNames(
     "px-4 py-2 justify-center flex gap-2 item-center rounded-lg font-inter font-medium transition duration-300",
     {
-      "text-white border-2 border-blue-500": variant === "solid" && !disable,
+      "text-white border-2 border-blue-500 text-nowrap block": variant === "solid" && !disable,
       "bg-transparent text-blue-500 border border-blue-500":
         variant === "outline" && !disable,
       "bg-[#9746FF] text-white border-none w-full shadow-none font-bold py-3":
@@ -58,7 +58,7 @@ const Button: React.FC<ButtonProps> = ({
             ? "#7a7a7a"
             : variant === "clear"
             ? color
-            : variant === "solid" || variant === "large"
+            : variant === "solid" || variant === "large" || variant === "outline"
             ? color
             : backgroundColor,
           borderColor: disable

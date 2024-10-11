@@ -14,7 +14,9 @@ const Navbar = () => {
           className="lg:w-[10rem] md:w-[6rem] w-[6rem]"
         />
       </Link>
-      <Button variant="outline">Login</Button>
+      <Button variant="outline" color="black">
+        Login
+      </Button>
     </div>
   );
 };

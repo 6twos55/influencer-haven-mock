@@ -1,20 +1,18 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { PiInfo, PiArrowRight, PiArrowLeft } from "react-icons/pi";
-import { Radio } from "antd";
+import { PiInfo, PiArrowRight } from "react-icons/pi";
 import confetti from "canvas-confetti";
-import Button from "@/modules/Button";
+import Influencer from "./components/Influencer";
+import FindInfluencer from "./components/FindInfluencer";
 
 const Onboarding = () => {
-  const [step, setStep] = useState(1);
-  const [selectedGender, setSelectedGender] = useState("");
+  const [selectedComponent, setSelectedComponent] = useState<
+    "influencer" | "findInfluencer" | null
+  >(null);
 
-  const handleGenderChange = (gender: string) => {
-    setSelectedGender(gender);
-  };
-  const handleInfluencer = () => {
-    setStep(2);
+  const handleSelect = (component: "influencer" | "findInfluencer") => {
+    setSelectedComponent(component);
   };
 
   const handleConfetti = () => {
@@ -53,7 +51,7 @@ const Onboarding = () => {
 
   return (
     <div className="flex items-center justify-center h-[90dvh] overflow-scroll">
-      {step === 1 && (
+      {selectedComponent === null && (
         <div className="flex w-full gap-[2rem] md:w-[65%] lg:w-[40%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="flex-col md:gap-2 flex">
             <span className="font-bold text-xl md:text-3xl md:w-[90%] lg:text-4xl font-raleway">
@@ -65,7 +63,10 @@ const Onboarding = () => {
           </div>
 
           <div className="flex items-center justify-center w-full flex-col gap-3 md:flex-row">
-            <div className="bg-[#F9F9F9] overflow-hidden relative group cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center">
+            <div
+              //       onClick={() => handleSelect("findInfluencer")}
+              className="bg-[#F9F9F9] overflow-hidden relative group cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center"
+            >
               <div className="font-bold w-[80%] md:text-xl items-center text-center flex justify-center flex-1">
                 I want to find an influencer
               </div>
@@ -75,7 +76,7 @@ const Onboarding = () => {
             </div>
 
             <div
-              onClick={handleInfluencer}
+              onClick={() => handleSelect("influencer")}
               className="bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center"
             >
               <div className="font-bold md:text-xl items-center flex text-center justify-center flex-1">
@@ -93,48 +94,10 @@ const Onboarding = () => {
         </div>
       )}
 
-      {step === 2 && (
-        <div className="flex w-full md:gap-[2rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
-          <div className="flex-col gap-3 flex w-full">
-            <div className="bg-[#D9D9D9] w-fit rounded-full cursor-pointer px-4 py-2">
-              <PiArrowLeft />
-            </div>
-            <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
-              What's your gender?
-            </span>
-          </div>
-
-          <div
-            className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
-              selectedGender === "Female" ? "border-primary" : ""
-            }`}
-            onClick={() => handleGenderChange("Female")}
-          >
-            <Radio checked={selectedGender === "Female"} />
-            <span>Female</span>
-          </div>
-          <div
-            className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
-              selectedGender === "Male" ? "border-primary" : ""
-            }`}
-            onClick={() => handleGenderChange("Male")}
-          >
-            <Radio checked={selectedGender === "Male"} />
-            <span>Male</span>
-          </div>
-          <div
-            className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
-              selectedGender === "Others" ? "border-primary" : ""
-            }`}
-            onClick={() => handleGenderChange("Others")}
-          >
-            <Radio checked={selectedGender === "Others"} />
-            <span>Others</span>
-          </div>
-
-          <Button variant="large">Continue</Button>
-        </div>
+      {selectedComponent === "influencer" && (
+        <Influencer goBack={() => setSelectedComponent(null)} />
       )}
+      {selectedComponent === "findInfluencer" && <FindInfluencer />}
     </div>
   );
 };

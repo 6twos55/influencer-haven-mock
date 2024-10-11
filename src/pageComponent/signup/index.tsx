@@ -25,7 +25,7 @@ const SignUp = () => {
           </span>
 
           <div className="flex flex-col gap-3 w-full">
-            <Input placeholder="Email" type="email" required />
+            <Input placeholder="Email" type="email" />
             <Input placeholder="Password" type="password" />
             <Input placeholder="Referral Code (Optional)" type="text" />
           </div>
