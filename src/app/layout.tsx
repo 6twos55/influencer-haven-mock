@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Raleway } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/modules/Navbar";
-import Footer from "@/modules/Footer";
-
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,10 +24,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1"
+      />
       <body className={`${inter.className} ${raleway.className}`}>
-        <Navbar />
         {children}
-        <Footer />
       </body>
     </html>
   );
