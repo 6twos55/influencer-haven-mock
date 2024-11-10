@@ -17,6 +17,7 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
+  --card-bg: #F9F9F9;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,12 +25,26 @@
     --foreground-rgb: 255, 255, 255;
     --background-start-rgb: 0, 0, 0;
     --background-end-rgb: 0, 0, 0;
+    --card-bg: #13141e;
   }
+
+  /* .cardbg {
+    background-color: #13141e;
+  } */
 }
+
 
 * {
   padding: 0;
   margin: 0;
+}
+
+p,
+span,
+h1,
+h2,
+h3 {
+  color: currentColor;
 }
 
 .inter {
@@ -99,7 +114,7 @@
   .custom-select .ant-select-selector {
     padding-top: 1.3rem !important;
     padding-bottom: 1.3rem !important;
-    overflow: hidden  !important;
+    overflow: hidden !important;
   }
   .custom-select .ant-select-arrow {
     top: 100% !important;

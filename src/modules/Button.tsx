@@ -13,6 +13,7 @@ interface ButtonProps {
   onClick?: () => void;
   href?: string;
   disable?: boolean;
+  className?: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -24,6 +25,7 @@ const Button: React.FC<ButtonProps> = ({
   onClick,
   href,
   disable = false,
+  className,
   ...props
 }) => {
   const buttonClass = classNames(
@@ -44,7 +46,7 @@ const Button: React.FC<ButtonProps> = ({
     <div className={`flex items-center ${variant === "large" ? "w-full" : ""}`}>
       <button
         disabled={disable}
-        className={buttonClass}
+        className={`${buttonClass} ${className}`}
         {...props}
         style={{
           backgroundColor: disable

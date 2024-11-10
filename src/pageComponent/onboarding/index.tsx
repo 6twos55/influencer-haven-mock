@@ -5,11 +5,14 @@ import { PiInfo, PiArrowRight } from "react-icons/pi";
 import confetti from "canvas-confetti";
 import Influencer from "./components/Influencer";
 import FindInfluencer from "./components/FindInfluencer";
+import { useTheme } from "next-themes"
 
 const Onboarding = () => {
   const [selectedComponent, setSelectedComponent] = useState<
     "influencer" | "findInfluencer" | null
   >(null);
+
+  const {theme} = useTheme();
 
   const handleSelect = (component: "influencer" | "findInfluencer") => {
     setSelectedComponent(component);
@@ -57,7 +60,7 @@ const Onboarding = () => {
             <span className="font-bold text-xl md:text-3xl md:w-[90%] lg:text-4xl font-raleway">
               Your account has been created! 🎉
             </span>
-            <div className="text-[#2b2b2b] font-bold md:text-xl">
+            <div className="font-bold md:text-xl">
               - How do you want to use Influencer Haven?
             </div>
           </div>
@@ -65,7 +68,7 @@ const Onboarding = () => {
           <div className="flex items-center justify-center w-full flex-col gap-3 md:flex-row">
             <div
               //       onClick={() => handleSelect("findInfluencer")}
-              className="bg-[#F9F9F9] overflow-hidden relative group cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center"
+              className={`dark:bg-[#13141e] bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center`}
             >
               <div className="font-bold w-[80%] md:text-xl items-center text-center flex justify-center flex-1">
                 I want to find an influencer
@@ -77,7 +80,7 @@ const Onboarding = () => {
 
             <div
               onClick={() => handleSelect("influencer")}
-              className="bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center"
+              className={`dark:bg-[#13141e] bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center`}
             >
               <div className="font-bold md:text-xl items-center flex text-center justify-center flex-1">
                 {`I'm an Influencer`}

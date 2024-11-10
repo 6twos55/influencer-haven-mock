@@ -8,6 +8,13 @@ import { PiUserFill, PiPlus } from "react-icons/pi";
 const SignUp = () => {
   const [step, setStep] = useState(1);
 
+  const initialValue = {
+    email: " ",
+    password: "",
+    referral: ""
+  };
+
+
   const handleSignUpClick = () => {
     setStep(2);
   };
@@ -46,8 +53,12 @@ const SignUp = () => {
 
           <span className="text-[12px] text-[#5C5C5C]">
             By signing up, you agree to our{" "}
-            <span className="text-primary cursor-pointer underline">Terms</span> and{" "}
-            <span className="text-primary cursor-pointer underline">Privacy Policy</span>.
+            <span className="text-primary cursor-pointer underline">Terms</span>{" "}
+            and{" "}
+            <span className="text-primary cursor-pointer underline">
+              Privacy Policy
+            </span>
+            .
           </span>
         </div>
       )}
@@ -59,8 +70,9 @@ const SignUp = () => {
               Verify your email
             </span>
             <div className="text-sm text-[#5C5C5C]">
-              We sent an email to <span className="font-semibold">testing2@mailinator.com</span>. Check your inbox and
-              enter the 6-digit code to verify your email
+              We sent an email to{" "}
+              <span className="font-semibold">testing2@mailinator.com</span>.
+              Check your inbox and enter the 6-digit code to verify your email
             </div>
           </div>
           <Input placeholder="6-digit code" type="number" />
@@ -98,7 +110,9 @@ const SignUp = () => {
             </div>
             <Input placeholder="Username" type="text" />
           </div>
-          <Button variant="large" href="/onboarding">Continue</Button>
+          <Button variant="large" href="/onboarding">
+            Continue
+          </Button>
         </div>
       )}
     </div>
