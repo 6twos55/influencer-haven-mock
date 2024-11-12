@@ -29,7 +29,7 @@ const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const buttonClass = classNames(
-    `px-3 lg:px-6 py-2 justify-center flex gap-2 items-center rounded-lg font-inter font-medium shadow-2xl transition duration-300`,
+    `px-3 lg:px-6 py-2 justify-center flex gap-2 items-center rounded-lg font-inter font-medium shadow-none transition duration-300`,
     {
       "text-white border-2 text-nowrap block":
         variant === "solid" && !disable,
@@ -39,8 +39,8 @@ const Button: React.FC<ButtonProps> = ({
         variant === "large" && !disable,
       "bg-transparent w-fit shadow-none px-0 py-0":
         variant === "clear" && !disable,
-      "cursor-not-allowed opacity-[0.7]": disable,
-      "w-full": variant === "large",
+      "cursor-not-allowed shadow-none opacity-[0.7]": disable,
+      "w-full shadow-none": variant === "large",
     },
     className
   );

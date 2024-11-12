@@ -18,7 +18,7 @@ const Input = ({ type = "text", placeholder, error, ...props }: InputProps) => {
   return (
     <>
       <div
-        className={`flex gap-2 items-center rounded-lg w-full border border-[#BCBCBC] ${
+        className={`flex gap-2 items-center rounded-lg w-full border border-[#BCBCBC] dark:border-[#888] ${
           type === "password" ? "p-1 md:p-2 " : "md:p-4 p-3"
         } `}
       >

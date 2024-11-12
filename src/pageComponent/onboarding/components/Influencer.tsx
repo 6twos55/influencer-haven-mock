@@ -159,7 +159,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
           <div className="flex-col gap-3 flex w-full">
             <div
               onClick={goBack}
-              className="bg-[#D9D9D9] w-fit rounded-full cursor-pointer px-4 py-2"
+              className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
             >
               <PiArrowLeft />
             </div>
@@ -217,7 +217,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
               <div
                 key={index}
                 onClick={() => togglePlatform(platform.name)}
-                className={`bg-[#F9F9F9] overflow-hidden relative group cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center${
+                className={`bg-[#F9F9F9] dark:bg-[#13141e] overflow-hidden relative group cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center${
                   selectedPlatforms.includes(platform.name)
                     ? "bg-[#f9f0ffb2]"
                     : ""
@@ -251,7 +251,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
           <div className="flex-col gap-3 flex w-full">
             <div
               onClick={handlePrevStep}
-              className="bg-[#D9D9D9] w-fit rounded-full cursor-pointer px-4 py-2"
+              className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
             >
               <PiArrowLeft />
             </div>
@@ -265,8 +265,9 @@ const Influencer = ({ goBack }: InfluencerProps) => {
               <div
                 key={index}
                 onClick={() => toggleCategory(category.name)}
-                className={`flex relative items-center justify-center border border-[#BCBCBC] rounded-lg p-3 cursor-pointer lg:hover:bg-[#f9f0ffb2] ${
-                  selectedCategory.includes(category.name) && "bg-[#f9f0ffb2] "
+                className={`flex relative items-center justify-center border border-[#BCBCBC] dark:border-[#888] rounded-lg p-3 cursor-pointer lg:hover:bg-[#f9f0ffb2] dark:lg:hover:bg-[#27212eb2] ${
+                  selectedCategory.includes(category.name) &&
+                  "bg-[#f9f0ffb2] dark:bg-[#27212eb2] "
                 }`}
               >
                 {category.name}
@@ -308,7 +309,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
           <div className="flex-col gap-3 flex w-full">
             <div
               onClick={handlePrevStep}
-              className="bg-[#D9D9D9] w-fit rounded-full cursor-pointer px-4 py-2"
+              className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
             >
               <PiArrowLeft />
             </div>
@@ -332,7 +333,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
             </span>
           </div>
 
-          <div className="border-[#C5C5C5] w-full border-b"></div>
+          <div className="border-[#C5C5C5] dark:border-[##888] w-full border-b"></div>
 
           <div>
             <p>
@@ -389,7 +390,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
 
               <div className="flex items-center w-full gap-1 justify-between">
                 <span className="font-medium">0.7 SOL</span>
-                <div className="cursor-pointer p-2 bg-[#f5f5f5] rounded-lg hover:bg-[#e5e5e5]">
+                <div className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]">
                   <PiCopy />
                 </div>
               </div>
@@ -402,7 +403,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
                     5V76DjLwmiLsAzUEEtqDE1ibU3RXEU54XTzABWtVcmdR
                   </span>
 
-                  <div className="cursor-pointer p-2 bg-[#f5f5f5] rounded-lg hover:bg-[#e5e5e5]">
+                  <div className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]">
                     <PiCopy />
                   </div>
                 </div>

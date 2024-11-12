@@ -6,7 +6,7 @@ import Button from "../Button";
 
 const Navbar = () => {
   return (
-    <div className="flex justify-between items-center lg:px-12 md:px-6 px-3 pt-4 md:pt-5">
+    <div className="flex justify-between z-[3] backdrop:items-center lg:px-12 md:px-6 px-3 pt-4 md:pt-5">
       <Link href="/">
         <Image
           src={logo}
