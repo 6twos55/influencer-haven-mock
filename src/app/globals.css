@@ -80,6 +80,9 @@
   border-color: #9746ff !important ;
   background-color: #9746ff !important ;
 }
+.d{
+  color: #d07aff;
+}
 
 .ant-radio-checked .ant-radio-inner:focus,
 .ant-radio-inner:hover {

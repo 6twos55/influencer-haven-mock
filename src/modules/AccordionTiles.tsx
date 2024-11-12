@@ -42,7 +42,7 @@ const faqs = [
 ];
 
 export default function AccordionTiles() {
-  const [activeItem, setActiveItem] = useState<string | null>(null);
+  const [activeItem, setActiveItem] = useState<string | null>(faqs[0].item);
 
   const handleValueChange = (value: string) => {
     setActiveItem(value === activeItem ? null : value);
@@ -52,19 +52,30 @@ export default function AccordionTiles() {
     <Accordion
       type="single"
       collapsible
-      className="w-full space-y-4 sm:space-y-6 md:space-y-8"
+      defaultValue={faqs[0].item}
+      className="w-full space-y-3 sm:space-y-6 md:space-y-7 lg:space-y-8"
       onValueChange={handleValueChange}
     >
       {faqs.map((faq) => (
-        <AccordionItem value={faq.item} className="border-b border-gray-300" key={faq.item}>
+        <AccordionItem
+          value={faq.item}
+          className={`rounded-2xl sm:rounded-3xl ${
+            activeItem === faq.item ? "text-white" : "bg-[#D9D9D9]"
+          }`}
+          key={faq.item}
+          style={{
+            backgroundImage:
+              activeItem === faq.item
+                ? "linear-gradient(to bottom, #d07aff 0%, #9746FF 100%)"
+                : undefined,
+          }}
+        >
           <AccordionTrigger
-            className={`w-full text-left text-[14px] sm:text-[16px] md:text-[18px] font-semibold px-4 py-4 md:px-6 md:py-4 rounded-none sm:rounded-md transition-colors duration-200 ease-in-out flex justify-between items-center ${
-              activeItem === faq.item ? "bg-[#DA95FF]" : ""
-            }`}
+            className="w-full text-left text-[13.8px] sm:text-[16px] md:text-[18px] font-semibold px-4 py-4 md:px-6 md:py-4 rounded-none sm:rounded-md transition-colors duration-200 ease-in-out flex justify-between items-center"
           >
             {faq.question}
           </AccordionTrigger>
-          <AccordionContent className="px-4 py-3 sm:px-6 sm:py-4 mt-0 sm:mt-1 text-sm sm:text-base">
+          <AccordionContent className="px-4 pt-1 pb-3 sm:px-6 sm:pb-4 text-[13px] sm:text-base xl:text-[17px] xl:leading-6">
             {faq.answer}
           </AccordionContent>
         </AccordionItem>

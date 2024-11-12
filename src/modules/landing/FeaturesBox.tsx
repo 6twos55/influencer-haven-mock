@@ -8,12 +8,18 @@ interface Features {
 
 export default function FeaturesBox({ icon, title, body }: Features) {
   return (
-    <div className="flex flex-col justify-center gap-2 py-5 px-8 pb-8 rounded-xl border-b-4 border-primary shadow-md shadow-gray-400/80 bg-[#f5f5f5]">
-      {icon}
+    <div className="flex flex-col lg:flex-row items-center justify-between rounded-2xl border-b-4 border-primary shadow-md shadow-gray-400/80 bg-[#f5f5f5] p-4 lg:p-8">
+      <span className="w-full lg:w-[60%] flex flex-col gap-2 md:gap-4 lg:gap-6 py-2 md:py-4 lg:py-8 pl-4 lg:pl-5 xl:pl-8 pr-0 ">
+        <h2 className="text-lg md:text-xl lg:text-2xl font-bold">
+          {title}
+        </h2>
+        <p className="text-sm md:text-base lg:text-lg text-gray-600 leading-relaxed">
+          {body}
+        </p>
+      </span>
 
-      <span className="flex flex-col gap-[8px] lg:gap-[6px]">
-        <h2 className="text-xl md:text-[22px] lg:text-[26px] font-bold">{title}</h2>
-        <p className="text-sm sm:text-base">{body}</p>
+      <span className="mt-4 lg:mt-0 px-4 text-[55px] sm:text-[60px] md:text-[80px] lg:text-[100px] text-primary flex-shrink-0">
+        {icon}
       </span>
     </div>
   );

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { FiSearch } from "react-icons/fi";
+import { FaChevronDown } from "react-icons/fa6";
+import { FaChevronUp } from "react-icons/fa6";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,52 +25,70 @@ export default function InputsAndSearch() {
     }
   }, []);
 
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <div className="w-[90%] sm:w-[80%] md:w-[75%] flex flex-col md:flex-row items-center justify-center gap-0">
+    <div className="h-fit w-[100%] md:w-[81%] pl-4 lg:pl-8 xl:pl-16 pr-4 md:pr-0 flex flex-col sm:flex-row gap-0">
       {/* First Input Field */}
-      <DropdownMenu modal={false}>
+      <div className="w-full px-5 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-[#ffffffc4] flex flex-col gap-[2px] cursor-pointer border border-black shadow-md shadow-black/20">
+        <label htmlFor="search" className="block font-semibold text-black text-sm sm:text-base md:text-[17px]">
+          Niches
+        </label>
+        <input
+          id="search"
+          type="text"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          className="w-full focus:outline-none font-semibold text-[13px] sm:text-sm md:text-[17px] bg-transparent"
+          placeholder="Enter any keyword, niches or categories"
+        />
+      </div>
+
+      {/* Second Input Field */}
+      <DropdownMenu
+        modal={false}
+        open={isOpen}
+        onOpenChange={(open) => setIsOpen(open)}
+      >
         <DropdownMenuTrigger asChild>
           <div
             ref={triggerRef}
-            className="w-full px-5 py-3 sm:px-7 sm:py-5 rounded-t-2xl md:rounded-s-2xl md:rounded-none bg-white flex flex-col gap-[2px] cursor-pointer"
+            className="w-full lg:w-[60%] px-5 py-3 sm:px-5 sm:py-5 bg-[#ffffffc4] flex flex-col gap-[2px] cursor-pointer border border-black border-x sm:border-x-0 border-y-0 sm:border-y shadow-md shadow-black/20"
           >
-            <span className="block font-semibold text-black">Platform</span>
-            <span className="block font-semibold text-gray-400 text-sm sm:text-base">
-              Choose Platform
+            <span className="block font-semibold text-black text-sm sm:text-base md:text-[17px]">Platform</span>
+            <span className="font-semibold text-gray-400 text-sm sm:text-base flex justify-between">
+              <p className="text-[13px] sm:text-sm md:text-[17px]">Choose Platform</p>
+              {isOpen ? (
+                <FaChevronUp className="text-black" />
+              ) : (
+                <FaChevronDown className="text-black" />
+              )}
             </span>
           </div>
         </DropdownMenuTrigger>
 
         <DropdownMenuContent
-          className="bg-white rounded-2xl max-h-72 overflow-y-auto scrollable"
+          className="bg-white rounded-xl md:rounded-2xl max-h-72 overflow-y-auto scrollable"
           align="start"
           style={{ width: `${triggerWidth}px` }}
         >
           <DropdownMenuItem className="cursor-pointer">Any</DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">Instagram</DropdownMenuItem>
+          <DropdownMenuItem className="cursor-pointer">
+            Instagram
+          </DropdownMenuItem>
           <DropdownMenuItem className="cursor-pointer">Tiktok</DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">Twitter</DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">Youtube</DropdownMenuItem>
+          <DropdownMenuItem className="cursor-pointer">
+            Twitter
+          </DropdownMenuItem>
+          <DropdownMenuItem className="cursor-pointer">
+            Youtube
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* Second Input Field */}
-      <div className="w-full py-3 sm:py-5 bg-white border-t md:border-t-0">
-        <div className="pl-5 sm:pl-7 flex md:border-l border-black flex-col gap-[2px]">
-          <label className="block font-semibold text-black">Category</label>
-          <input
-            type="text"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="w-full focus:outline-none font-semibold text-sm sm:text-base"
-            placeholder="Enter any keyword, niches or categories"
-          />
-        </div>
-      </div>
-
       {/* Search Button */}
-      <button className="bg-primary px-5 py-5 md:py-0 w-full md:w-auto md:h-full rounded-b-2xl md:rounded-e-2xl md:rounded-none hover:bg-purple-600 transition flex justify-center items-center">
-        <FiSearch className="text-white text-2xl sm:text-3xl" />
+      <button className="bg-primary px-6 md:px-8 py-4 sm:py-0 w-full sm:w-auto h-full rounded-b-2xl sm:rounded-e-3xl sm:rounded-none hover:bg-purple-600 transition flex justify-center items-center shadow-md shadow-black/20">
+        <p className="text-white text-sm sm:text-base md:text-xl font-semibold">Search</p>
       </button>
     </div>
   );

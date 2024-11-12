@@ -1,11 +1,12 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { FaUserAlt } from "react-icons/fa";
-
+import { FaStar } from "react-icons/fa";
 interface Feedback {
   name: string;
   picture: string;
   kind: string;
   feedback: string;
+  rating: number;
 }
 
 export default function FeedbackCard({
@@ -13,28 +14,40 @@ export default function FeedbackCard({
   picture,
   kind,
   feedback,
+  rating,
 }: Feedback) {
   return (
-    <div className="bg-white p-3 sm:p-4 md:p-6 pb-6 md:pb-12 rounded-xl max-w-[260px] sm:max-w-[320px] md:max-w-[435px] flex-shrink-0 mr-3 sm:mr-4">
-      <span className="flex gap-2 sm:gap-4 items-center mb-6">
-        <Avatar className="h-14 w-14 md:h-16 md:w-16">
+    <div className="max-w-[240px] sm:max-w-[300px] md:max-w-[400px] flex-shrink-0 mr-3 sm:mr-8">
+      <section className="flex gap-2 sm:gap-4 items-center mb-4 sm:mb-6">
+        <Avatar className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16">
           <AvatarImage src={picture} />
           <AvatarFallback className="bg-gray-200">
-            <FaUserAlt className="text-xl text-gray-400" />
+            <FaUserAlt className="text-lg sm:text-xl text-gray-400" />
           </AvatarFallback>
         </Avatar>
 
-        <span className="flex flex-col">
-          <h6 className="text-[14px] sm:text-[16px] font-bold leading-relaxed">
-            {name}
-          </h6>
-          <p className="text-gray-400 text-[13px] sm:text-[15px] leading-snug">
-            {kind}
-          </p>
-        </span>
-      </span>
+        <span className="flex flex-col w-full">
+          <div className="flex items-center justify-between">
+            <h6 className="text-sm sm:text-base font-bold text-white">
+              {name}
+            </h6>
+            <span className="flex gap-[2px] items-center">
+              {Array(rating)
+                .fill(0)
+                .map((_, index) => (
+                  <FaStar
+                    key={index}
+                    className="text-[#FBB138] text-[12px] sm:text-sm md:text-base"
+                  />
+                ))}
+            </span>
+          </div>
 
-      <p className="text-[13px] sm:text-[15px] md:text-[16px] text-gray-600">
+          <p className="text-gray-300 text-xs sm:text-sm">{kind}</p>
+        </span>
+      </section>
+
+      <p className="text-xs sm:text-sm md:text-base lg:text-lg text-white leading-snug">
         {feedback}
       </p>
     </div>

@@ -9,95 +9,123 @@ import {
   FaFacebookSquare,
 } from "react-icons/fa";
 
+import { Raleway } from "next/font/google";
+const raleway = Raleway({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "900"],
+});
+
 export default function Footer() {
   return (
-    <footer className="bg-black text-white px-6 py-12 md:px-12 md:py-16 lg:px-14 lg:py-20 xl:px-20 xl:py-24">
-      <main className="flex flex-col lg:flex-row lg:justify-between gap-14 lg:gap-20 xl:gap-10 mb-12 md:mb-16">
-        {/* Left */}
-        <section className="flex flex-col gap-5 sm:gap-8 lg:w-[30%]">
-          <Link href="/">
-            <Image
-              src={purpleLogo}
-              alt="IH Logo"
-              quality={100}
-              className="object-contain w-[50px] md:w-[60px]"
-            />
-          </Link>
-          <p className="text-sm md:text-[15px] font-bold text-gray-400">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit
-            tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
-          </p>
-        </section>
-
-        {/* Right */}
-        <section className="flex flex-col sm:flex-row gap-10 sm:gap-16 md:gap-14 lg:gap-[70px] xl:gap-20">
-          {/* Column 1 */}
-          <div>
-            <h3 className="text-[17px] md:text-lg mb-6 md:mb-8 font-bold">Resources</h3>
-            <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">About Us</Link>
-              </p>
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">Asked Questions</Link>
-              </p>
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">Our Influencers</Link>
-              </p>
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">Careers</Link>
-              </p>
-            </div>
+    <footer
+      className={`bg-black text-white px-6 md:px-12 lg:px-14 xl:px-24 pt-12 md:pt-16 lg:pt-20 xl:pt-24 pb-9  ${raleway.className}`}
+    >
+      <main className="grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-0 lg:flex flex-row justify-between mb-12 sm:mb-16">
+        {/* Column 1 */}
+        <div>
+          <h3 className="text-base mb-6 md:mb-8">Niches</h3>
+          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Science & Technology</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Fitness</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Crypto</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Finance</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Music & Dance</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Beauty</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Travel</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Sports</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Cooking</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Business</Link>
+            </p>
           </div>
+        </div>
 
-          {/* Column 2 */}
-          <div>
-            <h3 className="text-[17px] md:text-lg mb-6 md:mb-8 font-bold">Support</h3>
-            <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">Contact Us</Link>
-              </p>
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">How it Works</Link>
-              </p>
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">Our Services</Link>
-              </p>
-              <p className="text-sm md:text-[15px]">
-                <Link href="#">Terms & Conditions</Link>
-              </p>
-            </div>
+        {/* Column 2 */}
+        <div>
+          <h3 className="text-base mb-6 md:mb-8">Resources</h3>
+          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">About Us</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Asked Questions</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Our Influencers</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Careers</Link>
+            </p>
           </div>
+        </div>
 
-          {/* Column 3 */}
-          <div>
-            <h3 className="text-[17px] md:text-lg mb-6 md:mb-8 font-bold">Get In Touch</h3>
-            <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-              <Link href="#" className="flex gap-2 items-center">
-                <FiSend className="text-[#DA95FF] text-[16px]" />
-                <span className="text-sm md:text-[15px]">
-                  Jl Cempaka Wangi No 22 Jakarta - Indonesia
-                </span>
-              </Link>
-              <Link href="#" className="flex gap-2 items-center">
-                <FiMail className="text-[#DA95FF] text-[16px]" />
-                <span className="text-sm md:text-[15px]">
-                  support@yourmail.tld
-                </span>
-              </Link>
-              <Link href="#" className="flex gap-2 items-center">
-                <FiPhoneCall className="text-[#DA95FF] text-[16px]" />
-                <span className="text-sm md:text-[15px]">+6221.2002.2012</span>
-              </Link>
-            </div>
+        {/* Column 3 */}
+        <div>
+          <h3 className="text-base mb-6 md:mb-8">Support</h3>
+          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Contact Us</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">How it Works</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Our Services</Link>
+            </p>
+            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="#">Terms & Conditions</Link>
+            </p>
           </div>
-        </section>
+        </div>
+
+        {/* Column 4 */}
+        <div>
+          <h3 className="text-base mb-6 md:mb-8">Get In Touch</h3>
+          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
+            <Link href="#" className="flex gap-2 items-center">
+              <FiSend className="text-[#DA95FF] text-[16px]" />
+              <span className="text-sm md:text-[15px] hover:text-white transition-colors">
+                Jl Cempaka Wangi No 22 Jakarta - Indonesia
+              </span>
+            </Link>
+            <Link href="#" className="flex gap-2 items-center">
+              <FiMail className="text-[#DA95FF] text-[16px]" />
+              <span className="text-sm md:text-[15px] hover:text-white transition-colors">
+                support@yourmail.tld
+              </span>
+            </Link>
+            <Link href="#" className="flex gap-2 items-center">
+              <FiPhoneCall className="text-[#DA95FF] text-[16px]" />
+              <span className="text-sm md:text-[15px] hover:text-white transition-colors">
+                +6221.2002.2012
+              </span>
+            </Link>
+          </div>
+        </div>
       </main>
 
-      <hr className="bg-gray-400 h-[1px] border-0" />
+      <hr className="bg-gray-500 h-[1px] border-0" />
 
       <sub className="flex flex-col sm:flex-row justify-between items-center mt-4">
-        <p>Copyright &copy; 2024 Influencer Haven</p>
+        <p className="text-xs sm:text-sm md:text-base text-nowrap">Copyright &copy; 2024 Influencer Haven</p>
 
         <div className="flex gap-4 items-center mt-4 sm:mt-0">
           <Link href="#">
