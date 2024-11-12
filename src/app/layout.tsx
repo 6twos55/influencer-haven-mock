@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Raleway } from "next/font/google";
 import "./globals.css";
-import Provider from "../../utils/Providers";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({
@@ -37,7 +36,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Provider>{children}</Provider>
+          {children}
         </ThemeProvider>
       </body>
     </html>
