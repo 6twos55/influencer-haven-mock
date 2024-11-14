@@ -125,7 +125,7 @@ export default function Home() {
   return (
     <main className={`${raleway.className}`}>
       {/* Top banner section */}
-      <section className="w-full h-[75vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] bg-[url('/banner.png')] bg-cover bg-bottom relative pt-36 pb-10 md:pb-12 lg:pb-16">
+      <section className="w-full h-[75vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] bg-[url('/banner.png')] bg-cover bg-bottom relative pt-36 pb-10 md:pb-12 lg:pb-16 z-10">
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black bg-opacity-0 h-full"></div>
 
@@ -146,7 +146,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Search section (this will be handled by InputsAndSearch component) */}
+          {/* Search section */}
           <InputsAndSearch />
         </div>
       </section>
@@ -168,8 +168,8 @@ export default function Home() {
 
         {/* Right blurry circle */}
         <div
-          className="absolute right-0 top-1/2 transform translate-x-1/3 -translate-y-1/2 w-[490px] h-[490px] bg-primary rounded-full filter opacity-[0.89]"
-          style={{ filter: "blur(108px)" }}
+          className="absolute right-0 top-1/2 transform translate-x-[70%] lg:translate-x-[60%] xl:translate-x-[50%] -translate-y-1/2 w-[300px] h-[300px] md:w-[390px] md:h-[390px] lg:w-[420px] lg:h-[420px] xl:w-[490px] xl:h-[490px] bg-purple-500 rounded-full filter opacity-[0.89] z-0"
+          style={{ filter: "blur(130px)" }}
         ></div>
       </section>
 
@@ -184,7 +184,7 @@ export default function Home() {
           </header>
 
           {/* Cards */}
-          <div className="flex flex-col gap-9 sm:gap-14 md:gap-16">
+          <div className="relative z-10 flex flex-col gap-9 sm:gap-14 md:gap-16">
             <section className="flex overflow-x-auto scrollbar-hide scroll-smooth">
               {popularCards.map((card) => (
                 <ProductCard
@@ -232,19 +232,22 @@ export default function Home() {
 
       {/* Get Started section */}
       <section className="relative overflow-x-clip">
-        {/* Left blurry circle */}
+        {/* Left blurry circle -- should only show in dark mode */}
         <div
-          className="absolute left-0 top-1/2 transform -translate-x-[0%] -translate-y-1/2 w-[300px] h-[300px] bg-green-600 rounded-full filter opacity-[0.89]"
-          style={{ filter: "blur(70px)" }}
+          className="absolute left-0 top-1/2 transform -translate-x-[40%] sm:-translate-x-[30%] md:-translate-x-[20%] lg:-translate-x-[15%] -translate-y-64 lg:-translate-y-5
+             w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] lg:w-[400px] lg:h-[400px]
+             bg-purple-500 rounded-full opacity-[0.89] z-0"
+          style={{ filter: "blur(120px)" }}
         ></div>
 
-        <div className="flex flex-col lg:flex-row lg:gap-[100px] md:gap-16 gap-14 my-28 sm:my-40 items-center px-3 sm:px-12 md:px-20 lg:px-14 xl:px-32 bg-[#E5E5FF] py-20 md:py-36">
+        {/*  */}
+        <div className="flex flex-col lg:flex-row lg:gap-[100px] md:gap-16 gap-14 my-28 sm:my-40 items-center px-3 sm:px-12 md:px-20 lg:px-14 xl:px-32  py-20 md:py-36 bg-[#E5E5FF]">
           {/* left */}
-          <div className="text-center lg:text-left">
+          <div className="text-center lg:text-left z-10">
             <p className="text-sm md:text-[17px] lg:text-base text-[#B464DF] mb-2">
               Get Started Today
             </p>
-            <h2 className="text-xl leading-[22px] sm:text-3xl font-bold">
+            <h2 className="text-xl leading-[22px] sm:text-4xl font-bold">
               Our influencer marketing services
             </h2>
             <p className="text-sm sm:text-base mt-5 mb-7 sm:mb-10">
@@ -315,7 +318,7 @@ export default function Home() {
       </section>
 
       {/* Middle banner section */}
-      <section className="relative mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
+      <section className="relative z-10 mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
         {/* dark overlay */}
         <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
 
@@ -331,11 +334,13 @@ export default function Home() {
       <section className="relative overflow-x-clip">
         {/* Left blurry circle */}
         <div
-          className="absolute left-0 top-2 transform -translate-x-2/3 -translate-y-1/2 w-[450px] h-[550px] bg-purple-500 rounded-full filter opacity-[0.89]"
-          style={{ filter: "blur(170px)" }}
+          className="absolute left-0 top-2 transform -translate-x-1/2 -translate-y-1/2 
+             w-[250px] h-[350px] sm:w-[350px] sm:h-[400px] md:w-[400px] md:h-[500px] lg:w-[450px] lg:h-[550px] 
+             bg-purple-500 rounded-full opacity-[0.89] z-0"
+          style={{ filter: "blur(130px)" }}
         ></div>
 
-        <div className="my-28 sm:my-32 md:my-36 lg:my-48 mx-3 sm:mx-6 md:mx-12 lg:mx-16 xl:mx-[52px]">
+        <div className="my-28 sm:my-32 md:my-36 lg:my-48 mx-3 sm:mx-6 md:mx-12 lg:mx-16 xl:mx-[52px] z-10">
           <header className="mb-8 sm:mb-[75px] text-center">
             <h2 className="text-[19px] sm:text-2xl md:text-[28px] lg:text-[32px] text-primary font-bold mb-[5px] md:mb-[10px]">
               Check by Platform
@@ -411,7 +416,7 @@ export default function Home() {
       </section>
 
       {/* Customer Feedback section */}
-      <section className="my-24 sm:my-32 md:my-40 mx-0 sm:mx-5 lg:mx-4 xl:mx-8">
+      <section className="relative my-24 sm:my-32 md:my-40 mx-0 sm:mx-5 lg:mx-4 xl:mx-8 z-10">
         <header className="text-center mb-7 mx-1 sm:mx-0 sm:mb-10 md:mb-16 font-bold">
           <h2 className="text-[19px] sm:text-[22px] md:text-[25px] lg:text-[26px] text-primary mb-1 sm:mb-0 md:mb-1">
             Testimonials
@@ -425,25 +430,45 @@ export default function Home() {
       </section>
 
       {/* FAQ section */}
-      <section className="mt-28 sm:mt-32 md:mt-48 mb-20 sm:mb-24 md:mb-32 sm:px-6 md:px-10 lg:px-24 w-full flex flex-col">
-        <span className="mb-10 sm:mb-16">
-          <h1 className="text-primary leading-tight text-center text-xl sm:text-2xl md:text-4xl font-bold px-1">
-            Frequently Asked Questions
-          </h1>
-          <hr className="h-[1.5px] bg-[#A7A7A7] w-[40%] md:w-[17%] m-auto mt-3 sm:mt-4 md:mt-5" />
-        </span>
+      <section className="relative overflow-x-clip">
+        {/* right blurry circle */}
+        <div
+          className="absolute right-0 -top-7 transform translate-x-1/3 -translate-y-1/2 
+             w-[250px] h-[250px] sm:w-[300px] sm:h-[350px] md:w-[400px] md:h-[400px] lg:w-[450px] lg:h-[450px] 
+             bg-purple-500 rounded-full opacity-[0.89]"
+          style={{ filter: "blur(130px)" }}
+        ></div>
 
-        <div className="w-full sm:w-auto px-3 sm:px-0">
-          <AccordionTiles />
+        <div className="mt-28 sm:mt-32 md:mt-48 mb-20 sm:mb-24 md:mb-32 sm:px-6 md:px-10 lg:px-24 w-full flex flex-col">
+          <span className="mb-10 sm:mb-16">
+            <h1 className="text-primary leading-tight text-center text-xl sm:text-2xl md:text-4xl font-bold px-1">
+              Frequently Asked Questions
+            </h1>
+            <hr className="h-[1.5px] bg-[#A7A7A7] w-[40%] md:w-[17%] m-auto mt-3 sm:mt-4 md:mt-5" />
+          </span>
+
+          <div className="w-full sm:w-auto px-3 sm:px-0">
+            <AccordionTiles />
+          </div>
         </div>
       </section>
 
       {/* Sign up button */}
-      <div className="mr-2 sm:mr-0 mt-14 sm:mt-20 md:mt-24 mb-20 sm:mb-24 md:mb-40 flex justify-center">
-        <button className="py-3 sm:py-4 px-6 sm:px-14 md:px-20 border-2 font-bold border-primary rounded-2xl text-[13px] sm:text-[15px] md:text-lg lg:text-xl">
-          Sign up
-        </button>
-      </div>
+      <section className="relative overflow-x-clip">
+        {/* bottom blurry circle */}
+        <div
+          className="absolute left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
+             w-[500px] h-[400px] sm:w-[700px] sm:h-[600px] md:w-[800px] md:h-[700px] lg:w-[900px] lg:h-[800px] 
+             bg-purple-500 rounded-full opacity-[0.89] z-0"
+          style={{ filter: "blur(240px)" }}
+        ></div>
+
+        <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
+          <button className="py-3 sm:py-4 px-6 sm:px-14 md:px-20 border-2 font-bold border-primary rounded-2xl text-[13px] sm:text-[15px] md:text-lg lg:text-xl z-10">
+            Sign up
+          </button>
+        </div>
+      </section>
     </main>
   );
 }

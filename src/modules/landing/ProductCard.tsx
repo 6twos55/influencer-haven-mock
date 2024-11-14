@@ -34,7 +34,7 @@ export default function ProductCard({
   };
 
   return (
-    <div className="w-[210px] sm:w-[270px] md:w-[350px] h-auto mr-2 sm:mr-4 p-1 sm:p-2 md:p-[10px] flex-shrink-0 border-2 border-gray-400 rounded-2xl">
+    <div className="w-[210px] sm:w-[270px] md:w-[350px] h-auto mr-2 sm:mr-4 p-1 sm:p-2 md:p-[10px] flex-shrink-0 border-2 border-gray-400 rounded-2xl sm:rounded-[22px]">
       {/* Picture design */}
       <div
         className="w-full h-[140px] sm:h-[180px] md:h-52 bg-cover bg-center relative rounded-xl"
