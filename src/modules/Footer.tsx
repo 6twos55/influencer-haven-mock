@@ -18,41 +18,41 @@ const raleway = Raleway({
 export default function Footer() {
   return (
     <footer
-      className={`bg-black text-white px-6 md:px-12 lg:px-14 xl:px-24 pt-12 md:pt-16 lg:pt-20 xl:pt-24 pb-9  ${raleway.className}`}
+      className={`relative bg-black text-white px-6 md:px-12 lg:px-14 xl:px-24 pt-12 md:pt-16 lg:pt-20 xl:pt-24 pb-9 ${raleway.className}`}
     >
-      <main className="grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-0 lg:flex flex-row justify-between mb-12 sm:mb-16">
+      <main className="grid grid-cols-1 sm:grid-cols-2 lg:gap-0 lg:flex flex-row justify-between mb-12 sm:mb-16 gap-10">
         {/* Column 1 */}
         <div>
-          <h3 className="text-base mb-6 md:mb-8">Niches</h3>
+          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Niches</h3>
           <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Science & Technology</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Fitness</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Crypto</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Finance</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Music & Dance</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Beauty</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Travel</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Sports</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Cooking</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Business</Link>
             </p>
           </div>
@@ -60,18 +60,18 @@ export default function Footer() {
 
         {/* Column 2 */}
         <div>
-          <h3 className="text-base mb-6 md:mb-8">Resources</h3>
+          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Resources</h3>
           <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">About Us</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Asked Questions</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Our Influencers</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Careers</Link>
             </p>
           </div>
@@ -79,18 +79,18 @@ export default function Footer() {
 
         {/* Column 3 */}
         <div>
-          <h3 className="text-base mb-6 md:mb-8">Support</h3>
+          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Support</h3>
           <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Contact Us</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">How it Works</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Our Services</Link>
             </p>
-            <p className="text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">Terms & Conditions</Link>
             </p>
           </div>
@@ -98,23 +98,23 @@ export default function Footer() {
 
         {/* Column 4 */}
         <div>
-          <h3 className="text-base mb-6 md:mb-8">Get In Touch</h3>
+          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Get In Touch</h3>
           <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
             <Link href="#" className="flex gap-2 items-center">
               <FiSend className="text-[#DA95FF] text-[16px]" />
-              <span className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
                 Jl Cempaka Wangi No 22 Jakarta - Indonesia
               </span>
             </Link>
             <Link href="#" className="flex gap-2 items-center">
               <FiMail className="text-[#DA95FF] text-[16px]" />
-              <span className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
                 support@yourmail.tld
               </span>
             </Link>
             <Link href="#" className="flex gap-2 items-center">
               <FiPhoneCall className="text-[#DA95FF] text-[16px]" />
-              <span className="text-sm md:text-[15px] hover:text-white transition-colors">
+              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
                 +6221.2002.2012
               </span>
             </Link>
