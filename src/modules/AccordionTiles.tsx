@@ -60,7 +60,9 @@ export default function AccordionTiles() {
         <AccordionItem
           value={faq.item}
           className={`rounded-2xl sm:rounded-3xl ${
-            activeItem === faq.item ? "text-white" : "bg-[#D9D9D9]"
+            activeItem === faq.item
+              ? "text-white"
+              : "bg-[#D9D9D9] dark:bg-transparent dark:border border-gray-400"
           }`}
           key={faq.item}
           style={{

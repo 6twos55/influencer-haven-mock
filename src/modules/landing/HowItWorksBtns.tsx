@@ -7,41 +7,31 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FaRegStar } from "react-icons/fa";
-import { BiWallet } from "react-icons/bi";
-import { FiSearch } from "react-icons/fi";
+import { StaticImageData } from "next/image";
 
-export default function HowItWorks() {
-  const howItWorksItems = [
-    {
-      key: "1",
-      icon: <FiSearch className="text-xl" />,
-      title: "Search Influencers",
-      content:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online.",
-    },
-    {
-      key: "2",
-      icon: <BiWallet className="text-xl" />,
-      title: "Purchase Securely",
-      content:
-        "Safely purchase through iHaven We hold your payment until the work is completed.",
-    },
-    {
-      key: "3",
-      icon: <FaRegStar className="text-xl" />,
-      title: "Receive Quality Content",
-      content:
-        "Receive your high-quality content from influencers directly through the platform.",
-    },
-  ];
+type HowItWorksProps = {
+  howItWorksItems: {
+    key: string;
+    icon: JSX.Element;
+    title: string;
+    content: string;
+    image: StaticImageData;
+  }[];
+  setActiveImage: (image: StaticImageData) => void;
+};
 
+export default function HowItWorks({ howItWorksItems, setActiveImage }: HowItWorksProps) {
   const [activeItem, setActiveItem] = useState<string | null>(
     howItWorksItems[0].key
   );
 
   const handleValueChange = (value: string) => {
+    const selectedItem = howItWorksItems.find((item) => item.key === value);
     setActiveItem(value === activeItem ? null : value);
+    
+    if (selectedItem) {
+      setActiveImage(selectedItem.image);
+    }
   };
 
   return (
@@ -56,7 +46,7 @@ export default function HowItWorks() {
         <AccordionItem
           value={item.key}
           className={`rounded-xl ${
-            activeItem === item.key ? "text-white" : "bg-[#D9D9D9]"
+            activeItem === item.key ? "text-white" : "bg-[#D9D9D9] text-black"
           }`}
           key={item.key}
           style={{
@@ -69,7 +59,7 @@ export default function HowItWorks() {
           <AccordionTrigger className="w-full text-left text-[15px] sm:text-lg xl:text-xl font-medium px-4 md:px-6 flex rounded-xl items-center">
             {item.title}
           </AccordionTrigger>
-          <AccordionContent className="px-4 sm:px-6 pt-1 pb-3 sm:pb-5 text-sm sm:text-base md:text-lg font-light">
+          <AccordionContent className="px-4 sm:px-6 pt-1 pb-3 sm:pb-5 text-sm sm:text-base font-light">
             {item.content}
           </AccordionContent>
         </AccordionItem>

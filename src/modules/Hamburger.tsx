@@ -25,42 +25,42 @@ export default function Hamburger() {
         </span>
       </SheetTrigger>
 
-      <SheetContent className="bg-white px-3 sm:px-4 z-[120] flex flex-col justify-between w-[240px] sm:w-[300px]">
+      <SheetContent className="bg-white dark:bg-[#121212] border-none px-3 sm:px-4 z-[120] flex flex-col justify-between w-[240px] sm:w-[300px]">
         <SheetHeader>
           <SheetTitle>Menu</SheetTitle>
           <span className="flex flex-col py-8 sm:py-10 gap-2">
             <Link
               href="#"
-              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 hover:rounded-md px-3 py-4 transition-all duration-300"
+              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-4 transition-all duration-300"
             >
               <FaServicestack />
               <p className="">Services</p>
             </Link>
             <Link
               href="#"
-              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 hover:rounded-md px-3 py-4 transition-all duration-300"
+              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-4 transition-all duration-300"
             >
               <FaCcDiscover />
               <p className="">Discover</p>
             </Link>
             <Link
               href="#"
-              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 hover:rounded-md px-3 py-4 transition-all duration-300"
+              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-4 transition-all duration-300"
             >
               <FaQuestion />
               <p className="">How it Works</p>
             </Link>
             <Link
               href="#"
-              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 hover:rounded-md px-3 py-4 transition-all duration-300"
+              className="text-[15px] sm:text-base flex gap-2 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-4 transition-all duration-300"
             >
               <RiLoginBoxLine />
               <p className="">Login</p>
             </Link>
 
             <div className="flex gap-2 sm:gap-4 mt-4">
-              <Button href="#">Join as Influencer</Button>
-              <Button href="#" variant="outline" color="black">
+              <Button href="#" className="text-[13px] sm:text-base">Join as Influencer</Button>
+              <Button href="#" variant="outline" className="text-black dark:text-white text-[13px] sm:text-base">
                 Sign up
               </Button>
             </div>

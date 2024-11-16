@@ -125,7 +125,7 @@ export default function Footer() {
       <hr className="bg-gray-500 h-[1px] border-0" />
 
       <sub className="flex flex-col sm:flex-row justify-between items-center mt-4">
-        <p className="text-xs sm:text-sm md:text-base text-nowrap">Copyright &copy; 2024 Influencer Haven</p>
+        <p className="text-[11.5px] sm:text-xs md:text-[13px] text-nowrap">Copyright &copy; 2024 Influencer Haven</p>
 
         <div className="flex gap-4 items-center mt-4 sm:mt-0">
           <Link href="#">

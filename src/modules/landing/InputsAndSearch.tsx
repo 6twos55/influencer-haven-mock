@@ -30,7 +30,7 @@ export default function InputsAndSearch() {
   return (
     <div className="h-fit w-[100%] md:w-[81%] pl-4 lg:pl-8 xl:pl-16 pr-4 md:pr-0 flex flex-col sm:flex-row gap-0">
       {/* First Input Field */}
-      <div className="w-full px-5 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-[#ffffffc4] flex flex-col gap-[2px] cursor-pointer border border-black shadow-md shadow-black/20">
+      <div className="w-full px-5 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-[#ffffffc4] dark:bg-white flex flex-col gap-[2px] cursor-pointer border border-black shadow-md shadow-black/20">
         <label htmlFor="search" className="block font-semibold text-black text-sm sm:text-base md:text-[17px]">
           Niches
         </label>
@@ -53,7 +53,7 @@ export default function InputsAndSearch() {
         <DropdownMenuTrigger asChild>
           <div
             ref={triggerRef}
-            className="w-full lg:w-[60%] px-5 py-3 sm:px-5 sm:py-5 bg-[#ffffffc4] flex flex-col gap-[2px] cursor-pointer border border-black border-x sm:border-x-0 border-y-0 sm:border-y shadow-md shadow-black/20"
+            className="w-full lg:w-[60%] px-5 py-3 sm:px-5 sm:py-5 bg-[#ffffffc4] dark:bg-white flex flex-col gap-[2px] cursor-pointer border border-black border-x sm:border-x-0 border-y-0 sm:border-y shadow-md shadow-black/20"
           >
             <span className="block font-semibold text-black text-sm sm:text-base md:text-[17px]">Platform</span>
             <span className="font-semibold text-gray-400 text-sm sm:text-base flex justify-between">
@@ -68,7 +68,7 @@ export default function InputsAndSearch() {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent
-          className="bg-white rounded-xl md:rounded-2xl max-h-72 overflow-y-auto scrollable"
+          className="bg-[#ffffffc4] text-black dark:bg-white rounded-xl md:rounded-2xl max-h-72 overflow-y-auto scrollable"
           align="start"
           style={{ width: `${triggerWidth}px` }}
         >

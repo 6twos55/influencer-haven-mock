@@ -2,23 +2,21 @@ import Button from "@/modules/Button";
 import GetStartedBox from "@/modules/landing/GetStartedBox";
 import InputsAndSearch from "@/modules/landing/InputsAndSearch";
 import ProductCard from "@/modules/landing/ProductCard";
+import AccordionTiles from "@/modules/AccordionTiles";
+import FeedbackBox from "@/modules/landing/FeedbackBox";
+import FeaturesBox from "@/modules/landing/FeaturesBox";
+import HowItWorks from "@/pageComponent/landing/components/HowItWorks";
+
 import { FaYoutube } from "react-icons/fa";
 import { BsArrowRight, BsChatTextFill } from "react-icons/bs";
 import { BiLogoFacebookSquare } from "react-icons/bi";
-import AccordionTiles from "@/modules/AccordionTiles";
-
-import FeaturesBox from "@/modules/landing/FeaturesBox";
-import HowItWorks from "@/modules/landing/HowItWorks";
 import { GiPadlock, GiWallet } from "react-icons/gi";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import { AiFillTikTok } from "react-icons/ai";
 import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
-import Image from "next/image";
 
-import handOnLaptop from "../../../public/handonlaptop.png";
-
+import { useTheme } from "next-themes";
 import { Raleway } from "next/font/google";
-import FaqBox from "@/modules/landing/FaqBox";
 const raleway = Raleway({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "900"],
@@ -125,20 +123,20 @@ export default function Home() {
   return (
     <main className={`${raleway.className}`}>
       {/* Top banner section */}
-      <section className="w-full h-[75vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] bg-[url('/banner.png')] bg-cover bg-bottom relative pt-36 pb-10 md:pb-12 lg:pb-16 z-10">
+      <section className="w-full h-[73vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] bg-[url('/banner.png')] bg-cover bg-bottom relative pt-36 pb-10 md:pb-12 lg:pb-16 z-10">
         {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black bg-opacity-0 h-full"></div>
+        <div className="absolute inset-0 bg-black bg-opacity-0 dark:bg-opacity-80 h-full"></div>
 
         {/* Content */}
         <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-end h-full">
           {/* Banner's main text */}
           <div className="w-[83%] sm:w-[420px] md:w-[500px] pl-4 lg:pl-8 xl:pl-16 flex flex-col gap-2">
-            <h1 className="text-[#374A68] text-[24px] sm:text-[35px] md:text-[40px] lg:text-[80px] font-semibold py-2 leading-none">
+            <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[24px] sm:text-[35px] md:text-[40px] lg:text-[80px] font-semibold py-2 leading-none">
               Shaping <span className="text-primary">Influence</span> By Design
             </h1>
 
             <p
-              className="text-[#374A68] text-sm sm:text-base md:text-[18px] lg:text-[20px] font-[500] leading-6"
+              className="text-[#374A68] dark:text-[#E5E5FF] text-sm sm:text-base md:text-[18px] lg:text-[20px] font-[500] leading-6"
               style={{ letterSpacing: "0.2px" }}
             >
               Connect with social media influencers to elevate your brand with
@@ -159,10 +157,10 @@ export default function Home() {
           </h1>
 
           <span>
-            <p className="text-[14px] sm:text-sm md:text-base lg:text-[18.5px] leading-none text-[#374A68]">
+            <p className="text-[14px] sm:text-sm md:text-base lg:text-[18.5px] leading-none text-[#374A68] dark:text-[#b8b8bc]">
               Reach out to all kinds of influencers across all platforms
             </p>
-            <hr className="h-[1.5px] bg-[#A7A7A7] w-[28%] m-auto mt-4 sm:mt-6 md:mt-7 lg:mt-7" />
+            <hr className="h-[0.5px] bg-[#A7A7A7] dark:bg-[#aeaeb2] border-none w-[28%] m-auto mt-4 sm:mt-6 md:mt-7 lg:mt-7" />
           </span>
         </div>
 
@@ -220,7 +218,7 @@ export default function Home() {
 
           {/* Bottom button */}
           <div className="mr-2 sm:mr-0 mt-14 sm:mt-20 md:mt-24 flex justify-center">
-            <button className="py-3 sm:py-4 px-6 sm:px-14 md:px-20 border-2 font-semibold border-primary rounded-2xl flex gap-2 sm:gap-3 items-center">
+            <button className="py-3 sm:py-4 px-4 sm:px-14 md:px-20 border-2 font-semibold border-primary rounded-2xl flex gap-2 sm:gap-3 items-center">
               <span className="text-[13px] sm:text-[15px] md:text-base">
                 Search all influencers
               </span>
@@ -234,23 +232,21 @@ export default function Home() {
       <section className="relative overflow-x-clip">
         {/* Left blurry circle -- should only show in dark mode */}
         <div
-          className="absolute left-0 top-1/2 transform -translate-x-[40%] sm:-translate-x-[30%] md:-translate-x-[20%] lg:-translate-x-[15%] -translate-y-64 lg:-translate-y-5
-             w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] lg:w-[400px] lg:h-[400px]
-             bg-purple-500 rounded-full opacity-[0.89] z-0"
+          className="absolute left-0 top-1/2 transform -translate-x-[40%] sm:-translate-x-[30%] md:-translate-x-[20%] lg:-translate-x-[15%] -translate-y-64 lg:-translate-y-5 w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] lg:w-[400px] lg:h-[400px] bg-purple-500 rounded-full opacity-[0.89] z-0"
           style={{ filter: "blur(120px)" }}
         ></div>
 
-        {/*  */}
-        <div className="flex flex-col lg:flex-row lg:gap-[100px] md:gap-16 gap-14 my-28 sm:my-40 items-center px-3 sm:px-12 md:px-20 lg:px-14 xl:px-32  py-20 md:py-36 bg-[#E5E5FF]">
+        <div className="flex flex-col lg:flex-row gap-14 md:gap-16 lg:gap-16 xl:gap-[130px] my-28 sm:my-40 items-center px-2 sm:px-12 md:px-20 lg:px-10 xl:px-28 py-20 md:py-36 bg-[#E5E5FF] dark:bg-[#1F2027]">
           {/* left */}
           <div className="text-center lg:text-left z-10">
-            <p className="text-sm md:text-[17px] lg:text-base text-[#B464DF] mb-2">
+            <p className="text-xs sm:text-sm md:text-base lg:text-[17px] text-[#B464DF] mb-2 lg:mb-3">
               Get Started Today
             </p>
-            <h2 className="text-xl leading-[22px] sm:text-4xl font-bold">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[35px] xl:text-[37px] font-bold w-full xl:w-[340px]">
               Our influencer marketing services
             </h2>
-            <p className="text-sm sm:text-base mt-5 mb-7 sm:mb-10">
+
+            <p className="text-[13.5px] sm:text-[15px] md:text-base xl:text-[17px] mt-5 lg:mt-7 mb-7 sm:mb-10">
               Unlock the potential of influencer marketing with InfluencerHaven.
               Whether you are a brand looking to make an impact or an influencer
               seeking new opportunities, we are here to make your journey a
@@ -258,15 +254,15 @@ export default function Home() {
             </p>
 
             <span className="flex justify-center lg:justify-start gap-2 md:gap-3">
-              <Button>Join as Influencer</Button>
-              <Button variant="outline" color="black">
+              <Button className="text-[13px] sm:text-base">Join as Influencer</Button>
+              <Button variant="outline" className="text-black dark:text-white text-[13px] sm:text-base">
                 Sign up
               </Button>
             </span>
           </div>
 
           {/* right */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-[17px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-[17px] z-10">
             <span className="flex flex-col gap-3 sm:gap-[17px] mt-0 lg:mt-20">
               <GetStartedBox
                 main="Influencer"
@@ -295,27 +291,7 @@ export default function Home() {
       </section>
 
       {/* How it Works section */}
-      <section className="my-28 sm:my-32 lg:my-[225px] mx-4 sm:mx-12 md:mx-20 xl:mx-32 flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20">
-        <Image
-          src={handOnLaptop}
-          alt="Hand on laptop image"
-          quality={100}
-          className="object-contain w-full lg:w-[470px] max-w-md lg:max-w-none xl:w-[510px]"
-        />
-
-        <div className="flex flex-col gap-[40px] sm:gap-[60px] lg:gap-[80px] w-full mt-4 md:mt-7">
-          <span>
-            <h2 className="font-bold text-[19px] sm:text-2xl md:text-[27px] xl:text-[30px] text-primary mb-1">
-              How it works
-            </h2>
-            <p className="text-gray-400 text-sm md:text-base lg:text-[17px] xl:text-lg">
-              Step by step on how to use Influencer Haven
-            </p>
-          </span>
-
-          <HowItWorks />
-        </div>
-      </section>
+      <HowItWorks />
 
       {/* Middle banner section */}
       <section className="relative z-10 mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
@@ -326,7 +302,7 @@ export default function Home() {
           <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
             Let influencers do the storytelling for your marketing campaign
           </h1>
-          <Button variant="outline">Sign up now</Button>
+          <Button variant="outline" className="w-fit">Sign up now</Button>
         </div>
       </section>
 
@@ -345,7 +321,7 @@ export default function Home() {
             <h2 className="text-[19px] sm:text-2xl md:text-[28px] lg:text-[32px] text-primary font-bold mb-[5px] md:mb-[10px]">
               Check by Platform
             </h2>
-            <p className="text-gray-500 text-[13.5px] leading-tight sm:text-base lg:text-xl">
+            <p className="text-gray-500 dark:text-[#A7A7A7] text-[13.5px] leading-tight sm:text-base lg:text-xl">
               Sort our popular influencers by social media platform
             </p>
           </header>
@@ -355,7 +331,7 @@ export default function Home() {
             <div className="flex flex-col gap-3 sm:gap-0 sm:relative rounded-lg max-w-[350px] sm:max-w-none sm:w-[574px] md:w-[674px] xl:w-[754px] h-fit sm:h-[464px] md:h-[564px] xl:h-[644px] m-auto">
               {/* Top Left Image */}
               <div
-                className="relative sm:max-w-full sm:absolute sm:top-0 sm:left-0 sm:w-[394px] md:w-[444px] xl:w-[484px] h-[240px] md:h-[302px] xl:h-[342px] bg-blue-300 rounded-2xl bg-cover bg-center"
+                className="relative sm:max-w-full sm:absolute sm:top-0 sm:left-0 sm:w-[394px] md:w-[444px] xl:w-[484px] h-[240px] md:h-[302px] xl:h-[342px] rounded-2xl bg-cover bg-center"
                 style={{ backgroundImage: `url(${platforms[0].coverImg})` }}
               >
                 <span className="absolute text-white font-semibold bottom-3 left-[42%] sm:left-3 text-base">
@@ -368,17 +344,17 @@ export default function Home() {
 
               {/* Middle Right Image */}
               <div
-                className="relative sm:max-w-full sm:absolute sm:top-[74px] md:top-[104px] xl:top-[124px] sm:-right-3 sm:w-[291px] md:w-[341px] xl:w-[381px] h-[240px] sm:h-[225px] md:h-[260px] xl:h-[290px] bg-blue-400 rounded-2xl sm:rounded-3xl sm:border-[10px] border-white bg-cover bg-center"
+                className="relative sm:max-w-full sm:absolute sm:top-[74px] md:top-[104px] xl:top-[124px] sm:-right-3 sm:w-[291px] md:w-[341px] xl:w-[381px] h-[240px] sm:h-[225px] md:h-[260px] xl:h-[290px] rounded-2xl sm:rounded-3xl sm:border-[10px] border-white dark:border-[#121212] bg-cover bg-center"
                 style={{ backgroundImage: `url(${platforms[3].coverImg})` }}
               >
                 <span className="absolute bottom-3 sm:top-3 left-[42%] sm:left-4 text-white font-semibold text-base">
-                  YouTube
+                  Instagram
                 </span>
               </div>
 
               {/* Center Image */}
               <div
-                className="relative sm:max-w-full sm:absolute sm:top-[203px] md:top-[243px] xl:top-[283px] sm:right-[150px] md:right-[180px] xl:right-[205px] sm:w-[200px] md:w-[230px] xl:w-[250px] h-[240px] sm:h-[180px] md:h-[210px] xl:h-[240px] bg-blue-200 rounded-2xl sm:rounded-3xl sm:border-[10px] border-white sm:z-10 bg-cover bg-center"
+                className="relative sm:max-w-full sm:absolute sm:top-[203px] md:top-[243px] xl:top-[283px] sm:right-[150px] md:right-[180px] xl:right-[205px] sm:w-[200px] md:w-[230px] xl:w-[250px] h-[240px] sm:h-[180px] md:h-[210px] xl:h-[240px] rounded-2xl sm:rounded-3xl sm:border-[10px] border-white dark:border-[#121212] sm:z-10 bg-cover bg-center"
                 style={{ backgroundImage: `url(${platforms[2].coverImg})` }}
               >
                 <span className="absolute text-white font-semibold bottom-3 left-[42%] sm:left-3 text-base">
@@ -388,7 +364,7 @@ export default function Home() {
 
               {/* Bottom Left Image */}
               <div
-                className="relative sm:max-w-full sm:absolute sm:bottom-0 sm:left-0 sm:w-[324px] md:w-[374px] xl:w-[414px] h-[240px] sm:h-[202px] md:h-[252px] xl:h-[292px] bg-blue-500 rounded-2xl bg-cover bg-center"
+                className="relative sm:max-w-full sm:absolute sm:bottom-0 sm:left-0 sm:w-[324px] md:w-[374px] xl:w-[414px] h-[240px] sm:h-[202px] md:h-[252px] xl:h-[292px] rounded-2xl bg-cover bg-center"
                 style={{ backgroundImage: `url(${platforms[1].coverImg})` }}
               >
                 <span className="absolute text-white font-semibold bottom-3 left-[42%] sm:left-3 text-base">
@@ -426,7 +402,7 @@ export default function Home() {
           </p>
         </header>
 
-        <FaqBox />
+        <FeedbackBox />
       </section>
 
       {/* FAQ section */}
@@ -444,7 +420,7 @@ export default function Home() {
             <h1 className="text-primary leading-tight text-center text-xl sm:text-2xl md:text-4xl font-bold px-1">
               Frequently Asked Questions
             </h1>
-            <hr className="h-[1.5px] bg-[#A7A7A7] w-[40%] md:w-[17%] m-auto mt-3 sm:mt-4 md:mt-5" />
+            <hr className="h-[0.5px] bg-[#A7A7A7] dark:bg-[#aeaeb2] border-none w-[40%] md:w-[17%] m-auto mt-3 sm:mt-4 md:mt-5" />
           </span>
 
           <div className="w-full sm:w-auto px-3 sm:px-0">

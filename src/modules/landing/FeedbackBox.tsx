@@ -84,14 +84,14 @@ export default function FaqBox() {
       </section>
 
       <button
-        className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 bg-[rgba(229,229,229,0.6)] md:bg-[#F9F9F9] w-9 sm:w-10 h-9 sm:h-10 flex items-center justify-center rounded-full border border-gray-500 outline-none"
+        className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 bg-[rgba(229,229,229,0.6)] md:bg-[#F9F9F9] w-9 sm:w-10 h-9 sm:h-10 flex items-center justify-center rounded-full border border-gray-500 outline-none text-black"
         onClick={scrollLeft}
       >
         <BsChevronLeft />
       </button>
 
       <button
-        className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 bg-[rgba(229,229,229,0.6)] md:bg-[#F9F9F9] w-9 sm:w-10 h-9 sm:h-10 flex items-center justify-center rounded-full border border-gray-500 outline-none"
+        className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 bg-[rgba(229,229,229,0.6)] md:bg-[#F9F9F9] w-9 sm:w-10 h-9 sm:h-10 flex items-center justify-center rounded-full border border-gray-500 outline-none text-black"
         onClick={scrollRight}
       >
         <BsChevronRight />

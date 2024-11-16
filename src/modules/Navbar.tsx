@@ -4,9 +4,8 @@ import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import logoCombo from "../../public/logos/purpleLogo_blackText.svg";
-import Button from "@/modules/Button";
 import Hamburger from "./Hamburger";
+import { useTheme } from "next-themes";
 
 import { Raleway } from "next/font/google";
 const raleway = Raleway({
@@ -14,7 +13,22 @@ const raleway = Raleway({
   weight: ["300", "400", "500", "600", "700", "900"],
 });
 
+import logoComboDark from "../../public/logos/purpleLogo_whiteText.svg";
+import logoCombo from "../../public/logos/purpleLogo_blackText.svg";
+import Button from "@/modules/Button";
+
 export default function Navbar() {
+  const { theme } = useTheme();
+  const [logo, setLogo] = useState(logoComboDark);
+
+  useEffect(() => {
+    if(theme !== "dark") {
+      setLogo(logoCombo);
+    }else {
+      setLogo(logoComboDark);
+    }
+  }, [setLogo, theme])
+
   const pathname = usePathname();
   const [scrolling, setScrolling] = useState(false);
 
@@ -40,9 +54,9 @@ export default function Navbar() {
       className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] transition-all duration-300 ${
         isLandingPage
           ? scrolling
-            ? "fixed bg-[rgba(229,229,229,0.75)] shadow-md shadow-black/10 backdrop-blur-[20px]"
+            ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-transparent shadow-md shadow-black/10 backdrop-blur-[20px]"
             : "fixed bg-transparent"
-          : "sticky inset-0 bg-black"
+          : "sticky inset-0 bg-transparent"
       }
         ${raleway.className}
       `}
@@ -50,7 +64,7 @@ export default function Navbar() {
       {/* App logo */}
       <Link href="/">
         <Image
-          src={logoCombo}
+          src={logo}
           alt="IH Logo"
           quality={100}
           className="object-contain w-[105px] sm:w-[115px] md:w-[120px] lg:w-[155px]"
@@ -73,7 +87,7 @@ export default function Navbar() {
         {/* Buttons */}
         <div className="flex space-x-2 lg:space-x-4">
           <Button href="#">Join as Influencer</Button>
-          <Button href="/signup" variant="outline" color="black">
+          <Button href="/signup" variant="outline" className="text-black dark:text-white">
             Login
           </Button>
         </div>
