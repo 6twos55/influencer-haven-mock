@@ -2,9 +2,20 @@
 
 import { useRef } from "react";
 import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
-import FeedbackCard from "@/modules/FeedbackCard";
+import FeedbackCard from "@/modules/landing/FeedbackCard";
 
-export default function FaqBox() {
+interface Feedbacks {
+  feedbacks: {
+    id: number;
+    name: string;
+    picture: string;
+    kind: string;
+    feedback: string;
+    rating: number;
+  }[];
+}
+
+export default function FeedbackBox({ feedbacks }: Feedbacks) {
   const feedbackRef = useRef<HTMLElement | null>(null);
 
   const scrollLeft = () => {
@@ -20,45 +31,6 @@ export default function FaqBox() {
       behavior: "smooth",
     });
   };
-
-  const feedbacks = [
-    {
-      id: 1,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-    {
-      id: 2,
-      name: "Jason Duches",
-      picture: "/feedbackman.png",
-      kind: "Influencer",
-      feedback:
-        "InfluenceHaven has opened doors to amazing opportunities with brands that truly resonate with my audience. It's been a game-changer for my career.",
-      rating: 4,
-    },
-    {
-      id: 3,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-    {
-      id: 4,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-  ];
 
   return (
     <div
