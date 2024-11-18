@@ -19,6 +19,7 @@ import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
 import handOnLaptop from "../../../public/handonlaptop.png";
 import blondeRed from "../../../public/blonderedshirt.png";
 import handOnLaptop2 from "../../../public/handonlaptop.png";
+import { Activities } from "./components/Activities";
 
 export const HomePage = () => {
   // demo data
@@ -217,9 +218,7 @@ export const HomePage = () => {
       <TopBanner />
 
       {/* Activities section */}
-      <section className="py-20">
-
-      </section>
+      <Activities />
 
       {/* Influencer section */}
       <Influencers popularCards={popularCards} />

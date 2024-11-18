@@ -15,27 +15,33 @@ const raleway = Raleway({
 
 import logoComboDark from "../../../public/logos/purpleLogo_whiteText.svg";
 import logoCombo from "../../../public/logos/purpleLogo_blackText.svg";
-import Button from "@/modules/Button";
 import { BiMenuAltLeft } from "react-icons/bi";
-import { IoNotificationsOutline, IoPersonCircleOutline } from "react-icons/io5";
+import {
+  IoBookmarkOutline,
+  IoNotificationsOutline,
+  IoPeopleOutline,
+  IoPersonCircleOutline,
+} from "react-icons/io5";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
-import { CiBookmark } from "react-icons/ci";
 import { Badge } from "@/components/ui/badge";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuPortal,
-  DropdownMenuShortcut,
-  DropdownMenuSubContent,
   DropdownMenuTrigger,
   DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { FaUserAlt } from "react-icons/fa";
+import { BsPersonCheck } from "react-icons/bs";
+import { LiaWalletSolid } from "react-icons/lia";
+import { AiOutlineSun } from "react-icons/ai";
+import { IoSettingsOutline } from "react-icons/io5";
+import { TbLogout2 } from "react-icons/tb";
+import { MdLocalOffer } from "react-icons/md";
 
 export default function Navbar() {
   const { theme } = useTheme();
@@ -73,6 +79,7 @@ export default function Navbar() {
   }, []);
 
   const isLandingPage = pathname === "/home";
+  const [user, setUser] = useState("Customer");
 
   return (
     <nav
@@ -110,16 +117,20 @@ export default function Navbar() {
         </span>
 
         {/* Messages and bookmarks(likes) */}
-        <span className="flex gap-5 text-white">
-          <Link href={""} className="relative inline-block">
-            <IoNotificationsOutline className="w-6 h-6" />
+        <span
+          className={`flex gap-5 dark:text-white ${
+            scrolling ? "text-black" : "text-white"
+          }`}
+        >
+          <Link href={"/home/notifications"} className="relative inline-block">
+            <IoNotificationsOutline className="w-5 h-5" />
             {notificationCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
                 {notificationCount}
               </Badge>
             )}
           </Link>
-          <Link href={""} className="relative inline-block">
+          <Link href={"/home/cart"} className="relative inline-block">
             <HiOutlineShoppingBag className="w-6 h-6" />
             {shopCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
@@ -127,8 +138,8 @@ export default function Navbar() {
               </Badge>
             )}
           </Link>
-          <Link href={""} className="relative inline-block">
-            <CiBookmark className="w-6 h-6" />
+          <Link href={"/home/bookmarks"} className="relative inline-block">
+            <IoBookmarkOutline className="w-6 h-6" />
             {bookMarkCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
                 {bookMarkCount}
@@ -137,36 +148,148 @@ export default function Navbar() {
           </Link>
         </span>
 
-        {/* User info */}
+        {/* User actions dropdown */}
         <DropdownMenu
           modal={false}
           open={isOpen}
           onOpenChange={(open) => setIsOpen(open)}
         >
           <DropdownMenuTrigger asChild>
-            <div className="flex p-1 rounded-3xl border border-gray-300">
-              <BiMenuAltLeft className="w-8 h-8 text-white" />
-              <IoPersonCircleOutline className="w-8 h-8 text-[#DA96FF]" />
+            <div
+              className={`flex p-1 rounded-3xl border-2 dark:border-gray-300 ${
+                scrolling
+                  ? "text-black border-black"
+                  : "text-white border-gray-300"
+              }`}
+            >
+              <BiMenuAltLeft className="w-8 h-8 dark:text-white" />
+              <IoPersonCircleOutline
+                className={`w-8 h-8 dark:text-[#DA96FF] ${
+                  scrolling ? "text-primary" : "text-[#DA96FF]"
+                }`}
+              />
             </div>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 dark:bg-[#101010] mr-4 lg:mr-8 xl:mr-16 rounded-xl bg-white border-gray-400 !px-0 overflow-hidden z-[300]">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+
+          <DropdownMenuContent className="w-64 dark:bg-[#101010] mr-4 lg:mr-8 xl:mr-16 rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden z-[300]">
+            {/* User's profile */}
+            <DropdownMenuLabel className="flex gap-2 py-1 px-4 items-center">
+              <Avatar className="h-14 w-14">
+                <AvatarImage src={"/feedbacklady.png"} />
+                <AvatarFallback className="bg-gray-200">
+                  <FaUserAlt className="text-lg sm:text-xl text-gray-400" />
+                </AvatarFallback>
+              </Avatar>
+
+              <span className="flex flex-col">
+                <h6 className="text-[15px] font-semibold dark:text-white">
+                  Joseph Edward
+                </h6>
+                <p className="text-gray-500 dark:text-gray-300 text-[13px] leading-tight">
+                  {user}
+                </p>
+              </span>
+            </DropdownMenuLabel>
+
             <DropdownMenuSeparator className="bg-gray-500" />
+
             <DropdownMenuGroup className="px-2">
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Profile</DropdownMenuItem>
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Billing</DropdownMenuItem>
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Settings</DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link
+                  href={"/home/profile"}
+                  className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                >
+                  <IoPersonCircleOutline className="w-5 h-5" />
+                  <p className="text-[15px]">Your Profile</p>
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuItem asChild>
+                <Link
+                  href={"/home/refer"}
+                  className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                >
+                  <IoPeopleOutline className="w-5 h-5" />
+                  <p className="text-[15px]">Refer a Friend</p>
+                </Link>
+              </DropdownMenuItem>
+
+              {user === "Customer" && (
+                <DropdownMenuItem asChild>
+                  <Link
+                    href={"/home/switch"}
+                    className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                  >
+                    <BsPersonCheck className="w-5 h-5" />
+                    <p className="text-[15px]">Switch to Influencer</p>
+                  </Link>
+                </DropdownMenuItem>
+              )}
+
+              <DropdownMenuItem asChild>
+                <Link
+                  href={"/home/switch"}
+                  className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                >
+                  <MdLocalOffer className="w-5 h-5" />
+                  <p className="text-[15px]">Orders</p>
+                </Link>
+              </DropdownMenuItem>
             </DropdownMenuGroup>
+
             <DropdownMenuSeparator className="bg-gray-500" />
+
             <DropdownMenuGroup className="px-2">
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Team</DropdownMenuItem>
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Billing</DropdownMenuItem>
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Settings</DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link
+                  href={"/home/saved"}
+                  className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                >
+                  <IoBookmarkOutline className="w-6 h-5" />
+                  <p className="text-[15px]">Saved</p>
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuItem asChild>
+                <Link
+                  href={"/home/payment"}
+                  className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                >
+                  <LiaWalletSolid className="w-5 h-5" />
+                  <p className="text-[15px]">Bills and Payment</p>
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuItem asChild>
+                <span className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2">
+                  <AiOutlineSun className="w-5 h-5" />
+                  <p className="text-[15px]">Theme: Light</p>
+                </span>
+              </DropdownMenuItem>
             </DropdownMenuGroup>
+
             <DropdownMenuSeparator className="bg-gray-500" />
+
             <DropdownMenuGroup className="px-2">
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Settings</DropdownMenuItem>
-              <DropdownMenuItem className="dark:hover:bg-gray-700">Log out</DropdownMenuItem>  
+              <DropdownMenuItem asChild>
+                <Link
+                  href={"/home/settings"}
+                  className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                >
+                  <IoSettingsOutline className="w-5 h-5" />
+                  <p className="text-[15px]">Settings</p>
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuItem asChild>
+                <Link
+                  href={"/home/logout"}
+                  className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                >
+                  <TbLogout2 className="w-5 h-5" />
+                  <p className="text-[15px]">Log out</p>
+                </Link>
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

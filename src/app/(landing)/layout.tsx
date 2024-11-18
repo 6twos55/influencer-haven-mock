@@ -1,4 +1,4 @@
-import Navbar from "@/modules/home/Navbar";
+import Navbar from "@/modules/Navbar";
 import Footer from "@/modules/Footer";
 
 import { Inter, Raleway } from "next/font/google";
