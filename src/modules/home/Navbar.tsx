@@ -15,14 +15,12 @@ const raleway = Raleway({
 
 import logoComboDark from "../../../public/logos/purpleLogo_whiteText.svg";
 import logoCombo from "../../../public/logos/purpleLogo_blackText.svg";
-import Button from "@/modules/Button";
 import { BiMenuAltLeft } from "react-icons/bi";
 import {
   IoBookmarkOutline,
   IoNotificationsOutline,
   IoPeopleOutline,
   IoPersonCircleOutline,
-  IoWalletOutline,
 } from "react-icons/io5";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
 import { Badge } from "@/components/ui/badge";
@@ -38,14 +36,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { FaUserAlt } from "react-icons/fa";
-import { IoIosPeople } from "react-icons/io";
 import { BsPersonCheck } from "react-icons/bs";
 import { LiaWalletSolid } from "react-icons/lia";
-import { VscColorMode } from "react-icons/vsc";
 import { AiOutlineSun } from "react-icons/ai";
-import { IoMdMoon } from "react-icons/io";
 import { IoSettingsOutline } from "react-icons/io5";
 import { TbLogout2 } from "react-icons/tb";
+import { MdLocalOffer } from "react-icons/md";
 
 export default function Navbar() {
   const { theme } = useTheme();
@@ -83,6 +79,7 @@ export default function Navbar() {
   }, []);
 
   const isLandingPage = pathname === "/home";
+  const [user, setUser] = useState("Customer");
 
   return (
     <nav
@@ -189,7 +186,7 @@ export default function Navbar() {
                   Joseph Edward
                 </h6>
                 <p className="text-gray-500 dark:text-gray-300 text-[13px] leading-tight">
-                  User
+                  {user}
                 </p>
               </span>
             </DropdownMenuLabel>
@@ -217,13 +214,25 @@ export default function Navbar() {
                 </Link>
               </DropdownMenuItem>
 
+              {user === "Customer" && (
+                <DropdownMenuItem asChild>
+                  <Link
+                    href={"/home/switch"}
+                    className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+                  >
+                    <BsPersonCheck className="w-5 h-5" />
+                    <p className="text-[15px]">Switch to Influencer</p>
+                  </Link>
+                </DropdownMenuItem>
+              )}
+
               <DropdownMenuItem asChild>
                 <Link
                   href={"/home/switch"}
                   className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
                 >
-                  <BsPersonCheck className="w-5 h-5" />
-                  <p className="text-[15px]">Switch to Influencer</p>
+                  <MdLocalOffer className="w-5 h-5" />
+                  <p className="text-[15px]">Orders</p>
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -282,7 +291,6 @@ export default function Navbar() {
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
-
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
