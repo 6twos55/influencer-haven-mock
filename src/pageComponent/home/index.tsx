@@ -8,7 +8,7 @@ import Features from "../landing/components/Features";
 import Feedback from "../landing/components/Feedback";
 import FAQ from "../landing/components/FAQ";
 
-import { BsChatTextFill } from "react-icons/bs";
+import { BsArrowRight, BsChatTextFill } from "react-icons/bs";
 import { GiPadlock, GiWallet } from "react-icons/gi";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import { FaYoutube } from "react-icons/fa";
@@ -19,6 +19,7 @@ import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
 import handOnLaptop from "../../../public/handonlaptop.png";
 import blondeRed from "../../../public/blonderedshirt.png";
 import handOnLaptop2 from "../../../public/handonlaptop.png";
+import Button from "@/modules/Button";
 
 export const HomePage = () => {
   // demo data
@@ -217,8 +218,31 @@ export const HomePage = () => {
       <TopBanner />
 
       {/* Activities section */}
-      <section className="py-20">
+      <section className="px-4 lg:px-8 xl:px-16 mt-8 mb-20">
+        <Button className="flex justify-between w-full !bg-[#F8D7DA] border !border-[#F1AEB5] !text-black py-3 mb-10">
+          <p>Complete your profile</p>
+          <BsArrowRight className="text-lg" />
+        </Button>
 
+        <span className="flex justify-between gap-5">
+          <div className="w-full flex justify-between border-2 border-gray-300 rounded-xl p-2">
+            <p>Complete your profile</p>
+
+            <Button className="flex items-center gap-1 w-full !bg-[#ADFFBF] !text-black">
+              <p>Complete</p>
+              <BsArrowRight className="text-lg" />
+            </Button>
+          </div>
+
+          <div className="w-full flex justify-between border-2 border-gray-300 rounded-xl p-2">
+            <p>Find your first client</p>
+
+            <Button className="flex items-center gap-1 w-full !bg-primary !text-black">
+              <p>Search</p>
+              <BsArrowRight className="text-lg" />
+            </Button>
+          </div>
+        </span>
       </section>
 
       {/* Influencer section */}
