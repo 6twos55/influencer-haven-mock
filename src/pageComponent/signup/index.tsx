@@ -281,7 +281,7 @@ const SignUp = () => {
   };
 
   return (
-    <div className="flex items-center justify-center w-full ">
+    <div className="flex items-center justify-center w-full overflow-hidden">
       <div className="absolute hidden dark:flex z-0 top-[-25%] w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
       <div className="absolute hidden dark:flex border z-0 right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
       <div className="absolute hidden dark:flex border z-0 left-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>

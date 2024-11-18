@@ -9,6 +9,7 @@ import {
   PiCopy,
   PiInfo,
   PiInstagramLogoFill,
+  PiLock,
   PiTiktokLogoFill,
   PiXLogoFill,
   PiYoutubeLogoFill,
@@ -17,9 +18,34 @@ import Input from "@/modules/Input";
 import QRCode from "react-qr-code";
 import Verify from "../../../../public/verify.svg";
 import Image from "next/image";
+import { useToast } from "@/hooks/use-toast";
+import { LoaderCircle } from "lucide-react";
+import apiRequest from "../../../../utils/apiRequest";
+import btc from "../../../../public/coin-logo/bitcoin-btc-logo.png";
+import eth from "../../../../public/coin-logo/ethereum-eth-logo.png";
+import usdt from "../../../../public/coin-logo/tether-usdt-logo.png";
+import usdc from "../../../../public/coin-logo/usd-coin-usdc-logo.png";
+import sol from "../../../../public/coin-logo/solana-sol-logo.png";
+import bnb from "../../../../public/coin-logo/bnb-bnb-logo.png";
+import doge from "../../../../public/coin-logo/dogecoin-doge-logo.png";
+import ada from "../../../../public/coin-logo/cardano-ada-logo.png";
+import trx from "../../../../public/coin-logo/tron-trx-logo.png";
+import ton from "../../../../public/coin-logo/toncoin-ton-logo.png";
+import sui from "../../../../public/coin-logo/sui-sui-logo.png";
 
 interface InfluencerProps {
   goBack: () => void;
+}
+type CoinOption = {
+  value: string;
+  labelText: string;
+  label: React.JSX.Element;
+};
+interface PaymentData {
+  price_amount: number;
+  pay_address: string;
+  pay_amount: number;
+  network: string;
 }
 const platforms = [
   { name: "Youtube", icon: <PiYoutubeLogoFill /> },
@@ -54,10 +80,18 @@ const categories = [
 ];
 
 const Influencer = ({ goBack }: InfluencerProps) => {
-  const [selectedGender, setSelectedGender] = useState("");
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState<string[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string>("Crypto");
   const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [selectedGender, setSelectedGender] = useState<
+    "female" | "male" | "ratherNotSay" | null
+  >(null);
+  const [selectedCoin, setSelectedCoin] = useState<CoinOption | null>(null);
+  const [paymentData, setPaymentData] = useState<PaymentData | null>(null);
+  const [isCopied, setIsCopied] = useState(false);
+
+  const { toast } = useToast();
 
   const handleNextStep = () => {
     if (step < 6) {
@@ -79,29 +113,138 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     } else {
       setSelectedPlatforms([...selectedPlatforms, platform]);
     }
+    console.log(selectedPlatforms);
   };
 
   const toggleCategory = (category: string) => {
-    if (selectedCategory.includes(category)) {
-      setSelectedCategory(selectedCategory.filter((item) => item !== category));
-    } else {
-      setSelectedCategory([...selectedCategory, category]);
+    if (category === "Crypto") {
+      if (selectedCategory.includes(category)) {
+        setSelectedCategory("");
+        // setSelectedCategory([]);
+      } else {
+        setSelectedCategory(category);
+        // setSelectedCategory([category]);
+      }
+    }
+    console.log(selectedCategory);
+  };
+
+  const handleGenderChange = (gender: "female" | "male" | "ratherNotSay") => {
+    setSelectedGender(gender);
+    console.log(gender);
+  };
+
+  const handleGenderSubmit = async () => {
+    if (!selectedGender) {
+      toast({ description: "Please select a gender." });
+      return;
+    }
+
+    const payload = { gender: selectedGender };
+    console.log(payload);
+
+    setLoading(true);
+    try {
+      const response = await apiRequest("PATCH", "/user", payload);
+      console.log(response);
+
+      if (response.success) {
+        toast({ description: "Gender updated successfully!" });
+        handleNextStep();
+      } else {
+        toast({ description: response.message || "Failed to update gender." });
+      }
+    } catch (error) {
+      toast({
+        description: "Error occurred while updating gender. Please try again.",
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleGenderChange = (gender: string) => {
-    setSelectedGender(gender);
+  const handlePlatformSubmit = async () => {
+    if (selectedPlatforms.length === 0) {
+      toast({ description: "Please select at least one platform." });
+      return;
+    }
+
+    const payload = {
+      useMedia: {
+        instagram: selectedPlatforms.includes("Instagram"),
+        youtube: selectedPlatforms.includes("Youtube"),
+        twitter: selectedPlatforms.includes("X (Twitter)"),
+        tiktok: selectedPlatforms.includes("Tiktok"),
+      },
+    };
+
+    setLoading(true);
+    try {
+      const response = await apiRequest("PATCH", "/setup", payload);
+      console.log(response);
+
+      if (response.success) {
+        toast({ description: "Social media platforms updated successfully!" });
+        handleNextStep();
+      } else {
+        toast({
+          description:
+            response.message || "Failed to update social media platforms.",
+        });
+      }
+    } catch (error) {
+      toast({
+        description:
+          "Error occurred while updating platforms. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCategorySubmit = async () => {
+    if (!selectedCategory) {
+      toast({ description: "Please select a category." });
+      return;
+    }
+
+    const payload = { category: "crypto" };
+    console.log(payload);
+
+    setLoading(true);
+    try {
+      const response = await apiRequest("PATCH", "/setup", payload);
+      console.log(response);
+
+      if (response.success) {
+        toast({ description: "Category updated successfully!" });
+        handleNextStep();
+      } else {
+        toast({
+          description: response.message || "Failed to update category.",
+        });
+      }
+    } catch (error) {
+      toast({
+        description:
+          "Error occurred while updating category. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const coinOptions = [
     {
       value: "1",
-      labelText: "sol",
+      labelText: "SOL",
       label: (
-        <div className="flex items-center gap-2">
-          <img
-            src="https://cryptologos.cc/logos/solana-sol-logo.png?v=035"
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={sol}
             alt="sol"
+            width={1000}
+            height={1000}
             className="w-6 h-6 md:w-8 md:h-8 object-cover"
           />
           <span>Sol</span>
@@ -110,12 +253,14 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     },
     {
       value: "2",
-      labelText: "btc",
+      labelText: "BTC",
       label: (
-        <div className="flex items-center gap-2">
-          <img
-            src="https://cryptologos.cc/logos/bitcoin-btc-logo.png?v=035"
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={btc}
             alt="btc"
+            width={1000}
+            height={1000}
             className="w-8 h-8 object-cover"
           />
           <span>Btc</span>
@@ -124,12 +269,14 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     },
     {
       value: "3",
-      labelText: "eth",
+      labelText: "ETH",
       label: (
-        <div className="flex items-center gap-2">
-          <img
-            src="https://cryptologos.cc/logos/ethereum-eth-logo.png?v=035"
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={eth}
             alt="eth"
+            width={1000}
+            height={1000}
             className="w-8 h-8 object-cover"
           />
           <span>Eth</span>
@@ -138,19 +285,198 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     },
     {
       value: "4",
-      labelText: "Usdt",
+      labelText: "USDT",
       label: (
-        <div className="flex items-center gap-2">
-          <img
-            src="https://cryptologos.cc/logos/tether-usdt-logo.png?v=035"
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={usdt}
             alt="Usdt"
+            width={1000}
+            height={1000}
             className="w-8 h-8 object-cover"
           />
-          <span>Usdt</span>
+          <span>USDT</span>
+        </div>
+      ),
+    },
+    {
+      value: "5",
+      labelText: "USDC",
+      label: (
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={usdc}
+            alt="Usdc"
+            width={1000}
+            height={1000}
+            className="w-8 h-8 object-cover"
+          />
+          <span>USDC</span>
+        </div>
+      ),
+    },
+    {
+      value: "6",
+      labelText: "BNB",
+      label: (
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={bnb}
+            alt="bnb"
+            width={1000}
+            height={1000}
+            className="w-8 h-8 object-cover"
+          />
+          <span>bnb</span>
+        </div>
+      ),
+    },
+    {
+      value: "7",
+      labelText: "DOGE",
+      label: (
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={doge}
+            alt="doge"
+            width={1000}
+            height={1000}
+            className="w-8 h-8 object-cover"
+          />
+          <span>doge</span>
+        </div>
+      ),
+    },
+    {
+      value: "8",
+      labelText: "ADA",
+      label: (
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={ada}
+            alt="ada"
+            width={1000}
+            height={1000}
+            className="w-8 h-8 object-cover"
+          />
+          <span>ada</span>
+        </div>
+      ),
+    },
+    {
+      value: "9",
+      labelText: "TRX",
+      label: (
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={trx}
+            alt="trx"
+            width={1000}
+            height={1000}
+            className="w-8 h-8 object-cover"
+          />
+          <span>trx</span>
+        </div>
+      ),
+    },
+    {
+      value: "10",
+      labelText: "TON",
+      label: (
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={ton}
+            alt="ton"
+            width={1000}
+            height={1000}
+            className="w-8 h-8 object-cover"
+          />
+          <span>ton</span>
+        </div>
+      ),
+    },
+    {
+      value: "11",
+      labelText: "SUI",
+      label: (
+        <div className="flex items-center gap-2 uppercase">
+          <Image
+            src={sui}
+            alt="sui"
+            width={1000}
+            height={1000}
+            className="w-8 h-8 object-cover"
+          />
+          <span>sui</span>
         </div>
       ),
     },
   ];
+
+  const handleCoinSubmit = async () => {
+    if (!selectedCoin) {
+      toast({ description: "Please select a coin." });
+      return;
+    }
+
+    const payload = { currency: selectedCoin.labelText };
+    console.log("Payload:", payload);
+
+    setLoading(true);
+    try {
+      const response = await apiRequest("POST", "/payment/subscribe", payload);
+      console.log(response);
+
+      if (response.success) {
+        toast({ description: "Coin selected successfully!" });
+        handleNextStep();
+        setPaymentData(response.data);
+        console.log(response);
+      } else {
+        toast({
+          description: response.message || "Failed to process coin selection.",
+        });
+        console.log(response.message);
+      }
+    } catch (error) {
+      toast({
+        description: "Error occurred while selecting coin. Please try again.",
+      });
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSelectCoin = (value: string) => {
+    const selected = coinOptions.find((coin) => coin.value === value) || null;
+    setSelectedCoin(selected);
+  };
+
+  const handleCopy = (text: string | number | null) => {
+    if (!text) {
+      console.error("No text to copy!");
+      return;
+    }
+
+    navigator.clipboard
+      .writeText(String(text))
+      .then(() => {
+        console.log("Copied to clipboard:", text);
+        toast({
+          description: "Copied to clipboard",
+        });
+        setTimeout(() => {
+          setIsCopied(false);
+        }, 2000);
+      })
+      .catch((err) => {
+        console.error("Failed to copy text:", err);
+        toast({
+          description: "Failed to copy text",
+        });
+      });
+  };
 
   return (
     <div className="flex items-center justify-center md:h-[90dvh] overflow-scroll w-full">
@@ -170,39 +496,40 @@ const Influencer = ({ goBack }: InfluencerProps) => {
 
           <div
             className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
-              selectedGender === "Female" ? "border-primary" : ""
+              selectedGender === "female" ? "border-primary" : ""
             }`}
-            onClick={() => handleGenderChange("Female")}
+            onClick={() => handleGenderChange("female")}
           >
-            <Radio checked={selectedGender === "Female"} />
+            <Radio checked={selectedGender === "female"} />
             <span>Female</span>
           </div>
           <div
             className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
-              selectedGender === "Male" ? "border-primary" : ""
+              selectedGender === "male" ? "border-primary" : ""
             }`}
-            onClick={() => handleGenderChange("Male")}
+            onClick={() => handleGenderChange("male")}
           >
-            <Radio checked={selectedGender === "Male"} />
+            <Radio checked={selectedGender === "male"} />
             <span>Male</span>
           </div>
           <div className="w-full flex flex-col gap-2">
             <div
               className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
-                selectedGender === "Others" ? "border-primary" : ""
+                selectedGender === "ratherNotSay" ? "border-primary" : ""
               }`}
-              onClick={() => handleGenderChange("Others")}
+              onClick={() => handleGenderChange("ratherNotSay")}
             >
-              <Radio checked={selectedGender === "Others"} />
-              <span>Others</span>
+              <Radio checked={selectedGender === "ratherNotSay"} />
+              <span>Rather not say</span>
             </div>
-            {selectedGender === "Others" && (
-              <Input placeholder="Other gender" />
-            )}
           </div>
 
-          <Button variant="large" onClick={handleNextStep}>
-            Continue
+          <Button
+            variant="large"
+            onClick={handleGenderSubmit}
+            disable={loading}
+          >
+            {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
       )}
@@ -240,8 +567,12 @@ const Influencer = ({ goBack }: InfluencerProps) => {
               </div>
             ))}
           </div>
-          <Button variant="large" onClick={handleNextStep}>
-            Continue
+          <Button
+            variant="large"
+            onClick={handlePlatformSubmit}
+            disable={loading}
+          >
+            {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
       )}
@@ -261,29 +592,53 @@ const Influencer = ({ goBack }: InfluencerProps) => {
           </div>
 
           <div className="grid md:grid-cols-2 grid-cols-1 gap-3 w-full overflow-y-scroll lg:h-[60vh] h-[60vh] md:h-[50vh] ">
-            {categories.map((category, index) => (
-              <div
-                key={index}
-                onClick={() => toggleCategory(category.name)}
-                className={`flex relative items-center justify-center border border-[#BCBCBC] dark:border-[#888] rounded-lg p-3 cursor-pointer lg:hover:bg-[#f9f0ffb2] dark:lg:hover:bg-[#27212eb2] ${
-                  selectedCategory.includes(category.name) &&
-                  "bg-[#f9f0ffb2] dark:bg-[#27212eb2] "
-                }`}
-              >
-                {category.name}
+            {categories.map((category) => {
+              const isSelected = selectedCategory.includes(category.name);
+              const isCrypto = category.name === "Crypto";
 
+              return (
                 <div
-                  className={`bg-primary transition absolute top-0 right-0 p-[5px] rounded-bl-lg rounded-tr-[7px] ${
-                    selectedCategory.includes(category.name) ? "flex" : "hidden"
+                  key={category.id}
+                  onClick={() => toggleCategory(category.name)}
+                  className={`flex relative items-center justify-center border ${
+                    isCrypto
+                      ? "border-[#BCBCBC] dark:border-primary"
+                      : "border-gray-400 dark:border-gray-600 cursor-not-allowed"
+                  } rounded-lg p-3 ${
+                    isCrypto ? "cursor-pointer" : "opacity-50"
+                  } lg:hover:bg-[#f9f0ffb2] dark:lg:hover:bg-[#27212eb2] ${
+                    isSelected && isCrypto
+                      ? "bg-[#f9f0ffb2] dark:bg-[#27212eb2]"
+                      : ""
                   }`}
                 >
-                  <PiCheck color="white" size={10} />
+                  {category.name}
+
+                  <div
+                    className={`transition absolute top-0 right-0 p-[5px] rounded-bl-lg rounded-tr-[7px] ${
+                      isSelected
+                        ? "bg-primary flex"
+                        : !isCrypto
+                        ? "bg-gray-500 flex"
+                        : "hidden"
+                    }`}
+                  >
+                    {isCrypto ? (
+                      <PiCheck color="white" size={10} />
+                    ) : (
+                      <PiLock color="white" size={10} />
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-          <Button variant="large" onClick={handleNextStep}>
-            Continue
+          <Button
+            variant="large"
+            disable={loading}
+            onClick={handleCategorySubmit}
+          >
+            {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
       )}
@@ -299,7 +654,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
             </div>
             <div className="border-[#C5C5C5] md:w-[100px] w-[20px] border-b"></div>
             <div className="flex gap-2 items-center">
-              <div className="p-1.5 px-[0.8rem] text-sm md:p-2 md:px-4 bg-[#f5f5f5] border-[#C5C5C5] rounded-full w-fit text-[#5C5C5C] ">
+              <div className="p-1.5 px-[0.8rem] text-sm md:p-2 md:px-4 bg-[#f5f5f5] dark:bg-[#363636ac] border-[#C5C5C5] rounded-full w-fit text-[#5C5C5C] dark:text-white ">
                 2
               </div>
               <div className="text-[#5C5C5C] text-sm">Send Deposit</div>
@@ -323,6 +678,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
                   .includes(input.toLowerCase())
               }
               options={coinOptions}
+              onChange={handleSelectCoin}
             />
           </div>
 
@@ -349,8 +705,8 @@ const Influencer = ({ goBack }: InfluencerProps) => {
                 resources.`}
             </p>
           </div>
-          <Button variant="large" onClick={handleNextStep}>
-            Next step
+          <Button variant="large" disable={loading} onClick={handleCoinSubmit}>
+            {loading ? <LoaderCircle className="animate-spin" /> : "Next step"}
           </Button>
           <span className="text-[#ff4343] text-[13px] items-start gap-1 flex">
             <PiInfo size={20} />
@@ -364,8 +720,11 @@ const Influencer = ({ goBack }: InfluencerProps) => {
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[70%] lg:w-[40%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="w-full flex items-center md:gap-[1.5rem] gap-[0.5rem] mb-[2rem]">
             <div className="flex gap-2 items-center">
-              <div className="p-1.5 px-[0.8rem] text-sm md:p-2 md:px-4 bg-[#f5f5f5] border-[#C5C5C5] rounded-full w-fit text-[#5C5C5C] ">
-                1
+              <div
+                onClick={handlePrevStep}
+                className="p-1.5 flex dark:text-white items-center gap-2 px-[0.8rem] text-sm md:p-2 md:px-4 bg-[#f5f5f5] dark:bg-[#363636ac] border-[#C5C5C5] rounded-full w-fit text-[#5C5C5C] "
+              >
+                <PiArrowLeft /> 1
               </div>
               <div className="text-[#5C5C5C] text-sm"> Choose asset</div>
             </div>
@@ -379,19 +738,26 @@ const Influencer = ({ goBack }: InfluencerProps) => {
           </div>
           <div className="flex w-full flex-col md:flex-row gap-4">
             <div className="flex-1 flex justify-center items-center">
-              <QRCode value="5V76DjLwmiLsAzUEEtqDE1ibU3RXEU54XTzABWtVcmdR" />
+              <QRCode value={paymentData?.pay_address ?? ""} />
             </div>
 
             <div className="flex-1 flex flex-col gap-2 md:w-[50%]">
               <div className="flex items-center w-full gap-1 justify-between">
                 <span className="font-medium text-[#5C5C5C]">Amount</span>
-                <span className="font-medium">- $100</span>
+                <span className="font-medium">
+                  - ${paymentData?.price_amount}
+                </span>
               </div>
 
               <div className="flex items-center w-full gap-1 justify-between">
-                <span className="font-medium">0.7 SOL</span>
-                <div className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]">
-                  <PiCopy />
+                <span className="font-medium uppercase">
+                  {paymentData?.pay_amount} {paymentData?.network}
+                </span>
+                <div
+                  onClick={() => handleCopy(paymentData?.pay_amount ?? "")}
+                  className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]"
+                >
+                  {isCopied ? <PiCheck /> : <PiCopy />}
                 </div>
               </div>
 
@@ -399,12 +765,22 @@ const Influencer = ({ goBack }: InfluencerProps) => {
                 <span className="font-medium text-[#5C5C5C]">Address</span>
 
                 <div className="flex items-center w-full gap-1 justify-between">
-                  <span className="font-semibold w-[90%] truncate">
-                    5V76DjLwmiLsAzUEEtqDE1ibU3RXEU54XTzABWtVcmdR
+                  <span className="font-semibold w-[90%]">
+                    {paymentData?.pay_address
+                      ? `${paymentData.pay_address.slice(
+                          0,
+                          20
+                        )}...${paymentData.pay_address.slice(-5)}`
+                      : ""}
                   </span>
 
-                  <div className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]">
-                    <PiCopy />
+                  <div
+                    onClick={() => {
+                      handleCopy(paymentData?.pay_address ?? "");
+                    }}
+                    className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]"
+                  >
+                    {isCopied ? <PiCheck /> : <PiCopy />}
                   </div>
                 </div>
               </div>

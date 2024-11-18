@@ -5,26 +5,28 @@ import { PiInfo, PiArrowRight } from "react-icons/pi";
 import confetti from "canvas-confetti";
 import Influencer from "./components/Influencer";
 import FindInfluencer from "./components/FindInfluencer";
-import { useTheme } from "next-themes";
+import { useToast } from "@/hooks/use-toast";
+import apiRequest from "../../../utils/apiRequest";
+import { LoaderCircle } from "lucide-react";
 
 const Onboarding = () => {
   const [selectedComponent, setSelectedComponent] = useState<
-    "influencer" | "findInfluencer" | null
+    "influencing" | "searching" | null
   >(null);
+  const [loading, setLoading] = useState(false);
 
-  const { theme } = useTheme();
-
-  const handleSelect = (component: "influencer" | "findInfluencer") => {
+  const handleSelect = async (component: "influencing" | "searching") => {
     setSelectedComponent(component);
+    const payload = { useCase: component };
+    await submitUseCase(payload);
   };
+  const { toast } = useToast();
 
   const handleConfetti = () => {
     const end = Date.now() + 3 * 1000;
     const colors = ["#a786ff", "#fd8bbc", "#eca184", "#f8deb1"];
-
     const frame = () => {
       if (Date.now() > end) return;
-
       confetti({
         particleCount: 2,
         angle: 60,
@@ -41,11 +43,34 @@ const Onboarding = () => {
         origin: { x: 1, y: 0.5 },
         colors: colors,
       });
-
       requestAnimationFrame(frame);
     };
-
     frame();
+  };
+
+  const submitUseCase = async (payload: {
+    useCase: "influencing" | "searching";
+  }) => {
+    setLoading(true);
+    try {
+      const response = await apiRequest("PATCH", "/setup", payload);
+      console.log(response);
+
+      if (response.success) {
+        toast({ description: "Use case selected successfully!" });
+      } else {
+        toast({
+          description: response.message || "Failed to set up use case.",
+        });
+      }
+    } catch (error) {
+      toast({
+        description:
+          "Error occurred while selecting use case. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -53,10 +78,11 @@ const Onboarding = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-center w-full ">
-      <div className="absolute hidden dark:flex z-0 top-[-25%] w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
-      <div className="absolute hidden dark:flex border z-0 right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
-      <div className="absolute hidden dark:flex border z-0 left-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
+    <div className="flex items-center justify-center w-full">
+      <div className="absolute z-0 top-[-25%] w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+      <div className="absolute border z-0 right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+      <div className="absolute border z-0 left-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+
       <div className="flex z-[3] w-full items-center justify-center h-[90dvh] overflow-scroll">
         {selectedComponent === null && (
           <div className="flex w-full gap-[2rem] md:w-[65%] lg:w-[40%] items-center justify-center flex-col p-3.5 md:p-0">
@@ -71,11 +97,15 @@ const Onboarding = () => {
 
             <div className="flex items-center justify-center w-full flex-col gap-3 md:flex-row">
               <div
-                //       onClick={() => handleSelect("findInfluencer")}
-                className={`dark:bg-[#13141e] bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center`}
+                onClick={() => handleSelect("searching")}
+                className="dark:bg-[#13141e] bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center"
               >
                 <div className="font-bold w-[80%] md:text-xl items-center text-center flex justify-center flex-1">
-                  I want to find an influencer
+                  {loading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    "I want to find an influencer"
+                  )}
                 </div>
                 <div className="bg-primary group-hover:translate-x-0 translate-x-8 transition absolute top-0 right-0 p-2 rounded-bl-2xl">
                   <PiArrowRight color="white" />
@@ -83,13 +113,17 @@ const Onboarding = () => {
               </div>
 
               <div
-                onClick={() => handleSelect("influencer")}
-                className={`dark:bg-[#13141e] bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center`}
+                onClick={() => handleSelect("influencing")}
+                className="dark:bg-[#13141e] bg-[#F9F9F9] overflow-hidden relative group transition duration-3000 ease-in-out cursor-pointer border-b-2 border-primary flex-col flex-1 lg:h-[25vh] md:h-[15vh] min-h-[8rem] md:py-0 w-full rounded-xl items-center flex justify-center"
               >
                 <div className="font-bold md:text-xl items-center flex text-center justify-center flex-1">
-                  {`I'm an Influencer`}
+                  {loading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    "I'm an Influencer"
+                  )}
                 </div>
-                <div className="flex mb-1 items-center gap-1 text-sm text-[#5C5C5C] ">
+                <div className="flex mb-1 items-center gap-1 text-sm text-[#5C5C5C]">
                   <PiInfo />
                   Minimum followers: 1,000
                 </div>
@@ -101,10 +135,10 @@ const Onboarding = () => {
           </div>
         )}
 
-        {selectedComponent === "influencer" && (
+        {selectedComponent === "influencing" && (
           <Influencer goBack={() => setSelectedComponent(null)} />
         )}
-        {selectedComponent === "findInfluencer" && <FindInfluencer />}
+        {selectedComponent === "searching" && <FindInfluencer />}
       </div>
     </div>
   );

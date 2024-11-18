@@ -1,8 +1,9 @@
 import React from 'react'
+import SignInPage from "@/pageComponent/signin";
 
 const Signin = () => {
   return (
-    <div>Signin</div>
+    <SignInPage/>
   )
 }
 
