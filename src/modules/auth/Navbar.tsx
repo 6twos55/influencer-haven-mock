@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "../../../public/logos/purpleLogo_blackText.svg";
+import logoDark from "../../../public/logos/purpleLogo_whiteText.svg";
 import Button from "../Button";
 
 const Navbar = () => {
@@ -11,7 +12,12 @@ const Navbar = () => {
         <Image
           src={logo}
           alt="logo"
-          className="lg:w-[10rem] md:w-[6rem] w-[6rem]"
+          className="lg:w-[10rem] dark:hidden md:w-[6rem] w-[6rem]"
+        />
+        <Image
+          src={logoDark}
+          alt="logo"
+          className="lg:w-[10rem] hidden dark:flex md:w-[6rem] w-[6rem]"
         />
       </Link>
       <Button variant="outline" className="">
