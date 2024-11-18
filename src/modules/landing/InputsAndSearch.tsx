@@ -68,7 +68,7 @@ export default function InputsAndSearch() {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent
-          className="bg-[#ffffffc4] text-black dark:bg-white rounded-xl md:rounded-2xl max-h-72 overflow-y-auto scrollable"
+          className="text-black bg-white rounded-xl md:rounded-2xl max-h-72 overflow-y-auto scrollable"
           align="start"
           style={{ width: `${triggerWidth}px` }}
         >
