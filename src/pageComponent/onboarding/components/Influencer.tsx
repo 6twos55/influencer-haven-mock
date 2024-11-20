@@ -89,7 +89,8 @@ const Influencer = ({ goBack }: InfluencerProps) => {
   >(null);
   const [selectedCoin, setSelectedCoin] = useState<CoinOption | null>(null);
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null);
-  const [isCopied, setIsCopied] = useState(false);
+  const [isAmountCopied, setIsAmountCopied] = useState(false);
+  const [isAddressCopied, setIsAddressCopied] = useState(false);
 
   const { toast } = useToast();
 
@@ -113,7 +114,6 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     } else {
       setSelectedPlatforms([...selectedPlatforms, platform]);
     }
-    console.log(selectedPlatforms);
   };
 
   const toggleCategory = (category: string) => {
@@ -126,12 +126,10 @@ const Influencer = ({ goBack }: InfluencerProps) => {
         // setSelectedCategory([category]);
       }
     }
-    console.log(selectedCategory);
   };
 
   const handleGenderChange = (gender: "female" | "male" | "ratherNotSay") => {
     setSelectedGender(gender);
-    console.log(gender);
   };
 
   const handleGenderSubmit = async () => {
@@ -141,21 +139,26 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     }
 
     const payload = { gender: selectedGender };
-    console.log(payload);
 
     setLoading(true);
     try {
       const response = await apiRequest("PATCH", "/user", payload);
-      console.log(response);
 
       if (response.success) {
-        toast({ description: "Gender updated successfully!" });
+        toast({
+          title: "Success",
+          description: "Gender updated successfully!",
+        });
         handleNextStep();
       } else {
-        toast({ description: response.message || "Failed to update gender." });
+        toast({
+          title: "Error",
+          description: response.message || "Failed to update gender.",
+        });
       }
     } catch (error) {
       toast({
+        title: "Error",
         description: "Error occurred while updating gender. Please try again.",
       });
     } finally {
@@ -181,19 +184,23 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     setLoading(true);
     try {
       const response = await apiRequest("PATCH", "/setup", payload);
-      console.log(response);
 
       if (response.success) {
-        toast({ description: "Social media platforms updated successfully!" });
+        toast({
+          title: "Success",
+          description: "Social media platforms updated successfully!",
+        });
         handleNextStep();
       } else {
         toast({
+          title: "Error",
           description:
             response.message || "Failed to update social media platforms.",
         });
       }
     } catch (error) {
       toast({
+        title: "Error",
         description:
           "Error occurred while updating platforms. Please try again.",
       });
@@ -209,23 +216,27 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     }
 
     const payload = { category: "crypto" };
-    console.log(payload);
 
     setLoading(true);
     try {
       const response = await apiRequest("PATCH", "/setup", payload);
-      console.log(response);
 
       if (response.success) {
-        toast({ description: "Category updated successfully!" });
+        toast({
+          title: "Success",
+          description: "Category updated successfully!",
+        });
         handleNextStep();
       } else {
         toast({
+          title: "Error",
           description: response.message || "Failed to update category.",
         });
+        handleNextStep();
       }
     } catch (error) {
       toast({
+        title: "Error",
         description:
           "Error occurred while updating category. Please try again.",
       });
@@ -420,29 +431,26 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     }
 
     const payload = { currency: selectedCoin.labelText };
-    console.log("Payload:", payload);
 
     setLoading(true);
     try {
       const response = await apiRequest("POST", "/payment/subscribe", payload);
-      console.log(response);
 
       if (response.success) {
-        toast({ description: "Coin selected successfully!" });
+        toast({ title: "Success", description: "Coin selected successfully!" });
         handleNextStep();
         setPaymentData(response.data);
-        console.log(response);
       } else {
         toast({
+          title: "Error",
           description: response.message || "Failed to process coin selection.",
         });
-        console.log(response.message);
       }
     } catch (error) {
       toast({
+        title: "Error",
         description: "Error occurred while selecting coin. Please try again.",
       });
-      console.log(error);
     } finally {
       setLoading(false);
     }
@@ -453,25 +461,54 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     setSelectedCoin(selected);
   };
 
-  const handleCopy = (text: string | number | null) => {
+  const handleAmountCopy = (text: string | number | null) => {
     if (!text) {
-      console.error("No text to copy!");
+      toast({
+        description: "No text to copy!",
+      });
       return;
     }
 
     navigator.clipboard
       .writeText(String(text))
       .then(() => {
-        console.log("Copied to clipboard:", text);
         toast({
-          description: "Copied to clipboard",
+          description: `${paymentData?.pay_amount} Copied to clipboard`,
         });
+        setIsAmountCopied(true);
         setTimeout(() => {
-          setIsCopied(false);
+          setIsAmountCopied(false);
         }, 2000);
       })
       .catch((err) => {
-        console.error("Failed to copy text:", err);
+        toast({
+          description: "Failed to copy text",
+        });
+      });
+  };
+  const handleAddressCopy = (text: string | number | null) => {
+    if (!text) {
+      toast({
+        description: "No text to copy!",
+      });
+      return;
+    }
+
+    navigator.clipboard
+      .writeText(String(text))
+      .then(() => {
+        toast({
+          description: `${paymentData.pay_address.slice(
+            0,
+            20
+          )}...${paymentData.pay_address.slice(-5)} Copied to clipboard`,
+        });
+        setIsAddressCopied(true);
+        setTimeout(() => {
+          setIsAddressCopied(false);
+        }, 2000);
+      })
+      .catch((err) => {
         toast({
           description: "Failed to copy text",
         });
@@ -754,10 +791,12 @@ const Influencer = ({ goBack }: InfluencerProps) => {
                   {paymentData?.pay_amount} {paymentData?.network}
                 </span>
                 <div
-                  onClick={() => handleCopy(paymentData?.pay_amount ?? "")}
+                  onClick={() =>
+                    handleAmountCopy(paymentData?.pay_amount ?? "")
+                  }
                   className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]"
                 >
-                  {isCopied ? <PiCheck /> : <PiCopy />}
+                  {isAmountCopied ? <PiCheck /> : <PiCopy />}
                 </div>
               </div>
 
@@ -776,11 +815,11 @@ const Influencer = ({ goBack }: InfluencerProps) => {
 
                   <div
                     onClick={() => {
-                      handleCopy(paymentData?.pay_address ?? "");
+                      handleAddressCopy(paymentData?.pay_address ?? "");
                     }}
                     className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]"
                   >
-                    {isCopied ? <PiCheck /> : <PiCopy />}
+                    {isAddressCopied ? <PiCheck /> : <PiCopy />}
                   </div>
                 </div>
               </div>

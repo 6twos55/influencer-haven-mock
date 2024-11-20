@@ -1,66 +1,69 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import apiRequest from "../../../utils/apiRequest";
 import Button from "@/modules/Button";
 import Input from "@/modules/Input";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
+import { ValidationErrors } from "../../../utils/type";
+import { isValidInput, validateInputs } from "../../../utils/validation";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ValidationErrors>({});
 
   const { toast } = useToast();
   const router = useRouter();
 
   const handleSigninSubmit = async () => {
-    if (!email) {
-      toast({ description: "Please enter your email." });
-      return;
-    }
-    if (!password) {
-      toast({ description: "Please enter your password" });
-      return;
-    }
-
-    const payload = { email, password };
-    console.log("Payload:", payload);
-
-    setLoading(true);
     try {
+      const errors = validateInputs({ email, password });
+      const requiredFields = ["email", "password"];
+
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        return;
+      }
+
+      setError({});
+      const payload = { email: email.trim(), password: password.trim() };
+
+      setLoading(true);
       const response = await apiRequest("POST", "/auth/sign-in", payload);
-      console.log(response);
 
       if (response.success) {
-        toast({ description: "Sign-up successful!" });
-        console.log(response);
+        toast({ title: "Success", description: "Sign-up successful!" });
       } else {
         toast({
+          title: "Error",
           description: response.message || "Sign-up failed. Please try again.",
         });
-        console.log(response.message);
       }
     } catch (error) {
       toast({
+        title: "Error",
         description: "An unexpected error occurred. Please try again.",
       });
-      console.log(error);
     } finally {
       setLoading(false);
     }
   };
   return (
-    <div className="flex items-center justify-center w-full overflow-hidden">
-      <div className="absolute hidden dark:flex z-0 top-[-25%] w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
-      <div className="absolute hidden dark:flex border z-0 right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
-      <div className="absolute hidden dark:flex border z-0 left-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
-      <div className="flex w-full items-center justify-center h-[90dvh] overflow-scroll">
+    <div className="flex relative items-center justify-center w-full overflow-hidden">
+      <div className="fixed pointer-events-none inset-0 z-0 overflow-hidden">
+        <div className="absolute top-[-25%] left-1/2 transform -translate-x-1/2 w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+        <div className="absolute border right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+        <div className="absolute border left-[-10%] top-1/2 w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+      </div>
+
+      <div className="flex w-full items-center justify-center h-[90dvh] overflow-scroll ">
         <div className="flex w-full gap-4 md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
-           Welcome, Login to continue
+            Welcome, Login to continue
           </span>
 
           <div className="flex flex-col gap-3 w-full">
@@ -69,12 +72,14 @@ const SignIn = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              error={error.email}
             />
             <Input
               placeholder="Password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              error={error.password}
             />
           </div>
 

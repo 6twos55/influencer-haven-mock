@@ -27,8 +27,14 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "20%, 60%": { transform: "translateX(-5px)" },
+          "40%, 80%": { transform: "translateX(5px)" },
+        },
       },
       animation: {
+        shake: "shake 0.5s ease-in-out",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
@@ -39,7 +45,7 @@ const config = {
       colors: {
         primary: "#9746FF",
         respondsFast: "rgba(56, 47, 47, 0.42)",
-        "card-bg": "var(--card-bg)"
+        "card-bg": "var(--card-bg)",
       },
     },
   },
