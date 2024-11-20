@@ -1,31 +1,71 @@
-import * as Yup from "yup";
+import { ValidationErrors } from "./type";
 
-export const yupSchemas = {
-  email: Yup.string()
-    .email("Invalid email address")
-    .required("Email is required"),
-  password: Yup.string()
-    .min(8, "Password must be at least 8 characters")
-    .required("Password is required"),
-  referral: Yup.string().optional(),
+export const validateInputs = (data: {
+  email?: string;
+  password?: string;
+  firstname?: string;
+  lastname?: string;
+  username?: string;
+  otpInput?: string;
+}): ValidationErrors => {
+  const errors: ValidationErrors = {};
 
-  firstname: Yup.string()
-    .min(2, "First name must be at least 2 characters")
-    .required("First name is required"),
-  lastname: Yup.string()
-    .min(2, "Last name must be at least 2 characters")
-    .required("Last name is required"),
-  username: Yup.string()
-    .min(3, "Username must be at least 3 characters")
-    .matches(
-      /^[a-zA-Z0-9_]+$/,
-      "Username can only contain letters, numbers, and underscores"
-    )
-    .required("Username is required"),
-  /**
-   * @todo: Enable these password validations later
-   */
-  // .matches(/(?=.*[A-Z])/, 'Password should contain an uppercase letter')
-  // .matches(/(?=.*[!@#$&*])/, 'Password should contain a special character')
-  // .matches(/(?=.*[0-9])/, 'Password should contain a digit'),
+  if ('email' in data) {
+    if (!data.email) {
+      errors.email = "Email cannot be left blank";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      errors.email = "Invalid email format";
+    }
+  }
+
+  if ('password' in data) {
+    if (!data.password) {
+      errors.password = "Password cannot be left blank";
+    } else if (data.password.length < 8) {
+      errors.password = "Password must be at least 8 characters long";
+    } else if (!/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])/.test(data.password)) {
+      errors.password = "Password must include uppercase, lowercase, number, and special character";
+    }
+  }
+
+  if ('firstname' in data) {
+    if (!data.firstname) {
+      errors.firstname = "First name cannot be left blank";
+    } else if (data.firstname.length < 2) {
+      errors.firstname = "First name must be at least 2 characters long";
+    }
+  }
+
+  if ('lastname' in data) {
+    if (!data.lastname) {
+      errors.lastname = "Last name cannot be left blank";
+    } else if (data.lastname.length < 2) {
+      errors.lastname = "Last name must be at least 2 characters long";
+    }
+  }
+
+  if ('username' in data) {
+    if (!data.username) {
+      errors.username = "Username cannot be left blank";
+    } else if (data.username.length < 3) {
+      errors.username = "Username must be at least 3 characters long";
+    } else if (/[,+=@!]/.test(data.username)) {
+      errors.username = "Username cannot contain the characters: , + @ !";
+    }
+  }
+
+  if ('otpInput' in data) {
+    if (!data.otpInput) {
+      errors.otpInput = "OTP cannot be left blank";
+    } else if (data.otpInput.length !== 6) {
+      errors.otpInput = "OTP must be 6 characters long";
+    }
+  }
+
+  return errors;
+};
+
+export const isValidInput = (errors: ValidationErrors, requiredFields: string[]): boolean => {
+  const relevantErrors = Object.keys(errors).filter(key => requiredFields.includes(key));
+  return relevantErrors.length === 0;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { PiEyeSlash, PiEye, PiSealWarningDuotone } from "react-icons/pi";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -10,16 +10,28 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 
 const Input = ({ type = "text", placeholder, error, ...props }: InputProps) => {
   const [showPassword, setShowPassword] = useState(false);
-
+  const [shake, setShake] = useState(false);
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
 
+  useEffect(() => {
+    if (error) {
+      setShake(true);
+      const timeout = setTimeout(() => setShake(false), 500);
+      return () => clearTimeout(timeout);
+    }
+  }, [error]);
+
   return (
-    <>
+    <div className="flex flex-col w-full items-start gap-1">
       <div
-        className={`flex gap-2 items-center rounded-lg w-full border border-[#BCBCBC] dark:border-[#888] ${
+        className={`flex gap-2 items-center rounded-lg w-full border  ${
           type === "password" ? "p-1 md:p-2 " : "md:p-4 p-3"
+        } ${
+          error
+            ? `border-red-500 ${shake ? "animate-shake" : ""}`
+            : "border-[#BCBCBC] dark:border-[#888]"
         } `}
       >
         <input
@@ -40,11 +52,11 @@ const Input = ({ type = "text", placeholder, error, ...props }: InputProps) => {
         )}
       </div>
       {error && (
-        <div className="text-[red] text-[13px] bg-[#fa8c8c28] p-1 px-2 rounded-md flex items-center gap-2">
+        <div className="text-[#f24f3af1] w-full text-[13px] bg-[#fa8c8c28] p-1 px-2 rounded-md flex items-center gap-2">
           <PiSealWarningDuotone /> {error}
         </div>
       )}
-    </>
+    </div>
   );
 };
 

@@ -78,11 +78,12 @@ const Onboarding = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-center w-full">
-      <div className="absolute z-0 top-[-25%] w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
-      <div className="absolute border z-0 right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
-      <div className="absolute border z-0 left-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
-
+    <div className="flex relative items-center justify-center w-full">
+      <div className="fixed pointer-events-none inset-0 z-0 overflow-hidden">
+        <div className="absolute top-[-25%] left-1/2 transform -translate-x-1/2 w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+        <div className="absolute border right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+        <div className="absolute border left-[-10%] top-1/2 w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+      </div>
       <div className="flex z-[3] w-full items-center justify-center h-[90dvh] overflow-scroll">
         {selectedComponent === null && (
           <div className="flex w-full gap-[2rem] md:w-[65%] lg:w-[40%] items-center justify-center flex-col p-3.5 md:p-0">

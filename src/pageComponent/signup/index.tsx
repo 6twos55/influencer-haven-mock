@@ -9,27 +9,8 @@ import Cookies from "js-cookie";
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { yupSchemas } from "../../../utils/validation";
-import * as Yup from "yup";
-
-interface FormErrors {
-  email?: string;
-  password?: string;
-  referral?: string;
-  [key: string]: string | undefined;
-}
-
-const validationSchema = Yup.object().shape({
-  email: yupSchemas.email,
-  password: yupSchemas.password,
-  referral: yupSchemas.referral,
-});
-
-const profileValidationSchema = Yup.object().shape({
-  firstname: yupSchemas.firstname,
-  lastname: yupSchemas.lastname,
-  username: yupSchemas.username,
-});
+import { isValidInput, validateInputs } from "../../../utils/validation";
+import { ValidationErrors } from "../../../utils/type";
 
 const SignUp = () => {
   const [step, setStep] = useState(1);
@@ -42,11 +23,8 @@ const SignUp = () => {
   const [firstname, setfirstname] = useState("");
   const [lastname, setlastname] = useState("");
   const [username, setusername] = useState("");
-  const [errors, setErrors] = useState<FormErrors>({});
-
-  const [isSignUpFormValid, setIsSignUpFormValid] = useState(false);
-  const [isProfileFormValid, setIsProfileFormValid] = useState(false);
   const [isOtpValid, setIsOtpValid] = useState(false);
+  const [error, setError] = useState<ValidationErrors>({});
 
   const { toast } = useToast();
   const router = useRouter();
@@ -56,44 +34,67 @@ const SignUp = () => {
   }, [value]);
 
   useEffect(() => {
-    const validateSignUpForm = async () => {
+    const persistedSignupState = localStorage.getItem("signupState");
+    if (persistedSignupState) {
       try {
-        await validationSchema.validate(
-          { email, password },
-          { abortEarly: false }
-        );
-        setIsSignUpFormValid(true);
+        const parsedState = JSON.parse(persistedSignupState);
+
+        setStep(parsedState.step || 1);
+        setEmail(parsedState.email || "");
+        setPassword(parsedState.password || "");
+        setReferral(parsedState.referral || "");
+        setValue(parsedState.value || "");
+        setfirstname(parsedState.firstname || "");
+        setlastname(parsedState.lastname || "");
+        setusername(parsedState.username || "");
       } catch (error) {
-        setIsSignUpFormValid(false);
+        localStorage.removeItem("signupState");
       }
-    };
-    validateSignUpForm();
-  }, [email, password]);
+    }
+  }, []);
 
   useEffect(() => {
-    const validateProfileForm = async () => {
-      try {
-        await profileValidationSchema.validate(
-          { firstname, lastname, username },
-          { abortEarly: false }
-        );
-        setIsProfileFormValid(true);
-      } catch (error) {
-        setIsProfileFormValid(false);
-      }
+    const signupState = {
+      step,
+      email,
+      password,
+      referral,
+      value,
+      firstname,
+      lastname,
+      username,
     };
-    validateProfileForm();
-  }, [firstname, lastname, username]);
 
-  const handleSignUp = async () => {
-    setLoading(true);
-    const payload = { email, password };
+    localStorage.setItem("signupState", JSON.stringify(signupState));
+  }, [step, email, password, referral, value, firstname, lastname, username]);
 
+  const clearSignupState = () => {
+    localStorage.removeItem("signupState");
+  };
+
+  const handleSignUpSubmit = async () => {
     try {
+      const errors = validateInputs({ email, password });
+      const requiredFields = ["email", "password"];
+
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+
+        return;
+      }
+
+      setError({});
+      setLoading(true);
+
+      const payload = {
+        email: email.trim(),
+        password: password.trim(),
+      };
+
       const res = await apiRequest("POST", "/auth/sign-up", payload);
-      console.log(res);
+
       if (res.success === true) {
-        Cookies.set("Access", res.data.token, {
+        Cookies.set("Access", res.data?.token, {
           secure: true,
           expires: 2,
           sameSite: "Strict",
@@ -103,78 +104,81 @@ const SignUp = () => {
           title: "Success",
           description: res.message || "Sign-up successful!",
         });
-        setLoading(false);
+
         setStep(2);
       } else {
         toast({
           title: "Error",
           description: res.message || "Sign-up failed. Please try again.",
         });
-        setLoading(false);
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "An unexpected error occurred. Please try again.",
       });
+    } finally {
       setLoading(false);
     }
   };
 
-  const signUpValidateForm = async () => {
-    try {
-      await validationSchema.validate(
-        { email, password },
-        { abortEarly: false }
-      );
-      setErrors({});
-      return true;
-    } catch (error) {
-      if (error instanceof Yup.ValidationError) {
-        const validationErrors: FormErrors = {};
-        error.inner.forEach((err) => {
-          if (err.path) {
-            validationErrors[err.path] = err.message;
-          }
-        });
-        setErrors(validationErrors);
-      }
-      return false;
-    }
-  };
-
-  const handleSignUpSubmit = async () => {
-    const isValid = await signUpValidateForm();
-    if (isValid) {
-      await handleSignUp();
-    }
-  };
-
   const handleEmailVerification = async () => {
-    setLoading(true);
     try {
+      const errors = validateInputs({ otpInput: value });
+      const requiredFields = ["otpInput"];
+
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        return;
+      }
+
+      setError({});
+      setLoading(true);
+
+      const otpCode = Number(value);
+      if (isNaN(otpCode) || value.length !== 6) {
+        toast({
+          title: "Invalid OTP",
+          description: "Please enter a valid 6-digit OTP",
+        });
+        setLoading(false);
+        return;
+      }
+
       const payload = {
-        code: Number(value),
+        code: otpCode,
       };
 
       const res = await apiRequest("POST", "/otp/verify", payload);
-      console.log(res);
-
       if (res.success === true) {
-        setLoading(false);
+        setError({});
         setStep(3);
-      } else if (res.success === false) {
-        if (
-          res.message === "OTP CODE NOT MATCH" ||
-          res.message === "OTP Code Expired"
-        ) {
-          toast({
-            title: "OTP",
-            description: res.message,
-          });
-          if (res.message === "OTP Code Expired") {
+
+        toast({
+          title: "Verification Successful",
+          description: "Your email has been verified",
+        });
+      } else {
+        switch (res.message) {
+          case "OTP CODE NOT MATCH":
+            toast({
+              title: "Verification Failed",
+              description: "The OTP code does not match. Please try again.",
+            });
+            break;
+          case "OTP Code Expired":
+            toast({
+              title: "OTP Expired",
+              description:
+                "The OTP code has expired. Please request a new code.",
+            });
             setResendOtp(true);
-          }
+            break;
+          default:
+            toast({
+              title: "Verification Error",
+              description: res.message || "An unexpected error occurred",
+            });
         }
       }
     } catch (error) {
@@ -187,23 +191,67 @@ const SignUp = () => {
     }
   };
 
-  const handleProfile = async () => {
-    setLoading(true);
+  const handleResendOtp = async () => {
     try {
-      await profileValidationSchema.validate(
-        { firstname, lastname, username },
-        { abortEarly: false }
-      );
+      setLoading(true);
 
-      const payload = { firstname, lastname, username };
+      const res = await apiRequest("POST", "/otp/resend");
+
+      if (res.success === true) {
+        setResendOtp(false);
+
+        toast({
+          title: "Success",
+          description: "OTP resent successfully",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: res.message || "Failed to resend OTP",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to resend OTP. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleProfileSubmit = async () => {
+    try {
+      const errors = validateInputs({
+        firstname,
+        lastname,
+        username,
+      });
+      const requiredFields = ["firstname", "lastname", "username"];
+
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        return;
+      }
+
+      setError({});
+      setLoading(true);
+
+      const payload = {
+        firstname: firstname.trim(),
+        lastname: lastname.trim(),
+        username: username.trim(),
+      };
+
       const res = await apiRequest("PATCH", "/user", payload);
-      console.log(res);
 
       if (res.success) {
         toast({
           title: "Success",
           description: "Profile completed successfully!",
         });
+
+        clearSignupState();
         router.push("/onboarding");
       } else {
         toast({
@@ -212,79 +260,22 @@ const SignUp = () => {
         });
       }
     } catch (error) {
-      if (error instanceof Yup.ValidationError) {
-        const validationErrors: FormErrors = {};
-        error.inner.forEach((err) => {
-          if (err.path) {
-            validationErrors[err.path] = err.message;
-          }
-        });
-        setErrors(validationErrors);
-      } else {
-        toast({
-          title: "Error",
-          description: "An unexpected error occurred. Please try again.",
-        });
-      }
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
+      });
     } finally {
       setLoading(false);
     }
   };
 
-  const ProfileValidateForm = async () => {
-    try {
-      await profileValidationSchema.validate(
-        { firstname, lastname, username },
-        { abortEarly: false }
-      );
-      setErrors({});
-      return true;
-    } catch (error) {
-      if (error instanceof Yup.ValidationError) {
-        const validationErrors: FormErrors = {};
-        error.inner.forEach((err) => {
-          if (err.path) {
-            validationErrors[err.path] = err.message;
-          }
-        });
-        setErrors(validationErrors);
-      }
-      return false;
-    }
-  };
-
-  const handleProfileSubmit = async () => {
-    const isValid = await ProfileValidateForm();
-    if (isValid) {
-      await handleProfile();
-    }
-  };
-
-  const handleResendOtp = async () => {
-    try {
-      const res = await apiRequest("POST", "/otp/resend");
-      console.log(res);
-
-      if (res.success === true) {
-        setResendOtp(false);
-        toast({
-          title: "Success",
-          description: "OTP resent successfully",
-        });
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to resend OTP. Please try again.",
-      });
-    }
-  };
-
   return (
-    <div className="flex items-center justify-center w-full overflow-hidden">
-      <div className="absolute hidden dark:flex z-0 top-[-25%] w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
-      <div className="absolute hidden dark:flex border z-0 right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
-      <div className="absolute hidden dark:flex border z-0 left-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl "></div>
+    <div className="flex relative items-center justify-center overflow-hidden">
+      <div className="fixed pointer-events-none inset-0 z-0 overflow-hidden">
+        <div className="absolute top-[-25%] left-1/2 transform -translate-x-1/2 w-[70vw] h-[35vh] rounded-b-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+        <div className="absolute border right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+        <div className="absolute border left-[-10%] top-1/2 w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
+      </div>
       <div className="flex w-full items-center justify-center h-[90dvh] overflow-scroll">
         {step === 1 && (
           <div className="flex w-full gap-4 md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
@@ -298,28 +289,27 @@ const SignUp = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                error={errors.email}
+                error={error.email}
               />
               <Input
                 placeholder="Password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                error={errors.password}
+                error={error.password}
               />
               <Input
                 placeholder="Referral Code (Optional)"
                 type="text"
                 value={referral}
                 onChange={(e) => setReferral(e.target.value)}
-                error={errors.referral}
               />
             </div>
 
             <Button
               variant="large"
               onClick={handleSignUpSubmit}
-              disable={!isSignUpFormValid || loading || !email || !password}
+              disable={loading}
             >
               {loading ? <LoaderCircle className="animate-spin" /> : "Sign up"}
             </Button>
@@ -365,6 +355,7 @@ const SignUp = () => {
               type="number"
               value={value}
               onChange={(e) => setValue(e.target.value)}
+              error={error.otpInput}
             />
             <Button
               variant="large"
@@ -373,14 +364,10 @@ const SignUp = () => {
             >
               {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
             </Button>
-            {resendOtp && (
-              <span
-                onClick={handleResendOtp}
-                className="text-[#5C5C5C] cursor-pointer hover:underline"
-              >
-                I didn't receive an email
-              </span>
-            )}
+            <span className="text-[#5C5C5C] cursor-pointer hover:underline">
+              I didn't receive an email,{" "}
+              {resendOtp && <span onClick={handleResendOtp}>Resend</span>}
+            </span>
           </div>
         )}
 
@@ -410,18 +397,20 @@ const SignUp = () => {
             </div>
 
             <div className="flex flex-col gap-3 w-full">
-              <div className="flex gap-3 flex-col md:flex-row">
+              <div className="flex gap-3 flex-col w-full md:flex-row">
                 <Input
                   placeholder="John"
                   type="text"
                   value={firstname}
                   onChange={(e) => setfirstname(e.target.value)}
+                  error={error.firstname}
                 />
                 <Input
                   placeholder="Doe"
                   type="text"
                   value={lastname}
                   onChange={(e) => setlastname(e.target.value)}
+                  error={error.lastname}
                 />
               </div>
               <Input
@@ -429,18 +418,13 @@ const SignUp = () => {
                 type="text"
                 value={username}
                 onChange={(e) => setusername(e.target.value)}
+                error={error.username}
               />
             </div>
             <Button
               variant="large"
               onClick={handleProfileSubmit}
-              disable={
-                !isProfileFormValid ||
-                loading ||
-                !firstname ||
-                !lastname ||
-                !username
-              }
+              disable={loading}
             >
               {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
             </Button>
