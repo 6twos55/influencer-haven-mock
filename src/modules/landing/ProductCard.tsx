@@ -2,7 +2,7 @@
 
 import { ReactNode, useState } from "react";
 import { FaStar } from "react-icons/fa";
-import { PiBookmarkSimpleDuotone, PiBookmarkSimpleFill } from "react-icons/pi";
+import { PiBookmarkSimple, PiBookmarkSimpleFill } from "react-icons/pi";
 
 interface ProductCardProps {
   name: string;
@@ -61,7 +61,7 @@ export default function ProductCard({
               {marked ? (
                 <PiBookmarkSimpleFill className="text-lg sm:text-xl md:text-[24px] text-black" />
               ) : (
-                <PiBookmarkSimpleDuotone className="text-lg sm:text-xl md:text-[24px] text-black" />
+                <PiBookmarkSimple className="text-lg sm:text-xl md:text-[24px] text-black" />
               )}
             </div>
           </div>

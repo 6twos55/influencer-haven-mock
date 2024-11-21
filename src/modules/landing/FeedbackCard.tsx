@@ -43,7 +43,7 @@ export default function FeedbackCard({
             </span>
           </div>
 
-          <p className="text-gray-300 text-xs sm:text-sm">{kind}</p>
+          <p className="text-[#e2e1e1] text-xs sm:text-sm">{kind}</p>
         </span>
       </section>
 
