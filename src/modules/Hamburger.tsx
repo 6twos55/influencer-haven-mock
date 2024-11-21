@@ -58,7 +58,6 @@ import { MdLocalOffer } from "react-icons/md";
 import { LiaWalletSolid } from "react-icons/lia";
 import { AiOutlineSun } from "react-icons/ai";
 import { TbLogout2 } from "react-icons/tb";
-import { Button } from "@/components/ui/button";
 
 export default function Hamburger() {
   const [isOpen, setIsOpen] = useState(false);
