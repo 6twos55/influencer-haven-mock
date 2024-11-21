@@ -78,13 +78,13 @@ export default function Navbar() {
     };
   }, []);
 
-  const isLandingPage = pathname === "/home";
-  const [user, setUser] = useState("Customer");
+  const isHomePage = pathname === "/home";
+  const [user, setUser] = useState("Influencer");
 
   return (
     <nav
       className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] transition-all duration-300 ${
-        isLandingPage
+        isHomePage
           ? scrolling
             ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-transparent shadow-md shadow-black/10 backdrop-blur-[20px]"
             : "fixed bg-transparent"
@@ -104,7 +104,7 @@ export default function Navbar() {
       </Link>
 
       {/* Navigation and buttons on the right */}
-      <div className="hidden md:flex space-x-0 lg:space-x-6 gap-4 lg:gap-6 xl:gap-20 items-center">
+      <div className="hidden md:flex space-x-0 lg:space-x-6 gap-6 xl:gap-20 items-center">
         {/* Nav links */}
         <span
           className="flex space-x-7 lg:space-x-12 md:text-[13px] lg:text-[14.5px]"
@@ -118,30 +118,30 @@ export default function Navbar() {
 
         {/* Messages and bookmarks(likes) */}
         <span
-          className={`flex gap-5 dark:text-white ${
+          className={`flex gap-3 lg:gap-5 dark:text-white ${
             scrolling ? "text-black" : "text-white"
           }`}
         >
           <Link href={"/home/notifications"} className="relative inline-block">
-            <IoNotificationsOutline className="w-5 h-5" />
+            <IoNotificationsOutline className="w-5 h-5 lg:w-6 lg:h-6" />
             {notificationCount > 0 && (
-              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                 {notificationCount}
               </Badge>
             )}
           </Link>
           <Link href={"/home/cart"} className="relative inline-block">
-            <HiOutlineShoppingBag className="w-6 h-6" />
+            <HiOutlineShoppingBag className="w-5 h-5 lg:w-6 lg:h-6" />
             {shopCount > 0 && (
-              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                 {shopCount}
               </Badge>
             )}
           </Link>
           <Link href={"/home/bookmarks"} className="relative inline-block">
-            <IoBookmarkOutline className="w-6 h-6" />
+            <IoBookmarkOutline className="w-5 h-5 lg:w-6 lg:h-6" />
             {bookMarkCount > 0 && (
-              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                 {bookMarkCount}
               </Badge>
             )}
@@ -155,6 +155,7 @@ export default function Navbar() {
           onOpenChange={(open) => setIsOpen(open)}
         >
           <DropdownMenuTrigger asChild>
+            {/* CONTINUE HERE */}
             <div
               className={`flex p-1 rounded-3xl border-2 dark:border-gray-300 ${
                 scrolling
@@ -162,9 +163,9 @@ export default function Navbar() {
                   : "text-white border-gray-300"
               }`}
             >
-              <BiMenuAltLeft className="w-8 h-8 dark:text-white" />
+              <BiMenuAltLeft className="w-6 h-6 lg:w-8 lg:h-8 dark:text-white" />
               <IoPersonCircleOutline
-                className={`w-8 h-8 dark:text-[#DA96FF] ${
+                className={`w-6 h-6 lg:w-8 lg:h-8 dark:text-[#DA96FF] ${
                   scrolling ? "text-primary" : "text-[#DA96FF]"
                 }`}
               />

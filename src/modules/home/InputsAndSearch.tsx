@@ -30,7 +30,7 @@ export default function InputsAndSearch() {
   return (
     <div className="h-fit w-[100%] flex flex-col sm:flex-row gap-0">
       {/* First Input Field */}
-      <div className="w-full px-5 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-white dark:bg-[#101010] flex flex-col gap-[2px] cursor-pointer border-2 border-primary">
+      <div className="w-full px-4 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-white dark:bg-[#101010] flex flex-col gap-[2px] cursor-pointer border-2 border-primary">
         <label
           htmlFor="search"
           className="block font-semibold text-black text-sm sm:text-base md:text-[17px] dark:text-white"
@@ -56,7 +56,7 @@ export default function InputsAndSearch() {
         <DropdownMenuTrigger asChild>
           <div
             ref={triggerRef}
-            className="w-full lg:w-[50%] px-5 py-3 sm:px-5 sm:py-5 bg-white dark:bg-[#101010] flex flex-col gap-[2px] cursor-pointer border-2 border-primary border-x-2 sm:border-x-0 border-y-0 sm:border-y-2"
+            className="w-full lg:w-[50%] px-4 py-3 sm:px-5 sm:py-5 bg-white dark:bg-[#101010] flex flex-col gap-[2px] cursor-pointer border-2 border-primary border-x-2 sm:border-x-0 border-y-0 sm:border-y-2"
           >
             <span className="block font-semibold text-black dark:text-white text-sm sm:text-base md:text-[17px]">
               Platform
@@ -66,9 +66,9 @@ export default function InputsAndSearch() {
                 Choose Platform
               </p>
               {isOpen ? (
-                <FaChevronUp className="text-black" />
+                <FaChevronUp className="text-black dark:text-white" />
               ) : (
-                <FaChevronDown className="text-black" />
+                <FaChevronDown className="text-black dark:text-white" />
               )}
             </span>
           </div>
