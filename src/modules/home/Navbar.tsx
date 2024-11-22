@@ -155,7 +155,6 @@ export default function Navbar() {
           onOpenChange={(open) => setIsOpen(open)}
         >
           <DropdownMenuTrigger asChild>
-            {/* CONTINUE HERE */}
             <div
               className={`flex p-1 rounded-3xl border-2 dark:border-gray-300 ${
                 scrolling
