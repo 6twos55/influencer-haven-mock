@@ -57,7 +57,7 @@ export default function Hamburger() {
         <span className="flex gap-[4px] sm:gap-[6px] items-center text-white">
           <p className="text-xs sm:text-[15px]">MENU</p>
           <div className="border-2 border-white rounded-full h-5 w-5 sm:h-7 sm:w-7 flex items-center justify-center">
-            <RxHamburgerMenu className="w-[14px] h-[14px] sm:w-5 sm:h-5" />
+            <RxHamburgerMenu className="w-[13px] h-[13px] sm:w-5 sm:h-5" />
           </div>
         </span>
       </SheetTrigger>
