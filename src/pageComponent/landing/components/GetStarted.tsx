@@ -1,4 +1,4 @@
-import Button from "@/modules/Button";
+import { Button } from "@/components/ui/button";
 import GetStartedBox from "@/modules/landing/GetStartedBox";
 import React from "react";
 

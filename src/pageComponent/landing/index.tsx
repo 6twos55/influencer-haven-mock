@@ -1,4 +1,4 @@
-import Button from "@/modules/Button";
+import {Button} from "@/components/ui/button";
 import FaqTiles from "@/modules/landing/FaqTiles";
 import FeedbackBox from "@/modules/landing/FeedbackBox";
 import FeaturesBox from "@/modules/landing/FeaturesBox";

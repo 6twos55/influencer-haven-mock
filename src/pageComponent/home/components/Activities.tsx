@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/modules/Button";
+import { Button } from "@/components/ui/button";
 import InputsAndSearch from "@/modules/home/InputsAndSearch";
 import { useState } from "react";
 import { BsArrowRight } from "react-icons/bs";

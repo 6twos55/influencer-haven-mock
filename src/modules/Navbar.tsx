@@ -15,19 +15,19 @@ const raleway = Raleway({
 
 import logoComboDark from "../../public/logos/purpleLogo_whiteText.svg";
 import logoCombo from "../../public/logos/purpleLogo_blackText.svg";
-import Button from "@/modules/Button";
+import { Button } from "@/components/ui/button";
 
 export default function Navbar() {
   const { theme } = useTheme();
   const [logo, setLogo] = useState(logoComboDark);
 
   useEffect(() => {
-    if(theme !== "dark") {
+    if (theme !== "dark") {
       setLogo(logoCombo);
-    }else {
+    } else {
       setLogo(logoComboDark);
     }
-  }, [setLogo, theme])
+  }, [setLogo, theme]);
 
   const pathname = usePathname();
   const [scrolling, setScrolling] = useState(false);
@@ -86,9 +86,15 @@ export default function Navbar() {
 
         {/* Buttons */}
         <div className="flex space-x-2 lg:space-x-4">
-          <Button href="#">Join as Influencer</Button>
-          <Button href="/signup" variant="outline" className="text-black dark:text-white">
-            Login
+          <Button asChild>
+            <Link href="#">Join as Influencer</Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            className="text-black dark:text-white"
+          >
+            <Link href="/signin">Login</Link>
           </Button>
         </div>
       </div>

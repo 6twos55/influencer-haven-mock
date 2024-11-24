@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import apiRequest from "../../../utils/apiRequest";
-import Button from "@/modules/Button";
+import { Button } from "@/components/ui/button";
 import Input from "@/modules/Input";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
@@ -37,6 +37,7 @@ const SignIn = () => {
 
       if (response.success) {
         toast({ title: "Success", description: "Sign-up successful!" });
+        router.replace("/home");
       } else {
         toast({
           title: "Error",
@@ -84,14 +85,14 @@ const SignIn = () => {
           </div>
 
           <Button
-            variant="large"
-            disable={loading}
+            className="w-full py-[1.5rem]"
+            disabled={loading}
             onClick={handleSigninSubmit}
           >
             {loading ? <LoaderCircle className="animate-spin" /> : "Sign up"}
           </Button>
           <div className="flex items-end w-full justify-end">
-            <Button variant="clear">Forgot Password?</Button>
+            <Button variant="ghost">Forgot Password?</Button>
           </div>
         </div>
       </div>
