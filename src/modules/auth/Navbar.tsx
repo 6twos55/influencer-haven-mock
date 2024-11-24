@@ -5,8 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import logo from "../../../public/logos/purpleLogo_blackText.svg";
 import logoDark from "../../../public/logos/purpleLogo_whiteText.svg";
-import Button from "../Button";
+
 import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -27,13 +28,17 @@ const Navbar = () => {
       </Link>
 
       {pathname === "/signup" ? (
-        <Button href="/signin" variant="outline">
-          Login
+        <Button asChild variant="outline">
+          <Link href="/signin">Login</Link>
         </Button>
       ) : (
-        <Button href="/signup" variant="outline">
-          Signup
-        </Button>
+        <>
+          {pathname != "/onboarding" && (
+            <Button asChild variant="outline">
+              <Link href="/signup">Signup</Link>
+            </Button>
+          )}
+        </>
       )}
     </div>
   );

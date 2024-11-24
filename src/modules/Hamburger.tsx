@@ -28,7 +28,6 @@ import {
 
 import { RxHamburgerMenu } from "react-icons/rx";
 import { RiLoginBoxLine } from "react-icons/ri";
-import Button from "@/modules/Button";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BiMenuAltLeft } from "react-icons/bi";
@@ -43,6 +42,7 @@ import { MdLocalOffer } from "react-icons/md";
 import { LiaWalletSolid } from "react-icons/lia";
 import { AiOutlineSun } from "react-icons/ai";
 import { TbLogout2 } from "react-icons/tb";
+import { Button } from "@/components/ui/button";
 
 export default function Hamburger() {
   const [isOpen, setIsOpen] = useState(false);
@@ -237,15 +237,15 @@ export default function Hamburger() {
             </Link>
 
             <div className="flex gap-2 sm:gap-4 mt-4">
-              <Button href="#" className="text-[13px] sm:text-base">
-                Join as Influencer
+              <Button asChild className="text-[13px] sm:text-base">
+                <Link href="/signup">Join as Influencer</Link>
               </Button>
               <Button
-                href="#"
+                asChild
                 variant="outline"
                 className="text-black dark:text-white text-[13px] sm:text-base"
               >
-                Sign up
+                <Link href="/signup">Sign up</Link>
               </Button>
             </div>
           </span>

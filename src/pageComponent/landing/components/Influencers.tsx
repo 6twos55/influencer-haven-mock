@@ -4,7 +4,7 @@ import { BiLogoFacebookSquare } from "react-icons/bi";
 import { AiFillTikTok } from "react-icons/ai";
 import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
 import ProductCard from "@/modules/landing/ProductCard";
-import Button from "@/modules/Button";
+import { Button } from "@/components/ui/button";
 
 import { ReactNode } from "react";
 

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Radio, Select } from "antd";
-import Button from "@/modules/Button";
+import { Button } from "@/components/ui/button";
 import {
   PiArrowLeft,
   PiCheck,
@@ -363,11 +363,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
             </div>
           </div>
 
-          <Button
-            variant="large"
-            onClick={handleGenderSubmit}
-            disable={loading}
-          >
+          <Button onClick={handleGenderSubmit} disabled={loading}>
             {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
@@ -406,11 +402,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               </div>
             ))}
           </div>
-          <Button
-            variant="large"
-            onClick={handlePlatformSubmit}
-            disable={loading}
-          >
+          <Button onClick={handlePlatformSubmit} disabled={loading}>
             {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
@@ -472,11 +464,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               );
             })}
           </div>
-          <Button
-            variant="large"
-            disable={loading}
-            onClick={handleCategorySubmit}
-          >
+          <Button disabled={loading} onClick={handleCategorySubmit}>
             {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
@@ -544,7 +532,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
                 resources.`}
             </p>
           </div>
-          <Button variant="large" disable={loading} onClick={handleCoinSubmit}>
+          <Button disabled={loading} onClick={handleCoinSubmit}>
             {loading ? <LoaderCircle className="animate-spin" /> : "Next step"}
           </Button>
           <span className="text-[#ff4343] text-[13px] items-start gap-1 flex">
@@ -627,9 +615,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               </div>
             </div>
           </div>
-          <Button variant="large" onClick={handleNextStep}>
-            I have made payment
-          </Button>
+          <Button onClick={handleNextStep}>I have made payment</Button>
         </div>
       )}
 
@@ -645,9 +631,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
           <span className="font-bold text-xl md:text-3xl text-center lg:text-4xl font-raleway">
             Your payment has been verified! Welcome to Influencer Haven.
           </span>
-          <Button variant="large" onClick={GoToHome}>
-            Continue to Home page
-          </Button>
+          <Button onClick={GoToHome}>Continue to Home page</Button>
         </div>
       )}
     </div>

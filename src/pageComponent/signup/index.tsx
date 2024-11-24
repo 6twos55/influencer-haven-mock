@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Button from "@/modules/Button";
+import { Button } from "@/components/ui/button";
 import Input from "@/modules/Input";
 import { PiUserFill, PiPlus } from "react-icons/pi";
 import apiRequest from "../../../utils/apiRequest";
@@ -286,9 +286,9 @@ const SignUp = () => {
             </div>
 
             <Button
-              variant="large"
+              className="w-full py-[1.5rem]"
               onClick={handleSignUpSubmit}
-              disable={loading}
+              disabled={loading}
             >
               {loading ? <LoaderCircle className="animate-spin" /> : "Sign up"}
             </Button>
@@ -337,9 +337,9 @@ const SignUp = () => {
               error={error.otpInput}
             />
             <Button
-              variant="large"
+              className="w-full py-[1.5rem]"
               onClick={handleEmailVerification}
-              disable={!isOtpValid || loading || !value}
+              disabled={!isOtpValid || loading || !value}
             >
               {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
             </Button>
@@ -349,11 +349,8 @@ const SignUp = () => {
               ) : (
                 <Button
                   onClick={handleResendOtp}
-                  disable={isResending}
-                  variant="clear"
-                  className={`btn ${
-                    isResending ? "btn-disabled" : "btn-primary"
-                  }`}
+                  disabled={isResending}
+                  variant="ghost"
                 >
                   {isResending ? "Resending..." : "Resend OTP"}
                 </Button>
@@ -413,9 +410,9 @@ const SignUp = () => {
               />
             </div>
             <Button
-              variant="large"
+              className="w-full py-[1.5rem]"
               onClick={handleProfileSubmit}
-              disable={loading}
+              disabled={loading}
             >
               {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
             </Button>
