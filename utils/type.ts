@@ -6,3 +6,15 @@ export interface ValidationErrors {
   username?: string;
   otpInput?: string;
 }
+
+export type CoinOption = {
+  value: string;
+  labelText: string;
+  label: React.JSX.Element;
+};
+export interface PaymentData {
+  price_amount: number;
+  pay_address: string;
+  pay_amount: number;
+  network: string;
+}

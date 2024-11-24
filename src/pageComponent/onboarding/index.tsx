@@ -12,14 +12,27 @@ import { LoaderCircle } from "lucide-react";
 const Onboarding = () => {
   const [selectedComponent, setSelectedComponent] = useState<
     "influencing" | "searching" | null
-  >(null);
+  >(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem("selectedComponent");
+      return saved as "influencing" | "searching" | null;
+    }
+    return null;
+  });
   const [loading, setLoading] = useState(false);
 
   const handleSelect = async (component: "influencing" | "searching") => {
     setSelectedComponent(component);
+    localStorage.setItem("selectedComponent", component);
     const payload = { useCase: component };
     await submitUseCase(payload);
   };
+
+  const handleOnboardingComplete = () => {
+    localStorage.removeItem("selectedComponent");
+    localStorage.removeItem("influencerStep");
+  };
+
   const { toast } = useToast();
 
   const handleConfetti = () => {
@@ -54,10 +67,8 @@ const Onboarding = () => {
     setLoading(true);
     try {
       const response = await apiRequest("PATCH", "/setup", payload);
-      console.log(response);
-
       if (response.success) {
-        toast({ description: "Use case selected successfully!" });
+        toast({ description: "Use case selected" });
       } else {
         toast({
           description: response.message || "Failed to set up use case.",
@@ -71,6 +82,11 @@ const Onboarding = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleGoBack = () => {
+    setSelectedComponent(null);
+    localStorage.removeItem("selectedComponent");
   };
 
   useEffect(() => {
@@ -137,7 +153,7 @@ const Onboarding = () => {
         )}
 
         {selectedComponent === "influencing" && (
-          <Influencer goBack={() => setSelectedComponent(null)} />
+          <Influencer goBack={handleGoBack} onComplete={handleOnboardingComplete} />
         )}
         {selectedComponent === "searching" && <FindInfluencer />}
       </div>

@@ -13,63 +13,40 @@ import { isValidInput, validateInputs } from "../../../utils/validation";
 import { ValidationErrors } from "../../../utils/type";
 
 const SignUp = () => {
-  const [step, setStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(() => {
+    const savedStep = localStorage.getItem("signupStep");
+    return savedStep ? Number(savedStep) : 1;
+  });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [referral, setReferral] = useState("");
   const [loading, setLoading] = useState(false);
   const [value, setValue] = useState("");
-  const [resendOtp, setResendOtp] = useState(false);
   const [firstname, setfirstname] = useState("");
   const [lastname, setlastname] = useState("");
   const [username, setusername] = useState("");
   const [isOtpValid, setIsOtpValid] = useState(false);
   const [error, setError] = useState<ValidationErrors>({});
+  const [timer, setTimer] = useState(0);
+  const [isResending, setIsResending] = useState(false);
 
   const { toast } = useToast();
   const router = useRouter();
-
+  const steps = ["Email and Password", "OTP Verification", "Profile"];
   useEffect(() => {
     setIsOtpValid(value.length === 6);
   }, [value]);
 
   useEffect(() => {
-    const persistedSignupState = localStorage.getItem("signupState");
-    if (persistedSignupState) {
-      try {
-        const parsedState = JSON.parse(persistedSignupState);
-
-        setStep(parsedState.step || 1);
-        setEmail(parsedState.email || "");
-        setPassword(parsedState.password || "");
-        setReferral(parsedState.referral || "");
-        setValue(parsedState.value || "");
-        setfirstname(parsedState.firstname || "");
-        setlastname(parsedState.lastname || "");
-        setusername(parsedState.username || "");
-      } catch (error) {
-        localStorage.removeItem("signupState");
-      }
+    if (currentStep > 0 && currentStep <= steps.length) {
+      localStorage.setItem("signupStep", String(currentStep));
     }
-  }, []);
+  }, [currentStep]);
 
-  useEffect(() => {
-    const signupState = {
-      step,
-      email,
-      password,
-      referral,
-      value,
-      firstname,
-      lastname,
-      username,
-    };
-
-    localStorage.setItem("signupState", JSON.stringify(signupState));
-  }, [step, email, password, referral, value, firstname, lastname, username]);
-
-  const clearSignupState = () => {
-    localStorage.removeItem("signupState");
+  const handleNext = () => {
+    if (currentStep < steps.length) {
+      setCurrentStep((prev) => prev + 1);
+    }
   };
 
   const handleSignUpSubmit = async () => {
@@ -79,7 +56,6 @@ const SignUp = () => {
 
       if (!isValidInput(errors, requiredFields)) {
         setError(errors);
-
         return;
       }
 
@@ -105,7 +81,7 @@ const SignUp = () => {
           description: res.message || "Sign-up successful!",
         });
 
-        setStep(2);
+        handleNext();
       } else {
         toast({
           title: "Error",
@@ -152,7 +128,7 @@ const SignUp = () => {
       const res = await apiRequest("POST", "/otp/verify", payload);
       if (res.success === true) {
         setError({});
-        setStep(3);
+        handleNext();
 
         toast({
           title: "Verification Successful",
@@ -172,7 +148,6 @@ const SignUp = () => {
               description:
                 "The OTP code has expired. Please request a new code.",
             });
-            setResendOtp(true);
             break;
           default:
             toast({
@@ -193,16 +168,15 @@ const SignUp = () => {
 
   const handleResendOtp = async () => {
     try {
-      setLoading(true);
+      setIsResending(true);
+      setTimer(20);
 
       const res = await apiRequest("POST", "/otp/resend");
 
       if (res.success === true) {
-        setResendOtp(false);
-
         toast({
           title: "Success",
-          description: "OTP resent successfully",
+          description: "A new OTP has been sent to your registered email",
         });
       } else {
         toast({
@@ -216,9 +190,15 @@ const SignUp = () => {
         description: "Failed to resend OTP. Please try again.",
       });
     } finally {
-      setLoading(false);
+      setIsResending(false);
     }
   };
+  useEffect(() => {
+    if (timer > 0) {
+      const countdown = setTimeout(() => setTimer(timer - 1), 1000);
+      return () => clearTimeout(countdown);
+    }
+  }, [timer]);
 
   const handleProfileSubmit = async () => {
     try {
@@ -250,9 +230,8 @@ const SignUp = () => {
           title: "Success",
           description: "Profile completed successfully!",
         });
-
-        clearSignupState();
-        router.push("/onboarding");
+        localStorage.removeItem("signupStep");
+        router.replace("/onboarding");
       } else {
         toast({
           title: "Error",
@@ -277,7 +256,7 @@ const SignUp = () => {
         <div className="absolute border left-[-10%] top-1/2 w-[25vw] h-[35vh] rounded-[100%] opacity-[0.5] bg-primary blur-3xl"></div>
       </div>
       <div className="flex w-full items-center justify-center h-[90dvh] overflow-scroll">
-        {step === 1 && (
+        {currentStep === 1 && (
           <div className="flex w-full gap-4 md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
             <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
               Create Your Profile
@@ -338,7 +317,7 @@ const SignUp = () => {
           </div>
         )}
 
-        {step === 2 && (
+        {currentStep === 2 && (
           <div className="flex w-full gap-7 md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
             <div className="flex-col gap-2 flex">
               <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
@@ -346,8 +325,8 @@ const SignUp = () => {
               </span>
               <div className="text-sm text-[#5C5C5C]">
                 We sent an email to{" "}
-                <span className="font-semibold">{email}</span>. Check your inbox
-                and enter the 6-digit code to verify your email
+                <span className="font-semibold text-[#757575]">{email}</span>.
+                Check your inbox and enter the 6-digit code to verify your email
               </div>
             </div>
             <Input
@@ -365,13 +344,25 @@ const SignUp = () => {
               {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
             </Button>
             <span className="text-[#5C5C5C] cursor-pointer hover:underline">
-              I didn't receive an email,{" "}
-              {resendOtp && <span onClick={handleResendOtp}>Resend</span>}
+              {timer > 0 ? (
+                <p>Resend OTP in {timer} seconds</p>
+              ) : (
+                <Button
+                  onClick={handleResendOtp}
+                  disable={isResending}
+                  variant="clear"
+                  className={`btn ${
+                    isResending ? "btn-disabled" : "btn-primary"
+                  }`}
+                >
+                  {isResending ? "Resending..." : "Resend OTP"}
+                </Button>
+              )}
             </span>
           </div>
         )}
 
-        {step === 3 && (
+        {currentStep === 3 && (
           <div className="flex w-full gap-[2rem] md:w-[60%] lg:w-[40%] items-center justify-center flex-col p-3.5 md:p-0">
             <div className="flex-col gap-2 flex w-full">
               <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">

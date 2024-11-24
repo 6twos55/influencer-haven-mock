@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Radio, Select } from "antd";
 import Button from "@/modules/Button";
 import {
@@ -14,39 +14,21 @@ import {
   PiXLogoFill,
   PiYoutubeLogoFill,
 } from "react-icons/pi";
-import Input from "@/modules/Input";
 import QRCode from "react-qr-code";
 import Verify from "../../../../public/verify.svg";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle } from "lucide-react";
 import apiRequest from "../../../../utils/apiRequest";
-import btc from "../../../../public/coin-logo/bitcoin-btc-logo.png";
-import eth from "../../../../public/coin-logo/ethereum-eth-logo.png";
-import usdt from "../../../../public/coin-logo/tether-usdt-logo.png";
-import usdc from "../../../../public/coin-logo/usd-coin-usdc-logo.png";
-import sol from "../../../../public/coin-logo/solana-sol-logo.png";
-import bnb from "../../../../public/coin-logo/bnb-bnb-logo.png";
-import doge from "../../../../public/coin-logo/dogecoin-doge-logo.png";
-import ada from "../../../../public/coin-logo/cardano-ada-logo.png";
-import trx from "../../../../public/coin-logo/tron-trx-logo.png";
-import ton from "../../../../public/coin-logo/toncoin-ton-logo.png";
-import sui from "../../../../public/coin-logo/sui-sui-logo.png";
+import { coinOptions, categories } from "./ListExport";
+import { CoinOption, PaymentData } from "../../../../utils/type";
+import { useRouter } from "next/navigation";
 
 interface InfluencerProps {
   goBack: () => void;
+  onComplete: () => void;
 }
-type CoinOption = {
-  value: string;
-  labelText: string;
-  label: React.JSX.Element;
-};
-interface PaymentData {
-  price_amount: number;
-  pay_address: string;
-  pay_amount: number;
-  network: string;
-}
+
 const platforms = [
   { name: "Youtube", icon: <PiYoutubeLogoFill /> },
   { name: "Instagram", icon: <PiInstagramLogoFill /> },
@@ -54,35 +36,9 @@ const platforms = [
   { name: "Tiktok", icon: <PiTiktokLogoFill /> },
 ];
 
-const categories = [
-  { id: 1, name: "Crypto" },
-  { id: 2, name: "Fashion" },
-  { id: 3, name: "Fitness" },
-  { id: 4, name: "Beauty & Skincare" },
-  { id: 5, name: "Food & Cooking" },
-  { id: 6, name: "Travel" },
-  { id: 7, name: "Tech" },
-  { id: 8, name: "Gaming" },
-  { id: 9, name: "Health & Fitness" },
-  { id: 10, name: "Self Development" },
-  { id: 11, name: "Personal Finance" },
-  { id: 12, name: "Entrepreneurship" },
-  { id: 13, name: "DIY & Crafts" },
-  { id: 14, name: "Home Décor" },
-  { id: 15, name: "Photography & Videography" },
-  { id: 16, name: "Automotive" },
-  { id: 17, name: "Pets & Animals" },
-  { id: 18, name: "Music & Instruments" },
-  { id: 19, name: "Books & Literature" },
-  { id: 20, name: "Art" },
-  { id: 21, name: "Educational" },
-  { id: 22, name: "Vlogging" },
-];
-
-const Influencer = ({ goBack }: InfluencerProps) => {
+const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("Crypto");
-  const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [selectedGender, setSelectedGender] = useState<
     "female" | "male" | "ratherNotSay" | null
@@ -91,18 +47,38 @@ const Influencer = ({ goBack }: InfluencerProps) => {
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null);
   const [isAmountCopied, setIsAmountCopied] = useState(false);
   const [isAddressCopied, setIsAddressCopied] = useState(false);
+  const [currentStep, setCurrentStep] = useState(() => {
+    const savedStep = localStorage.getItem("influencerStep");
+    return savedStep ? Number(savedStep) : 1;
+  });
 
   const { toast } = useToast();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (currentStep > 0 && currentStep <= steps.length) {
+      localStorage.setItem("influencerStep", String(currentStep));
+    }
+  }, [currentStep]);
+
+  const steps = [
+    "Gender",
+    "Social Media",
+    "Category",
+    "Choose asset",
+    "Send Deposit",
+    "Successful",
+  ];
 
   const handleNextStep = () => {
-    if (step < 6) {
-      setStep(step + 1);
+    if (currentStep < steps.length) {
+      setCurrentStep((prev) => prev + 1);
     }
   };
 
   const handlePrevStep = () => {
-    if (step > 1) {
-      setStep(step - 1);
+    if (currentStep > steps.length) {
+      setCurrentStep((prev) => prev - 1);
     }
   };
 
@@ -245,185 +221,6 @@ const Influencer = ({ goBack }: InfluencerProps) => {
     }
   };
 
-  const coinOptions = [
-    {
-      value: "1",
-      labelText: "SOL",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={sol}
-            alt="sol"
-            width={1000}
-            height={1000}
-            className="w-6 h-6 md:w-8 md:h-8 object-cover"
-          />
-          <span>Sol</span>
-        </div>
-      ),
-    },
-    {
-      value: "2",
-      labelText: "BTC",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={btc}
-            alt="btc"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>Btc</span>
-        </div>
-      ),
-    },
-    {
-      value: "3",
-      labelText: "ETH",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={eth}
-            alt="eth"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>Eth</span>
-        </div>
-      ),
-    },
-    {
-      value: "4",
-      labelText: "USDT",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={usdt}
-            alt="Usdt"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>USDT</span>
-        </div>
-      ),
-    },
-    {
-      value: "5",
-      labelText: "USDC",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={usdc}
-            alt="Usdc"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>USDC</span>
-        </div>
-      ),
-    },
-    {
-      value: "6",
-      labelText: "BNB",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={bnb}
-            alt="bnb"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>bnb</span>
-        </div>
-      ),
-    },
-    {
-      value: "7",
-      labelText: "DOGE",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={doge}
-            alt="doge"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>doge</span>
-        </div>
-      ),
-    },
-    {
-      value: "8",
-      labelText: "ADA",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={ada}
-            alt="ada"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>ada</span>
-        </div>
-      ),
-    },
-    {
-      value: "9",
-      labelText: "TRX",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={trx}
-            alt="trx"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>trx</span>
-        </div>
-      ),
-    },
-    {
-      value: "10",
-      labelText: "TON",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={ton}
-            alt="ton"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>ton</span>
-        </div>
-      ),
-    },
-    {
-      value: "11",
-      labelText: "SUI",
-      label: (
-        <div className="flex items-center gap-2 uppercase">
-          <Image
-            src={sui}
-            alt="sui"
-            width={1000}
-            height={1000}
-            className="w-8 h-8 object-cover"
-          />
-          <span>sui</span>
-        </div>
-      ),
-    },
-  ];
-
   const handleCoinSubmit = async () => {
     if (!selectedCoin) {
       toast({ description: "Please select a coin." });
@@ -515,9 +312,14 @@ const Influencer = ({ goBack }: InfluencerProps) => {
       });
   };
 
+  const GoToHome = () => {
+    onComplete();
+    router.replace("/home");
+  };
+
   return (
     <div className="flex items-center justify-center md:h-[90dvh] overflow-scroll w-full">
-      {step === 1 && (
+      {currentStep === 1 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="flex-col gap-3 flex w-full">
             <div
@@ -571,7 +373,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
         </div>
       )}
 
-      {step === 2 && (
+      {currentStep === 2 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway md:mt-0 mt-[2rem]">
             What social media influencer are you?
@@ -614,7 +416,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
         </div>
       )}
 
-      {step === 3 && (
+      {currentStep === 3 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="flex-col gap-3 flex w-full">
             <div
@@ -680,7 +482,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
         </div>
       )}
 
-      {step === 4 && (
+      {currentStep === 4 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="w-full flex items-center md:gap-[1.5rem] gap-[0.5rem]  mb-[2rem]">
             <div className="flex gap-2 items-center">
@@ -753,7 +555,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
         </div>
       )}
 
-      {step === 5 && (
+      {currentStep === 5 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[70%] lg:w-[40%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="w-full flex items-center md:gap-[1.5rem] gap-[0.5rem] mb-[2rem]">
             <div className="flex gap-2 items-center">
@@ -831,7 +633,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
         </div>
       )}
 
-      {step === 6 && (
+      {currentStep === 6 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <Image
             src={Verify}
@@ -843,7 +645,7 @@ const Influencer = ({ goBack }: InfluencerProps) => {
           <span className="font-bold text-xl md:text-3xl text-center lg:text-4xl font-raleway">
             Your payment has been verified! Welcome to Influencer Haven.
           </span>
-          <Button variant="large" href="/">
+          <Button variant="large" onClick={GoToHome}>
             Continue to Home page
           </Button>
         </div>
