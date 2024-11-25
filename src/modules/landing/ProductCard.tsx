@@ -2,6 +2,7 @@
 
 import { ReactNode, useState } from "react";
 import { FaStar } from "react-icons/fa";
+import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
 import { PiBookmarkSimple, PiBookmarkSimpleFill } from "react-icons/pi";
 
 interface ProductCardProps {
@@ -55,13 +56,13 @@ export default function ProductCard({
             </div>
 
             <div
-              className="rounded-full p-1 flex items-center bg-white"
+              className="rounded-full p-[5px] flex items-center bg-white"
               onClick={handleMarkedChange}
             >
               {marked ? (
-                <PiBookmarkSimpleFill className="text-lg sm:text-xl md:text-[24px] text-black" />
+                <IoBookmark className="text-lg sm:text-xl md:text-[23px] text-black" />
               ) : (
-                <PiBookmarkSimple className="text-lg sm:text-xl md:text-[24px] text-black" />
+                <IoBookmarkOutline className="text-lg sm:text-xl md:text-[23px] text-black" />
               )}
             </div>
           </div>

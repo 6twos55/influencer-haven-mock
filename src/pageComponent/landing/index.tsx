@@ -1,7 +1,4 @@
 import {Button} from "@/components/ui/button";
-import FaqTiles from "@/modules/landing/FaqTiles";
-import FeedbackBox from "@/modules/landing/FeedbackBox";
-import FeaturesBox from "@/modules/landing/FeaturesBox";
 import HowItWorks from "@/pageComponent/landing/components/HowItWorks";
 
 import { BsChatTextFill } from "react-icons/bs";
@@ -24,14 +21,22 @@ import React from "react";
 import TopBanner from "./components/TopBanner";
 import Influencers from "./components/Influencers";
 import GetStarted from "./components/GetStarted";
-
-import handOnLaptop from "../../../public/handonlaptop.png";
-import blondeRed from "../../../public/blonderedshirt.png";
-import handOnLaptop2 from "../../../public/handonlaptop.png";
 import CheckByPlatform from "./components/CheckByPlatform";
 import Features from "./components/Features";
 import Feedback from "./components/Feedback";
 import FAQ from "@/pageComponent/landing/components/FAQ";
+
+import handOnLaptop from "../../../public/handonlaptop.png";
+import blondeRed from "../../../public/blonderedshirt.png";
+import handOnLaptop2 from "../../../public/handonlaptop.png";
+
+import wallet from "../../../public/wallet.svg";
+import verified from "../../../public/verified.svg";
+import chat from "../../../public/chat.svg";
+import padlock from "../../../public/padlock.svg";
+ 
+
+
 
 const LandingPage = () => {
   // demo data
@@ -133,22 +138,22 @@ const LandingPage = () => {
   ];
   const features = [
     {
-      icon: <GiWallet />,
+      icon: wallet,
       title: "No upfront Cost",
       body: "Search for influencer for free, No subscription, contracts or fees",
     },
     {
-      icon: <RiVerifiedBadgeFill />,
+      icon: verified,
       title: "Verified Creators",
       body: "Every creator is verified by us. Always receive high quality content.",
     },
     {
-      icon: <BsChatTextFill />,
+      icon: chat,
       title: "Live chat",
       body: "Reach out to influencers and stay in touch throughtout the whole transaction",
     },
     {
-      icon: <GiPadlock />,
+      icon: padlock,
       title: "Safe Checkout",
       body: "Your money is held with us untill you approve the creator’s work.",
     },
@@ -300,7 +305,7 @@ const LandingPage = () => {
         <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
           <Button
             variant="outline"
-            className="py-3 sm:py-4 px-6 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold rounded-[18px] text-[13px] sm:text-[15px] md:text-lg lg:text-xl z-10"
+            className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10"
           >
             Sign up
           </Button>
