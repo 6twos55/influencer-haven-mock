@@ -1,6 +1,5 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useState } from "react";
 import { BsFillPlusSquareFill, BsPersonVcardFill } from "react-icons/bs";
 
@@ -23,24 +22,23 @@ export default function TopBanner() {
 
         {/* Banner actions */}
         <div className="flex flex-col lg:flex-row gap-4 md:gap-6 xl:gap-8 justify-between px-3 sm:px-5 md:px-7 lg:px-8 xl:px-16">
-          <span className="w-full bg-white dark:bg-[#101010] flex flex-col sm:flex-row justify-between sm:items-center gap-4 px-3 sm:px-4 md:px-6 py-3 sm:py-5 md:py-6 lg:py-8 rounded-2xl border border-gray-400 dark:border-gray-500">
+          <span className="w-full bg-white dark:bg-[#101010] flex flex-col sm:flex-row justify-between sm:items-center gap-4 px-3 sm:px-4 md:px-6 py-3 sm:py-5 md:py-6 lg:py-8 rounded-2xl border border-gray-400 dark:border-gray-500 shadow-md shadow-black/20">
             <div className="flex gap-2 sm:gap-4 items-center">
-              <Avatar className="h-8 sm:h-12 w-8 sm:w-12">
-                <AvatarImage />
-                <AvatarFallback className="bg-primary">
-                  <BsFillPlusSquareFill className="text-base sm:text-lg lg:text-xl text-white" />
-                </AvatarFallback>
-              </Avatar>
+              <div className="h-8 sm:h-12 w-8 sm:w-12 flex items-center justify-center rounded-full bg-primary">
+                <BsFillPlusSquareFill className="text-base sm:text-lg lg:text-xl text-white" />
+              </div>
 
-              <span className="flex flex-col gap-[2px] lg:gap-1">
-                <h6 className="text-sm sm:text-base xl:text-[17px] font-semibold dark:text-white tracking-wider">
+              <span className="flex flex-col gap-[2px] lg:gap-[3px]">
+                <h6 className="text-sm sm:text-base xl:text-[17px] font-semibold dark:text-white tracking-wide dark:tracking-wider">
                   {user === "Influencer"
                     ? "Submit an offer"
                     : "Submit a job post"}
                 </h6>
 
                 <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm tracking-wide">
-                  Create a post and get custom offers.
+                  {user === "Influencer"
+                    ? "Create a new offer for your clients."
+                    : "Create a post and get custom offers."}
                 </p>
               </span>
             </div>
@@ -56,17 +54,14 @@ export default function TopBanner() {
             </button>
           </span>
 
-          <span className="w-full bg-white dark:bg-[#101010] flex flex-col sm:flex-row justify-between sm:items-center gap-4 px-3 sm:px-4 md:px-6 py-3 sm:py-5 md:py-6 lg:py-8 rounded-2xl border border-gray-400 dark:border-gray-500">
+          <span className="w-full bg-white dark:bg-[#101010] flex flex-col sm:flex-row justify-between sm:items-center gap-4 px-3 sm:px-4 md:px-6 py-3 sm:py-5 md:py-6 lg:py-8 rounded-2xl border border-gray-400 dark:border-gray-500 shadow-md shadow-black/20">
             <div className="flex gap-2 sm:gap-4 items-center">
-              <Avatar className="h-8 sm:h-12 w-8 sm:w-12">
-                <AvatarImage />
-                <AvatarFallback className="bg-primary">
-                  <BsPersonVcardFill className="text-base sm:text-lg lg:text-xl text-white" />
-                </AvatarFallback>
-              </Avatar>
+              <div className="h-8 sm:h-12 w-8 sm:w-12 flex items-center justify-center rounded-full bg-primary">
+                <BsPersonVcardFill className="text-base sm:text-lg lg:text-xl text-white" />
+              </div>
 
-              <span className="flex flex-col gap-[2px] lg:gap-1">
-                <h6 className="text-sm sm:text-base xl:text-[17px] font-semibold dark:text-white tracking-wider">
+              <span className="flex flex-col gap-[2px] lg:gap-[3px]">
+                <h6 className="text-sm sm:text-base xl:text-[17px] font-semibold dark:text-white tracking-wide dark:tracking-wider">
                   Earn money through referrals
                 </h6>
                 <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm tracking-wide">
