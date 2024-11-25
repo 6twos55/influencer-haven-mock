@@ -1,14 +1,15 @@
+import Image, { StaticImageData } from "next/image";
 import { ReactNode } from "react";
 
 interface Features {
-  icon: ReactNode;
+  icon: StaticImageData;
   title: string;
   body: string;
 }
 
 export default function FeaturesBox({ icon, title, body }: Features) {
   return (
-    <div className="flex flex-col-reverse lg:flex-row lg:items-center justify-between rounded-2xl border-b-4 border-primary shadow-md shadow-gray-400/80 dark:shadow-none bg-[#f5f5f5] dark:bg-[#13141E] p-4 lg:p-8">
+    <div className="flex flex-col-reverse lg:flex-row lg:items-center justify-between rounded-2xl border-b-4 border-primary shadow-md shadow-gray-400/80 dark:shadow-none bg-[#f5f5f5] dark:bg-[#13141E] p-4">
       <span className="w-full lg:w-[60%] flex flex-col gap-2 md:gap-4 lg:gap-6 py-2 md:py-4 lg:py-8 pl-4 lg:pl-5 xl:pl-8 pr-0 ">
         <h2 className="text-lg md:text-xl lg:text-2xl font-bold">
           {title}
@@ -18,9 +19,7 @@ export default function FeaturesBox({ icon, title, body }: Features) {
         </p>
       </span>
 
-      <span className="mb-3 md:mb-4 lg:mt-0 px-4 text-[55px] sm:text-[60px] md:text-[80px] lg:text-[100px] text-primary flex-shrink-0">
-        {icon}
-      </span>
+      <Image src={icon} alt="Feature icon" className="mb-3 md:mb-4 lg:mt-0 px-4 h-24 w-24 sm:h-28 sm:w-28 md:h-36 md:w-36 lg:h-44 lg:w-44 flex-shrink-0" />
     </div>
   );
 }
