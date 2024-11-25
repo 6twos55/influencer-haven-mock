@@ -363,7 +363,11 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
             </div>
           </div>
 
-          <Button onClick={handleGenderSubmit} disabled={loading}>
+          <Button
+            className="w-full py-[1.5rem]"
+            onClick={handleGenderSubmit}
+            disabled={loading}
+          >
             {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
@@ -402,7 +406,11 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               </div>
             ))}
           </div>
-          <Button onClick={handlePlatformSubmit} disabled={loading}>
+          <Button
+            className="w-full py-[1.5rem]"
+            onClick={handlePlatformSubmit}
+            disabled={loading}
+          >
             {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
@@ -464,7 +472,11 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               );
             })}
           </div>
-          <Button disabled={loading} onClick={handleCategorySubmit}>
+          <Button
+            className="w-full py-[1.5rem]"
+            disabled={loading}
+            onClick={handleCategorySubmit}
+          >
             {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
           </Button>
         </div>
@@ -532,7 +544,11 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
                 resources.`}
             </p>
           </div>
-          <Button disabled={loading} onClick={handleCoinSubmit}>
+          <Button
+            className="w-full py-[1.5rem]"
+            disabled={loading}
+            onClick={handleCoinSubmit}
+          >
             {loading ? <LoaderCircle className="animate-spin" /> : "Next step"}
           </Button>
           <span className="text-[#ff4343] text-[13px] items-start gap-1 flex">
@@ -615,7 +631,9 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               </div>
             </div>
           </div>
-          <Button onClick={handleNextStep}>I have made payment</Button>
+          <Button className="w-full py-[1.5rem]" onClick={handleNextStep}>
+            I have made payment
+          </Button>
         </div>
       )}
 
@@ -631,7 +649,9 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
           <span className="font-bold text-xl md:text-3xl text-center lg:text-4xl font-raleway">
             Your payment has been verified! Welcome to Influencer Haven.
           </span>
-          <Button onClick={GoToHome}>Continue to Home page</Button>
+          <Button className="w-full py-[1.5rem]" onClick={GoToHome}>
+            Continue to Home page
+          </Button>
         </div>
       )}
     </div>
