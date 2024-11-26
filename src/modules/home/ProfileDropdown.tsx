@@ -29,7 +29,7 @@ export default function ProfileDropdown() {
   const [user, setUser] = useState("Customer");
 
   return (
-    <DropdownMenuContent className="w-64 dark:bg-[#101010] mr-4 lg:mr-8 xl:mr-16 rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden z-[300]">
+    <DropdownMenuContent className="w-[220px] sm:w-[278px] md:w-64 dark:bg-[#101010] mr-0 md:mr-4 lg:mr-8 xl:mr-16 rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden z-[300]">
       <DropdownMenuLabel className="flex gap-2 py-1 px-4 items-center">
         <Avatar className="h-14 w-14">
           <AvatarImage src={"/feedbacklady.png"} />
@@ -39,10 +39,10 @@ export default function ProfileDropdown() {
         </Avatar>
 
         <span className="flex flex-col">
-          <h6 className="text-[15px] font-semibold dark:text-white">
+          <h6 className="text-sm sm:text-[15px] font-semibold dark:text-white">
             Joseph Edward
           </h6>
-          <p className="text-gray-500 dark:text-gray-300 text-[13px] leading-tight">
+          <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
             {user}
           </p>
         </span>
@@ -56,8 +56,8 @@ export default function ProfileDropdown() {
             href={"/home/profile"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
-            <IoPersonCircleOutline className="w-5 h-5" />
-            <p className="text-[15px]">Your Profile</p>
+            <IoPersonCircleOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Your Profile</p>
           </Link>
         </DropdownMenuItem>
 
@@ -66,8 +66,8 @@ export default function ProfileDropdown() {
             href={"/home/refer"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
-            <IoPeopleOutline className="w-5 h-5" />
-            <p className="text-[15px]">Refer a Friend</p>
+            <IoPeopleOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Refer a Friend</p>
           </Link>
         </DropdownMenuItem>
 
@@ -77,8 +77,8 @@ export default function ProfileDropdown() {
               href={"/home/switch"}
               className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
             >
-              <IoSwapHorizontalOutline className="w-5 h-5" />
-              <p className="text-[15px]">Switch to Influencer</p>
+              <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+              <p className="text-sm sm:text-[15px]">Switch to Influencer</p>
             </Link>
           </DropdownMenuItem>
         )}
@@ -88,8 +88,8 @@ export default function ProfileDropdown() {
             href={"/home/switch"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
-            <IoReceiptOutline className="w-5 h-5" />
-            <p className="text-[15px]">Orders</p>
+            <IoReceiptOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Orders</p>
           </Link>
         </DropdownMenuItem>
       </DropdownMenuGroup>
@@ -101,8 +101,8 @@ export default function ProfileDropdown() {
             href={"/home/saved"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
-            <IoBookmarkOutline className="w-6 h-5" />
-            <p className="text-[15px]">Saved</p>
+            <IoBookmarkOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Saved</p>
           </Link>
         </DropdownMenuItem>
 
@@ -111,15 +111,15 @@ export default function ProfileDropdown() {
             href={"/home/payment"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
-            <IoWalletOutline className="w-5 h-5" />
-            <p className="text-[15px]">Bills and Payment</p>
+            <IoWalletOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Bills and Payment</p>
           </Link>
         </DropdownMenuItem>
 
         <DropdownMenuItem asChild>
           <span className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2">
-            <IoSunnyOutline className="w-5 h-5" />
-            <p className="text-[15px]">Theme: Light</p>
+            <IoSunnyOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Theme: Light</p>
           </span>
         </DropdownMenuItem>
       </DropdownMenuGroup>
@@ -132,8 +132,8 @@ export default function ProfileDropdown() {
             href={"/home/settings"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
-            <IoSettingsOutline className="w-5 h-5" />
-            <p className="text-[15px]">Settings</p>
+            <IoSettingsOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Settings</p>
           </Link>
         </DropdownMenuItem>
 
@@ -142,8 +142,8 @@ export default function ProfileDropdown() {
             href={"/home/logout"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
-            <IoLogOutOutline className="w-5 h-5" />
-            <p className="text-[15px]">Log out</p>
+            <IoLogOutOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Log out</p>
           </Link>
         </DropdownMenuItem>
       </DropdownMenuGroup>
