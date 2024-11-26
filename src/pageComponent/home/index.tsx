@@ -21,6 +21,11 @@ import blondeRed from "../../../public/blonderedshirt.png";
 import handOnLaptop2 from "../../../public/handonlaptop.png";
 import { Activities } from "./components/Activities";
 
+import wallet from "../../../public/wallet.svg";
+import verified from "../../../public/verified.svg";
+import chat from "../../../public/chat.svg";
+import padlock from "../../../public/padlock.svg";
+
 export const HomePage = () => {
   // demo data
   const popularCards = [
@@ -121,22 +126,22 @@ export const HomePage = () => {
   ];
   const features = [
     {
-      icon: <GiWallet />,
+      icon: wallet,
       title: "No upfront Cost",
       body: "Search for influencer for free, No subscription, contracts or fees",
     },
     {
-      icon: <RiVerifiedBadgeFill />,
+      icon: verified,
       title: "Verified Creators",
       body: "Every creator is verified by us. Always receive high quality content.",
     },
     {
-      icon: <BsChatTextFill />,
+      icon: chat,
       title: "Live chat",
       body: "Reach out to influencers and stay in touch throughtout the whole transaction",
     },
     {
-      icon: <GiPadlock />,
+      icon: padlock,
       title: "Safe Checkout",
       body: "Your money is held with us untill you approve the creator’s work.",
     },
