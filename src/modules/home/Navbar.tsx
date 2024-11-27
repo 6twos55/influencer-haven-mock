@@ -66,16 +66,12 @@ export default function Navbar() {
     };
   }, []);
 
-  const isHomePage = pathname === "/home";
-
   return (
     <nav
       className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] ${
-        isHomePage
-          ? scrolling
+        scrolling
             ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-transparent shadow-md shadow-black/10 backdrop-blur-[20px]"
             : "fixed bg-transparent"
-          : "sticky inset-0 bg-transparent"
       }
         ${raleway.className}
       `}
