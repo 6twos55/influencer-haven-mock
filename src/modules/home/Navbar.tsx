@@ -22,7 +22,6 @@ import {
   IoNotificationsOutline,
   IoPersonCircleOutline,
 } from "react-icons/io5";
-import { HiOutlineShoppingBag } from "react-icons/hi2";
 import { Badge } from "@/components/ui/badge";
 
 import {
@@ -66,12 +65,14 @@ export default function Navbar() {
     };
   }, []);
 
+  const isHomePage = pathname === "/home";
+
   return (
     <nav
       className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] ${
         scrolling
-            ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-transparent shadow-md shadow-black/10 backdrop-blur-[20px]"
-            : "fixed bg-transparent"
+          ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-transparent shadow-md shadow-black/10 backdrop-blur-[20px]"
+          : "fixed bg-transparent"
       }
         ${raleway.className}
       `}
@@ -101,7 +102,11 @@ export default function Navbar() {
 
         <span
           className={`flex gap-3 lg:gap-5 dark:text-white ${
-            scrolling ? "text-black" : "text-white"
+            isHomePage
+              ? scrolling
+                ? "text-black"
+                : "text-white"
+              : "text-black"
           }`}
         >
           <Link href={"/home/notifications"} className="relative inline-block">
@@ -138,15 +143,21 @@ export default function Navbar() {
           <DropdownMenuTrigger asChild>
             <div
               className={`flex p-1 rounded-3xl border-2 dark:border-gray-300 ${
-                scrolling
-                  ? "text-black border-black"
-                  : "text-white border-gray-300"
+                isHomePage
+                  ? scrolling
+                    ? "text-black border-black"
+                    : "text-white border-gray-300"
+                  : "text-black border-black"
               }`}
             >
               <BiMenuAltLeft className="w-6 h-6 lg:w-8 lg:h-8 dark:text-white" />
               <IoPersonCircleOutline
                 className={`w-6 h-6 lg:w-8 lg:h-8 dark:text-[#DA96FF] ${
-                  scrolling ? "text-primary" : "text-[#DA96FF]"
+                  isHomePage
+                    ? scrolling
+                      ? "text-primary"
+                      : "text-[#DA96FF]"
+                    : "text-primary"
                 }`}
               />
             </div>

@@ -39,7 +39,7 @@ export default function RootLayout({
       <body className={`${inter.className} ${raleway.className}`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
