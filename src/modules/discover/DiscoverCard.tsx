@@ -42,7 +42,6 @@ export default function DiscoverCard({
         <div className="absolute inset-0 bg-black bg-opacity-20 h-full rounded-xl"></div>
 
         <div className="relative text-white p-2 sm:py-[10px] sm:px-[14px] h-full w-full rounded-2xl flex flex-col justify-between">
-
           <div className="flex justify-between items-center">
             <div>
               <h6 className="font-[500] text-[12.5px] sm:text-[13.5px] md:text-sm">
@@ -66,7 +65,6 @@ export default function DiscoverCard({
           </div>
         </div>
       </div>
-
 
       <div className="p-1 md:p-2 pb-1">
         <span className="flex justify-between items-center mb-2 dark:text-gray-200">
