@@ -54,14 +54,14 @@ export default function Navbar() {
       className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] transition-all duration-300 ${
         isLandingPage
           ? scrolling
-            ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-transparent shadow-md shadow-black/10 backdrop-blur-[20px]"
+            ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-[rgba(44,44,44,0.75)] shadow-md shadow-black/10 backdrop-blur-[20px]"
             : "fixed bg-transparent"
           : "sticky inset-0 bg-transparent"
       }
         ${raleway.className}
       `}
     >
-      {/* App logo */}
+
       <Link href="/">
         <Image
           src={logo}
@@ -71,23 +71,22 @@ export default function Navbar() {
         />
       </Link>
 
-      {/* Navigation and buttons on the right */}
+
       <div className="hidden md:flex space-x-0 lg:space-x-6 gap-4 lg:gap-6 xl:gap-20 items-center">
-        {/* Nav links */}
         <span
           className="flex space-x-7 lg:space-x-12 md:text-[13px] lg:text-[14.5px]"
           style={{ letterSpacing: "0.3px" }}
         >
-          <Link href="#">Services</Link>
-          <Link href="#">Discover</Link>
-          <Link href="#">How it Works</Link>
-          <Link href="#">Job Board</Link>
+          <Link href={"/services"}>Services</Link>
+          <Link href={"/discover"}>Discover</Link>
+          <Link href={"/how-it-works"}>How it Works</Link>
+          <Link href={"/job-board"}>Job Board</Link>
         </span>
 
-        {/* Buttons */}
+
         <div className="flex space-x-2 lg:space-x-4">
           <Button asChild>
-            <Link href="#">Join as Influencer</Link>
+            <Link href={"/signup"}>Join as Influencer</Link>
           </Button>
           <Button
             asChild
@@ -99,7 +98,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Hamburger menu for smaller screens */}
       <div className="md:hidden">
         <Hamburger />
       </div>

@@ -1,18 +1,19 @@
 import { Button } from "@/components/ui/button";
 import GetStartedBox from "@/modules/landing/GetStartedBox";
+import Link from "next/link";
 import React from "react";
 
 const GetStarted = () => {
   return (
     <section className="relative overflow-x-clip">
-      {/* Left blurry circle -- should only show in dark mode */}
+ 
       <div
         className="absolute left-0 top-1/2 transform -translate-x-[40%] sm:-translate-x-[30%] md:-translate-x-[20%] lg:-translate-x-[15%] -translate-y-64 lg:-translate-y-5 w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] lg:w-[400px] lg:h-[400px] bg-purple-500 rounded-full opacity-[0.89] z-0"
         style={{ filter: "blur(120px)" }}
       ></div>
 
       <div className="flex flex-col lg:flex-row gap-14 md:gap-16 lg:gap-16 xl:gap-[130px] my-28 sm:my-40 items-center px-2 sm:px-12 md:px-20 lg:px-10 xl:px-28 py-20 md:py-36 bg-[#E5E5FF] dark:bg-[#1F2027]">
-        {/* left */}
+
         <div className="text-center lg:text-left z-10">
           <p className="text-xs sm:text-sm md:text-base lg:text-[17px] text-[#B464DF] mb-2 lg:mb-3">
             Get Started Today
@@ -30,18 +31,18 @@ const GetStarted = () => {
 
           <span className="flex justify-center lg:justify-start gap-2 md:gap-3">
             <Button className="text-[13px] sm:text-base">
-              Join as Influencer
+              <Link href={"/signup"}>Join as Influencer</Link>
             </Button>
             <Button
               variant="outline"
               className="text-black dark:text-white text-[13px] sm:text-base"
             >
-              Sign up
+              <Link href={"/signup"}>Sign up</Link>
             </Button>
           </span>
         </div>
 
-        {/* right */}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-[17px] z-10">
           <span className="flex flex-col gap-3 sm:gap-[17px] mt-0 lg:mt-20">
             <GetStartedBox
