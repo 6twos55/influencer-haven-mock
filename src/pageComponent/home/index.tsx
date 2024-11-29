@@ -27,7 +27,7 @@ import chat from "../../../public/chat.svg";
 import padlock from "../../../public/padlock.svg";
 
 export const HomePage = () => {
-  // demo data
+
   const popularCards = [
     {
       id: 1,
@@ -219,31 +219,22 @@ export const HomePage = () => {
 
   return (
     <main>
-      {/* Top banner section */}
       <TopBanner />
 
-      {/* Activities section */}
       <Activities />
 
-      {/* Influencer section */}
       <Influencers popularCards={popularCards} />
 
-      {/* Get Started section */}
       <GetStarted />
 
-      {/* How it Works section */}
       <HowItWorks howItWorksItems={howItWorksItems} />
 
-      {/* Check by Platform section */}
       <CheckByPlatform platforms={platforms} />
 
-      {/* Features section */}
       <Features features={features} />
 
-      {/* Customer Feedback section */}
       <Feedback feedbacks={feedbacks} />
 
-      {/* FAQ section */}
       <FAQ faqs={faqs} />
     </main>
   );
