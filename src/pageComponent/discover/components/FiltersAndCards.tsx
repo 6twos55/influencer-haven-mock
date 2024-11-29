@@ -172,8 +172,26 @@ export const FiltersAndCards = () => {
     },
   ];
 
-  const [open, setOpen] = useState<Boolean>(true);
+  const sortByOptions = ["Trending", "Featured", "Recent", "Relevant"];
+  const priceOptions = [
+    "$10-$50",
+    "$50-$100",
+    "$100-$500",
+    "$500-$1000",
+    "$1000-$5000+",
+  ];
+  const genderOptions = ["Male", "Female", "Others"];
+  const followersOptions = [
+    "1k-10k",
+    "10k-100k",
+    "100k-500k",
+    "500k-1m",
+    "1m-5m",
+    "5m-10m",
+    "10m+",
+  ];
 
+  const [open, setOpen] = useState<Boolean>(true);
   const handleOpen = () => {
     setOpen((prev) => !prev);
   };
@@ -181,11 +199,7 @@ export const FiltersAndCards = () => {
   return (
     <section className="my-20">
       {!open && (
-        <div
-          className={`flex gap-[6px] items-center py-3 pr-0 ${
-            open ? "pl-7" : "pl-4"
-          }`}
-        >
+        <div className="flex gap-[6px] items-center py-2 sm:py-3 pr-0 pl-2 md:pl-3 lg:pl-4">
           <LuSettings2
             className="hover:cursor-pointer text-lg"
             onClick={handleOpen}
@@ -193,231 +207,107 @@ export const FiltersAndCards = () => {
         </div>
       )}
 
-      <div className="flex">
+      <div className="flex relative">
         {open && (
-          <div className="w-[15%]">
+          <div className="w-[200px] sm:w-[30%] md:w-[25%] lg:w-[17%] absolute lg:static top-0 left-0 z-50 lg:z-auto h-fit lg:h-auto bg-white dark:bg-[#101010] border border-gray-400 lg:border-none shadow-[10px_10px_6px_-1px_rgba(0,0,0,0.1),4px_4px_4px_-1px_rgba(0,0,0,0.06)] lg:shadow-none">
             <div
-              className={`flex gap-[6px] items-center pb-3 pt-1 pr-0 ${
-                open ? "pl-7" : "pl-4"
-              }`}
+              className="flex gap-2 xl:gap-3 items-center pb-3 pt-3 lg:pt-1 pr-2 lg:pr-0 pl-4 lg:pl-5 xl:pl-6"
             >
               <LuSettings2
-                className="hover:cursor-pointer text-lg"
+                className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
                 onClick={handleOpen}
               />
-
               <span className="w-full flex items-center justify-between">
-                <p className="text-lg font-bold leading-none">Filters</p>
+                <p className="text-base sm:text-[17px] lg:text-[19px] xl:text-xl font-bold leading-none">
+                  Filters
+                </p>
                 <MdOutlineCancel
-                  className="hover:cursor-pointer text-lg"
+                  className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
                   onClick={handleOpen}
                 />
               </span>
             </div>
 
-            <aside className="border border-b-0 border-l-0 border-gray-400">
-              <span className="flex flex-col gap-5 p-7 border-b border-b-gray-400">
-                <h2 className="text-lg font-bold leading-none">Sort by</h2>
-
+            <aside className="border border-b-0 border-l-0 border-r-0 lg:border-r border-gray-400">
+              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-gray-400">
+                <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
+                  Sort by
+                </h2>
                 <RadioGroup
                   defaultValue="Relevant"
-                  className="flex flex-col gap-4"
+                  className="flex flex-col gap-2 sm:gap-4"
                 >
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="Trending" id="Trending" />
-                    <label
-                      htmlFor="Trending"
-                      className="text-sm font-medium leading-none"
-                    >
-                      Trending
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="Featured" id="Featured" />
-                    <label
-                      htmlFor="Featured"
-                      className="text-sm font-medium leading-none"
-                    >
-                      Featured
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="Recent" id="Recent" />
-                    <label
-                      htmlFor="Recent"
-                      className="text-sm font-medium leading-none"
-                    >
-                      Recent
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="Relevant" id="Relevant" />
-                    <label
-                      htmlFor="Relevant"
-                      className="text-sm font-medium leading-none"
-                    >
-                      Relevant
-                    </label>
-                  </div>
+                  {sortByOptions.map((option) => (
+                    <div className="flex items-center space-x-2" key={option}>
+                      <RadioGroupItem value={option} id={option} />
+                      <label
+                        htmlFor={option}
+                        className="text-[13px] sm:text-sm md:text-[15px] lg:text-base font-medium leading-none"
+                      >
+                        {option}
+                      </label>
+                    </div>
+                  ))}
                 </RadioGroup>
               </span>
 
-              <span className="flex flex-col gap-5 p-7 border-b border-b-gray-400">
-                <h2 className="text-lg font-bold leading-none">Prices</h2>
-
-                <RadioGroup className="flex flex-col gap-4">
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="$10-$50" id="$10-$50" />
-                    <label
-                      htmlFor="$10-$50"
-                      className="text-sm font-medium leading-none"
-                    >
-                      $10-$50
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="$50-$100" id="$50-$100" />
-                    <label
-                      htmlFor="$50-$100"
-                      className="text-sm font-medium leading-none"
-                    >
-                      $50-$100
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="$100-$500" id="$100-$500" />
-                    <label
-                      htmlFor="$100-$500"
-                      className="text-sm font-medium leading-none"
-                    >
-                      $100-$500
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="$500-$1000" id="$500-$1000" />
-                    <label
-                      htmlFor="$500-$1000"
-                      className="text-sm font-medium leading-none"
-                    >
-                      $500-$1000
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="$1000-$5000+" id="$1000-$5000+" />
-                    <label
-                      htmlFor="$1000-$5000+"
-                      className="text-sm font-medium leading-none"
-                    >
-                      $1000-$5000+
-                    </label>
-                  </div>
+              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-gray-400">
+                <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
+                  Prices
+                </h2>
+                <RadioGroup className="flex flex-col gap-2 sm:gap-4">
+                  {priceOptions.map((price) => (
+                    <div className="flex items-center space-x-2" key={price}>
+                      <RadioGroupItem value={price} id={price} />
+                      <label
+                        htmlFor={price}
+                        className="text-[13px] sm:text-sm md:text-[15px] lg:text-base font-medium leading-none"
+                      >
+                        {price}
+                      </label>
+                    </div>
+                  ))}
                 </RadioGroup>
               </span>
 
-              <span className="flex flex-col gap-5 p-7 border-b border-b-gray-400">
-                <h2 className="text-lg font-bold leading-none">Gender</h2>
-
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center space-x-2">
-                    <Checkbox value="Male" id="Male" />
-                    <label
-                      htmlFor="Male"
-                      className="text-sm font-medium leading-none"
-                    >
-                      Male
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <Checkbox value="Female" id="Female" />
-                    <label
-                      htmlFor="Female"
-                      className="text-sm font-medium leading-none"
-                    >
-                      Female
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <Checkbox value="Others" id="Others" />
-                    <label
-                      htmlFor="Others"
-                      className="text-sm font-medium leading-none"
-                    >
-                      Others
-                    </label>
-                  </div>
+              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-gray-400">
+                <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
+                  Gender
+                </h2>
+                <div className="flex flex-col gap-2 sm:gap-4">
+                  {genderOptions.map((gender) => (
+                    <div className="flex items-center space-x-2" key={gender}>
+                      <Checkbox value={gender} id={gender} />
+                      <label
+                        htmlFor={gender}
+                        className="text-[13px] sm:text-sm md:text-[15px] lg:text-base font-medium leading-none"
+                      >
+                        {gender}
+                      </label>
+                    </div>
+                  ))}
                 </div>
               </span>
 
-              <span className="flex flex-col gap-5 p-7">
-                <h2 className="text-lg font-bold leading-none">Followers</h2>
-
+              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7">
+                <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
+                  Followers
+                </h2>
                 <RadioGroup
                   defaultValue="Relevant"
-                  className="flex flex-col gap-4"
+                  className="flex flex-col gap-2 sm:gap-4"
                 >
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="1k-10k" id="1k-10k" />
-                    <label
-                      htmlFor="1k-10k"
-                      className="text-sm font-medium leading-none"
-                    >
-                      1k-10k
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="10k-100k" id="10k-100k" />
-                    <label
-                      htmlFor="10k-100k"
-                      className="text-sm font-medium leading-none"
-                    >
-                      10k-100k
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="100k-500k" id="100k-500k" />
-                    <label
-                      htmlFor="100k-500k"
-                      className="text-sm font-medium leading-none"
-                    >
-                      100k-500k
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="500k-1m" id="500k-1m" />
-                    <label
-                      htmlFor="500k-1m"
-                      className="text-sm font-medium leading-none"
-                    >
-                      500k-1m
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="1m-5m" id="1m-5m" />
-                    <label
-                      htmlFor="1m-5m"
-                      className="text-sm font-medium leading-none"
-                    >
-                      1m-5m
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="5m-10m" id="5m-10m" />
-                    <label
-                      htmlFor="5m-10m"
-                      className="text-sm font-medium leading-none"
-                    >
-                      5m-10m
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="10m+" id="10m+" />
-                    <label
-                      htmlFor="10m+"
-                      className="text-sm font-medium leading-none"
-                    >
-                      10m+
-                    </label>
-                  </div>
+                  {followersOptions.map((range) => (
+                    <div className="flex items-center space-x-2" key={range}>
+                      <RadioGroupItem value={range} id={range} />
+                      <label
+                        htmlFor={range}
+                        className="text-[13px] sm:text-sm md:text-[15px] lg:text-base font-medium leading-none"
+                      >
+                        {range}
+                      </label>
+                    </div>
+                  ))}
                 </RadioGroup>
               </span>
             </aside>
