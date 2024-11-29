@@ -32,7 +32,7 @@ const CheckByPlatform = ({ platforms }: Platforms) => {
 
             <Link
               href={"/influencers/twitter"}
-              className="relative sm:max-w-full sm:absolute sm:top-0 sm:left-0 sm:w-[394px] md:w-[444px] xl:w-[484px] h-[240px] md:h-[302px] xl:h-[342px] rounded-2xl bg-cover bg-center"
+              className="relative sm:max-w-full sm:absolute sm:top-0 sm:left-0 sm:w-[394px] md:w-[444px] xl:w-[484px] h-[240px] sm:h-[242px] md:h-[302px] xl:h-[342px] rounded-2xl bg-cover bg-center"
               style={{ backgroundImage: `url(${platforms[0].coverImg})` }}
             >
               <span className="absolute text-white font-semibold bottom-3 left-[42%] sm:left-3 text-base">
@@ -68,7 +68,7 @@ const CheckByPlatform = ({ platforms }: Platforms) => {
 
             <Link
               href={"/influencers/youtube"}
-              className="relative sm:max-w-full sm:absolute sm:bottom-0 sm:left-0 sm:w-[324px] md:w-[374px] xl:w-[414px] h-[240px] sm:h-[202px] md:h-[252px] xl:h-[292px] rounded-2xl bg-cover bg-center"
+              className="relative sm:max-w-full sm:absolute sm:bottom-0 sm:left-0 sm:w-[324px] md:w-[374px] xl:w-[414px] h-[240px] sm:h-[212px] md:h-[252px] xl:h-[292px] rounded-2xl bg-cover bg-center"
               style={{ backgroundImage: `url(${platforms[1].coverImg})` }}
             >
               <span className="absolute text-white font-semibold bottom-3 left-[42%] sm:left-3 text-base">
