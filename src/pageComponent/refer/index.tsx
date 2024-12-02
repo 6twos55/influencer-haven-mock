@@ -90,7 +90,7 @@ export const ReferPage = () => {
 
         <span className="flex flex-col md:flex-row gap-3 sm:gap-5">
           <div className="relative p-5 flex-1">
-            <div className="absolute top-0 left-0 bg-gray-800 text-white rounded-full w-10 h-10 md:w-11 md:h-11 flex items-center justify-center text-sm sm:text-base lg:text-[17px] font-bold">
+            <div className="absolute top-0 left-0 bg-gray-800 dark:bg-primary text-white rounded-full w-10 h-10 md:w-11 md:h-11 flex items-center justify-center text-sm sm:text-base lg:text-[17px] font-bold">
               1
             </div>
 
@@ -111,7 +111,7 @@ export const ReferPage = () => {
           </div>
 
           <div className="relative p-5 flex-1">
-            <div className="absolute top-0 left-0 bg-gray-800 text-white rounded-full w-10 h-10 md:w-11 md:h-11 flex items-center justify-center text-sm sm:text-base lg:text-[17px] font-bold">
+            <div className="absolute top-0 left-0 bg-gray-800 dark:bg-primary text-white rounded-full w-10 h-10 md:w-11 md:h-11 flex items-center justify-center text-sm sm:text-base lg:text-[17px] font-bold">
               2
             </div>
 
