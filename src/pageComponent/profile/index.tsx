@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import btc from "../../../public/blonderedshirt.png";
 import {
   PiStarFill,
@@ -15,10 +15,23 @@ import {
   PiTiktokLogoFill,
   PiChartLineDown,
   PiChartLineUp,
+  PiPencilSimple,
 } from "react-icons/pi";
 import FaqTiles from "@/modules/landing/FaqTiles";
 import Header from "@/modules/Header";
 import { RatingRow, RenderStars, ReviewCard } from "@/modules/RenderRating";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import EditProfile from "./components/EditProfile";
+import EditFAQ from "./components/EditFAQ";
+import EditPackage from "./components/EditPackage";
 
 const posts = [
   {
@@ -26,7 +39,8 @@ const posts = [
     image: btc,
     platforms: ["Instagram", "X"],
     title: "Twitter tweet",
-    description: "I’d post on my Instagram/YouTube a time in five days ...",
+    description:
+      "I’d post on my Instagram/YouTube a time in five days equipped business student with great ideas as to how I can market ",
     price: "from $200",
   },
   {
@@ -34,7 +48,8 @@ const posts = [
     image: btc,
     platforms: ["Instagram", "Tiktok"],
     title: "Instagram post",
-    description: "Reach out to my 10k+ followers on Instagram ...",
+    description:
+      "Reach out to my 10k+ followers on Instagram equipped business student with great ideas as to how I can market",
     price: "from $300",
   },
   {
@@ -42,7 +57,8 @@ const posts = [
     image: btc,
     platforms: ["YouTube", "X"],
     title: "YouTube collaboration",
-    description: "Collaborate on a video to reach a broad audience ...",
+    description:
+      "Collaborate on a video to reach a broad audience equipped business student with great ideas as to how I can market",
     price: "from $400",
   },
   {
@@ -50,7 +66,8 @@ const posts = [
     image: btc,
     platforms: ["Instagram", "X"],
     title: "Sponsored story",
-    description: "I’ll share a story about your product/service ...",
+    description:
+      "I’ll share a story about your product/service equipped business student with great ideas as to how I can market",
     price: "from $150",
   },
   {
@@ -58,7 +75,8 @@ const posts = [
     image: btc,
     platforms: ["X", "Tiktok"],
     title: "Social media campaign",
-    description: "A dedicated campaign across multiple platforms ...",
+    description:
+      "A dedicated campaign across multiple platforms equipped business student with great ideas as to how I can market",
     price: "from $500",
   },
   {
@@ -66,7 +84,8 @@ const posts = [
     image: btc,
     platforms: ["YouTube", "Instagram"],
     title: "Exclusive video review",
-    description: "In-depth video review posted within 7 days ...",
+    description:
+      "In-depth video review posted within 7 days equipped business student with great ideas as to how I can market (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     price: "from $600",
   },
 ];
@@ -92,46 +111,56 @@ const faqs = [
 ];
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
+
 const ProfilePage = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const handleEdit = (item: string) => {
+    console.log(`Editing item: ${item}`);
+  };
+
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
       <div className="flex gap-5 items-end justify-end">
-        {/* <Button>Edit Profile</Button> */}
-        <div className="flex cursor-pointer gap-2 items-center ">
-          <PiShare />
-          Share
-        </div>
-        <div className="flex cursor-pointer gap-2 items-center ">
-          <PiHeart />
-          Save
+        <div className="flex items-center gap-3">
+          <div className="flex cursor-pointer gap-2 items-center ">
+            <PiShare />
+            <span className="hidden md:flex">Share</span>
+          </div>
+          <div className="flex ml-3 md:ml-0 cursor-pointer gap-2 items-center ">
+            <PiHeart />
+            <span className="hidden md:flex">Save</span>
+          </div>
+          <EditProfile />
         </div>
       </div>
 
-      <div className="rounded-lg mt-5 h-[30vh] bg-[#D9D9D9] dark:bg-[#13141E] "></div>
+      <div className="rounded-lg mt-5 md:h-[30vh] h-[20vh] bg-[#D9D9D9] dark:bg-[#13141E] "></div>
       <div className="flex items-start justify-center">
-        <div className="rounded-lg p-5 w-[95%] flex items-start justify-between shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
-          <div className="flex items-center gap-4 ">
+        <div className="rounded-lg md:p-5 p-2 w-[95%] gap-4 md:gap-0 flex flex-col md:flex-row items-start justify-between shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
+          <div className="flex md:items-center items-start gap-4 ">
             <Image
               src={btc}
               height={1000}
               width={1000}
-              className="h-[12rem] w-[12rem] object-cover rounded-full "
+              className="h-[5rem] w-[5rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] object-cover rounded-full "
               alt={""}
             />
-            <div className="flex flex-col gap-2 ">
-              <div className="flex gap-2 items-center">
+            <div className="flex flex-col md:gap-2 ">
+              <div className="flex flex-col md:flex-row md:gap-2 md:items-center">
                 <span className="font-medium text-[16px] font-raleway">
                   Alex Bumgarner
                 </span>
                 <span className="text-[#888]">@alex</span>
               </div>
-              <span className="text-[#888]">Crypto, Web3, Technology ...</span>
+              <span className="text-[#888] mt-2 md:mt-0 text-[14px]">
+                Crypto, Web3, Technology
+              </span>
               <div className="flex items-center gap-2">
                 <PiStarFill />
                 <span className="font-medium text-[16px]">4.5</span>
                 <span className="text-[#888] text-[14px] ">(40)</span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="hidden md:flex flex-wrap gap-2">
                 <div className="flex gap-2 p-1 bg-[#dabdff3c]  rounded-lg border border-[#ccc] items-center">
                   <div className="bg-white p-1.5 rounded-lg  dark:bg-[#13141E]">
                     <PiInstagramLogoFill />
@@ -147,12 +176,26 @@ const ProfilePage = () => {
               </div>
             </div>
           </div>
+          <div className="flex md:hidden flex-wrap gap-2">
+            <div className="flex gap-2 p-1 px-1.5 bg-[#dabdff3c]  rounded-lg border border-[#ccc] items-center">
+              <div className="bg-white p-1.5 rounded-lg  dark:bg-[#13141E]">
+                <PiInstagramLogoFill />
+              </div>{" "}
+              <span className="text-[14px]"> 10k</span>
+            </div>
+            <div className="flex gap-2 p-1 px-1.5 bg-[#dabdff3c]  rounded-lg border border-[#ccc] items-center">
+              <div className="bg-white p-1.5 rounded-lg  dark:bg-[#13141E]">
+                <PiXLogoFill />
+              </div>{" "}
+              <span className="text-[14px]"> 124k</span>
+            </div>
+          </div>
           <div className="flex items-end justify-end">
-            <div className="flex gap-3 flex-col items-center ">
+            <div className="flex gap-3 flex-col md:items-center ">
               <Button className="bg-[#000] hover:bg-black dark:hover:bg-white py-[1rem] px-[3rem] font-semibold dark:bg-[#fff] text-white dark:text-black ">
                 Consultation
               </Button>
-              <span className="text-[#888]">
+              <span className="text-[#888] text-[14px]">
                 Consultation fee: 10$ Per hour
               </span>
             </div>
@@ -160,37 +203,55 @@ const ProfilePage = () => {
         </div>
       </div>
 
-      <div className="mt-[3rem] flex flex-col gap-[8rem]  ">
-        <div className="text-[14px] px-[3rem]">
-          I like to post videos on tiktok that are either about New Zealand or
-          capturing my life in the moment. I gained a lot of my following due to
-          my resemblance to Emma Chamberlain, but my followers stayed due to my
-          content being interesting as I am from New Zealand living a very
-          different lifestyle than teens in other countries! I am a well
-          equipped business student with great ideas as to how I can market a
-          product. I have hobbies such as film photography, fashion and art!
+      <div className=" mt-[1.5rem] md:mt-[3rem] flex flex-col gap-[4rem] md:gap-[8rem]  ">
+        <div className="relative flex flex-col items-end px-[0.5rem] md:px-[3rem]">
+          <div
+            className="text-[14px] overflow-hidden"
+            style={{
+              display: "-webkit-box",
+              WebkitLineClamp: isExpanded ? "none" : 2,
+              WebkitBoxOrient: "vertical",
+            }}
+          >
+            I like to post videos on tiktok that are either about New Zealand or
+            capturing my life in the moment. I gained a lot of my following due
+            to my resemblance to Emma Chamberlain, but my followers stayed due
+            to my content being interesting as I am from New Zealand living a
+            very different lifestyle than teens in other countries! I am a well
+            equipped business student with great ideas as to how I can market a
+            product. I have hobbies such as film photography, fashion and art!
+          </div>
+          <Button variant={"link"} onClick={() => setIsExpanded(!isExpanded)}>
+            {isExpanded ? "Show Less" : "Show More"}
+          </Button>
         </div>
 
         <div className="flex flex-col gap-[1rem]">
           <Header
             label="Packages"
             labelButton="How it works?"
-            rightButtonLabel="See More"
+            // rightButtonLabel="See More"
+            rightDisplay={<EditPackage />}
           />
 
-          <div className="grid gap-3 grid-cols-1 md:grid-cols-3 lg:grid-cols-3 ">
+          <div className="grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ">
             {posts.map((post) => (
               <div
                 key={post.id}
-                className="p-[1rem] border-2 flex flex-col gap-[1rem] border-primary rounded-xl"
+                className="p-[1rem] cursor-pointer flex flex-col gap-[1rem] border-[#888] border rounded-xl"
               >
-                <Image
-                  src={post.image}
-                  height={1000}
-                  width={1000}
-                  className="h-[250px] object-cover rounded-lg"
-                  alt={post.title}
-                />
+                <div className="relative">
+                  <Image
+                    src={post.image}
+                    height={1000}
+                    width={1000}
+                    className="h-[250px] object-cover rounded-lg"
+                    alt={post.title}
+                  />
+                  <div className="p-2 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] absolute right-2 top-2 w-fit">
+                    <PiPencilSimple />
+                  </div>
+                </div>
 
                 <div className="flex items-start justify-between">
                   <div className="flex flex-col gap-1">
@@ -207,11 +268,13 @@ const ProfilePage = () => {
                     <span className="text-[15px] font-medium">
                       {post.title}
                     </span>
-                    <span className="text-[#888] text-[14px]">
+                    <span className="text-[#888] line-clamp-2 text-[14px]">
                       {post.description}
                     </span>
                   </div>
-                  <div className="w-[30%]">{post.price}</div>
+                  <div className="w-[30%] flex justify-end items-end">
+                    {post.price}
+                  </div>
                 </div>
               </div>
             ))}
@@ -225,17 +288,17 @@ const ProfilePage = () => {
         </div>
 
         <div className="flex flex-col gap-[1rem]">
-          <Header label="My FAQ" />
-          <FaqTiles faqs={faqs} />
+          <Header label="My FAQ" rightDisplay={<EditFAQ />} />
+          <FaqTiles faqs={faqs} isEdit={true} editAction={handleEdit} />
         </div>
 
         <div className="flex flex-col gap-[1rem]">
           <Header label="Review" />
-          <div className="flex gap-[3rem]  pb-[1rem] ">
-            <div className="flex flex-col justify-center flex-1 border-[#888888b2] border-r ">
+          <div className="flex md:gap-[3rem] gap-[1rem] flex-col md:flex-row pb-[1rem] ">
+            <div className="md:pb-0 pb-[1.5rem] flex flex-col justify-center flex-[1] md:border-[#888888b2] md:border-r md:border-b-0 border-r-0 border-b">
               <span className="font-medium">Total Reviews</span>
 
-              <div className="flex gap-2 mt-3 items-center ">
+              <div className="flex gap-2 mt-2 md:mt-3 items-center">
                 <span className="font-semibold text-[2rem]">10.0k</span>
                 <div className="px-1.5 rounded-full flex gap-1.5 items-center text-[12px] bg-[#c2ffc3b8]">
                   21% <PiChartLineUp size={12} />
@@ -246,28 +309,28 @@ const ProfilePage = () => {
               </span>
             </div>
 
-            <div className="flex justify-center flex-col flex-1 border-[#888888b2] border-r ">
-              <span className="font-medium">Average Rating</span>
+            <div className="flex flex-[2] border-b md:border-b-0 border-[#888888b2] gap-[1rem] md:gap-[3rem]">
+              <div className="md:pb-0 pb-[1.5rem] flex justify-center flex-col flex-1 md:border-[#888888b2] md:border-r border-r-">
+                <span className="font-medium">Average Rating</span>
 
-              <div className="flex gap-2 mt-3 items-center ">
-                <span className="font-semibold text-[2rem]">4.0k</span>
-                <div className="">
+                <div className="flex gap-2 mt-2 md:mt-3 items-center">
+                  <span className="font-semibold text-[2rem]">4.0k</span>
                   <RenderStars rating={3.5} />
                 </div>
+                <span className="text-[14px] text-[#888]">
+                  Average rating over the years
+                </span>
               </div>
-              <span className="text-[14px] text-[#888]">
-                Average rating over the years
-              </span>
-            </div>
 
-            <div className="flex flex-1 gap-2 flex-col">
-              {counts.map((count, index) => (
-                <RatingRow key={index} rating={5 - index} count={count} />
-              ))}
+              <div className="flex flex-1 md:gap-2 flex-col">
+                {counts.map((count, index) => (
+                  <RatingRow key={index} rating={5 - index} count={count} />
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="grid gap-5 border-t border-[#888888b2] pt-[3rem] grid-cols-3">
+          <div className="grid gap-[1rem] md:gap-5 border-t-0 md:border-t border-[#888888b2] pt-[3rem] grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             <ReviewCard
               userName="Edward James"
               userImage={btc}
