@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import btc from "../../../public/blonderedshirt.png";
 import {
   PiStarFill,
@@ -32,6 +32,7 @@ import {
 import EditProfile from "./components/EditProfile";
 import EditFAQ from "./components/EditFAQ";
 import EditPackage from "./components/EditPackage";
+import apiRequest from "../../../utils/apiRequest";
 
 const posts = [
   {
@@ -112,11 +113,43 @@ const faqs = [
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
+type UserType = {
+accountType: string
+}
+
 const ProfilePage = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [user, setUser] = useState<UserType | []>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
   const handleEdit = (item: string) => {
     console.log(`Editing item: ${item}`);
   };
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        // setLoading(true);
+        const response = await apiRequest("GET", "/user");
+        console.log(response);
+
+        if (response.success) {
+          console.log("success fetch user data");
+        }
+
+        // const data = await response.json();
+        // setUser(data);
+        // console.log(user.accountType);
+      } catch (err) {
+        console.log(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserData();
+  }, []);
 
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
