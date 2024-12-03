@@ -13,7 +13,7 @@ interface FAQ {
 const FAQ = ({ faqs }: FAQ) => {
   return (
     <section className="relative overflow-x-clip">
-      {/* right blurry circle */}
+
       <div
         className="absolute right-0 -top-7 transform translate-x-1/3 -translate-y-1/2 
              w-[250px] h-[250px] sm:w-[300px] sm:h-[350px] md:w-[400px] md:h-[400px] lg:w-[450px] lg:h-[450px] 
