@@ -53,7 +53,7 @@ export default function ProfileDropdown() {
       <DropdownMenuGroup className="px-2">
         <DropdownMenuItem asChild>
           <Link
-            href={"/home/profile"}
+            href={"/profile"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoPersonCircleOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -63,7 +63,7 @@ export default function ProfileDropdown() {
 
         <DropdownMenuItem asChild>
           <Link
-            href={"/home/refer"}
+            href={"/refer"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoPeopleOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -74,7 +74,7 @@ export default function ProfileDropdown() {
         {user === "Customer" && (
           <DropdownMenuItem asChild>
             <Link
-              href={"/home/switch"}
+              href={"/signup"}
               className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
             >
               <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -85,7 +85,7 @@ export default function ProfileDropdown() {
 
         <DropdownMenuItem asChild>
           <Link
-            href={"/home/switch"}
+            href={"/orders"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoReceiptOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -98,7 +98,7 @@ export default function ProfileDropdown() {
       <DropdownMenuGroup className="px-2">
         <DropdownMenuItem asChild>
           <Link
-            href={"/home/saved"}
+            href={"/saved"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoBookmarkOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -108,7 +108,7 @@ export default function ProfileDropdown() {
 
         <DropdownMenuItem asChild>
           <Link
-            href={"/home/payment"}
+            href={"/payment"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoWalletOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -129,7 +129,7 @@ export default function ProfileDropdown() {
       <DropdownMenuGroup className="px-2">
         <DropdownMenuItem asChild>
           <Link
-            href={"/home/settings"}
+            href={"/settings"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoSettingsOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -139,7 +139,7 @@ export default function ProfileDropdown() {
 
         <DropdownMenuItem asChild>
           <Link
-            href={"/home/logout"}
+            href={"/logout"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoLogOutOutline className="w-4 h-4 sm:w-5 sm:h-5" />

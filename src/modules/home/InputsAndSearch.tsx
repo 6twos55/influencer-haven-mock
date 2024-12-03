@@ -14,11 +14,9 @@ export default function InputsAndSearch() {
   const [platform, setPlatform] = useState("");
   const [category, setCategory] = useState("");
 
-  // For storing the width of the dropdown trigger
   const triggerRef = useRef<HTMLDivElement>(null);
   const [triggerWidth, setTriggerWidth] = useState<number>(0);
 
-  // To update the dropdown width based on the trigger width
   useEffect(() => {
     if (triggerRef.current) {
       setTriggerWidth(triggerRef.current.offsetWidth);
@@ -29,7 +27,7 @@ export default function InputsAndSearch() {
 
   return (
     <div className="h-fit w-[100%] flex flex-col sm:flex-row gap-0">
-      {/* First Input Field */}
+
       <div className="w-full px-4 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-white dark:bg-[#101010] flex flex-col gap-[2px] cursor-pointer border-2 border-primary">
         <label
           htmlFor="search"
@@ -47,7 +45,7 @@ export default function InputsAndSearch() {
         />
       </div>
 
-      {/* Second Input Field */}
+
       <DropdownMenu
         modal={false}
         open={isOpen}
@@ -93,7 +91,7 @@ export default function InputsAndSearch() {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* Search Button */}
+
       <button className="bg-primary px-6 md:px-8 py-4 sm:py-0 w-full sm:w-auto h-full rounded-b-2xl sm:rounded-e-3xl sm:rounded-none hover:bg-purple-600 transition flex justify-center items-center">
         <p className="text-white text-sm sm:text-base md:text-xl font-semibold">
           Search
