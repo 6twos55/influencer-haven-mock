@@ -1,6 +1,5 @@
 import FeaturesBox from "@/modules/landing/FeaturesBox";
 import { StaticImageData } from "next/image";
-import { ReactNode } from "react";
 
 interface Features {
   features: {

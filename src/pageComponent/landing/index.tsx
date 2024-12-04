@@ -1,9 +1,6 @@
 import {Button} from "@/components/ui/button";
 import HowItWorks from "@/pageComponent/landing/components/HowItWorks";
 
-import { BsChatTextFill } from "react-icons/bs";
-import { GiPadlock, GiWallet } from "react-icons/gi";
-import { RiVerifiedBadgeFill } from "react-icons/ri";
 import { FaYoutube } from "react-icons/fa";
 import { BiLogoFacebookSquare } from "react-icons/bi";
 import { AiFillTikTok } from "react-icons/ai";
@@ -11,7 +8,6 @@ import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
 
 import { useTheme } from "next-themes";
 import { Raleway } from "next/font/google";
-import Link from "next/link";
 const raleway = Raleway({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "900"],
@@ -34,12 +30,12 @@ import wallet from "../../../public/wallet.svg";
 import verified from "../../../public/verified.svg";
 import chat from "../../../public/chat.svg";
 import padlock from "../../../public/padlock.svg";
+import Link from "next/link";
  
 
 
 
 const LandingPage = () => {
-  // demo data
   const popularCards = [
     {
       id: 1,
@@ -231,10 +227,8 @@ const LandingPage = () => {
 
   return (
     <main className={`${raleway.className}`}>
-      {/* Top banner section */}
       <TopBanner />
 
-      {/* Intro section */}
       <section className="relative overflow-x-clip">
         <div className="text-center px-1 sm:px-0 py-[100px] sm:py-[125px] md:py-[150px] lg:py-[170px]">
           <h1 className="text-primary font-[700] leading-none text-[22px] sm:text-[32px] md:text-[40px] lg:text-[45px] mb-[10px]">
@@ -249,52 +243,42 @@ const LandingPage = () => {
           </span>
         </div>
 
-        {/* Right blurry circle */}
         <div
           className="absolute right-0 top-1/2 transform translate-x-[70%] lg:translate-x-[60%] xl:translate-x-[50%] -translate-y-1/2 w-[300px] h-[300px] md:w-[390px] md:h-[390px] lg:w-[420px] lg:h-[420px] xl:w-[490px] xl:h-[490px] bg-purple-500 rounded-full filter opacity-[0.89] z-0"
           style={{ filter: "blur(130px)" }}
         ></div>
       </section>
 
-      {/* Influencer section */}
       <Influencers popularCards={popularCards} />
 
-      {/* Get Started section */}
       <GetStarted />
 
-      {/* How it Works section */}
       <HowItWorks howItWorksItems={howItWorksItems} />
 
-      {/* Middle banner section */}
       <section className="relative z-10 mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
-        {/* dark overlay */}
+
         <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
 
         <div className="relative flex flex-col gap-8 h-full text-white">
           <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
             Let influencers do the storytelling for your marketing campaign
           </h1>
-          <Button variant="outline" className="w-fit">
-            Sign up now
+          <Button variant="outline" asChild>
+          <Link href={"/signup"} className="w-fit">Sign up now</Link>
           </Button>
         </div>
       </section>
 
-      {/* Check by Platform section */}
       <CheckByPlatform platforms={platforms} />
 
-      {/* Features section */}
       <Features features={features} />
 
-      {/* Customer Feedback section */}
       <Feedback feedbacks={feedbacks} />
 
-      {/* FAQ section */}
       <FAQ faqs={faqs} />
 
-      {/* Sign up button */}
       <section className="relative overflow-x-clip">
-        {/* bottom blurry circle */}
+
         <div
           className="absolute left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
              w-[500px] h-[400px] sm:w-[700px] sm:h-[600px] md:w-[800px] md:h-[700px] lg:w-[900px] lg:h-[800px] 
@@ -305,9 +289,11 @@ const LandingPage = () => {
         <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
           <Button
             variant="outline"
-            className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10"
+            asChild
           >
-            Sign up
+            <Link href={"/signup"} className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold !rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10">
+              Sign up
+            </Link>
           </Button>
         </div>
       </section>

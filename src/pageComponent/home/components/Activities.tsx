@@ -9,7 +9,7 @@ export const Activities = () => {
   const [user, setUser] = useState("Influencer");
 
   return (
-    <section className="px-3 lg:px-8 xl:px-16 mt-6 lg:mt-10 sm:mt-8 mb-16 sm:mb-24">
+    <section className="px-3 lg:px-8 xl:px-16 mt-6 lg:mt-10 sm:mt-8 mb-12 sm:mb-4 md:mb-20 lg:mb-24">
       <Button className="flex justify-between w-full !bg-[#F8D7DA] border !border-[#F1AEB5] !text-black text-[13.5px] sm:text-[15px] md:text-base md:py-3 mb-6 sm:mb-8 lg:mb-10">
         <p>Complete your profile</p>
         <BsArrowRight className="text-base sm:text-lg" />
@@ -38,7 +38,7 @@ export const Activities = () => {
         </span>
       )}
 
-      <span className="h-[265px] sm:h-60 md:h-52 w-full flex flex-col gap-6 md:gap-10 items-center">
+      <span className="h-[265px] sm:h-56 md:h-52 w-full flex flex-col gap-6 md:gap-10 items-center">
         <h1
           className="text-[24px] sm:text-[35px] md:text-[40px] lg:text-5xl font-bold text-center text-transparent bg-clip-text !leading-[1.2]"
           style={{

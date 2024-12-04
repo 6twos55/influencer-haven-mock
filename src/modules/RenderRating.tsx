@@ -47,7 +47,8 @@ export function RatingRow({ rating, count }: RatingRowProps) {
 
   return (
     <div className="flex items-center gap-2">
-      <FaStar color="#888" size={10} /> {rating}{" "}
+      <FaStar color="#888" size={10} />
+      <span className="text-[13px]">{rating}</span>
       <div
         className="py-[2px] rounded-full"
         style={{
@@ -55,7 +56,7 @@ export function RatingRow({ rating, count }: RatingRowProps) {
           flex: flexValue,
         }}
       ></div>{" "}
-      {count}
+      <span className="text-[13px]">{count}</span>
     </div>
   );
 }
@@ -86,7 +87,7 @@ export function ReviewCard({
   response,
 }: ReviewCardProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 border-[#888888b2] border-b pb-4 md:border-b-0">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2">
           <Image

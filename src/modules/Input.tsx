@@ -38,7 +38,7 @@ const Input = ({ type = "text", placeholder, error, ...props }: InputProps) => {
           type={type === "password" && showPassword ? "text" : type}
           placeholder={placeholder}
           {...props}
-          className={`flex-1 border-0 outline-none text-[16px] appearance-none ${
+          className={`flex-1 border-0 bg-transparent outline-none text-[16px] appearance-none ${
             type === "password" ? "pl-2 " : undefined
           }`}
         />

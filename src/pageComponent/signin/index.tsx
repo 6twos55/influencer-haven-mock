@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { ValidationErrors } from "../../../utils/type";
 import { isValidInput, validateInputs } from "../../../utils/validation";
+import Cookies from "js-cookie";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
@@ -36,8 +37,13 @@ const SignIn = () => {
       const response = await apiRequest("POST", "/auth/sign-in", payload);
 
       if (response.success) {
-        toast({ title: "Success", description: "Sign-up successful!" });
+        toast({ title: "Success", description: "Sign-in successful!" });
         router.replace("/home");
+        Cookies.set("Access", response.token, {
+          secure: true,
+          expires: 2,
+          sameSite: "Strict",
+        });
       } else {
         toast({
           title: "Error",
