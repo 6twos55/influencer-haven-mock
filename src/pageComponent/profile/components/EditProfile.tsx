@@ -75,7 +75,7 @@ const EditProfile = () => {
               className="rounded-lg w-full  object-cover h-[18vh] bg-[#D9D9D9] dark:bg-[#13141E]"
             />
             <div className="absolute top-2 left-2 text-white bg-[#0000003d] px-2 py-[2px] text-[13px] rounded-full">
-              Edit your backdrop picture
+              Edit your banner
             </div>
             <div className="p-2 dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-2 top-2 w-fit">
               <PiPencilSimple />
@@ -97,6 +97,11 @@ const EditProfile = () => {
             </div>
           </div>
 
+          <div className="flex flex-1  flex-col gap-2 ">
+            <div className="text-[14px] font-medium">Username</div>
+            <Input placeholder="e.g @Melly" />
+          </div>
+          
           <div className="flex gap-3 flex-1 flex-col md:flex-row ">
             <div className="flex flex-1 flex-col gap-2 ">
               <div className="text-[14px] font-medium">First Name</div>
@@ -106,11 +111,6 @@ const EditProfile = () => {
             <div className="flex flex-1  flex-col gap-2 ">
               <div className="text-[14px] font-medium">Last Name</div>
               <Input placeholder="e.g Doe" />
-            </div>
-
-            <div className="flex flex-1  flex-col gap-2 ">
-              <div className="text-[14px] font-medium">Username</div>
-              <Input placeholder="e.g @Melly" />
             </div>
           </div>
 
