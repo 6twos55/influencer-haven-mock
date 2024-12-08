@@ -5,6 +5,8 @@ export interface ValidationErrors {
   lastname?: string;
   username?: string;
   otpInput?: string;
+  question?: string;
+  answer?: string;
 }
 
 export type CoinOption = {
@@ -18,3 +20,54 @@ export interface PaymentData {
   pay_amount: number;
   network: string;
 }
+
+
+export interface UserProfileDataProps {
+  email?: string;
+  profile?: {
+    username?: string;
+    firstname?: string;
+    lastname?: string;
+    mobileNumber?: string;
+    gender?: string;
+  };
+  balance?: {
+    refferalBalance?: number;
+    mainBalance?: number;
+  };
+  verified?: boolean;
+  accountType?: "influencing" | "searching";
+  socialMedia?: {
+    twitter?: boolean;
+    youtube?: boolean;
+    instagram?: boolean;
+    tiktok?: boolean;
+  };
+  description?: string;
+  category?: string[];
+  avatar?: string;
+  backdrop?: string;
+}
+
+type Service = {
+  platform: string;
+  category: string;
+};
+
+type CreatedBy = {
+  profile: {
+    username: string;
+  };
+  category: string[];
+  avatar: string;
+};
+
+export type packageCardProps = {
+  _id: string;
+  display: string | null;
+  service: Service[];
+  description: string;
+  price: number;
+  duration: string;
+  createdBy?: CreatedBy;
+};

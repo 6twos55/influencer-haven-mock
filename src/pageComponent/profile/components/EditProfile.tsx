@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, ChangeEvent } from "react";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -12,52 +11,163 @@ import {
 import { Button } from "@/components/ui/button";
 import btc from "../../../../public/blonderedshirt.png";
 import Image from "next/image";
-import {
-  PiPencilSimple,
-  PiYoutubeLogoFill,
-  PiInstagramLogoFill,
-  PiXLogoFill,
-  PiTiktokLogoFill,
-  PiCheckCircleFill,
-  PiLock,
-  PiCheck,
-} from "react-icons/pi";
+import { PiPencilSimple, PiLock, PiCheck } from "react-icons/pi";
 import Input from "@/modules/Input";
 import { categories } from "@/pageComponent/onboarding/components/ListExport";
+import instagram from "../../../../public/icons-instagram.svg";
+import youtube from "../../../../public/icons-youtube.svg";
+import tiktoc from "../../../../public/icons-tiktok.svg";
+import twitterx from "../../../../public/icons-twitterx.svg";
+import apiRequest from "../../../../utils/apiRequest";
+import { useToast } from "@/hooks/use-toast";
+import { LoaderCircle } from "lucide-react";
 
-const EditProfile = () => {
-  const platforms = [
-    { name: "Youtube", icon: <PiYoutubeLogoFill /> },
-    { name: "Instagram", icon: <PiInstagramLogoFill /> },
-    { name: "X (Twitter)", icon: <PiXLogoFill /> },
-    { name: "Tiktok", icon: <PiTiktokLogoFill /> },
-  ];
+interface UserDataProps {
+  initial_username?: string;
+  initial_firstName?: string;
+  initial_lastName?: string;
+  initial_description?: string;
+  initial_avatar?: string | null;
+  initial_backdrop?: string | null;
+  onClose: () => void;
+}
 
+interface Platform {
+  name: string;
+  icon: string;
+}
+const EditProfile = ({
+  initial_username = "",
+  initial_firstName = "",
+  initial_lastName = "",
+  initial_description = "",
+  initial_avatar,
+  initial_backdrop,
+  onClose,
+}: UserDataProps) => {
+  const [username, setUsername] = useState(initial_username);
+  const [firstName, setFirstName] = useState(initial_firstName);
+  const [lastName, setLastName] = useState(initial_lastName);
+  const [description, setDescription] = useState(initial_description);
+  const [avatar, setAvatar] = useState(initial_avatar);
+  const [backdrop, setBackdrop] = useState(initial_backdrop);
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState<string>("Crypto");
+  const [selectedCategory, setSelectedCategory] = useState("Crypto");
+  const [loading, setLoading] = useState(false);
+  const [isDirty, setIsDirty] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const handleSelect = (platformName: string) => {
-    setSelectedPlatforms((prev) =>
-      prev.includes(platformName)
-        ? prev.filter((name) => name !== platformName)
-        : [...prev, platformName]
-    );
-  };
+  const { toast } = useToast();
 
-  const toggleCategory = (category: string) => {
-    if (category === "Crypto") {
-      if (selectedCategory.includes(category)) {
-        setSelectedCategory("");
-        // setSelectedCategory([]);
+  useEffect(() => {
+    if (
+      username !== initial_username ||
+      firstName !== initial_firstName ||
+      lastName !== initial_lastName ||
+      description !== initial_description ||
+      avatar !== initial_avatar ||
+      backdrop !== initial_backdrop
+    ) {
+      setIsDirty(true);
+    } else {
+      setIsDirty(false);
+    }
+  }, [
+    username,
+    initial_username,
+    firstName,
+    initial_firstName,
+    lastName,
+    initial_lastName,
+    description,
+    initial_description,
+    avatar,
+    initial_avatar,
+    backdrop,
+    initial_backdrop,
+  ]);
+
+  const handleSave = async () => {
+    try {
+      const payload = {
+        username: username?.trim(),
+        firstName: firstName?.trim(),
+        lastName: lastName?.trim(),
+        description: description?.trim(),
+      };
+      const response = await apiRequest("PATCH", "/user", payload);
+      setLoading(true);
+      if (response.success) {
+        toast({
+          title: "Success",
+          description: "Profile updated successfully!",
+        });
+        onClose();
+        setOpen(false);
       } else {
-        setSelectedCategory(category);
-        // setSelectedCategory([category]);
+        toast({
+          title: "Error",
+          description: "Failed to update Profile, Try again later",
+        });
       }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred while updating Profile.",
+      });
+      setLoading(false);
+    } finally {
+      setLoading(false);
     }
   };
 
+  const toggleCategory = (categoryName: string) => {
+    if (categoryName === "Crypto") {
+      setSelectedCategory(categoryName);
+    }
+  };
+
+  const handleImageChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    type: "avatar" | "backdrop"
+  ) => {
+    const file = e.target.files?.[0];
+
+    if (file) {
+      const reader = new FileReader();
+
+      reader.onload = async () => {
+        const base64String = reader.result as string;
+        if (type === "avatar") {
+          setAvatar(base64String);
+        } else if (type === "backdrop") {
+          setBackdrop(base64String);
+        }
+
+        const payload = { image: base64String };
+
+        apiRequest("POST", "/upload/image", payload).then((res) => {
+          if (res.success) {
+            const newPayload =
+              type === "avatar" ? { avatar: res.data } : { backdrop: res.data };
+
+            apiRequest("PATCH", "/user", newPayload).then((res) => {});
+          }
+        });
+      };
+
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const platforms: Platform[] = [
+    { name: "Youtube", icon: youtube },
+    { name: "Instagram", icon: instagram },
+    { name: "X (Twitter)", icon: twitterx },
+    { name: "Tiktok", icon: tiktoc },
+  ];
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         <Button variant="ghost">Edit Profile</Button>
       </DialogTrigger>
@@ -68,7 +178,7 @@ const EditProfile = () => {
         <div className="space-y-4 overflow-y-auto">
           <div className="relative flex justify-center items-center ">
             <Image
-              src={btc}
+              src={backdrop || ""}
               height={1000}
               alt={""}
               width={1000}
@@ -78,51 +188,90 @@ const EditProfile = () => {
               Edit your banner
             </div>
             <div className="p-2 dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-2 top-2 w-fit">
-              <PiPencilSimple />
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                className="hidden"
+                id="backdropUpload"
+                onChange={(e) => handleImageChange(e, "backdrop")}
+              />
+              <label htmlFor="backdropUpload" className="cursor-pointer">
+                <PiPencilSimple />
+              </label>
             </div>
           </div>
 
-          <div className="flex items-center -mt-10 justify-center ">
+          <div className="flex items-center -mt-10 justify-center">
             <div className="relative w-fit">
               <Image
-                src={btc}
+                src={avatar || ""}
                 height={1000}
                 width={1000}
-                className="h-[5rem] w-[5rem] object-cover rounded-full "
-                alt={""}
+                className="h-[5rem] w-[5rem] object-cover rounded-full"
+                alt={"Profile"}
               />
+
               <div className="p-2 dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-0 top-0 w-fit">
-                <PiPencilSimple />
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/gif,image/webp"
+                  className="hidden"
+                  id="avatarUpload"
+                  onChange={(e) => handleImageChange(e, "avatar")}
+                />
+                <label htmlFor="avatarUpload" className="cursor-pointer">
+                  <PiPencilSimple />
+                </label>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-1  flex-col gap-2 ">
+          <div className="flex flex-1 flex-col gap-2">
             <div className="text-[14px] font-medium">Username</div>
-            <Input placeholder="e.g @Melly" />
+            <Input
+              name="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="e.g @username"
+            />
           </div>
-          
-          <div className="flex gap-3 flex-1 flex-col md:flex-row ">
-            <div className="flex flex-1 flex-col gap-2 ">
+
+          <div className="flex gap-3 flex-1 flex-col md:flex-row">
+            <div className="flex flex-1 flex-col gap-2">
               <div className="text-[14px] font-medium">First Name</div>
-              <Input placeholder="e.g John" />
+              <Input
+                name="firstName"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                placeholder="e.g John"
+                disabled
+              />
             </div>
 
-            <div className="flex flex-1  flex-col gap-2 ">
+            <div className="flex flex-1 flex-col gap-2">
               <div className="text-[14px] font-medium">Last Name</div>
-              <Input placeholder="e.g Doe" />
+              <Input
+                name="lastName"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                placeholder="e.g Doe"
+                disabled
+              />
             </div>
           </div>
 
-          <div className="flex flex-1  flex-col gap-2 ">
+          <div className="flex flex-1 flex-col gap-2">
             <div className="text-[14px] font-medium">Description</div>
             <textarea
+              name="description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
               className="rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]"
               placeholder="Tell us who you are, what you do and how you do it."
             />
           </div>
 
-          <div className="flex flex-1  flex-col gap-2 ">
+          {/* <div className="flex flex-1 flex-col gap-2">
             <div className="text-[14px] font-medium">Choose Platform</div>
             <div className="flex gap-2 flex-col md:flex-row md:flex-wrap">
               {platforms.map((item, index) => (
@@ -133,42 +282,35 @@ const EditProfile = () => {
                       ? "border-[#BCBCBC] dark:border-primary"
                       : "border-[#BCBCBC] py-3 dark:border-[#888]"
                   }`}
-                  onClick={() => handleSelect(item.name)}
+                  onClick={() => {
+                    setSelectedPlatforms((prev) =>
+                      prev.includes(item.name)
+                        ? prev.filter((name) => name !== item.name)
+                        : [...prev, item.name]
+                    );
+                  }}
                 >
                   <div className="flex items-center gap-2">
-                    {item.icon}
+                    <Image
+                      src={item.icon}
+                      height={1000}
+                      width={1000}
+                      className="h-[25px] w-[25px] object-cover"
+                      alt={item.name}
+                    />
                     <span className="text-[14px]">{item.name}</span>
                   </div>
                   {selectedPlatforms.includes(item.name) ? (
-                    <Button
-                      variant="ghost"
-                      onClick={(e: React.MouseEvent) => {
-                        e.stopPropagation();
-                      }}
-                      className="text-[13px] mr-4"
-                    >
-                      Verify
-                    </Button>
+                    <div className="text-[14px] text-primary">Selected</div>
                   ) : (
                     <div className="text-[14px] text-primary">Select</div>
                   )}
-                  <div
-                    className={`transition absolute top-0 right-0 p-[5px] rounded-bl-lg rounded-tr-[7px] ${
-                      selectedPlatforms.includes(item.name)
-                        ? "bg-primary flex"
-                        : "hidden"
-                    }`}
-                  >
-                    {selectedPlatforms.includes(item.name) && (
-                      <PiCheck color="white" size={10} />
-                    )}
-                  </div>
                 </div>
               ))}
             </div>
-          </div>
+          </div> */}
 
-          <div className="flex flex-1  flex-col gap-2 ">
+          {/* <div className="flex flex-1 flex-col gap-2">
             <div className="text-[14px] font-medium">Choose Categories</div>
             <div className="flex flex-wrap gap-2">
               {categories.map((category) => {
@@ -212,13 +354,21 @@ const EditProfile = () => {
                 );
               })}
             </div>
-          </div>
+          </div> */}
         </div>
         <DialogFooter className="md:flex nd:items-end md:justify-end ">
           <DialogClose asChild>
             <Button variant="ghost">Cancel</Button>
           </DialogClose>
-          <Button>Save</Button>
+          <Button onClick={handleSave} disabled={!isDirty || loading}>
+            {loading ? (
+              <>
+                <LoaderCircle className="animate-spin" /> Saving...
+              </>
+            ) : (
+              "Save"
+            )}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -29,15 +29,19 @@ const DynamicDropdown = ({ placeholder, options, onSelect }: DropdownProps) => {
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
         <div className="rounded-lg cursor-pointer bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]">
-          <div className="text-[#888] text-sm sm:text-base flex justify-between items-center">
-            <span className="text-[14px]">{selectedOption || placeholder}</span>
+          <div className="text-sm capitalize sm:text-base flex justify-between items-center">
+            {selectedOption ? (
+              <span>{selectedOption}</span>
+            ) : (
+              <span className="text-[#888]">{placeholder}</span>
+            )}
             {isOpen ? <FaChevronUp /> : <FaChevronDown />}
           </div>
         </div>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
-        className="text-black max-w-full bg-white z-[400] rounded-xl max-h-72 overflow-y-auto"
+        className="dark:bg-black w-full max-w-full border border-[#BCBCBC] dark:border-[#888] bg-white z-[400] rounded-lg"
         align="start"
         sideOffset={5}
       >
@@ -45,7 +49,7 @@ const DynamicDropdown = ({ placeholder, options, onSelect }: DropdownProps) => {
           <DropdownMenuItem
             key={option}
             onSelect={() => handleSelect(option)}
-            className="cursor-pointer hover:bg-gray-100"
+            className="cursor-pointer capitalize w-full hover:bg-gray-100 pr-[3rem] dark:hover:bg-neutral-900"
           >
             {option}
           </DropdownMenuItem>
