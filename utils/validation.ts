@@ -7,8 +7,6 @@ export const validateInputs = (data: {
   lastname?: string;
   username?: string;
   otpInput?: string;
-  question?: string;
-  answer?: string;
 }): ValidationErrors => {
   const errors: ValidationErrors = {};
 
@@ -64,17 +62,6 @@ export const validateInputs = (data: {
       errors.otpInput = "OTP cannot be left blank";
     } else if (data.otpInput.length !== 6) {
       errors.otpInput = "OTP must be 6 characters long";
-    }
-  }
-
-  if ("question" in data) {
-    if (!data.question) {
-      errors.question = "Question cannot be left blank";
-    }
-  }
-  if ("answer" in data) {
-    if (!data.answer) {
-      errors.answer = "Answer cannot be left blank";
     }
   }
 

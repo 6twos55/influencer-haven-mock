@@ -47,6 +47,9 @@ const config = {
         respondsFast: "rgba(56, 47, 47, 0.42)",
         "card-bg": "var(--card-bg)",
       },
+      screens: {
+        xs: "380px",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
