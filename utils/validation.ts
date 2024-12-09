@@ -7,14 +7,10 @@ export const validateInputs = (data: {
   lastname?: string;
   username?: string;
   otpInput?: string;
-
-  category?: string;
-  price?: string;
-  description?: string;
 }): ValidationErrors => {
   const errors: ValidationErrors = {};
 
-  if ('email' in data) {
+  if ("email" in data) {
     if (!data.email) {
       errors.email = "Email cannot be left blank";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
@@ -22,17 +18,20 @@ export const validateInputs = (data: {
     }
   }
 
-  if ('password' in data) {
+  if ("password" in data) {
     if (!data.password) {
       errors.password = "Password cannot be left blank";
     } else if (data.password.length < 8) {
       errors.password = "Password must be at least 8 characters long";
-    } else if (!/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])/.test(data.password)) {
-      errors.password = "Password must include uppercase, lowercase, number, and special character";
+    } else if (
+      !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])/.test(data.password)
+    ) {
+      errors.password =
+        "Password must include uppercase, lowercase, number, and special character";
     }
   }
 
-  if ('firstname' in data) {
+  if ("firstname" in data) {
     if (!data.firstname) {
       errors.firstname = "First name cannot be left blank";
     } else if (data.firstname.length < 2) {
@@ -40,7 +39,7 @@ export const validateInputs = (data: {
     }
   }
 
-  if ('lastname' in data) {
+  if ("lastname" in data) {
     if (!data.lastname) {
       errors.lastname = "Last name cannot be left blank";
     } else if (data.lastname.length < 2) {
@@ -48,7 +47,7 @@ export const validateInputs = (data: {
     }
   }
 
-  if ('username' in data) {
+  if ("username" in data) {
     if (!data.username) {
       errors.username = "Username cannot be left blank";
     } else if (data.username.length < 3) {
@@ -58,7 +57,7 @@ export const validateInputs = (data: {
     }
   }
 
-  if ('otpInput' in data) {
+  if ("otpInput" in data) {
     if (!data.otpInput) {
       errors.otpInput = "OTP cannot be left blank";
     } else if (data.otpInput.length !== 6) {
@@ -66,30 +65,15 @@ export const validateInputs = (data: {
     }
   }
 
-  if ('category' in data) {
-    if (!data.category) {
-      errors.category = "Category cannot be left blank";
-    }
-  }
-
-  if ('price' in data) {
-    if (!data.price) {
-      errors.price = "Price cannot be left blank";
-    } else if (parseInt(data.price) < 1) {
-      errors.price = "Price can't be zero";
-    }
-  }
-
-  if ('description' in data) {
-    if (!data.description) {
-      errors.description = "Please add a description";
-    }
-  }
-
   return errors;
 };
 
-export const isValidInput = (errors: ValidationErrors, requiredFields: string[]): boolean => {
-  const relevantErrors = Object.keys(errors).filter(key => requiredFields.includes(key));
+export const isValidInput = (
+  errors: ValidationErrors,
+  requiredFields: string[]
+): boolean => {
+  const relevantErrors = Object.keys(errors).filter((key) =>
+    requiredFields.includes(key)
+  );
   return relevantErrors.length === 0;
 };

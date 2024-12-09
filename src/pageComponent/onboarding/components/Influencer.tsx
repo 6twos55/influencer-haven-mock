@@ -77,7 +77,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
   };
 
   const handlePrevStep = () => {
-    if (currentStep > steps.length) {
+    if (currentStep > 1) {
       setCurrentStep((prev) => prev - 1);
     }
   };
@@ -295,10 +295,10 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
       .writeText(String(text))
       .then(() => {
         toast({
-          description: `${paymentData.pay_address.slice(
+          description: `${paymentData?.pay_address.slice(
             0,
             20
-          )}...${paymentData.pay_address.slice(-5)} Copied to clipboard`,
+          )}...${paymentData?.pay_address.slice(-5)} Copied to clipboard`,
         });
         setIsAddressCopied(true);
         setTimeout(() => {
@@ -329,7 +329,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               <PiArrowLeft />
             </div>
             <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
-              What's your gender?
+             {`What's your gender?`}
             </span>
           </div>
 

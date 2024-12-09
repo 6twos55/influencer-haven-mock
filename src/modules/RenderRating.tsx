@@ -66,7 +66,7 @@ interface ReviewCardProps {
   userImage: StaticImageData;
   date: string;
   rating: number;
-  comment: string;
+  comment?: string;
   buttonLabel: string;
   onButtonClick: () => void;
   response?: {
@@ -87,7 +87,7 @@ export function ReviewCard({
   response,
 }: ReviewCardProps) {
   return (
-    <div className="flex flex-col gap-2 border-[#888888b2] border-b pb-4 md:border-b-0">
+    <div className="snap-center flex-shrink-0 w-full sm:w-1/2 lg:w-1/4 flex flex-col gap-2">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2">
           <Image

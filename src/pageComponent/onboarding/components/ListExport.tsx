@@ -78,3 +78,28 @@ export const categories = [
   { id: 21, name: "Educational" },
   { id: 22, name: "Vlogging" },
 ];
+
+export const noIdCategories = [
+  "Crypto",
+  // "Fashion",
+  // "Fitness",
+  // "Beauty & Skincare",
+  // "Food & Cooking",
+  // "Travel",
+  // "Tech",
+  // "Gaming",
+  // "Health & Fitness",
+  // "Self Development",
+  // "Personal Finance",
+  // "Entrepreneurship",
+  // "DIY & Crafts",
+  // "Home Décor",
+  // "Photography & Vphy",
+  // "Automotive",
+  // "Pets & Animals",
+  // "Music & Instruments",
+  // "Books & Literature",
+  // "Art",
+  // "Educational",
+  // "Vlogging",
+];

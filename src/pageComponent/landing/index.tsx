@@ -186,31 +186,31 @@ const LandingPage = () => {
   ];
   const faqs = [
     {
-      item: "item-1",
+      faqId: "item-1",
       question: "What is Influencer Marketing?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-2",
+      faqId: "item-2",
       question: "What is Influencer Haven?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-3",
+      faqId: "item-3",
       question: " Are there any cost to join as an influencer?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-4",
+      faqId: "item-4",
       question: "How Can I Find the Right Influencers for My Brand?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-5",
+      faqId: "item-5",
       question: "How do I get matched with brands?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
