@@ -4,7 +4,7 @@ import questionmarks from "../../../../public/questionmarks.svg";
 
 interface FAQ {
   faqs: {
-    item: string;
+    faqId: string;
     question: string;
     answer: string;
   }[];
@@ -37,7 +37,7 @@ const FAQ = ({ faqs }: FAQ) => {
         </span>
 
         <div className="w-full sm:w-auto px-3 sm:px-0">
-          <FaqTiles faqs={faqs} />
+          <FaqTiles faqs={faqs} isEdit={false} />
         </div>
       </div>
     </section>
