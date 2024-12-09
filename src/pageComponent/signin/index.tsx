@@ -35,15 +35,21 @@ const SignIn = () => {
 
       setLoading(true);
       const response = await apiRequest("POST", "/auth/sign-in", payload);
+      console.log(response);
 
       if (response.success) {
         toast({ title: "Success", description: "Sign-in successful!" });
-        router.replace("/home");
         Cookies.set("Access", response.token, {
           secure: true,
           expires: 2,
           sameSite: "Strict",
         });
+        Cookies.set("_id", response.id, {
+          secure: true,
+          expires: 2,
+          sameSite: "Strict",
+        });
+        router.replace("/home");
       } else {
         toast({
           title: "Error",
@@ -95,7 +101,7 @@ const SignIn = () => {
             disabled={loading}
             onClick={handleSigninSubmit}
           >
-            {loading ? <LoaderCircle className="animate-spin" /> : "Sign up"}
+            {loading ? <LoaderCircle className="animate-spin" /> : "Sign in"}
           </Button>
           <div className="flex items-end w-full justify-end">
             <Button variant="ghost">Forgot Password?</Button>
