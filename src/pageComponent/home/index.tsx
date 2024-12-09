@@ -8,9 +8,6 @@ import Features from "../landing/components/Features";
 import Feedback from "../landing/components/Feedback";
 import FAQ from "../landing/components/FAQ";
 
-import { BsChatTextFill } from "react-icons/bs";
-import { GiPadlock, GiWallet } from "react-icons/gi";
-import { RiVerifiedBadgeFill } from "react-icons/ri";
 import { FaYoutube } from "react-icons/fa";
 import { BiLogoFacebookSquare } from "react-icons/bi";
 import { AiFillTikTok } from "react-icons/ai";

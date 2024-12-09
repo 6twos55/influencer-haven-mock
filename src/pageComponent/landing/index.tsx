@@ -7,11 +7,6 @@ import { AiFillTikTok } from "react-icons/ai";
 import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
 
 import { useTheme } from "next-themes";
-import { Raleway } from "next/font/google";
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "900"],
-});
 
 import React from "react";
 import TopBanner from "./components/TopBanner";
@@ -31,9 +26,6 @@ import verified from "../../../public/verified.svg";
 import chat from "../../../public/chat.svg";
 import padlock from "../../../public/padlock.svg";
 import Link from "next/link";
- 
-
-
 
 const LandingPage = () => {
   const popularCards = [
@@ -226,7 +218,7 @@ const LandingPage = () => {
   ];
 
   return (
-    <main className={`${raleway.className}`}>
+    <main>
       <TopBanner />
 
       <section className="relative overflow-x-clip">

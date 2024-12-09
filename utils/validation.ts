@@ -7,6 +7,10 @@ export const validateInputs = (data: {
   lastname?: string;
   username?: string;
   otpInput?: string;
+
+  category?: string;
+  price?: string;
+  description?: string;
 }): ValidationErrors => {
   const errors: ValidationErrors = {};
 
@@ -59,6 +63,26 @@ export const validateInputs = (data: {
       errors.otpInput = "OTP cannot be left blank";
     } else if (data.otpInput.length !== 6) {
       errors.otpInput = "OTP must be 6 characters long";
+    }
+  }
+
+  if ('category' in data) {
+    if (!data.category) {
+      errors.category = "Category cannot be left blank";
+    }
+  }
+
+  if ('price' in data) {
+    if (!data.price) {
+      errors.price = "Price cannot be left blank";
+    } else if (parseInt(data.price) < 1) {
+      errors.price = "Price can't be zero";
+    }
+  }
+
+  if ('description' in data) {
+    if (!data.description) {
+      errors.description = "Please add a description";
     }
   }
 

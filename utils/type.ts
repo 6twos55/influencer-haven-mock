@@ -5,6 +5,10 @@ export interface ValidationErrors {
   lastname?: string;
   username?: string;
   otpInput?: string;
+
+  category?: string;
+  price?: string;
+  description?: string;
 }
 
 export type CoinOption = {
