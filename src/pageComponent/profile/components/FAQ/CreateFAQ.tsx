@@ -16,6 +16,7 @@ import { LoaderCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { isValidInput, validateInputs } from "../../../../../utils/validation";
 import apiRequest from "../../../../../utils/apiRequest";
+import Textarea from "@/modules/Textarea";
 
 const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
   const [question, setQuestion] = useState("");
@@ -33,6 +34,7 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
 
       if (!isValidInput(errors, requiredFields)) {
         setError(errors);
+        setOpen(true);
         return;
       }
       setError({});
@@ -88,11 +90,11 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
           </div>
           <div className="flex flex-1 flex-col gap-2">
             <div className="text-[14px] font-medium">Answer</div>
-            <textarea
+            <Textarea
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
               placeholder="Provide your answer here..."
-              className="rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]"
+              error={error.answer}
             />
           </div>
         </div>
@@ -104,7 +106,7 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
           </DialogClose>
           <DialogClose asChild>
             <Button onClick={handleCreateFAQ} disabled={loading}>
-              {loading ? <LoaderCircle className="animate-spin" /> : "Save"}
+              {loading ? <LoaderCircle className="animate-spin" /> : "Create"}
             </Button>
           </DialogClose>
         </DialogFooter>

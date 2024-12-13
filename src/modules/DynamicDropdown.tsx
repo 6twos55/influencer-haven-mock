@@ -1,61 +1,83 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { FaChevronUp, FaChevronDown } from "react-icons/fa";
+import React, { useState, useEffect } from "react";
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { PiSealWarningDuotone } from "react-icons/pi";
 
-interface DropdownProps {
-  placeholder: string;
-  options: string[];
-  onSelect: (selected: string) => void;
+interface DynamicDropdownProps {
+  options: { value: string; label: string }[];
+  placeholder?: string;
+  onChange?: (value: string) => void;
+  error?: string;
+  disableSelectItem?: (value: string) => boolean;
 }
 
-const DynamicDropdown = ({ placeholder, options, onSelect }: DropdownProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+const DynamicDropdown = ({
+  options = [],
+  placeholder = "Select an option",
+  onChange,
+  error,
+  disableSelectItem,
+}: DynamicDropdownProps) => {
+  const [selectedValue, setSelectedValue] = useState<string | undefined>(
+    undefined
+  );
 
-  const handleSelect = (option: string) => {
-    setSelectedOption(option);
-    onSelect(option);
-    setIsOpen(false);
+  const handleValueChange = (value: string) => {
+    setSelectedValue(value);
+    if (onChange) {
+      onChange(value);
+    }
   };
 
-  return (
-    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
-        <div className="rounded-lg cursor-pointer bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]">
-          <div className="text-sm capitalize sm:text-base flex justify-between items-center">
-            {selectedOption ? (
-              <span>{selectedOption}</span>
-            ) : (
-              <span className="text-[#888]">{placeholder}</span>
-            )}
-            {isOpen ? <FaChevronUp /> : <FaChevronDown />}
-          </div>
-        </div>
-      </DropdownMenuTrigger>
+  const [shake, setShake] = useState(false);
 
-      <DropdownMenuContent
-        className="dark:bg-black w-full max-w-full border border-[#BCBCBC] dark:border-[#888] bg-white z-[400] rounded-lg"
-        align="start"
-        sideOffset={5}
+  useEffect(() => {
+    if (error) {
+      setShake(true);
+      const timeout = setTimeout(() => setShake(false), 500);
+      return () => clearTimeout(timeout);
+    }
+  }, [error]);
+
+  return (
+    <Select onValueChange={handleValueChange} value={selectedValue}>
+      <SelectTrigger
+        className={`px-5 ${
+          error && `border-red-500 border ${shake ? "animate-shake" : ""}`
+        }`}
       >
-        {options.map((option) => (
-          <DropdownMenuItem
-            key={option}
-            onSelect={() => handleSelect(option)}
-            className="cursor-pointer capitalize w-full hover:bg-gray-100 pr-[3rem] dark:hover:bg-neutral-900"
-          >
-            {option}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+        <SelectValue placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent>
+        {options && options.length > 0 ? (
+          options.map((option) => (
+            <SelectItem
+              key={option.value}
+              value={option.value}
+              disabled={
+                disableSelectItem ? disableSelectItem(option.value) : false
+              }
+            >
+              {option.label}
+            </SelectItem>
+          ))
+        ) : (
+          <p>No options available</p>
+        )}
+      </SelectContent>
+      {error && (
+        <div className="text-[#f24f3af1] w-full text-[13px] bg-[#fa8c8c28] p-1 px-2 rounded-md flex items-center gap-2">
+          <PiSealWarningDuotone /> {error}
+        </div>
+      )}
+    </Select>
   );
 };
 

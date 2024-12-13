@@ -28,6 +28,7 @@ import twitterx from "../../../public/icons-twitterx.svg";
 import CreatePackage from "./components/packages/CreatePackage";
 import { packageCardProps, UserProfileDataProps } from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
+import Loading from "../../modules/Loading";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -50,22 +51,8 @@ type GetMyFaq = {
   question: string;
 };
 
-type GetPackage = {
-  _id: string;
-  description: string;
-  display: string;
-  duration: string;
-  platform: string;
-  price: number;
-};
-
 const ProfilePage = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [userProfile, setUserProfile] = useState<UserProfileData>({});
-  const [userSocialMedia, setUserSocialMedia] = useState<UserSocialMediaData[]>(
-    []
-  );
-
   const [newUserprofileData, setNewUserProfileData] =
     useState<UserProfileDataProps>({});
 
@@ -80,7 +67,6 @@ const ProfilePage = () => {
     question: string;
     answer: string;
   } | null>({ faqId: "", question: "", answer: "" });
-
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
 
   const handleFaqEdit = (faqId: string, question: string, answer: string) => {
@@ -98,7 +84,6 @@ const ProfilePage = () => {
   const fetchUserData = async () => {
     try {
       const response = await apiRequest("GET", "/user");
-      console.log("The response", response);
       setNewUserProfileData(response.data);
     } catch (err) {
       console.error(err);
@@ -121,7 +106,7 @@ const ProfilePage = () => {
 
   const fetchPackageData = async () => {
     try {
-      const response = await apiRequest("GET", `/package?includeUser=true`);
+      const response = await apiRequest("GET", "/package?includeUser=true");
       console.log("this is packages", response);
       setGetPackage(response?.data?.results);
     } catch (err) {
@@ -145,7 +130,7 @@ const ProfilePage = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   if (error) {
@@ -171,7 +156,10 @@ const ProfilePage = () => {
             initial_description={newUserprofileData.description}
             initial_avatar={newUserprofileData.avatar}
             initial_backdrop={newUserprofileData.backdrop}
-            onClose={fetchUserData}
+            onClose={() => {
+              fetchUserData();
+              fetchPackageData();
+            }}
           />
         </div>
       </div>
@@ -390,7 +378,7 @@ const ProfilePage = () => {
             label="Packages"
             labelButton="How it works?"
             // rightButtonLabel="See More"
-            rightDisplay={<CreatePackage />}
+            rightDisplay={<CreatePackage onClose={fetchPackageData} />}
           />
 
           <div className="grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ">
@@ -412,20 +400,57 @@ const ProfilePage = () => {
                         : "No Title"
                     }
                     price={item.price}
-                    handleOpenEdit={() => {}}
+                    editComponent={
+                      <EditPackage
+                        _id={item._id}
+                        onClose={fetchPackageData}
+                        initial_price={item.price.toString()}
+                        initial_description={item.description}
+                        initial_image={
+                          item.display || item.createdBy?.avatar || ""
+                        }
+                        initial_platform={item.service[0].platform}
+                        initial_category={item.service[0].category}
+                        initial_duration={item.duration}
+                      />
+                    }
                   />
                 ))}
               </>
             ) : (
               <></>
             )}
-          </div>
-        </div>
 
-        <div className="flex items-center justify-center ">
-          <Button className=" py-[.5rem] w-fit px-[3rem] font-semibold  ">
-            Make a custom offer
-          </Button>
+            <div className="p-[1rem] cursor-pointer flex flex-col gap-[1rem] border-[#888] border rounded-xl">
+              <div className="relative">
+                <Image
+                  src={btc}
+                  height={1000}
+                  width={1000}
+                  className="h-[200px] object-cover rounded-tr-lg rounded-tl-lg"
+                  alt={""}
+                />
+              </div>
+
+              <div className="flex items-start flex-col justify-between">
+                <span className="text-[15px] font-medium">{`Can't find the package? `}</span>
+                <span className="text-[#888] text-[14px]">
+                  Create a personalized offer package by customizing the
+                  pricing, platform, and duration to fit your specific needs.
+                  Send it directly to{" "}
+                  <span className="dark:text-white">
+                    {" "}
+                    {newUserprofileData && newUserprofileData.profile && (
+                      <>{newUserprofileData.profile.firstname}</>
+                    )}
+                  </span>
+                </span>
+                <Button className="py-[.5rem] mt-2 w-full font-semibold  ">
+                  Make a custom offer
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col gap-[1rem]">

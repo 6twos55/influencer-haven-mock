@@ -1,23 +1,45 @@
-import React, { useState } from "react";
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogFooter, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger, 
-  DialogClose 
+import React, { useState, ChangeEvent } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
 } from "@/components/ui/dialog";
-import { Select, Space } from "antd";
 import Input from "@/modules/Input";
 import { Button } from "@/components/ui/button";
 import { PiCloudArrowDownLight } from "react-icons/pi";
-import { noIdCategories } from "@/pageComponent/onboarding/components/ListExport";
+import {
+  durationOptions,
+  platformOptions,
+  ValueCategories,
+} from "@/pageComponent/onboarding/components/ListExport";
+import DynamicDropdown from "@/modules/DynamicDropdown";
+import Image from "next/image";
+import { LoaderCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { ValidationErrors } from "../../../../../utils/type";
+import apiRequest from "../../../../../utils/apiRequest";
+import { isValidInput, validateInputs } from "../../../../../utils/validation";
+import Textarea from "@/modules/Textarea";
 
-const CreatePackage = () => {
+const CreatePackage = ({ onClose }: { onClose: () => void }) => {
   const [priceValue, setPriceValue] = useState("");
-  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ValidationErrors>({});
+  const [description, setDescription] = useState("");
+  const [open, setOpen] = useState(false);
+  const [packageImage, setPackageImage] = useState<string | null>(null);
+  const [packageUpload, setPackageUpload] = useState("");
+  const [selectedPlatform, setSelectedPlatform] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [selectedDuration, setSelectedDuration] = useState<string>("");
+  const [imageUploadLoading, setImageUploadLoading] = useState(false);
+
+  const { toast } = useToast();
 
   const formatCurrency = (inputValue: string) => {
     const numericValue = inputValue.replace(/[^0-9.]/g, "");
@@ -32,36 +54,104 @@ const CreatePackage = () => {
     return numericValue ? `$${Number(numericValue).toLocaleString()}` : "";
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = e.target.value;
     setPriceValue(formatCurrency(inputValue));
   };
 
-  const platformOptions = [
-    { value: 'instagram', label: 'Instagram' },
-    { value: 'tiktok', label: 'TikTok' },
-    { value: 'twitter', label: 'Twitter' },
-    { value: 'youtube', label: 'YouTube' }
-  ];
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64String = reader.result as string;
+        setPackageImage(base64String);
+        setImageUploadLoading(true);
+        const payload = { image: base64String };
+        try {
+          const response = await apiRequest("POST", "/upload/image", payload);
+          if (response.success) {
+            toast({
+              description: "Uploaded ✅",
+            });
+            setPackageUpload(response.data);
+          }
+        } catch (error) {
+          toast({
+            title: "Error",
+            description: "Failed to upload image, Try again.",
+          });
+          setPackageImage(null);
+        } finally {
+          setImageUploadLoading(false);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
-  const categoryOptions = noIdCategories.map(category => ({
-    value: category,
-    label: category
-  }));
+  const handleCreatePackage = async () => {
+    try {
+      const errors = validateInputs({
+        priceValue,
+        selectedPlatform,
+        selectedCategory,
+        selectedDuration,
+        description,
+      });
+      const requiredFields = [
+        "priceValue",
+        "selectedPlatform",
+        "selectedCategory",
+        "selectedDuration",
+        "description",
+      ];
 
-  const durationOptions = [
-    { value: '1 day', label: '1 Day' },
-    { value: '4 Days', label: '4 Days' },
-    { value: '1 Week', label: '1 Week' },
-    { value: '2 Weeks', label: '2 Weeks' },
-    { value: '1 Month', label: '1 Month' },
-    { value: '2 Months', label: '2 Months' },
-    { value: '4 Months', label: '4 Months' },
-    { value: '6 Months', label: '6 Months' }
-  ];
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        return;
+      }
+
+      setError({});
+      const payload = {
+        platform: selectedPlatform,
+        category: selectedCategory,
+        duration: selectedDuration,
+        description: description.trim(),
+        price: Number(priceValue.replace("$", "").replace(",", "")),
+        display: packageUpload,
+      };
+
+      setLoading(true);
+      const response = await apiRequest("POST", "/package", payload);
+
+      if (response.success) {
+        toast({
+          title: "Success",
+          description: "Package created successfully!",
+        });
+        onClose();
+        setOpen(false);
+      } else {
+        toast({
+          title: "Error",
+          description:
+            response.errorMessage ||
+            "Package creation failed. Please try again.",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         <Button variant="ghost">Create Package</Button>
       </DialogTrigger>
@@ -73,43 +163,82 @@ const CreatePackage = () => {
             brands. Unsure what to charge? iHaven takes a 15% fee.
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-4 overflow-y-auto ">
+        <div className="space-y-4 overflow-y-auto">
           <div className="flex flex-col md:gap-[2rem] gap-[1rem] md:flex-row ">
-            <div className="md:w-[50%] lg:w-[40%] cursor-pointer md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
-              <div className="bg-[#f9f0ffb2] dark:bg-[#27212eb2] p-2 w-fit text-primary rounded-full">
-                <PiCloudArrowDownLight size={30} />
-              </div>{" "}
-              <span className="text-[#888] w-fit">
-                Upload a package cover photo
-              </span>
-            </div>
+            <label
+              htmlFor="packageDisplayUpload"
+              className="md:w-[50%] relative lg:w-[40%] cursor-pointer md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg"
+            >
+              {packageImage ? (
+                <>
+                  <Image
+                    src={packageImage}
+                    alt="Package Cover"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
+                  {imageUploadLoading && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
+                      <LoaderCircle
+                        className="text-white animate-spin"
+                        size={48}
+                      />
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="bg-[#f9f0ffb2] dark:bg-[#27212eb2] p-2 w-fit text-primary rounded-full">
+                    <PiCloudArrowDownLight size={30} />
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <span className="text-[#888] w-fit">
+                      Upload a package cover photo
+                    </span>
+                    <span className="text-[13px] text-[#d1831c]">
+                      (Optional)
+                    </span>
+                  </div>
+                </>
+              )}
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                className="hidden"
+                id="packageDisplayUpload"
+                onChange={handleImageChange}
+              />
+            </label>
 
-            <div className="md:w-[60%] flex flex-col gap-[1.3rem] ">
+            <div className="md:w-[60%] w-full flex flex-col gap-[1.3rem] ">
               <div className="flex flex-1 flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Platform</div>
-                <Select
-                  style={{ width: '100%' }}
-                  placeholder="Choose Platform"
-                  onChange={(value) => setSelectedPlatform(value)}
+                <DynamicDropdown
                   options={platformOptions}
+                  placeholder="Choose an option"
+                  onChange={(value) => setSelectedPlatform(value)}
+                  error={error.selectedPlatform}
                 />
               </div>
 
               <div className="flex flex-1  flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Category</div>
-                <Select
-                  style={{ width: '100%' }}
-                  placeholder="Choose Category"
-                  onChange={(value) => console.log("Selected:", value)}
-                  options={categoryOptions}
+                <DynamicDropdown
+                  options={ValueCategories}
+                  placeholder="Choose an option"
+                  onChange={(value) => setSelectedCategory(value)}
+                  disableSelectItem={(value) => value !== "Crypto"}
+                  error={error.selectedCategory}
                 />
               </div>
 
               <div className="flex flex-1 flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Description</div>
-                <textarea
+                <Textarea
                   placeholder="Package description..."
-                  className="rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  error={error.description}
                 />
               </div>
 
@@ -118,16 +247,17 @@ const CreatePackage = () => {
                 <Input
                   placeholder="Add pricing"
                   value={priceValue}
-                  onChange={handleChange}
+                  onChange={handleInputChange}
+                  error={error.priceValue}
                 />
               </div>
               <div className="flex flex-1  flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Duration</div>
-                <Select
-                  style={{ width: '100%' }}
-                  placeholder="Choose Duration"
-                  onChange={(value) => console.log("Selected:", value)}
+                <DynamicDropdown
                   options={durationOptions}
+                  placeholder="Choose an option"
+                  onChange={(value) => setSelectedDuration(value)}
+                  error={error.selectedDuration}
                 />
               </div>
             </div>
@@ -137,7 +267,9 @@ const CreatePackage = () => {
           <DialogClose asChild>
             <Button variant="ghost">Cancel</Button>
           </DialogClose>
-          <Button>Save</Button>
+          <Button onClick={handleCreatePackage} disabled={loading}>
+            {loading ? <LoaderCircle /> : "Create"}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

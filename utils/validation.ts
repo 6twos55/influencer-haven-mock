@@ -7,6 +7,13 @@ export const validateInputs = (data: {
   lastname?: string;
   username?: string;
   otpInput?: string;
+  question?: string;
+  answer?: string;
+  priceValue?: string;
+  selectedPlatform?: string;
+  selectedCategory?: string;
+  selectedDuration?: string;
+  description?: string;
 }): ValidationErrors => {
   const errors: ValidationErrors = {};
 
@@ -62,6 +69,42 @@ export const validateInputs = (data: {
       errors.otpInput = "OTP cannot be left blank";
     } else if (data.otpInput.length !== 6) {
       errors.otpInput = "OTP must be 6 characters long";
+    }
+  }
+
+  if ("question" in data) {
+    if (!data.question) {
+      errors.question = "Question cannot be left blank";
+    }
+  }
+  if ("answer" in data) {
+    if (!data.answer) {
+      errors.answer = "Answer cannot be left blank";
+    }
+  }
+  if ("priceValue" in data) {
+    if (!data.priceValue) {
+      errors.priceValue = "Price cannot be left blank";
+    }
+  }
+  if ("selectedPlatform" in data) {
+    if (!data.selectedPlatform) {
+      errors.selectedPlatform = "Platform cannot be left blank";
+    }
+  }
+  if ("selectedCategory" in data) {
+    if (!data.selectedCategory) {
+      errors.selectedCategory = "Category cannot be left blank";
+    }
+  }
+  if ("selectedDuration" in data) {
+    if (!data.selectedDuration) {
+      errors.selectedDuration = "Duration cannot be left blank";
+    }
+  }
+  if ("description" in data) {
+    if (!data.description) {
+      errors.description = "Description cannot be left blank";
     }
   }
 
