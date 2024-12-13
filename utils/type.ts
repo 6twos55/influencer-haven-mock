@@ -11,6 +11,11 @@ export interface ValidationErrors {
   description?: string;
   question?: string;
   answer?: string;
+  priceValue?: string;
+  selectedPlatform?: string;
+  selectedCategory?: string;
+  selectedDuration?: string;
+  description?: string;
 }
 
 export type CoinOption = {

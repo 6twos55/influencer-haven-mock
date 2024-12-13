@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { ChangeEvent, useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -12,13 +12,55 @@ import {
 import Input from "@/modules/Input";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import btc from "../../../../public/blonderedshirt.png";
-import { PiCloudArrowDownLight, PiX } from "react-icons/pi";
+import { PiCloudArrowDownLight, PiPencilSimple, PiX } from "react-icons/pi";
 import DynamicDropdown from "@/modules/DynamicDropdown";
-import { noIdCategories } from "@/pageComponent/onboarding/components/ListExport";
+import Textarea from "@/modules/Textarea";
+import { useToast } from "@/hooks/use-toast";
+import { packageCardProps, ValidationErrors } from "../../../../../utils/type";
+import apiRequest from "../../../../../utils/apiRequest";
+import { LoaderCircle } from "lucide-react";
+import {
+  durationOptions,
+  platformOptions,
+  ValueCategories,
+} from "@/pageComponent/onboarding/components/ListExport";
+import { isValidInput, validateInputs } from "../../../../../utils/validation";
 
-const EditPackage = () => {
-  const [priceValue, setPriceValue] = useState("");
+interface EditPackageProps {
+  _id?: string;
+  onClose: () => void;
+
+  initial_price: string;
+  initial_description: string;
+  initial_image: string;
+  initial_platform: string;
+  initial_category: string;
+  initial_duration: string;
+}
+
+const EditPackage = ({
+  _id,
+  onClose,
+  initial_price,
+  initial_description,
+  initial_image,
+  initial_platform,
+  initial_category,
+  initial_duration,
+}: EditPackageProps) => {
+  const [priceValue, setPriceValue] = useState(initial_price);
+  const [description, setDescription] = useState(initial_description);
+  const [packageImage, setPackageImage] = useState<string | null>(initial_image);
+  const [selectedPlatform, setSelectedPlatform] = useState(initial_platform);
+  const [selectedCategory, setSelectedCategory] = useState(initial_category);
+  const [selectedDuration, setSelectedDuration] = useState(initial_duration);
+  const [packageUpload, setPackageUpload] = useState("");
+  const [imageUploadLoading, setImageUploadLoading] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ValidationErrors>({});
+
+  const { toast } = useToast();
 
   const formatCurrency = (inputValue: string) => {
     const numericValue = inputValue.replace(/[^0-9.]/g, "");
@@ -33,37 +75,110 @@ const EditPackage = () => {
     return numericValue ? `$${Number(numericValue).toLocaleString()}` : "";
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = e.target.value;
     setPriceValue(formatCurrency(inputValue));
   };
 
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
-
-  const handlePlatformSelect = (selected: string) => {
-    // Prevent selecting already selected platforms
-    if (!selectedPlatforms.includes(selected)) {
-      setSelectedPlatforms([...selectedPlatforms, selected]);
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const base64String = reader.result as string;
+        setPackageImage(base64String);
+        setImageUploadLoading(true);
+        const payload = { image: base64String };
+        try {
+          const response = await apiRequest("POST", "/upload/image", payload);
+          if (response.success) {
+            toast({
+              description: "Uploaded ✅",
+            });
+            setPackageUpload(response.data);
+          }
+        } catch (error) {
+          toast({
+            title: "Error",
+            description: "Failed to upload image, Try again.",
+          });
+          setPackageImage(null);
+        } finally {
+          setImageUploadLoading(false);
+        }
+      };
+      reader.readAsDataURL(file);
     }
   };
 
-  const handleRemovePlatform = (platformToRemove: string) => {
-    setSelectedPlatforms(
-      selectedPlatforms.filter((platform) => platform !== platformToRemove)
-    );
-  };
+  const handleEditPackage = async () => {
+    try {
+      const errors = validateInputs({
+        priceValue,
+        selectedPlatform,
+        selectedCategory,
+        selectedDuration,
+        description,
+      });
+      const requiredFields = [
+        "priceValue",
+        "selectedPlatform",
+        "selectedCategory",
+        "selectedDuration",
+        "description",
+      ];
 
-  const handleCategorySelect = (selected: string) => {
-    console.log("Selected:", selected);
-  };
-  const handleDurationSelect = (selected: string) => {
-    console.log("Selected:", selected);
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        return;
+      }
+
+      setError({});
+      const payload = {
+        platform: selectedPlatform,
+        category: selectedCategory,
+        duration: selectedDuration,
+        description: description.trim(),
+        price: Number(priceValue.replace("$", "").replace(",", "")),
+        display: packageUpload,
+      };
+
+      setLoading(true);
+      const response = await apiRequest("PATCH", `/package/:${_id}`, payload);
+
+      console.log(response, payload);
+
+      if (response.success) {
+        toast({
+          title: "Success",
+          description: "Package created successfully!",
+        });
+        onClose();
+        setOpen(false);
+      } else {
+        toast({
+          title: "Error",
+          description:
+            response.errorMessage ||
+            "Package creation failed. Please try again.",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <Button variant="ghost">Edit Package</Button>
+        <div className="p-2 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] absolute right-2 top-2 w-fit">
+          <PiPencilSimple />
+        </div>
       </DialogTrigger>
       <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[80%] max-h-[100dvh] md:max-h-[80vh]">
         <DialogHeader>
@@ -73,69 +188,82 @@ const EditPackage = () => {
             brands. Unsure what to charge? iHaven takes a 15% fee.
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-4 overflow-y-auto ">
+        <div className="space-y-4 overflow-y-auto">
           <div className="flex flex-col md:gap-[2rem] gap-[1rem] md:flex-row ">
-            {/* <Image
-              src={btc}
-              height={1000}
-              width={1000}
-              className="md:w-[40%] md:sticky md:top-0 h-[20rem] object-cover rounded-lg"
-              alt={""}
-            /> */}
-            <div className="md:w-[50%] lg:w-[40%] cursor-pointer md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
-              <div className="bg-[#f9f0ffb2] dark:bg-[#27212eb2] p-2 w-fit text-primary rounded-full">
-                <PiCloudArrowDownLight size={30} />
-              </div>{" "}
-              <span className="text-[#888] w-fit">
-                Upload a package cover photo
-              </span>
-            </div>
+            <label
+              htmlFor="packageDisplayUpload"
+              className="md:w-[50%] relative lg:w-[40%] cursor-pointer md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg"
+            >
+              {packageImage ? (
+                <>
+                  <Image
+                    src={packageImage}
+                    alt="Package Cover"
+                    fill
+                    className="object-cover rounded-lg"
+                  />
+                  {imageUploadLoading && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
+                      <LoaderCircle
+                        className="text-white animate-spin"
+                        size={48}
+                      />
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <div className="bg-[#f9f0ffb2] dark:bg-[#27212eb2] p-2 w-fit text-primary rounded-full">
+                    <PiCloudArrowDownLight size={30} />
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <span className="text-[#888] w-fit">
+                      Upload a package cover photo
+                    </span>
+                    <span className="text-[13px] text-[#d1831c]">
+                      (Optional)
+                    </span>
+                  </div>
+                </>
+              )}
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                className="hidden"
+                id="packageDisplayUpload"
+                onChange={handleImageChange}
+              />
+            </label>
 
-            <div className="md:w-[60%] flex flex-col gap-[1.3rem] ">
+            <div className="md:w-[60%] w-full flex flex-col gap-[1.3rem] ">
               <div className="flex flex-1 flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Platform</div>
-                {selectedPlatforms.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-1">
-                    {selectedPlatforms.map((platform) => (
-                      <div
-                        key={platform}
-                        className="flex capitalize items-center bg-gray-200 dark:bg-slate-900 px-2 py-1 rounded-md"
-                      >
-                        {platform}
-                        <div
-                          onClick={() => handleRemovePlatform(platform)}
-                          className="ml-2 cursor-pointer text-red-500 hover:text-red-700"
-                        >
-                          <PiX />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
                 <DynamicDropdown
-                  placeholder="Choose Platform"
-                  options={["instagram", "tiktok", "twitter", "youtube"].filter(
-                    (platform) => !selectedPlatforms.includes(platform)
-                  )}
-                  onSelect={handlePlatformSelect}
+                  options={platformOptions}
+                  placeholder="Choose an option"
+                  onChange={(value) => setSelectedPlatform(value)}
+                  error={error.selectedPlatform}
                 />
               </div>
 
               <div className="flex flex-1  flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Category</div>
                 <DynamicDropdown
-                  placeholder="Choose Category"
-                  options={noIdCategories}
-                  onSelect={handleCategorySelect}
+                  options={ValueCategories}
+                  placeholder="Choose an option"
+                  onChange={(value) => setSelectedCategory(value)}
+                  disableSelectItem={(value) => value !== "Crypto"}
+                  error={error.selectedCategory}
                 />
               </div>
 
               <div className="flex flex-1 flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Description</div>
-                <textarea
+                <Textarea
                   placeholder="Package description..."
-                  className="rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  error={error.description}
                 />
               </div>
 
@@ -144,15 +272,17 @@ const EditPackage = () => {
                 <Input
                   placeholder="Add pricing"
                   value={priceValue}
-                  onChange={handleChange}
+                  onChange={handleInputChange}
+                  error={error.priceValue}
                 />
               </div>
               <div className="flex flex-1  flex-col gap-2 ">
                 <div className="text-[14px] font-medium">Duration</div>
                 <DynamicDropdown
-                  placeholder="Choose Duration"
-                  options={["1 day", "4 Days", "1 Week", "2 Weeks", "1 Month", "2 Months", "4 Months", "6 Months"]}
-                  onSelect={handleDurationSelect}
+                  options={durationOptions}
+                  placeholder="Choose an option"
+                  onChange={(value) => setSelectedDuration(value)}
+                  error={error.selectedDuration}
                 />
               </div>
             </div>
@@ -162,7 +292,9 @@ const EditPackage = () => {
           <DialogClose asChild>
             <Button variant="ghost">Cancel</Button>
           </DialogClose>
-          <Button>Save</Button>
+          <Button onClick={handleEditPackage} disabled={loading}>
+            {loading ? <LoaderCircle /> : "Save"}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

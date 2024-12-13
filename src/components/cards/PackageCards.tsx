@@ -1,6 +1,5 @@
 import React from "react";
 import Image, { StaticImageData } from "next/image";
-import { PiPencilSimple } from "react-icons/pi";
 
 interface PackageCardsProps {
   display: string;
@@ -8,7 +7,7 @@ interface PackageCardsProps {
   title: string;
   platform: string;
   price: number;
-  handleOpenEdit: () => void;
+  editComponent?: React.ReactNode;
 }
 const PackageCards = ({
   description,
@@ -16,7 +15,7 @@ const PackageCards = ({
   display,
   price,
   title,
-  handleOpenEdit,
+  editComponent,
 }: PackageCardsProps) => {
   return (
     <div className="p-[1rem] cursor-pointer flex flex-col gap-[1rem] border-[#888] border rounded-xl">
@@ -25,15 +24,10 @@ const PackageCards = ({
           src={display}
           height={1000}
           width={1000}
-          className="h-[250px] object-cover rounded-lg"
+          className="h-[250px] object-cover rounded-tr-lg rounded-tl-lg"
           alt={""}
         />
-        <div
-          onClick={handleOpenEdit}
-          className="p-2 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] absolute right-2 top-2 w-fit"
-        >
-          <PiPencilSimple />
-        </div>
+        {editComponent}
       </div>
 
       <div className="flex items-start justify-between">
@@ -48,7 +42,7 @@ const PackageCards = ({
                 alt={""}
               />
             )}
-            {platform === "youtube" && (
+            {platform === "Youtube" && (
               <Image
                 src={"/icons-youtube.svg"}
                 height={1000}
@@ -57,7 +51,7 @@ const PackageCards = ({
                 alt={""}
               />
             )}
-            {platform === "instagram" && (
+            {platform === "Instagram" && (
               <Image
                 src={"/icons-instagram.svg"}
                 height={1000}
@@ -66,7 +60,7 @@ const PackageCards = ({
                 alt={""}
               />
             )}
-            {platform === "tiktok" && (
+            {platform === "Tiktok" && (
               <Image
                 src={"/icons-tiktok.svg"}
                 height={1000}
@@ -82,7 +76,7 @@ const PackageCards = ({
           </span>
         </div>
         <div className="flex text-nowrap gap-2 justify-end items-end">
-          <span className="text-[14px]">From</span> ${price}
+          <span className="text-[14px]">From</span> ${price.toLocaleString()}
         </div>
       </div>
     </div>

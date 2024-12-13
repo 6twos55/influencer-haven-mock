@@ -14,6 +14,9 @@ import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../../../utils/apiRequest";
 import { LoaderCircle } from "lucide-react";
 import ConfirmPopUp from "@/modules/ConfirmPopUp";
+import Textarea from "@/modules/Textarea";
+import { ValidationErrors } from "../../../../../utils/type";
+import { isValidInput, validateInputs } from "../../../../../utils/validation";
 
 interface EditFAQProps {
   faqId: string;
@@ -22,16 +25,17 @@ interface EditFAQProps {
   onClose: () => void;
 }
 
-const EditFAQ: React.FC<EditFAQProps> = ({
+const EditFAQ = ({
   faqId,
   initialQuestion,
   initialAnswer,
   onClose,
-}) => {
+}: EditFAQProps) => {
   const [question, setQuestion] = useState(initialQuestion);
   const [answer, setAnswer] = useState(initialAnswer);
   const [isDirty, setIsDirty] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ValidationErrors>({});
 
   const { toast } = useToast();
 
@@ -45,6 +49,14 @@ const EditFAQ: React.FC<EditFAQProps> = ({
 
   const handleSave = async () => {
     try {
+      const errors = validateInputs({ question, answer });
+      const requiredFields = ["question", "answer"];
+
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        return;
+      }
+      setError({});
       const payload = {
         faqId,
         question: question.trim(),
@@ -115,14 +127,16 @@ const EditFAQ: React.FC<EditFAQProps> = ({
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="e.g. How long will it take you to deliver?"
+                error={error.question}
               />
             </div>
             <div className="flex flex-1 flex-col gap-2">
               <div className="text-[14px] font-medium">Answer</div>
-              <textarea
-                className="rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]"
+              <Textarea
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value)}
+                placeholder="Provide your answer here..."
+                error={error.answer}
               />
             </div>
           </div>

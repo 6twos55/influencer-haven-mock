@@ -18,6 +18,7 @@ interface ConfirmPopUpProps {
   title?: string;
   description?: string;
   handleConfirm: () => void;
+  onCancel?: () => void;
   loading?: boolean;
 }
 
@@ -29,6 +30,7 @@ const ConfirmPopUp = ({
   description = "Are you sure? This action cannot be undone.",
   handleConfirm,
   loading = false,
+  onCancel,
 }: ConfirmPopUpProps) => {
   const [open, setOpen] = useState(false);
 
@@ -46,7 +48,7 @@ const ConfirmPopUp = ({
         <DialogDescription>{description}</DialogDescription>
         <DialogFooter className="md:flex md:items-end md:justify-end">
           <DialogClose asChild>
-            <Button variant="ghost" disabled={loading}>
+            <Button variant="ghost" onClick={onCancel} disabled={loading}>
               {cancelText}
             </Button>
           </DialogClose>

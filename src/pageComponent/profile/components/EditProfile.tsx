@@ -94,6 +94,8 @@ const EditProfile = ({
         firstName: firstName?.trim(),
         lastName: lastName?.trim(),
         description: description?.trim(),
+        avatar: avatar,
+        backdrop: backdrop,
       };
       const response = await apiRequest("PATCH", "/user", payload);
       setLoading(true);
@@ -151,7 +153,20 @@ const EditProfile = ({
             const newPayload =
               type === "avatar" ? { avatar: res.data } : { backdrop: res.data };
 
-            apiRequest("PATCH", "/user", newPayload).then((res) => {});
+            apiRequest("PATCH", "/user", newPayload)
+              .then((response) => {
+                if (response.success) {
+                  toast({
+                    description: "Uploaded ✅",
+                  });
+                }
+              })
+              .catch((error) => {
+                toast({
+                  title: "Error",
+                  description: "Failed to upload image",
+                });
+              });
           }
         });
       };
