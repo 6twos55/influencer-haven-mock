@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { ReactNode, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -8,11 +8,12 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogClose,
+  DialogOverlay,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
 interface ConfirmPopUpProps {
-  triggerText: string;
+  triggerText: string | ReactNode;
   confirmText?: string;
   cancelText?: string;
   title?: string;
@@ -36,11 +37,14 @@ const ConfirmPopUp = ({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
+      <DialogOverlay zIndex="z-[500]" />
+
       <DialogTrigger>
         <Button variant={"ghost"}>
           <span className="text-[#db1a1a]">{triggerText}</span>
         </Button>
       </DialogTrigger>
+
       <DialogContent className="max-w-[70%] md:max-w-[30%]">
         <DialogHeader>
           <DialogTitle className="text-[#db1a1a]">{title}</DialogTitle>

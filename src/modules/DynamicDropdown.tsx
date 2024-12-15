@@ -16,6 +16,8 @@ interface DynamicDropdownProps {
   onChange?: (value: string) => void;
   error?: string;
   disableSelectItem?: (value: string) => boolean;
+  value?: string;
+  disabled?: boolean;
 }
 
 const DynamicDropdown = ({
@@ -24,15 +26,23 @@ const DynamicDropdown = ({
   onChange,
   error,
   disableSelectItem,
+  value,
+  disabled = false,
 }: DynamicDropdownProps) => {
   const [selectedValue, setSelectedValue] = useState<string | undefined>(
-    undefined
+    value || undefined
   );
 
-  const handleValueChange = (value: string) => {
+  useEffect(() => {
     setSelectedValue(value);
-    if (onChange) {
-      onChange(value);
+  }, [value]);
+
+  const handleValueChange = (value: string) => {
+    if (!disabled) {
+      setSelectedValue(value);
+      if (onChange) {
+        onChange(value);
+      }
     }
   };
 
@@ -47,11 +57,16 @@ const DynamicDropdown = ({
   }, [error]);
 
   return (
-    <Select onValueChange={handleValueChange} value={selectedValue}>
+    <Select
+      onValueChange={handleValueChange}
+      value={selectedValue}
+      disabled={disabled}
+    >
       <SelectTrigger
         className={`px-5 ${
-          error && `border-red-500 border ${shake ? "animate-shake" : ""}`
-        }`}
+          error ? `border-red-500 border ${shake ? "animate-shake" : ""}` : ""
+        } ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
+        tabIndex={disabled ? -1 : undefined}
       >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>

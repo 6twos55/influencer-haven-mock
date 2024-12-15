@@ -12,6 +12,7 @@ import {
 import Input from "@/modules/Input";
 import { Button } from "@/components/ui/button";
 import { PiCloudArrowDownLight } from "react-icons/pi";
+import { FiInfo } from "react-icons/fi";
 import {
   durationOptions,
   platformOptions,
@@ -132,6 +133,13 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
         });
         onClose();
         setOpen(false);
+        setPriceValue("");
+        setDescription("");
+        setPackageUpload("");
+        setPackageImage(null);
+        setSelectedPlatform("");
+        setSelectedCategory("");
+        setSelectedDuration("");
       } else {
         toast({
           title: "Error",
@@ -169,6 +177,9 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
               htmlFor="packageDisplayUpload"
               className="md:w-[50%] relative lg:w-[40%] cursor-pointer md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg"
             >
+              <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">
+                {`Won't be editable when saved`}
+              </span>
               {packageImage ? (
                 <>
                   <Image
@@ -177,6 +188,9 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
                     fill
                     className="object-cover rounded-lg"
                   />
+                  <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">
+                    {`Won't be editable when saved`}
+                  </span>
                   {imageUploadLoading && (
                     <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
                       <LoaderCircle
@@ -212,7 +226,15 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
 
             <div className="md:w-[60%] w-full flex flex-col gap-[1.3rem] ">
               <div className="flex flex-1 flex-col gap-2 ">
-                <div className="text-[14px] font-medium">Platform</div>
+                <div className="text-[14px] gap-2 flex items-center font-medium">
+                  Platform
+                  <div className="relative inline-flex items-center group">
+                    <FiInfo className="text-lg cursor-pointer text-gray-500 hover:text-gray-700" />
+                    <span className="text-[10px] ml-1 px-1.5 py-0.5 bg-[#0000006b] rounded-full text-[#fff] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      {`Won't be editable when saved`}
+                    </span>
+                  </div>
+                </div>
                 <DynamicDropdown
                   options={platformOptions}
                   placeholder="Choose an option"
@@ -222,7 +244,15 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
               </div>
 
               <div className="flex flex-1  flex-col gap-2 ">
-                <div className="text-[14px] font-medium">Category</div>
+                <div className="text-[14px] gap-2 flex items-center font-medium">
+                  Category
+                  <div className="relative inline-flex items-center group">
+                    <FiInfo className="text-lg cursor-pointer text-gray-500 hover:text-gray-700" />
+                    <span className="text-[10px] ml-1 px-1.5 py-0.5 bg-[#0000006b] rounded-full text-[#fff] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      {`Won't be editable when saved`}
+                    </span>
+                  </div>
+                </div>
                 <DynamicDropdown
                   options={ValueCategories}
                   placeholder="Choose an option"
@@ -252,7 +282,15 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
                 />
               </div>
               <div className="flex flex-1  flex-col gap-2 ">
-                <div className="text-[14px] font-medium">Duration</div>
+                <div className="text-[14px] gap-2 flex items-center font-medium">
+                  Duration
+                  <div className="relative inline-flex items-center group">
+                    <FiInfo className="text-lg cursor-pointer text-gray-500 hover:text-gray-700" />
+                    <span className="text-[10px] ml-1 px-1.5 py-0.5 bg-[#0000006b] rounded-full text-[#fff] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      {`Won't be editable when saved`}
+                    </span>
+                  </div>
+                </div>
                 <DynamicDropdown
                   options={durationOptions}
                   placeholder="Choose an option"
@@ -265,7 +303,9 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
         </div>
         <DialogFooter className="md:flex nd:items-end md:justify-end ">
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button disabled={loading} variant="ghost">
+              Cancel
+            </Button>
           </DialogClose>
           <Button onClick={handleCreatePackage} disabled={loading}>
             {loading ? <LoaderCircle /> : "Create"}

@@ -68,6 +68,12 @@ const ProfilePage = () => {
     answer: string;
   } | null>({ faqId: "", question: "", answer: "" });
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
+  const [storedId, setStoredId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const value = localStorage.getItem("_id");
+    setStoredId(value);
+  }, []);
 
   const handleFaqEdit = (faqId: string, question: string, answer: string) => {
     setSelectedFaq({ faqId, question, answer });
@@ -106,9 +112,12 @@ const ProfilePage = () => {
 
   const fetchPackageData = async () => {
     try {
-      const response = await apiRequest("GET", "/package?includeUser=true");
-      console.log("this is packages", response);
+      const response = await apiRequest(
+        "GET",
+        `/package/user?includeUser=true`
+      );
       setGetPackage(response?.data?.results);
+      console.log(response, storedId);
     } catch (err) {
       setError("Failed to fetch user data");
     } finally {
