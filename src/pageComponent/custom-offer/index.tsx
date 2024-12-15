@@ -5,7 +5,12 @@ import { Select } from "antd";
 import { Button } from "@/components/ui/button";
 import Input from "@/modules/Input";
 import apiRequest from "../../../utils/apiRequest";
-import { coinOptions, categories } from "../onboarding/components/ListExport";
+import {
+  coinOptions,
+  categories,
+  platformOptions,
+  ValueCategories,
+} from "../onboarding/components/ListExport";
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -28,6 +33,9 @@ export const CustomOfferPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ValidationErrors>({});
   const [timer, setTimer] = useState(0);
+  const [selectedPlatform, setSelectedPlatform] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [priceValue, setPriceValue] = useState("")
 
   const [value, setValue] = useState("");
 
@@ -40,7 +48,6 @@ export const CustomOfferPage = () => {
     "Send Offer",
   ];
 
-  const platforms = ["Any", "Instagram", "Tiktok", "Twitter", "Youtube"];
   const handlePlatformSelect = (selected: string) => {
     setPlatform(selected);
   };
@@ -64,8 +71,8 @@ export const CustomOfferPage = () => {
 
   const handleDetailsSubmit = () => {
     try {
-      const errors = validateInputs({ category, price });
-      const requiredFields = ["category", "price"];
+      const errors = validateInputs({ selectedCategory, priceValue });
+      const requiredFields = ["selectedCategory", "priceValue"];
 
       if (!isValidInput(errors, requiredFields)) {
         setError(errors);
@@ -187,7 +194,6 @@ export const CustomOfferPage = () => {
       </div>
 
       <div className="flex w-full items-start justify-center mt-5 sm:mt-8 h-[90dvh] z-50">
-        
         <div className="flex w-full gap-6 sm:gap-8 md:gap-10 sm:w-[80%] md:w-[60%] lg:w-[45%] xl:w-[35%] items-start justify-center flex-col p-3.5 md:p-0">
           <section className="w-full flex items-center gap-2 sm:gap-3">
             <p className="text-[13px] sm:text-sm leading-none">
@@ -222,20 +228,20 @@ export const CustomOfferPage = () => {
 
                   <DynamicDropdown
                     placeholder="Choose Platform"
-                    options={platforms}
-                    onSelect={handlePlatformSelect}
+                    options={platformOptions}
+                    onChange={(value) => setSelectedPlatform(value)}
+                    error={error.selectedPlatform}
                   />
                 </span>
 
                 <span className="flex flex-col gap-1">
                   <p className="text-sm sm:text-base">Category</p>
-                  <Input
-                    placeholder="Enter Category"
-                    type="text"
-                    value={category}
-                    required
-                    onChange={(e) => setCategory(e.target.value)}
-                    error={error.category}
+                  <DynamicDropdown
+                    options={ValueCategories}
+                    placeholder="Choose an option"
+                    onChange={(value) => setSelectedCategory(value)}
+                    disableSelectItem={(value) => value !== "Crypto"}
+                    error={error.selectedCategory}
                   />
                 </span>
 
@@ -366,7 +372,9 @@ export const CustomOfferPage = () => {
 
                 <span className="flex flex-col gap-4 sm:gap-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-sm sm:text-base">Total</span>
+                    <span className="font-medium text-sm sm:text-base">
+                      Total
+                    </span>
                     <span className="text-[#5C5C5C] dark:text-white font-medium text-[13px] sm:text-sm">
                       ${price ? parseInt(price).toFixed(2) : 0}
                     </span>
