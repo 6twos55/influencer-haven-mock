@@ -13,6 +13,7 @@ interface ProductCardProps {
   market: string;
   description: string;
   stars: number;
+  width?: string;
 }
 
 export default function ProductCard({
@@ -24,6 +25,7 @@ export default function ProductCard({
   market,
   description,
   stars,
+  width = "w-[210px] sm:w-[270px] md:w-[350px]",
 }: ProductCardProps) {
   const [marked, setMarked] = useState(false);
 
@@ -34,7 +36,7 @@ export default function ProductCard({
   };
 
   return (
-    <div className="w-[210px] sm:w-[270px] md:w-[350px] h-auto mr-2 sm:mr-4 p-1 sm:p-2 md:p-[10px] flex-shrink-0 border-2 border-gray-400 hover:border-black dark:hover:border-white hover:transition rounded-2xl sm:rounded-[22px]">
+    <div className={`${width} h-auto mr-2 sm:mr-4 p-1 sm:p-2 md:p-[10px] flex-shrink-0 border-2 border-[#ccc] hover:border-[#ccc]/50 dark:hover:border-[#999]/30 dark:border-[#999]/50 hover:transition rounded-2xl sm:rounded-[22px]`}>
 
       <div
         className="w-full h-[140px] sm:h-[180px] md:h-52 bg-cover bg-center relative rounded-xl"
