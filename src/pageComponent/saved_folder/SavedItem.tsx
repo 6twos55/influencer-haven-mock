@@ -6,6 +6,9 @@ import { AiFillTikTok } from "react-icons/ai";
 import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
 import ProductCard from "@/modules/landing/ProductCard";
 import { Button } from "@/components/ui/button";
+import EditFolder from "./components/EditFolder";
+import ConfirmPopUp from "@/modules/ConfirmPopUp";
+import DeleteFolder from "./components/DeleteFolder";
 
 const SavedItem = () => {
   const popularCards = [
@@ -75,10 +78,12 @@ const SavedItem = () => {
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
       <div className="flex justify-between items-center">
-        <div className="lg:text-[3rem] md:lg:text-[2rem] text-[1rem] font-medium">Voice Over</div>
+        <div className="lg:text-[3rem] md:lg:text-[2rem] text-[1rem] font-medium">
+          Voice Over
+        </div>
         <div className="flex gap-3 items-center">
-          <Button variant="destructive">Delete List</Button>
-          <Button>Edit</Button>
+          <DeleteFolder/>
+          <EditFolder />
         </div>
       </div>
       <div className="grid mt-[1rem] grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 ">
