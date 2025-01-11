@@ -20,19 +20,19 @@ const DeleteFolder = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <Button variant={"ghost"}>
+        <Button variant={"ghost"} className="bg-[#f9f9f9] lg:bg-transparent">
           <div className="text-[#db1a1a] flex items-center gap-2">
-            <FiTrash /> Delete
+            <FiTrash /> <span className="hidden lg:flex">Delete</span>
           </div>
         </Button>
       </DialogTrigger>
 
       <DialogContent className="max-w-[70%] md:max-w-[30%]">
         <DialogHeader>
-          <DialogTitle className="text-[#db1a1a]">nnd</DialogTitle>
+          <DialogTitle className="text-[#db1a1a]">Delete</DialogTitle>
         </DialogHeader>
         <DialogDescription>
-          Are you sure you wan to delete, this can be reversed
+          Are you sure you want to delete?
         </DialogDescription>
         <DialogFooter className="md:flex md:items-end md:justify-end">
           <DialogClose asChild>

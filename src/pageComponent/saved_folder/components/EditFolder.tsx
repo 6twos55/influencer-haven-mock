@@ -21,7 +21,7 @@ const EditFolder = () => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         <Button>
-          <FiEdit /> Edit
+          <FiEdit /> <span className="hidden lg:flex">Edit</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="md:h-[50vh] h-[100dvh] md:max-w-[90%] lg:max-w-[50%] max-h-[100dvh] md:max-h-[80vh]">
