@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { LuSettings2 } from "react-icons/lu";
-import { MdOutlineCancel } from "react-icons/md";
+import { FiX } from "react-icons/fi";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import ProductCard from "@/modules/landing/ProductCard";
@@ -153,6 +153,30 @@ export const FiltersAndCards = () => {
         "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
       stars: 4.5,
     },
+    {
+      id: 13,
+      name: "Alex Bumgarner",
+      username: "Los Angeles CA, US",
+      coverImg: "/blonderedshirt.png",
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      price: 350,
+      market: "Crypto, Art & Technology",
+      description:
+        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
+      stars: 4.5,
+    },
+    {
+      id: 14,
+      name: "Alex Bumgarner",
+      username: "Los Angeles CA, US",
+      coverImg: "/blonderedshirt.png",
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      price: 350,
+      market: "Crypto, Art & Technology",
+      description:
+        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
+      stars: 4.5,
+    },
   ];
 
   const sortByOptions = ["Trending", "Featured", "Recent", "Relevant"];
@@ -198,7 +222,7 @@ export const FiltersAndCards = () => {
         )}
       </div>
 
-      <div className="flex relative">
+      <div className="flex items-start gap-[2rem] relative">
         {open && (
           <div className="w-[200px] sm:w-[30%] md:w-[25%] lg:w-[17%] absolute lg:static top-0 left-0 z-50 lg:z-auto h-fit lg:h-auto bg-white dark:bg-[#101010] border border-gray-400 lg:border-none shadow-[10px_10px_6px_-1px_rgba(0,0,0,0.1),4px_4px_4px_-1px_rgba(0,0,0,0.06)] lg:shadow-none">
             <div className="flex gap-2 xl:gap-3 items-center pb-3 pt-3 lg:pt-1 pr-2 lg:pr-0 pl-4 lg:pl-5 xl:pl-6">
@@ -207,11 +231,11 @@ export const FiltersAndCards = () => {
                 onClick={handleOpen}
               />
               <span className="w-full flex items-center justify-between">
-                <p className="text-base sm:text-[17px] lg:text-[19px] xl:text-xl font-bold leading-none">
+                <p className="text-base sm:text-[17px] lg:text-[19px] xl:text-xl font-bold">
                   Filters
                 </p>
-                <MdOutlineCancel
-                  className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
+                <FiX
+                  className="cursor-pointer text-base sm:text-lg md:text-xl"
                   onClick={handleOpen}
                 />
               </span>
@@ -304,8 +328,8 @@ export const FiltersAndCards = () => {
         )}
 
         <div
-          className={`w-[100%] grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-3 xl:gap-4 px-1 sm:px-2 md:px-3 lg:px-4 ${
-            open ? "lg:gap-3 md:grid-cols-3" : "lg:gap-4"
+          className={`w-[100%] grid grid-cols-1 ${
+            open ? "lg:gap-3 md:grid-cols-3" : "lg:gap-4 md:grid-cols-4"
           }`}
         >
           {popularCards.map((card) => (
