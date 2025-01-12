@@ -15,14 +15,6 @@ export const Activities = () => {
   };
   return (
     <section className="px-3 lg:px-8 xl:px-16 mt-6 lg:mt-10 sm:mt-8 mb-12 sm:mb-4 md:mb-20 lg:mb-24">
-      <Button
-        onClick={handleNavigateToProfile}
-        className="flex justify-between w-full !bg-[#F8D7DA] border !border-[#F1AEB5] !text-black text-[13.5px] sm:text-[15px] md:text-base md:py-3 mb-6 sm:mb-8 lg:mb-10"
-      >
-        <p>Complete your profile</p>
-        <BsArrowRight className="text-base sm:text-lg" />
-      </Button>
-
       {user === "Influencer" && (
         <span className="flex flex-col sm:flex-row justify-between gap-4 lg:gap-7 mb-9 sm:mb-11">
           <div className="w-full md:w-[70%] flex gap-[5px] justify-between items-center border-2 border-gray-300 hover:border-primary rounded-xl p-2 sm:p-[10px] md:p-3">
@@ -30,7 +22,10 @@ export const Activities = () => {
               Complete your profile
             </p>
 
-            <Button className="flex items-center gap-1 !bg-[#ADFFBF] !text-black !py-1 !px-2 sm:!px-3">
+            <Button
+              onClick={handleNavigateToProfile}
+              className="flex items-center gap-1 !bg-[#ADFFBF] !text-black !py-1 !px-2 sm:!px-3"
+            >
               <p className="text-[13.5px] sm:text-[14px] md:text-[15px] lg:text-base">
                 Complete
               </p>
@@ -43,7 +38,7 @@ export const Activities = () => {
               Find your first client
             </p>
 
-            <Button className="flex items-center gap-1 !bg-primary !text-black !py-1 !px-2 sm:!px-3">
+            <Button className="flex items-center gap-1 !py-1 !px-2 sm:!px-3">
               <p className="text-[13.5px] sm:text-[14px] md:text-[15px] lg:text-base">
                 Search
               </p>

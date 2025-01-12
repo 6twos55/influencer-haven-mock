@@ -24,15 +24,13 @@ import chat from "../../../public/chat.svg";
 import padlock from "../../../public/padlock.svg";
 
 export const HomePage = () => {
-
   const popularCards = [
     {
       id: 1,
       name: "Alex Bumgarner",
       username: "@alex_bum",
       coverImg: "/twogirlsselfie.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<FaSquareInstagram />, <FaYoutube />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 500,
       market: "Crypto, Art & Technology",
       description:
@@ -44,8 +42,7 @@ export const HomePage = () => {
       name: "Felicia Hunter",
       username: "@feliciahunter",
       coverImg: "/blonderedshirt.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<FaSquareXTwitter />, <FaSquareInstagram />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 200,
       market: "Music & Fashion",
       description:
@@ -57,8 +54,8 @@ export const HomePage = () => {
       name: "Jasmine Harry",
       username: "@jasmine_harry",
       coverImg: "/blonderedshirt.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<BiLogoFacebookSquare />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+
       price: 50,
       market: "Culture & Lifestyle",
       description:
@@ -70,8 +67,7 @@ export const HomePage = () => {
       name: "Che Williams",
       username: "@che_willi",
       coverImg: "/twogirlsselfie.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<FaSquareInstagram />, <AiFillTikTok />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 450,
       market: "Crypto, Art & Technology",
       description:
@@ -83,8 +79,7 @@ export const HomePage = () => {
       name: "Alex Bumgarner",
       username: "Los Angeles CA, US",
       coverImg: "/blonderedshirt.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<AiFillTikTok />, <BiLogoFacebookSquare />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 350,
       market: "Crypto, Art & Technology",
       description:
@@ -183,31 +178,31 @@ export const HomePage = () => {
   ];
   const faqs = [
     {
-      item: "item-1",
+      faqId: "faqId-1",
       question: "What is Influencer Marketing?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-2",
+      faqId: "faqId-2",
       question: "What is Influencer Haven?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-3",
+      faqId: "faqId-3",
       question: " Are there any cost to join as an influencer?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-4",
+      faqId: "faqId-4",
       question: "How Can I Find the Right Influencers for My Brand?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
     },
     {
-      item: "item-5",
+      faqId: "faqId-5",
       question: "How do I get matched with brands?",
       answer:
         "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",

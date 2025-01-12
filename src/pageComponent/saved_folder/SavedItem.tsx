@@ -1,13 +1,6 @@
 import React from "react";
-
-import { FaYoutube } from "react-icons/fa";
-import { BiLogoFacebookSquare } from "react-icons/bi";
-import { AiFillTikTok } from "react-icons/ai";
-import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
 import ProductCard from "@/modules/landing/ProductCard";
-import { Button } from "@/components/ui/button";
 import EditFolder from "./components/EditFolder";
-import ConfirmPopUp from "@/modules/ConfirmPopUp";
 import DeleteFolder from "./components/DeleteFolder";
 
 const SavedItem = () => {
@@ -17,7 +10,7 @@ const SavedItem = () => {
       name: "Alex Bumgarner",
       username: "@alex_bum",
       coverImg: "/twogirlsselfie.png",
-      socials: [<FaSquareInstagram />, <FaYoutube />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 500,
       market: "Crypto, Art & Technology",
       description:
@@ -29,7 +22,7 @@ const SavedItem = () => {
       name: "Felicia Hunter",
       username: "@feliciahunter",
       coverImg: "/blonderedshirt.png",
-      socials: [<FaSquareXTwitter />, <FaSquareInstagram />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 200,
       market: "Music & Fashion",
       description:
@@ -41,7 +34,7 @@ const SavedItem = () => {
       name: "Jasmine Harry",
       username: "@jasmine_harry",
       coverImg: "/blonderedshirt.png",
-      socials: [<BiLogoFacebookSquare />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 50,
       market: "Culture & Lifestyle",
       description:
@@ -53,8 +46,7 @@ const SavedItem = () => {
       name: "Che Williams",
       username: "@che_willi",
       coverImg: "/twogirlsselfie.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<FaSquareInstagram />, <AiFillTikTok />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 450,
       market: "Crypto, Art & Technology",
       description:
@@ -66,8 +58,7 @@ const SavedItem = () => {
       name: "Alex Bumgarner",
       username: "Los Angeles CA, US",
       coverImg: "/blonderedshirt.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<AiFillTikTok />, <BiLogoFacebookSquare />],
+      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
       price: 350,
       market: "Crypto, Art & Technology",
       description:
@@ -82,7 +73,7 @@ const SavedItem = () => {
           Voice Over
         </div>
         <div className="flex gap-3 items-center">
-          <DeleteFolder/>
+          <DeleteFolder />
           <EditFolder />
         </div>
       </div>
