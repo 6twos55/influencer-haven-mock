@@ -204,27 +204,23 @@ export const FiltersAndCards = () => {
   };
 
   return (
-    <section className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
+    <section className="">
       <div className="flex items-center justify-between">
-        <div className="lg:text-[3rem] md:lg:text-[2rem] text-[1rem] font-medium">
-          Discover
+        <div className=""></div>
+        <div
+          onClick={handleOpen}
+          className="cursor-pointer flex gap-[6px] items-center py-2 sm:py-3 pr-0 pl-2 md:pl-3 lg:pl-4"
+        >
+          <p className="text-base sm:text-[17px] lg:text-[19px] xl:text-xl font-bold leading-none">
+            Filters
+          </p>{" "}
+          <LuSettings2 className="text-lg" />
         </div>
-        {!open && (
-          <div
-            onClick={handleOpen}
-            className="cursor-pointer flex gap-[6px] items-center py-2 sm:py-3 pr-0 pl-2 md:pl-3 lg:pl-4"
-          >
-            <p className="text-base sm:text-[17px] lg:text-[19px] xl:text-xl font-bold leading-none">
-              Filters
-            </p>{" "}
-            <LuSettings2 className="text-lg" />
-          </div>
-        )}
       </div>
 
       <div className="flex items-start gap-[2rem] relative">
         {open && (
-          <div className="w-[200px] sm:w-[30%] md:w-[25%] lg:w-[17%] absolute lg:static top-0 left-0 z-50 lg:z-auto h-fit lg:h-auto bg-white dark:bg-[#101010] border border-gray-400 lg:border-none shadow-[10px_10px_6px_-1px_rgba(0,0,0,0.1),4px_4px_4px_-1px_rgba(0,0,0,0.06)] lg:shadow-none">
+          <div className="w-[200px] sm:w-[30%] md:w-[25%] lg:w-[17%] absolute lg:static top-0 left-0 z-50 lg:z-auto h-fit lg:h-auto bg-white dark:bg-[#101010] border border-gray-400 lg:border-none shadow-md lg:shadow-none">
             <div className="flex gap-2 xl:gap-3 items-center pb-3 pt-3 lg:pt-1 pr-2 lg:pr-0 pl-4 lg:pl-5 xl:pl-6">
               <LuSettings2
                 className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
