@@ -25,8 +25,8 @@ const SavedFolder = () => {
     },
     {
       id: 2,
-      title: "Voice Over",
-      description: "(5 Influencers)",
+      title: "Verified Influencers",
+      description: "(8 Influencers)",
       images: [
         {
           url: "https://images.pexels.com/photos/15838266/pexels-photo-15838266/free-photo-of-camping-among-trees-with-city-behind-at-night.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load",
