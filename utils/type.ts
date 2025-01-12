@@ -8,7 +8,6 @@ export interface ValidationErrors {
 
   category?: string;
   price?: string;
-  description?: string;
   question?: string;
   answer?: string;
   priceValue?: string;
