@@ -20,10 +20,14 @@ import { PiCloudArrowDownLight } from "react-icons/pi";
 import DynamicDropdown from "@/modules/DynamicDropdown";
 
 export const CustomOfferPage = () => {
-  const [currentStep, setCurrentStep] = useState(() => {
-    const savedStep = localStorage.getItem("offerStep");
+  const localstorageFunction = () => {
+    const savedStep =
+      typeof window !== "undefined" ? localStorage.getItem("offerStep") : null;
     return savedStep ? Number(savedStep) : 1;
-  });
+  };
+  const [currentStep, setCurrentStep] = useState<number>(
+    localstorageFunction()
+  );
   const [platform, setPlatform] = useState<string | null>("Any");
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
