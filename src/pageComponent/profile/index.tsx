@@ -529,9 +529,7 @@ const ProfilePage = () => {
               rating={3.5}
               comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
               buttonLabel="Reply"
-              onButtonClick={() => {
-                console.log("this is a log");
-              }}
+              onButtonClick={() => {}}
             />
             <ReviewCard
               userName="Edward James"
@@ -540,9 +538,7 @@ const ProfilePage = () => {
               rating={3.5}
               comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
               buttonLabel="Reply"
-              onButtonClick={() => {
-                console.log("this is a log");
-              }}
+              onButtonClick={() => {}}
             />
             <ReviewCard
               userName="Austin Jones"
@@ -550,9 +546,7 @@ const ProfilePage = () => {
               date="05-12-2024"
               rating={5}
               buttonLabel="Edit"
-              onButtonClick={() => {
-                console.log("this is a log");
-              }}
+              onButtonClick={() => {}}
               response={{
                 responderName: "Alex Response",
                 responderImage: btc,
@@ -568,9 +562,7 @@ const ProfilePage = () => {
               rating={5}
               comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
               buttonLabel="Edit"
-              onButtonClick={() => {
-                console.log("this is a log");
-              }}
+              onButtonClick={() => {}}
               response={{
                 responderName: "Alex Response",
                 responderImage: btc,

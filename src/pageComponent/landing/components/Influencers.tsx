@@ -11,7 +11,7 @@ interface PopularCard {
     name: string;
     username: string;
     coverImg: string;
-    socials: string[];
+    socials: string;
     price: number;
     market: string;
     description: string;

@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import CreateFolder from "./components/CreateFolder";
 import apiRequest from "../../../utils/apiRequest";
 import { GetSavedFolder } from "../../../utils/type";
 import Loading from "@/modules/Loading";
 import { useToast } from "@/hooks/use-toast";
+import Image from "next/image";
 
 const SavedFolder = () => {
   const [loading, setLoading] = useState<boolean>(true);
@@ -14,7 +15,7 @@ const SavedFolder = () => {
 
   const { toast } = useToast();
 
-  const fetchSavedFolderData = async () => {
+  const fetchSavedFolderData = useCallback(async () => {
     try {
       const response = await apiRequest("GET", "/save/folder");
       setGetSavedFolder(response?.data?.results);
@@ -26,11 +27,7 @@ const SavedFolder = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchSavedFolderData();
-  }, []);
+  }, [toast]);
 
   const dummyImage = [
     {
@@ -56,7 +53,7 @@ const SavedFolder = () => {
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
       <div className="flex justify-between items-center">
         <div className="lg:text-[3rem] md:text-[2rem] text-[1rem] font-medium">
-          Saved Folder {" "}
+          Saved Folder{" "}
           <span className="text-[#888] lg:text-[2rem] md:text-[2rem] text-[1rem]">
             ({getSavedFolder.length || 0})
           </span>
@@ -83,7 +80,9 @@ const SavedFolder = () => {
                     zIndex: index + 1,
                   }}
                 >
-                  <img
+                  <Image
+                    height={200}
+                    width={200}
                     src={
                       item.image ||
                       "https://images.pexels.com/photos/15838266/pexels-photo-15838266/free-photo-of-camping-among-trees-with-city-behind-at-night.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load"

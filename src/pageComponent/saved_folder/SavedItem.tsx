@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import ProductCard from "@/modules/landing/ProductCard";
 import Loading from "@/modules/Loading";
 import EditFolder from "./components/EditFolder";
@@ -21,11 +21,10 @@ const SavedItem = () => {
 
   const { toast } = useToast();
 
-  const fetchSavedFolderData = async () => {
+  const fetchSavedFolderData = useCallback(async () => {
     try {
       const response = await apiRequest("GET", `/save/folder/${folderId}`);
       setFolderData(response?.data);
-      console.log(response?.data);
     } catch (err) {
       toast({
         title: "Error",
@@ -34,11 +33,11 @@ const SavedItem = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [folderId, toast]);
 
   useEffect(() => {
     fetchSavedFolderData();
-  }, []);
+  }, [fetchSavedFolderData]);
 
   if (loading) return <Loading />;
   if (!folderData) return <div>No folder data found</div>;

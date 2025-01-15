@@ -91,10 +91,10 @@ const TermsAndConditionsPage = () => {
             Terms & Conditions
           </h2>
           <p className="text-sm sm:text-base">
-            Welcome to Influencer Haven (IH). These Terms & Conditions ("Terms")
+           {` Welcome to Influencer Haven (IH). These Terms & Conditions ("Terms")
             govern your access to and use of our website (the "Website") and our
             services (the "Services"). By accessing or using the Website or
-            Services, you agree to be bound by these Terms.
+            Services, you agree to be bound by these Terms.`}
           </p>
         </div>
       </section>

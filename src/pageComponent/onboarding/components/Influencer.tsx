@@ -55,12 +55,6 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
   const { toast } = useToast();
   const router = useRouter();
 
-  useEffect(() => {
-    if (currentStep > 0 && currentStep <= steps.length) {
-      localStorage.setItem("influencerStep", String(currentStep));
-    }
-  }, [currentStep]);
-
   const steps = [
     "Gender",
     "Social Media",
@@ -69,6 +63,12 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     "Send Deposit",
     "Successful",
   ];
+  
+  useEffect(() => {
+    if (currentStep > 0 && currentStep <= steps.length) {
+      localStorage.setItem("influencerStep", String(currentStep));
+    }
+  }, [currentStep, steps.length]);
 
   const handleNextStep = () => {
     if (currentStep < steps.length) {
@@ -329,7 +329,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               <PiArrowLeft />
             </div>
             <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
-             {`What's your gender?`}
+              {`What's your gender?`}
             </span>
           </div>
 

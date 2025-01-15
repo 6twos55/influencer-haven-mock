@@ -93,10 +93,10 @@ const PrivacyPolicyPage = () => {
             Privacy Policy
           </h2>
           <p className="text-sm sm:text-base">
-            Welcome to Influencer Haven (IH). We are committed to protecting
+           {` Welcome to Influencer Haven (IH). We are committed to protecting
             your privacy. This Privacy Policy outlines how we collect, use,
             share, and protect your personal information when you visit our
-            website ("Website") or use our services ("Services").
+            website ("Website") or use our services ("Services").`}
           </p>
         </div>
       </section>
@@ -167,7 +167,7 @@ const PrivacyPolicyPage = () => {
                 Send updates, promotions, or relevant marketing materials (with
                 your consent).
               </li>
-              <li>Analyze trends to improve the platform's services.</li>
+              <li>{`Analyze trends to improve the platform's services.`}</li>
               <li>Ensure compliance with legal and regulatory obligations.</li>
             </ul>
           </div>
@@ -221,7 +221,7 @@ const PrivacyPolicyPage = () => {
         </span>
 
         <span className="flex flex-col gap-5">
-          <h4 className="text-xl font-bold">Protecting Children's Privacy</h4>
+          <h4 className="text-xl font-bold">{`Protecting Children's Privacy`}</h4>
           <p className="text-sm sm:text-base">
             Influencer Haven is designed for users aged 18 and above. We do not
             knowingly collect data from children under 13. If we become aware of
@@ -268,9 +268,9 @@ const PrivacyPolicyPage = () => {
         <span className="flex flex-col gap-5">
           <h4 className="text-xl font-bold">Changes to This Privacy Policy</h4>
           <p className="text-sm sm:text-base">
-            This Privacy Policy may be updated periodically to reflect changes
+           {` This Privacy Policy may be updated periodically to reflect changes
             in our practices or legal requirements. Updates will be posted on
-            this page with a revised "Last Updated" date.
+            this page with a revised "Last Updated" date.`}
           </p>
         </span>
 

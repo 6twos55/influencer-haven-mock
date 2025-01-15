@@ -1,4 +1,4 @@
-import {Button} from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import HowItWorks from "@/pageComponent/landing/components/HowItWorks";
 
 import { FaYoutube } from "react-icons/fa";
@@ -34,8 +34,7 @@ const LandingPage = () => {
       name: "Alex Bumgarner",
       username: "@alex_bum",
       coverImg: "/twogirlsselfie.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<FaSquareInstagram />, <FaYoutube />],
+      socials: " Instagram",
       price: 500,
       market: "Crypto, Art & Technology",
       description:
@@ -47,8 +46,7 @@ const LandingPage = () => {
       name: "Felicia Hunter",
       username: "@feliciahunter",
       coverImg: "/blonderedshirt.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<FaSquareXTwitter />, <FaSquareInstagram />],
+      socials: " Instagram",
       price: 200,
       market: "Music & Fashion",
       description:
@@ -60,8 +58,7 @@ const LandingPage = () => {
       name: "Jasmine Harry",
       username: "@jasmine_harry",
       coverImg: "/blonderedshirt.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<BiLogoFacebookSquare />],
+      socials: " Youtube",
       price: 50,
       market: "Culture & Lifestyle",
       description:
@@ -73,8 +70,7 @@ const LandingPage = () => {
       name: "Che Williams",
       username: "@che_willi",
       coverImg: "/twogirlsselfie.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<FaSquareInstagram />, <AiFillTikTok />],
+      socials: "Tiktok",
       price: 450,
       market: "Crypto, Art & Technology",
       description:
@@ -86,8 +82,7 @@ const LandingPage = () => {
       name: "Alex Bumgarner",
       username: "Los Angeles CA, US",
       coverImg: "/blonderedshirt.png",
-      // eslint-disable-next-line react/jsx-key
-      socials: [<AiFillTikTok />, <BiLogoFacebookSquare />],
+      socials: "X",
       price: 350,
       market: "Crypto, Art & Technology",
       description:
@@ -248,7 +243,6 @@ const LandingPage = () => {
       <HowItWorks howItWorksItems={howItWorksItems} />
 
       <section className="relative z-10 mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
-
         <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
 
         <div className="relative flex flex-col gap-8 h-full text-white">
@@ -256,7 +250,9 @@ const LandingPage = () => {
             Let influencers do the storytelling for your marketing campaign
           </h1>
           <Button variant="outline" asChild>
-          <Link href={"/signup"} className="w-fit">Sign up now</Link>
+            <Link href={"/signup"} className="w-fit">
+              Sign up now
+            </Link>
           </Button>
         </div>
       </section>
@@ -270,7 +266,6 @@ const LandingPage = () => {
       <FAQ faqs={faqs} />
 
       <section className="relative overflow-x-clip">
-
         <div
           className="absolute left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
              w-[500px] h-[400px] sm:w-[700px] sm:h-[600px] md:w-[800px] md:h-[700px] lg:w-[900px] lg:h-[800px] 
@@ -279,11 +274,11 @@ const LandingPage = () => {
         ></div>
 
         <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
-          <Button
-            variant="outline"
-            asChild
-          >
-            <Link href={"/signup"} className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold !rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10">
+          <Button variant="outline" asChild>
+            <Link
+              href={"/signup"}
+              className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold !rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10"
+            >
               Sign up
             </Link>
           </Button>

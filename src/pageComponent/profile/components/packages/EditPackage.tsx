@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Dialog,
   DialogContent,
@@ -70,7 +70,7 @@ const EditPackage = ({
 
   const { toast } = useToast();
 
-  const resetToInitialValues = () => {
+  const resetToInitialValues = useCallback(() => {
     setPriceValue(formatCurrency(initial_price));
     setDescription(initial_description);
     setPackageImage(initial_image);
@@ -78,13 +78,20 @@ const EditPackage = ({
     setSelectedCategory(initial_category);
     setSelectedDuration(initial_duration);
     setError({});
-  };
+  }, [
+    initial_price,
+    initial_description,
+    initial_image,
+    initial_platform,
+    initial_category,
+    initial_duration,
+  ]);
 
   useEffect(() => {
     if (open) {
       resetToInitialValues();
     }
-  }, [open]);
+  }, [open, resetToInitialValues]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const inputValue = e.target.value;

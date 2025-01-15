@@ -41,7 +41,7 @@ const SignUp = () => {
     if (currentStep > 0 && currentStep <= steps.length) {
       localStorage.setItem("signupStep", String(currentStep));
     }
-  }, [currentStep]);
+  }, [currentStep, steps.length]);
 
   const handleNext = () => {
     if (currentStep < steps.length) {

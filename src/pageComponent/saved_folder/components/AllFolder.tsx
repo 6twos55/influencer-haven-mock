@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Dialog,
   DialogContent,
@@ -36,7 +36,7 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
 
   const { toast } = useToast();
 
-  const fetchSavedFolderData = async () => {
+  const fetchSavedFolderData = useCallback(async () => {
     try {
       const response = await apiRequest("GET", "/save/folder");
       setGetSavedFolder(response?.data?.results);
@@ -56,7 +56,7 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [packageId, toast]);
 
   const handleSaveContent = async () => {
     if (!selectedFolderId) {
@@ -92,7 +92,7 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
 
   useEffect(() => {
     fetchSavedFolderData();
-  }, [packageId]);
+  }, [fetchSavedFolderData]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

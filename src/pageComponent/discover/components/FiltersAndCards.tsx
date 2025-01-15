@@ -21,7 +21,6 @@ export const FiltersAndCards = () => {
     try {
       const response = await apiRequest("GET", `/package?includeUser=true`);
       setGetPackage(response?.data?.results);
-      console.log(response);
     } catch (err) {
       toast({
         title: "Error",

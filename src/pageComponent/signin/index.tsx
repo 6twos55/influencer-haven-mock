@@ -35,7 +35,6 @@ const SignIn = () => {
 
       setLoading(true);
       const response = await apiRequest("POST", "/auth/sign-in", payload);
-      console.log(response);
 
       if (response.success) {
         toast({ title: "Success", description: "Sign-in successful!" });

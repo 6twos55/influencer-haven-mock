@@ -30,7 +30,7 @@ export const HomePage = () => {
       name: "Alex Bumgarner",
       username: "@alex_bum",
       coverImg: "/twogirlsselfie.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      socials: "instagram",
       price: 500,
       market: "Crypto, Art & Technology",
       description:
@@ -42,7 +42,7 @@ export const HomePage = () => {
       name: "Felicia Hunter",
       username: "@feliciahunter",
       coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      socials: "instagram",
       price: 200,
       market: "Music & Fashion",
       description:
@@ -54,7 +54,7 @@ export const HomePage = () => {
       name: "Jasmine Harry",
       username: "@jasmine_harry",
       coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      socials: "instagram",
 
       price: 50,
       market: "Culture & Lifestyle",
@@ -67,7 +67,7 @@ export const HomePage = () => {
       name: "Che Williams",
       username: "@che_willi",
       coverImg: "/twogirlsselfie.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      socials: "instagram",
       price: 450,
       market: "Crypto, Art & Technology",
       description:
@@ -79,7 +79,7 @@ export const HomePage = () => {
       name: "Alex Bumgarner",
       username: "Los Angeles CA, US",
       coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      socials: "instagram",
       price: 350,
       market: "Crypto, Art & Technology",
       description:
