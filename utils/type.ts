@@ -15,6 +15,8 @@ export interface ValidationErrors {
   selectedCategory?: string;
   selectedDuration?: string;
   description?: string;
+
+  folderName?: string;
 }
 
 export type CoinOption = {
@@ -28,7 +30,6 @@ export interface PaymentData {
   pay_amount: number;
   network: string;
 }
-
 
 export interface UserProfileDataProps {
   email?: string;
@@ -78,4 +79,14 @@ export type packageCardProps = {
   price: number;
   duration: string;
   createdBy?: CreatedBy;
+};
+
+export type GetSavedFolder = {
+  _id: string;
+  folderName: string;
+  savedContent?: FolderContent[] | null;
+};
+
+type FolderContent = {
+  packageId: string;
 };

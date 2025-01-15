@@ -1,20 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import { FaStar } from "react-icons/fa";
-import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
 import Image from "next/image";
-
-import instagram from "../../../public/icons-instagram.svg";
-import youtube from "../../../public/icons-youtube.svg";
-import tiktoc from "../../../public/icons-tiktok.svg";
-import twitterx from "../../../public/icons-twitterx.svg";
+import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
 
 interface ProductCardProps {
+   id: string;
   name: string;
   username: string;
   coverImg: string;
-  socials: string[];
+  socials: string;
   price: number;
   market: string;
   description: string;
@@ -23,6 +18,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({
+  id, 
   name,
   username,
   coverImg,
@@ -33,27 +29,7 @@ export default function ProductCard({
   stars,
   width = "w-[210px] sm:w-[270px] md:w-[350px]",
 }: ProductCardProps) {
-  const [marked, setMarked] = useState(false);
   const maxLength = 65;
-
-  const handleMarkedChange = () => {
-    setMarked((previous) => !previous);
-  };
-
-  const getSocialIcon = (socialType: string) => {
-    switch (socialType) {
-      case "instagram":
-        return { src: instagram, alt: "instagram" };
-      case "youtube":
-        return { src: youtube, alt: "youtube" };
-      case "tiktoc":
-        return { src: tiktoc, alt: "tiktok" };
-      case "twitterx":
-        return { src: twitterx, alt: "twitter" };
-      default:
-        return null;
-    }
-  };
 
   return (
     <div
@@ -82,15 +58,8 @@ export default function ProductCard({
               </p>
             </div>
 
-            <div
-              className="rounded-full p-[5px] flex items-center bg-white cursor-pointer"
-              onClick={handleMarkedChange}
-            >
-              {marked ? (
-                <IoBookmark className="text-lg sm:text-xl md:text-[23px] text-black" />
-              ) : (
-                <IoBookmarkOutline className="text-lg sm:text-xl md:text-[23px] text-black" />
-              )}
+            <div className="rounded-full p-[5px] flex items-center bg-white cursor-pointer">
+              <AllFolder packageId={id}/>
             </div>
           </div>
         </div>
@@ -98,23 +67,46 @@ export default function ProductCard({
 
       <div className="p-1 md:p-2 pb-1">
         <span className="flex justify-between items-center mb-2 dark:text-gray-200">
-          <div className="flex gap-[5px]">
-            {socials.map((social, index) => {
-              const icon = getSocialIcon(social);
-              return icon ? (
-                <Image
-                  key={index}
-                  src={icon.src}
-                  height={25}
-                  width={25}
-                  className="h-[25px] w-[25px] object-cover"
-                  alt={icon.alt}
-                />
-              ) : null;
-            })}
+          <div className="flex items-center gap-2">
+            {socials === "X" && (
+              <Image
+                src={"/icons-twitterx.svg"}
+                height={1000}
+                width={1000}
+                className="h-[25px] w-[25px] object-cover"
+                alt={""}
+              />
+            )}
+            {socials === "Youtube" && (
+              <Image
+                src={"/icons-youtube.svg"}
+                height={1000}
+                width={1000}
+                className="h-[25px] w-[25px] object-cover"
+                alt={""}
+              />
+            )}
+            {socials === "Instagram" && (
+              <Image
+                src={"/icons-instagram.svg"}
+                height={1000}
+                width={1000}
+                className="h-[25px] w-[25px] object-cover"
+                alt={""}
+              />
+            )}
+            {socials === "Tiktok" && (
+              <Image
+                src={"/icons-tiktok.svg"}
+                height={1000}
+                width={1000}
+                className="h-[25px] w-[25px] object-cover"
+                alt={""}
+              />
+            )}
           </div>
           <p className="text-[12px] sm:text-[13.5px] md:text-[14.5px] font-bold text-nowrap">
-            from ${price}
+            from ${price.toLocaleString()}
           </p>
         </span>
 

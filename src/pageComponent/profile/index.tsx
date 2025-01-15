@@ -117,7 +117,6 @@ const ProfilePage = () => {
         `/package/user?includeUser=true`
       );
       setGetPackage(response?.data?.results);
-      console.log(response, storedId);
     } catch (err) {
       setError("Failed to fetch user data");
     } finally {

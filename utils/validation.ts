@@ -14,6 +14,7 @@ export const validateInputs = (data: {
   selectedCategory?: string;
   selectedDuration?: string;
   description?: string;
+  folderName?: string;
 }): ValidationErrors => {
   const errors: ValidationErrors = {};
 
@@ -105,6 +106,11 @@ export const validateInputs = (data: {
   if ("description" in data) {
     if (!data.description) {
       errors.description = "Description cannot be left blank";
+    }
+  }
+  if ("folderName" in data) {
+    if (!data.folderName) {
+      errors.folderName = "Folder Name cannot be left blank";
     }
   }
 

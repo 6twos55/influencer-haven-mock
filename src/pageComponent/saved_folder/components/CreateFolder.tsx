@@ -13,33 +13,102 @@ import {
 import Input from "@/modules/Input";
 import { Button } from "@/components/ui/button";
 import { FiPlus } from "react-icons/fi";
+import { LoaderCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import apiRequest from "../../../../utils/apiRequest";
+import { isValidInput, validateInputs } from "../../../../utils/validation";
+import { ValidationErrors } from "../../../../utils/type";
 
-const CreateFolder = () => {
+const CreateFolder = ({
+  fetchSavedFolderData,
+}: {
+  fetchSavedFolderData: () => void;
+}) => {
+  const [folderName, setFolderName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ValidationErrors>({});
   const [open, setOpen] = useState(false);
+
+  const { toast } = useToast();
+
+  const handleCreateSavedFolder = async () => {
+    try {
+      const errors = validateInputs({ folderName });
+      const requiredFields = ["folderName"];
+
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        setOpen(true);
+        return;
+      }
+      setError({});
+      const payload = { folderName: folderName.trim() };
+      setLoading(true);
+
+      const response = await apiRequest("POST", "/save/folder", payload);
+      console.log(response);
+
+      if (response.success) {
+        toast({
+          title: "Success",
+          description: "Saved Folder created successfully!",
+        });
+        fetchSavedFolderData();
+        setOpen(false);
+        setFolderName("");
+      } else {
+        setOpen(true);
+        toast({
+          title: "Error",
+          description:
+            response.message ||
+            "Saved Folder creation failed. Please try again.",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: `An unexpected error occurred. Please try again. ${error}`,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         <Button>
-          <FiPlus />
+          <div className="flex items-center gap-2">
+            <FiPlus /> <span className="hidden lg:flex">Create</span>
+          </div>
         </Button>
       </DialogTrigger>
-      <DialogContent className="md:h-[50vh] h-[100dvh] md:max-w-[90%] lg:max-w-[50%] max-h-[100dvh] md:max-h-[80vh]">
+      <DialogContent className="md:h-[50vh] h-[100dvh] md:max-w-[50%] max-h-[100dvh] md:max-h-[80vh]">
         <DialogHeader>
           <DialogTitle>Create a Folder</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 overflow-y-auto">
           <div className="flex flex-1 flex-col gap-2">
             <div className="text-[14px] font-medium">Folder name</div>
-            <Input placeholder="List name" />
+            <Input
+              value={folderName}
+              onChange={(e) => setFolderName(e.target.value)}
+              placeholder="Folder name"
+              error={error.folderName}
+            />
           </div>
         </div>
         <DialogFooter className="md:flex md:items-end md:justify-end">
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost" disabled={loading}>
+              Cancel
+            </Button>
           </DialogClose>
           <DialogClose asChild>
-            <Button>Save</Button>
+            <Button onClick={handleCreateSavedFolder} disabled={loading}>
+              {loading ? <LoaderCircle className="animate-spin" /> : "Create"}
+            </Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

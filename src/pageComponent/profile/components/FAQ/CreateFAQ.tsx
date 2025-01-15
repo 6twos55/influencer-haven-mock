@@ -42,13 +42,13 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
       setLoading(true);
 
       const response = await apiRequest("POST", "/faq", payload);
-      console.log(response);
 
       if (response.success) {
         toast({ title: "Success", description: "FAQ created successfully!" });
         fetchFAQData();
         setOpen(false);
       } else {
+        setOpen(true);
         toast({
           title: "Error",
           description:

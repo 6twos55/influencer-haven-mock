@@ -6,178 +6,35 @@ import { FiX } from "react-icons/fi";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import ProductCard from "@/modules/landing/ProductCard";
+import apiRequest from "../../../../utils/apiRequest";
+import { packageCardProps } from "../../../../utils/type";
+import { useToast } from "@/hooks/use-toast";
+import Loading from "@/modules/Loading";
 
 export const FiltersAndCards = () => {
-  const popularCards = [
-    {
-      id: 1,
-      name: "Alex Bumgarner",
-      username: "@alex_bum",
-      coverImg: "/twogirlsselfie.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 500,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 5.0,
-    },
-    {
-      id: 2,
-      name: "Felicia Hunter",
-      username: "@feliciahunter",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 200,
-      market: "Music & Fashion",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.6,
-    },
-    {
-      id: 3,
-      name: "Jasmine Harry",
-      username: "@jasmine_harry",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 50,
-      market: "Culture & Lifestyle",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 3.9,
-    },
-    {
-      id: 4,
-      name: "Che Williams",
-      username: "@che_willi",
-      coverImg: "/twogirlsselfie.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 450,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 5.0,
-    },
-    {
-      id: 5,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 6,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 7,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 8,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 9,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 10,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 11,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 12,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 13,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-    {
-      id: 14,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-  ];
+  const { toast } = useToast();
+
+  const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  const fetchPackageData = async () => {
+    try {
+      const response = await apiRequest("GET", `/package?includeUser=true`);
+      setGetPackage(response?.data?.results);
+      console.log(response);
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `An unexpected error occurred. Please try again. ${err}`,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useState(() => {
+    fetchPackageData();
+  });
 
   const sortByOptions = ["Trending", "Featured", "Recent", "Relevant"];
   const priceOptions = [
@@ -202,6 +59,7 @@ export const FiltersAndCards = () => {
   const handleOpen = () => {
     setOpen((prev) => !prev);
   };
+  if (loading) return <Loading />;
 
   return (
     <section className="">
@@ -220,7 +78,7 @@ export const FiltersAndCards = () => {
 
       <div className="flex items-start gap-[2rem] relative">
         {open && (
-          <div className="w-[200px] sm:w-[30%] md:w-[25%] lg:w-[17%] absolute lg:static top-0 left-0 z-50 lg:z-auto h-fit lg:h-auto bg-white dark:bg-[#101010] border border-gray-400 lg:border-none shadow-md lg:shadow-none">
+          <div className="border w-[200px] sm:w-[30%] md:w-[25%] lg:w-[17%] absolute lg:static top-0 left-0 z-50 lg:z-auto h-fit lg:h-auto bg-white dark:bg-[#101010] border-gray-400 lg:border-none shadow-md lg:shadow-none">
             <div className="flex gap-2 xl:gap-3 items-center pb-3 pt-3 lg:pt-1 pr-2 lg:pr-0 pl-4 lg:pl-5 xl:pl-6">
               <LuSettings2
                 className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
@@ -324,24 +182,41 @@ export const FiltersAndCards = () => {
         )}
 
         <div
-          className={`w-[100%] grid grid-cols-1 ${
-            open ? "lg:gap-3 md:grid-cols-3" : "lg:gap-4 md:grid-cols-4"
+          className={`w-[100%] gap-3 grid grid-cols-1 ${
+            open
+              ? "lg:gap-3 md:grid-cols-3"
+              : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
           }`}
         >
-          {popularCards.map((card) => (
-            <ProductCard
-              key={card.id}
-              name={card.name}
-              username={card.username}
-              coverImg={card.coverImg}
-              socials={card.socials}
-              price={card.price}
-              market={card.market}
-              description={card.description}
-              stars={card.stars}
-              width="w-full"
-            />
-          ))}
+          {getPackage && getPackage.length > 0 ? (
+            <>
+              {getPackage.map((item, index) => (
+                <ProductCard
+                  key={index}
+                  id={item._id}
+                  name={"Samuel Meshach"}
+                  username={item.createdBy?.profile?.username || "Anonymous"}
+                  description={item.description}
+                  socials={
+                    item.service && item.service.length > 0
+                      ? item.service[0].platform
+                      : "No Platform"
+                  }
+                  coverImg={item.display || item.createdBy?.avatar || ""}
+                  price={item.price}
+                  stars={5}
+                  width="w-full"
+                  market={
+                    item.service && item.service.length > 0
+                      ? `${item.service[0].platform}, ${item.service[0].category}`
+                      : "No Title"
+                  }
+                />
+              ))}
+            </>
+          ) : (
+            <></>
+          )}
         </div>
       </div>
     </section>

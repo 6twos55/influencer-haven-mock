@@ -1,8 +1,10 @@
+"use client";
+
 import React from "react";
 import ProductCard from "@/modules/landing/ProductCard";
 import EditFolder from "./components/EditFolder";
 import DeleteFolder from "./components/DeleteFolder";
-
+import { useParams, useSearchParams } from "next/navigation";
 const SavedItem = () => {
   const popularCards = [
     {
@@ -10,7 +12,7 @@ const SavedItem = () => {
       name: "Alex Bumgarner",
       username: "@alex_bum",
       coverImg: "/twogirlsselfie.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      socials: "youtube",
       price: 500,
       market: "Crypto, Art & Technology",
       description:
@@ -22,58 +24,29 @@ const SavedItem = () => {
       name: "Felicia Hunter",
       username: "@feliciahunter",
       coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
+      socials: "youtube",
       price: 200,
       market: "Music & Fashion",
       description:
         "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
       stars: 4.6,
     },
-    {
-      id: 3,
-      name: "Jasmine Harry",
-      username: "@jasmine_harry",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 50,
-      market: "Culture & Lifestyle",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 3.9,
-    },
-    {
-      id: 4,
-      name: "Che Williams",
-      username: "@che_willi",
-      coverImg: "/twogirlsselfie.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 450,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 5.0,
-    },
-    {
-      id: 5,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: ["instagram", "youtube", "tiktoc", "twitterx"],
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
   ];
+  const params = useParams();
+  const searchParams = useSearchParams();
+
+  const folderName = searchParams.get("folderName") || "Folder";
+  const savedCount = searchParams.get("savedCount") || "0";
+  const folderId = params.id;
+
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
       <div className="flex justify-between items-center">
-        <div className="lg:text-[3rem] md:lg:text-[2rem] text-[1rem] font-medium">
-          Voice Over
+        <div className="lg:text-[3rem] md:text-[2rem] text-[1rem] font-medium">
+          {folderName} <span className="text-[#888] lg:text-[2rem] md:text-[2rem] text-[0.5rem]">({savedCount})</span>
         </div>
         <div className="flex gap-3 items-center">
-          <DeleteFolder />
+          <DeleteFolder folderId={folderId} />
           <EditFolder />
         </div>
       </div>
