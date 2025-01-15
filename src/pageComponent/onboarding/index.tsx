@@ -13,7 +13,7 @@ const Onboarding = () => {
   const [selectedComponent, setSelectedComponent] = useState<
     "influencing" | "searching" | null
   >(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
       const saved = localStorage.getItem("selectedComponent");
       return saved as "influencing" | "searching" | null;
     }
@@ -23,14 +23,18 @@ const Onboarding = () => {
 
   const handleSelect = async (component: "influencing" | "searching") => {
     setSelectedComponent(component);
-    localStorage.setItem("selectedComponent", component);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("selectedComponent", component);
+    }
     const payload = { useCase: component };
     await submitUseCase(payload);
   };
 
   const handleOnboardingComplete = () => {
-    localStorage.removeItem("selectedComponent");
-    localStorage.removeItem("influencerStep");
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("selectedComponent");
+      localStorage.removeItem("influencerStep");
+    }
   };
 
   const { toast } = useToast();
@@ -86,7 +90,9 @@ const Onboarding = () => {
 
   const handleGoBack = () => {
     setSelectedComponent(null);
-    localStorage.removeItem("selectedComponent");
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("selectedComponent");
+    }
   };
 
   useEffect(() => {
@@ -153,7 +159,10 @@ const Onboarding = () => {
         )}
 
         {selectedComponent === "influencing" && (
-          <Influencer goBack={handleGoBack} onComplete={handleOnboardingComplete} />
+          <Influencer
+            goBack={handleGoBack}
+            onComplete={handleOnboardingComplete}
+          />
         )}
         {selectedComponent === "searching" && <FindInfluencer />}
       </div>

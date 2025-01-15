@@ -13,10 +13,14 @@ import { isValidInput, validateInputs } from "../../../utils/validation";
 import { ValidationErrors } from "../../../utils/type";
 
 const SignUp = () => {
-  const [currentStep, setCurrentStep] = useState(() => {
-    const savedStep = localStorage.getItem("signupStep");
+  const localstorageFunction = () => {
+    const savedStep =
+      typeof window !== "undefined" ? localStorage.getItem("signupStep") : null;
     return savedStep ? Number(savedStep) : 1;
-  });
+  };
+  const [currentStep, setCurrentStep] = useState<number>(
+    localstorageFunction()
+  );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [referral, setReferral] = useState("");
@@ -39,7 +43,9 @@ const SignUp = () => {
 
   useEffect(() => {
     if (currentStep > 0 && currentStep <= steps.length) {
-      localStorage.setItem("signupStep", String(currentStep));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("signupStep", String(currentStep));
+      }
     }
   }, [currentStep, steps.length]);
 
@@ -230,7 +236,10 @@ const SignUp = () => {
           title: "Success",
           description: "Profile completed successfully!",
         });
-        localStorage.removeItem("signupStep");
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("signupStep");
+        }
+
         router.replace("/onboarding");
       } else {
         toast({

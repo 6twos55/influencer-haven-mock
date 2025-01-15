@@ -47,10 +47,17 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null);
   const [isAmountCopied, setIsAmountCopied] = useState(false);
   const [isAddressCopied, setIsAddressCopied] = useState(false);
-  const [currentStep, setCurrentStep] = useState(() => {
-    const savedStep = localStorage.getItem("influencerStep");
+  const localstorageFunction = () => {
+    const savedStep =
+      typeof window !== "undefined"
+        ? localStorage.getItem("influencerStep")
+        : null;
     return savedStep ? Number(savedStep) : 1;
-  });
+  };
+
+  const [currentStep, setCurrentStep] = useState<number>(
+    localstorageFunction()
+  );
 
   const { toast } = useToast();
   const router = useRouter();
@@ -63,10 +70,12 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     "Send Deposit",
     "Successful",
   ];
-  
+
   useEffect(() => {
     if (currentStep > 0 && currentStep <= steps.length) {
-      localStorage.setItem("influencerStep", String(currentStep));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("influencerStep", String(currentStep));
+      }
     }
   }, [currentStep, steps.length]);
 

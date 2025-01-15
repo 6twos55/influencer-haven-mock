@@ -15,10 +15,15 @@ import { PiCloudArrowDownLight } from "react-icons/pi";
 import DynamicDropdown from "@/modules/DynamicDropdown";
 
 export const PackageOrderPage = () => {
-  const [currentStep, setCurrentStep] = useState(() => {
-    const savedStep = localStorage.getItem("orderStep");
+  const localstorageFunction = () => {
+    const savedStep =
+      typeof window !== "undefined" ? localStorage.getItem("orderStep") : null;
     return savedStep ? Number(savedStep) : 1;
-  });
+  };
+
+  const [currentStep, setCurrentStep] = useState<number>(
+    localstorageFunction()
+  );
   const platform = "Instagram";
   const category = "Reels";
   const price = 100;
@@ -43,7 +48,9 @@ export const PackageOrderPage = () => {
 
   useEffect(() => {
     if (currentStep > 0 && currentStep <= steps.length) {
-      localStorage.setItem("orderStep", String(currentStep));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("orderStep", String(currentStep));
+      }
     }
   }, [currentStep, steps.length]);
 
@@ -129,7 +136,10 @@ export const PackageOrderPage = () => {
         description: "Order sent successfully!",
       });
 
-      localStorage.removeItem("orderStep");
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("orderStep");
+      }
+
       router.replace("/profile");
     } catch (error) {
       toast({
@@ -172,7 +182,8 @@ export const PackageOrderPage = () => {
                   Instagram Reel for Alex
                 </h1>
                 <p className="text-red-500 text-sm sm:text-base leading-snug">
-                  Make sure that both parties have agreed before sending this package request
+                  Make sure that both parties have agreed before sending this
+                  package request
                 </p>
               </header>
 
@@ -217,7 +228,8 @@ export const PackageOrderPage = () => {
                   Upload Product Image
                 </h1>
                 <p className="text-red-500 text-sm sm:text-base leading-snug">
-                  Make sure that both parties have agreed before sending this package request
+                  Make sure that both parties have agreed before sending this
+                  package request
                 </p>
               </header>
 
@@ -251,7 +263,8 @@ export const PackageOrderPage = () => {
                   Add Description
                 </h1>
                 <p className="text-red-500 text-sm sm:text-base leading-snug">
-                  Make sure that both parties have agreed before sending this package request
+                  Make sure that both parties have agreed before sending this
+                  package request
                 </p>
               </header>
 

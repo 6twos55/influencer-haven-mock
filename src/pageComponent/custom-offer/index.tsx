@@ -35,7 +35,7 @@ export const CustomOfferPage = () => {
   const [timer, setTimer] = useState(0);
   const [selectedPlatform, setSelectedPlatform] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
-  const [priceValue, setPriceValue] = useState("")
+  const [priceValue, setPriceValue] = useState("");
 
   const [value, setValue] = useState("");
 
@@ -174,7 +174,10 @@ export const CustomOfferPage = () => {
         description: "Offer sent successfully!",
       });
 
-      localStorage.removeItem("offerStep");
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("offerStep");
+      }
+
       router.replace("/profile");
     } catch (error) {
       toast({
