@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
 import React, { useState } from "react";
-
+import { useTheme } from "next-themes";
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -13,6 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   IoBookmarkOutline,
   IoLogOutOutline,
+  IoMoonOutline,
   IoPeopleOutline,
   IoPersonCircleOutline,
   IoPersonSharp,
@@ -23,13 +24,26 @@ import {
   IoWalletOutline,
 } from "react-icons/io5";
 
+
 import Link from "next/link";
 
 export default function ProfileDropdown() {
-  const [user, setUser] = useState("Customer");
+  const { theme, setTheme } = useTheme();
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
 
   return (
-    <DropdownMenuContent className="w-[220px] sm:w-[278px] md:w-64 dark:bg-[#101010] mr-0 md:mr-4 lg:mr-8 xl:mr-16 rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden z-[300]">
+    <DropdownMenuContent
+      className="w-[220px] sm:w-[278px] md:w-64 dark:bg-[#101010] rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden"
+      align="end"
+      sideOffset={8}
+      style={{
+        zIndex: 1000,
+        position: "relative",
+      }}
+    >
       <DropdownMenuLabel className="flex gap-2 py-1 px-4 items-center">
         <Avatar className="h-14 w-14">
           <AvatarImage src={"/feedbacklady.png"} />
@@ -43,7 +57,7 @@ export default function ProfileDropdown() {
             Joseph Edward
           </h6>
           <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
-            {user}
+            influencer
           </p>
         </span>
       </DropdownMenuLabel>
@@ -71,17 +85,15 @@ export default function ProfileDropdown() {
           </Link>
         </DropdownMenuItem>
 
-        {user === "Customer" && (
-          <DropdownMenuItem asChild>
-            <Link
-              href={"/signup"}
-              className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
-            >
-              <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
-              <p className="text-sm sm:text-[15px]">Switch to Influencer</p>
-            </Link>
-          </DropdownMenuItem>
-        )}
+        <DropdownMenuItem asChild>
+          <Link
+            href={"/signup"}
+            className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+          >
+            <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            <p className="text-sm sm:text-[15px]">Switch to Influencer</p>
+          </Link>
+        </DropdownMenuItem>
 
         <DropdownMenuItem asChild>
           <Link
@@ -98,7 +110,7 @@ export default function ProfileDropdown() {
       <DropdownMenuGroup className="px-2">
         <DropdownMenuItem asChild>
           <Link
-            href={"/saved"}
+            href={"/saved_folder"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoBookmarkOutline className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -117,10 +129,20 @@ export default function ProfileDropdown() {
         </DropdownMenuItem>
 
         <DropdownMenuItem asChild>
-          <span className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2">
-            <IoSunnyOutline className="w-4 h-4 sm:w-5 sm:h-5" />
-            <p className="text-sm sm:text-[15px]">Theme: Light</p>
-          </span>
+          
+          <div
+            onClick={toggleTheme}
+            className="w-full dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+          >
+            {theme === "dark" ? (
+              <IoMoonOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            ) : (
+              <IoSunnyOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            )}
+            <p className="text-sm sm:text-[15px]">
+              Theme: {theme === "dark" ? "Dark" : "Light"}
+            </p>
+          </div>
         </DropdownMenuItem>
       </DropdownMenuGroup>
 

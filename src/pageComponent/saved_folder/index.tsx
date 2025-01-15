@@ -55,11 +55,16 @@ const SavedFolder = () => {
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
       <div className="flex justify-between items-center">
-        <div className="text-[3rem] font-medium">Saved</div>
+        <div className="lg:text-[3rem] md:text-[2rem] text-[1rem] font-medium">
+          Saved Folder {" "}
+          <span className="text-[#888] lg:text-[2rem] md:text-[2rem] text-[1rem]">
+            ({getSavedFolder.length || 0})
+          </span>
+        </div>
         <CreateFolder fetchSavedFolderData={fetchSavedFolderData} />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-10 mt-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-10 mt-8 px-[1rem] lg:px-0 pl-[1.6rem] lg:pl-0 ">
         {getSavedFolder.map((folder, index) => (
           <Link
             key={index}

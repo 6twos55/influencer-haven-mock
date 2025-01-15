@@ -6,13 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import Hamburger from "../Hamburger";
 import { useTheme } from "next-themes";
-
-import { Raleway } from "next/font/google";
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "900"],
-});
-
 import logoComboDark from "../../../public/logos/purpleLogo_whiteText.svg";
 import logoCombo from "../../../public/logos/purpleLogo_blackText.svg";
 import { BiMenuAltLeft } from "react-icons/bi";
@@ -23,7 +16,6 @@ import {
   IoPersonCircleOutline,
 } from "react-icons/io5";
 import { Badge } from "@/components/ui/badge";
-
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -33,7 +25,8 @@ import ProfileDropdown from "./ProfileDropdown";
 export default function Navbar() {
   const { theme } = useTheme();
   const [logo, setLogo] = useState(logoComboDark);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
+  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
 
   let notificationCount = 0,
     shopCount = 4,
@@ -69,16 +62,15 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] ${
+      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] shadow-sm  backdrop-blur-2xl ${
         isHomePage
           ? scrolling
-            ? "fixed bg-[rgba(229,229,229,0.75)] dark:bg-[rgba(44,44,44,0.75)] shadow-md shadow-black/10 backdrop-blur-[20px]"
+            ? "fixed bg-[rgba(229,229,229,0.46)] dark:bg-[rgba(44,44,44,0.4)]"
             : "fixed bg-transparent"
           : scrolling
-          ? "sticky top-0 bg-[rgba(229,229,229,0.75)] dark:bg-[rgba(44,44,44,0.75)] shadow-md shadow-black/10 backdrop-blur-[20px]"
+          ? "sticky top-0 bg-[rgba(229,229,229,0.75)] dark:bg-[rgba(44,44,44,0.75)]"
           : "sticky top-0 bg-transparent"
       }
-        ${raleway.className}
       `}
     >
       <Link href="/home">
@@ -126,7 +118,7 @@ export default function Navbar() {
               </Badge>
             )}
           </Link>
-          <Link href={"/bookmarks"} className="relative inline-block">
+          <Link href={"/saved_folder"} className="relative inline-block">
             <IoBookmarkOutline className="w-5 h-5 lg:w-6 lg:h-6" />
             {bookMarkCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
@@ -138,29 +130,13 @@ export default function Navbar() {
 
         <DropdownMenu
           modal={false}
-          open={isOpen}
-          onOpenChange={(open) => setIsOpen(open)}
+          open={isDesktopDropdownOpen}
+          onOpenChange={setIsDesktopDropdownOpen}
         >
           <DropdownMenuTrigger asChild>
-            <div
-              className={`flex p-1 rounded-3xl border-2 dark:border-gray-300 ${
-                isHomePage
-                  ? scrolling
-                    ? "text-black border-black"
-                    : "text-white border-gray-300"
-                  : "text-black border-black"
-              }`}
-            >
+            <div className="flex p-1 rounded-3xl border-2 dark:border-gray-300">
               <BiMenuAltLeft className="w-6 h-6 lg:w-8 lg:h-8 dark:text-white" />
-              <IoPersonCircleOutline
-                className={`w-6 h-6 lg:w-8 lg:h-8 dark:text-[#DA96FF] ${
-                  isHomePage
-                    ? scrolling
-                      ? "text-primary"
-                      : "text-[#DA96FF]"
-                    : "text-primary"
-                }`}
-              />
+              <IoPersonCircleOutline className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
             </div>
           </DropdownMenuTrigger>
 
@@ -168,7 +144,25 @@ export default function Navbar() {
         </DropdownMenu>
       </div>
 
-      <div className="md:hidden">
+      <div className="md:hidden flex items-center gap-4">
+        <Link href={"/messages"} className="relative inline-block">
+          <IoMailOpenOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+          {shopCount > 0 && (
+            <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
+              {shopCount}
+            </Badge>
+          )}
+        </Link>
+        <DropdownMenu
+          modal={false}
+          open={isMobileDropdownOpen}
+          onOpenChange={setIsMobileDropdownOpen}
+        >
+          <DropdownMenuTrigger asChild>
+            <IoPersonCircleOutline className="text-[1.2rem] text-primary" />
+          </DropdownMenuTrigger>
+          <ProfileDropdown />
+        </DropdownMenu>
         <Hamburger />
       </div>
     </nav>

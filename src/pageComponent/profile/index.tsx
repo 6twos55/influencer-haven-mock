@@ -389,7 +389,7 @@ const ProfilePage = () => {
             rightDisplay={<CreatePackage onClose={fetchPackageData} />}
           />
 
-          <div className="grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ">
+          <div className="grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-3 lg:grid-cols-4 ">
             {getPackage && getPackage.length > 0 ? (
               <>
                 {getPackage.map((item, index) => (
