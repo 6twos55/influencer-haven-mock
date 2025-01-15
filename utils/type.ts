@@ -90,3 +90,16 @@ export type GetSavedFolder = {
 type FolderContent = {
   packageId: string;
 };
+
+export type GetSavedFolderContent = {
+  folderId: string;
+  folderName: string;
+  savedContent?: SavedContent[];
+};
+
+type SavedContent = {
+  description: string;
+  display: string;
+  price: number;
+  _id: string;
+};

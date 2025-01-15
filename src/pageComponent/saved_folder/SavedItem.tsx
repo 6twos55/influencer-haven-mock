@@ -1,67 +1,74 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ProductCard from "@/modules/landing/ProductCard";
+import Loading from "@/modules/Loading";
 import EditFolder from "./components/EditFolder";
 import DeleteFolder from "./components/DeleteFolder";
-import { useParams, useSearchParams } from "next/navigation";
-const SavedItem = () => {
-  const popularCards = [
-    {
-      id: 1,
-      name: "Alex Bumgarner",
-      username: "@alex_bum",
-      coverImg: "/twogirlsselfie.png",
-      socials: "youtube",
-      price: 500,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 5.0,
-    },
-    {
-      id: 2,
-      name: "Felicia Hunter",
-      username: "@feliciahunter",
-      coverImg: "/blonderedshirt.png",
-      socials: "youtube",
-      price: 200,
-      market: "Music & Fashion",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.6,
-    },
-  ];
-  const params = useParams();
-  const searchParams = useSearchParams();
+import { useParams } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
+import apiRequest from "../../../utils/apiRequest";
+import { GetSavedFolderContent, packageCardProps } from "../../../utils/type";
 
-  const folderName = searchParams.get("folderName") || "Folder";
-  const savedCount = searchParams.get("savedCount") || "0";
+const SavedItem = () => {
+  const params = useParams();
   const folderId = params.id;
+
+  const [loading, setLoading] = useState<boolean>(true);
+  const [folderData, setFolderData] = useState<GetSavedFolderContent | null>(
+    null
+  );
+
+  const { toast } = useToast();
+
+  const fetchSavedFolderData = async () => {
+    try {
+      const response = await apiRequest("GET", `/save/folder/${folderId}`);
+      setFolderData(response?.data);
+      console.log(response?.data);
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `Failed to fetch Folders. ${err}`,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSavedFolderData();
+  }, []);
+
+  if (loading) return <Loading />;
+  if (!folderData) return <div>No folder data found</div>;
 
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
       <div className="flex justify-between items-center">
         <div className="lg:text-[3rem] md:text-[2rem] text-[1rem] font-medium">
-          {folderName} <span className="text-[#888] lg:text-[2rem] md:text-[2rem] text-[0.5rem]">({savedCount})</span>
+          {folderData.folderName}{" "}
+          <span className="text-[#888] lg:text-[2rem] md:text-[2rem] text-[1rem]">
+            ({folderData.savedContent?.length || 0})
+          </span>
         </div>
         <div className="flex gap-3 items-center">
           <DeleteFolder folderId={folderId} />
           <EditFolder />
         </div>
       </div>
-      <div className="grid mt-[1rem] grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 ">
-        {popularCards.map((card) => (
+      <div className="grid mt-[1rem] grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {folderData.savedContent?.map((content) => (
           <ProductCard
-            key={card.id}
-            name={card.name}
-            username={card.username}
-            coverImg={card.coverImg}
-            socials={card.socials}
-            price={card.price}
-            market={card.market}
-            description={card.description}
-            stars={card.stars}
+            key={content._id}
+            name={""}
+            username=""
+            coverImg={content.display}
+            socials=""
+            price={content.price}
+            market=""
+            description={content.description}
+            stars={5}
             width="w-full"
           />
         ))}

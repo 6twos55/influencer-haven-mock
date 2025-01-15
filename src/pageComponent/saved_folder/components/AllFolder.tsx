@@ -19,6 +19,13 @@ import { useToast } from "@/hooks/use-toast";
 interface AllFolderProps {
   packageId: string;
 }
+interface FolderContent {
+  packageId: string;
+}
+
+interface Folder {
+  contents?: FolderContent[];
+}
 
 const AllFolder = ({ packageId }: AllFolderProps) => {
   const [open, setOpen] = useState(false);
@@ -33,9 +40,12 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
     try {
       const response = await apiRequest("GET", "/save/folder");
       setGetSavedFolder(response?.data?.results);
-      
-      const isPackageSaved = response?.data?.results.some(folder => 
-        folder.contents?.some(content => content.packageId === packageId)
+
+      const isPackageSaved: boolean = response?.data?.results.some(
+        (folder: Folder) =>
+          folder.contents?.some(
+            (content: FolderContent) => content.packageId === packageId
+          )
       );
       setIsSaved(isPackageSaved);
     } catch (err) {
@@ -58,10 +68,14 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
     }
 
     try {
-      await apiRequest("PATCH", `/save/folder/save-content/${selectedFolderId}`, {
-        contentPackageId: packageId
-      });
-      
+      await apiRequest(
+        "PATCH",
+        `/save/folder/save-content/${selectedFolderId}`,
+        {
+          contentPackageId: packageId,
+        }
+      );
+
       setIsSaved(true);
       toast({
         title: "Success",
@@ -99,10 +113,10 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
         <div className="overflow-y-auto space-y-4">
           {getSavedFolder.map((folder) => (
             <div className="flex gap-2" key={folder._id}>
-              <Radio 
+              <Radio
                 checked={selectedFolderId === folder._id}
                 onChange={() => setSelectedFolderId(folder._id)}
-              /> 
+              />
               <label className="cursor-pointer">{folder.folderName}</label>
             </div>
           ))}

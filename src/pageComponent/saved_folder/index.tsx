@@ -65,10 +65,6 @@ const SavedFolder = () => {
             key={index}
             href={{
               pathname: `/saved_folder/${folder._id}`,
-              query: {
-                folderName: folder.folderName,
-                savedCount: folder.savedContent?.length,
-              },
             }}
             className="flex flex-col cursor-pointer items-start w-full gap-2 group "
           >
@@ -99,7 +95,7 @@ const SavedFolder = () => {
             <div className="flex items-start mt-[1rem] flex-col">
               <span className="text-[1.4rem]">{folder.folderName}</span>
               <span className="text-[14px] text-[#888]">
-                ({folder.savedContent?.length}) Influencer
+                ({folder.savedContent?.length} Influencer)
               </span>
             </div>
           </Link>

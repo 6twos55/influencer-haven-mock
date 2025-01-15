@@ -5,7 +5,7 @@ import Image from "next/image";
 import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
 
 interface ProductCardProps {
-   id: string;
+  id?: string;
   name: string;
   username: string;
   coverImg: string;
@@ -18,7 +18,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({
-  id, 
+  id,
   name,
   username,
   coverImg,
@@ -29,8 +29,6 @@ export default function ProductCard({
   stars,
   width = "w-[210px] sm:w-[270px] md:w-[350px]",
 }: ProductCardProps) {
-  const maxLength = 65;
-
   return (
     <div
       className={`${width} h-auto mr-2 sm:mr-4 p-1 sm:p-2 md:p-[10px] flex-shrink-0 border-2 border-[#ccc] hover:border-[#ccc]/50 dark:hover:border-[#999]/30 dark:border-[#999]/50 hover:transition rounded-2xl sm:rounded-[22px]`}
@@ -54,12 +52,12 @@ export default function ProductCard({
                 {name}
               </h6>
               <p className="text-[10px] sm:text-[11px] leading-none md:leading-snug tracking-widest">
-                {username}
+                @{username}
               </p>
             </div>
 
             <div className="rounded-full p-[5px] flex items-center bg-white cursor-pointer">
-              <AllFolder packageId={id}/>
+              {id && <AllFolder packageId={id} />}
             </div>
           </div>
         </div>
@@ -116,10 +114,8 @@ export default function ProductCard({
           </p>
         )}
 
-        <p className="my-1 text-[11.6px] sm:text-[13.5px] text-gray-800 dark:text-gray-400 leading-snug">
-          {description.length > maxLength
-            ? description.substring(0, maxLength) + "..."
-            : description}
+        <p className="my-1 text-[11.6px] line-clamp-2  sm:text-[13.5px] text-[#888]">
+          {description}
         </p>
 
         <span className="flex gap-[2px] sm:gap-1 mt-[6px] items-center">

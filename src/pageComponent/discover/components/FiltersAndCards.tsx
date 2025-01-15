@@ -55,7 +55,7 @@ export const FiltersAndCards = () => {
     "10m+",
   ];
 
-  const [open, setOpen] = useState<Boolean>(true);
+  const [open, setOpen] = useState<Boolean>(false);
   const handleOpen = () => {
     setOpen((prev) => !prev);
   };
