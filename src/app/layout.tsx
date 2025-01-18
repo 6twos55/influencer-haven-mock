@@ -3,6 +3,7 @@ import { Inter, Raleway } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
+import SubLayout from "./subLayout";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -32,19 +33,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1, maximum-scale=1"
-      />
+     
       <body className={`${inter.className} ${raleway.className}`}>
-        {/* <ThemeProvider
+        <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem
           disableTransitionOnChange
-        > */}
-          {children}
-        {/* </ThemeProvider> */}
+        >
+          <SubLayout>
+            {children}
+          </SubLayout>
+        </ThemeProvider>
         <Toaster />
       </body>
     </html>
