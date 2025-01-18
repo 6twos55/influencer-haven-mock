@@ -48,7 +48,7 @@ const SignIn = () => {
           expires: 2,
           sameSite: "Strict",
         });
-        router.push("/");
+        router.push("/home");
       } else {
         toast({
           title: "Error",
