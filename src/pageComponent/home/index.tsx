@@ -213,7 +213,7 @@ export const HomePage = () => {
     <main>
       <TopBanner />
 
-      <Activities />
+      {/* <Activities />
 
       <Influencers popularCards={popularCards} />
 
@@ -227,7 +227,7 @@ export const HomePage = () => {
 
       <Feedback feedbacks={feedbacks} />
 
-      <FAQ faqs={faqs} />
+      <FAQ faqs={faqs} /> */}
     </main>
   );
 };
