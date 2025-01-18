@@ -52,7 +52,7 @@ const SavedItem = () => {
           </span>
         </div>
         <div className="flex gap-3 items-center">
-          <DeleteFolder folderId={folderId} />
+          {typeof folderId === "string" && <DeleteFolder folderId={folderId} />}
           <EditFolder />
         </div>
       </div>

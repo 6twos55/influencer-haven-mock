@@ -18,7 +18,7 @@ import apiRequest from "../../../../utils/apiRequest";
 import { useRouter } from "next/navigation";
 
 
-const DeleteFolder = ({ folderId }: { folderId: string | string[] }) => {
+const DeleteFolder = ({ folderId }: { folderId: string  }) => {
   const [open, setOpen] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
