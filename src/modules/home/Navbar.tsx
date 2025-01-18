@@ -128,7 +128,7 @@ export default function Navbar() {
           </Link>
         </span>
 
-        {/* <DropdownMenu
+        <DropdownMenu
           modal={false}
           open={isDesktopDropdownOpen}
           onOpenChange={setIsDesktopDropdownOpen}
@@ -140,8 +140,8 @@ export default function Navbar() {
             </div>
           </DropdownMenuTrigger>
 
-          <ProfileDropdown />
-        </DropdownMenu> */}
+          {/* <ProfileDropdown /> */}
+        </DropdownMenu>
       </div>
 
       <div className="md:hidden flex items-center gap-4">
@@ -153,7 +153,7 @@ export default function Navbar() {
             </Badge>
           )}
         </Link>
-        {/* <DropdownMenu
+        <DropdownMenu
           modal={false}
           open={isMobileDropdownOpen}
           onOpenChange={setIsMobileDropdownOpen}
@@ -161,9 +161,9 @@ export default function Navbar() {
           <DropdownMenuTrigger asChild>
             <IoPersonCircleOutline className="text-[1.2rem] text-primary" />
           </DropdownMenuTrigger>
-          <ProfileDropdown />
-        </DropdownMenu> */}
-        {/* <Hamburger /> */}
+          {/* <ProfileDropdown /> */}
+        </DropdownMenu>
+        <Hamburger />
       </div>
     </nav>
   );

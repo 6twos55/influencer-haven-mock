@@ -20,49 +20,51 @@ const SignIn = () => {
   const { toast } = useToast();
   const router = useRouter();
 
-  const handleSigninSubmit = async () => {
-    try {
-      const errors = validateInputs({ email, password });
-      const requiredFields = ["email", "password"];
+  const handleSigninSubmit = () => {
+    // const errors = validateInputs({ email, password });
+    // const requiredFields = ["email", "password"];
 
-      if (!isValidInput(errors, requiredFields)) {
-        setError(errors);
-        return;
-      }
+    // if (!isValidInput(errors, requiredFields)) {
+    //   setError(errors);
+    //   return;
+    // }
 
-      setError({});
-      const payload = { email: email.trim(), password: password.trim() };
+    // setError({});
+    const payload = { email: email.trim(), password: password.trim() };
 
-      setLoading(true);
-      const response = await apiRequest("POST", "/auth/sign-in", payload);
-
-      if (response.success) {
-        toast({ title: "Success", description: "Sign-in successful!" });
-        Cookies.set("Access", response.token, {
-          secure: true,
-          expires: 2,
-          sameSite: "Strict",
-        });
-        Cookies.set("_id", response.id, {
-          secure: true,
-          expires: 2,
-          sameSite: "Strict",
-        });
-        router.push("/home");
-      } else {
+    setLoading(true);
+    apiRequest("POST", "/auth/sign-in", payload)
+      .then((response) => {
+        if (response.success) {
+          toast({ title: "Success", description: "Sign-in successful!" });
+          Cookies.set("Access", response.token, {
+            secure: true,
+            expires: 2,
+            sameSite: "Strict",
+          });
+          Cookies.set("_id", response.id, {
+            secure: true,
+            expires: 2,
+            sameSite: "Strict",
+          });
+          router.push("/home");
+        } else {
+          toast({
+            title: "Error",
+            description:
+              response.message || "Sign-up failed. Please try again.",
+          });
+        }
+      })
+      .catch((error) => {
         toast({
           title: "Error",
-          description: response.message || "Sign-up failed. Please try again.",
+          description: "An unexpected error occurred. Please try again.",
         });
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again.",
+      })
+      .finally(() => {
+        setLoading(false);
       });
-    } finally {
-      setLoading(false);
-    }
   };
   return (
     <div className="flex relative items-center justify-center w-full overflow-hidden">
