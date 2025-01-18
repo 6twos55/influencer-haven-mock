@@ -215,19 +215,19 @@ export const HomePage = () => {
 
       <Activities />
 
-      <Influencers popularCards={popularCards} />
+      {/* <Influencers popularCards={popularCards} /> */}
 
       <GetStarted />
 
-      <HowItWorks howItWorksItems={howItWorksItems} />
+      {/* <HowItWorks howItWorksItems={howItWorksItems} /> */}
 
-      <CheckByPlatform platforms={platforms} />
+      {/* <CheckByPlatform platforms={platforms} /> */}
 
-      <Features features={features} />
+      {/* <Features features={features} /> */}
 
-      <Feedback feedbacks={feedbacks} />
+      {/* <Feedback feedbacks={feedbacks} /> */}
 
-      <FAQ faqs={faqs} />
+      {/* <FAQ faqs={faqs} /> */}
     </main>
   );
 };

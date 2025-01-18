@@ -60,7 +60,7 @@ export const Activities = () => {
         </h1>
 
         <InputsAndSearch />
-      </span>
+      </span> 
     </section>
   );
 };
