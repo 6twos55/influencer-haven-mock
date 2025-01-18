@@ -21,15 +21,15 @@ const SignIn = () => {
   const router = useRouter();
 
   const handleSigninSubmit = () => {
-    // const errors = validateInputs({ email, password });
-    // const requiredFields = ["email", "password"];
+    const errors = validateInputs({ email, password });
+    const requiredFields = ["email", "password"];
 
-    // if (!isValidInput(errors, requiredFields)) {
-    //   setError(errors);
-    //   return;
-    // }
+    if (!isValidInput(errors, requiredFields)) {
+      setError(errors);
+      return;
+    }
 
-    // setError({});
+    setError({});
     const payload = { email: email.trim(), password: password.trim() };
 
     setLoading(true);
