@@ -21,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         content="width=device-width, initial-scale=1, maximum-scale=1"
       />
       <body className={`${inter.className} ${raleway.className}`}>
-        <Navbar />
+        {/* <Navbar /> */}
         <main>{children}</main>
         <Footer />
       </body>
