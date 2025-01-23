@@ -161,7 +161,7 @@ export default function Navbar() {
           <DropdownMenuTrigger asChild>
             <IoPersonCircleOutline className="text-[1.2rem] text-primary" />
           </DropdownMenuTrigger>
-          {/* <ProfileDropdown /> */}
+          <ProfileDropdown />
         </DropdownMenu>
         <Hamburger />
       </div>
