@@ -18,8 +18,17 @@ const SavedFolder = () => {
   const fetchSavedFolderData = useCallback(async () => {
     try {
       const response = await apiRequest("GET", "/save/folder");
-      setGetSavedFolder(response?.data?.results);
+      console.log("API Response:", response);
+      if (response?.data?.results) {
+        setGetSavedFolder(response.data.results);
+      } else {
+        toast({
+          title: "Error",
+          description: "No folders found",
+        });
+      }
     } catch (err) {
+      console.error("Fetch Error:", err);
       toast({
         title: "Error",
         description: `Failed to fetch Folders. ${err}`,
@@ -28,6 +37,10 @@ const SavedFolder = () => {
       setLoading(false);
     }
   }, [toast]);
+
+  useEffect(() => {
+    fetchSavedFolderData();
+  }, [fetchSavedFolderData]);
 
   const dummyImage = [
     {

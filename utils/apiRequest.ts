@@ -9,20 +9,21 @@ export default async function apiRequest(
   path: string,
   data: Record<string, unknown> | null = null
 ) {
-  const cookie = (await cookies()).get("Access");
-  const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}${path}`;
-
-  const headers = {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${cookie?.value}`,
-  };
-
   try {
+    const cookie = (await cookies()).get("Access");
+    const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}${path}`;
+
+    const headers = {
+      "Content-Type": "application/json",
+      ...(cookie?.value && { Authorization: `Bearer ${cookie.value}` }),
+    };
+
     const response = await axios({
       method,
       url,
       headers,
-      data: data !== null ? data : undefined,
+      data: data ?? undefined,
+      timeout: 10000,
     });
 
     return {
@@ -31,20 +32,20 @@ export default async function apiRequest(
       ...response.data,
     };
   } catch (error: unknown) {
+    console.error("API Request Error:", error);
+
     if (axios.isAxiosError(error)) {
       return {
         success: false,
-        status: error.response ? error.response.status : 500,
-        ...(error.response
-          ? error.response.data
-          : { message: "Internal Server Error" }),
-      };
-    } else {
-      return {
-        success: false,
-        status: 500,
-        message: "Internal Server Error",
+        status: error.response?.status || 500,
+        message: error.response?.data?.message || "Network Error",
       };
     }
+
+    return {
+      success: false,
+      status: 500,
+      message: "Unexpected Error",
+    };
   }
 }

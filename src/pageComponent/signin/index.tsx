@@ -9,7 +9,6 @@ import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { ValidationErrors } from "../../../utils/type";
 import { isValidInput, validateInputs } from "../../../utils/validation";
-import Cookies from "js-cookie";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
@@ -21,50 +20,57 @@ const SignIn = () => {
   const router = useRouter();
 
   const handleSigninSubmit = () => {
-    const errors = validateInputs({ email, password });
-    const requiredFields = ["email", "password"];
+    try {
+      const errors = validateInputs({ email, password });
+      const requiredFields = ["email", "password"];
 
-    if (!isValidInput(errors, requiredFields)) {
-      setError(errors);
-      return;
-    }
+      if (!isValidInput(errors, requiredFields)) {
+        setError(errors);
+        return;
+      }
 
-    setError({});
-    const payload = { email: email.trim(), password: password.trim() };
+      setError({});
+      const payload = { email: email.trim(), password: password.trim() };
 
-    setLoading(true);
-    apiRequest("POST", "/auth/sign-in", payload)
-      .then((response) => {
-        if (response.success) {
-          toast({ title: "Success", description: "Sign-in successful!" });
-          Cookies.set("Access", response.token, {
-            secure: true,
-            expires: 2,
-            sameSite: "Strict",
-          });
-          Cookies.set("_id", response.id, {
-            secure: true,
-            expires: 2,
-            sameSite: "Strict",
-          });
-          router.push("/home");
-        } else {
+      setLoading(true);
+      apiRequest("POST", "/auth/sign-in", payload)
+        .then((response) => {
+          if (response.success) {
+            document.cookie = `Access=${
+              response.token
+            }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
+            document.cookie = `_id=${response.id}; path=/; secure; max-age=${
+              2 * 24 * 60 * 60
+            }; samesite=strict`;
+
+            toast({ title: "Success", description: "Sign-in successful!" });
+            router.push("/home");
+          } else {
+            toast({
+              title: "Error",
+              description:
+                response.message || "Sign-in failed. Please try again.",
+            });
+          }
+        })
+        .catch((error) => {
+          console.error("Sign-in error:", error);
           toast({
             title: "Error",
-            description:
-              response.message || "Sign-up failed. Please try again.",
+            description: "An unexpected error occurred. Please try again.",
           });
-        }
-      })
-      .catch((error) => {
-        toast({
-          title: "Error",
-          description: "An unexpected error occurred. Please try again.",
+        })
+        .finally(() => {
+          setLoading(false);
         });
-      })
-      .finally(() => {
-        setLoading(false);
+    } catch (error) {
+      console.error("Unexpected error:", error);
+      setLoading(false);
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred.",
       });
+    }
   };
   return (
     <div className="flex relative items-center justify-center w-full overflow-hidden">

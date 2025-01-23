@@ -68,7 +68,7 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <Button variant="ghost">Create FAQ</Button>
+        <Button>Create FAQ</Button>
       </DialogTrigger>
       <DialogContent className="md:h-[60vh] h-[100dvh] md:max-w-[90%] lg:max-w-[70%] max-h-[100dvh] md:max-h-[80vh]">
         <DialogHeader>

@@ -41,9 +41,9 @@ const ConfirmPopUp = ({
       <DialogOverlay zIndex="z-[500]" />
 
       <DialogTrigger>
-        <Button variant={"ghost"}>
+        <div>
           <span className="text-[#db1a1a]">{triggerText}</span>
-        </Button>
+        </div>
       </DialogTrigger>
 
       <DialogContent className="max-w-[70%] md:max-w-[30%]">

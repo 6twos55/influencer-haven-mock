@@ -76,43 +76,48 @@ const CreateFolder = ({
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <Button>
-          <div className="flex items-center gap-2">
-            <FiPlus /> <span className="hidden lg:flex">Create</span>
+    <>
+      <Button onClick={() => {
+        setOpen(true)
+      }} className="flex items-center gap-2">
+        <FiPlus /> <span className="hidden lg:flex">Create</span>
+      </Button>
+
+      <Dialog open={open} onOpenChange={() => {
+        setOpen(false)
+        setFolderName("")
+        setError({})
+      }}>
+        <DialogContent className="md:h-[50vh] h-[100dvh] md:max-w-[50%] max-h-[100dvh] md:max-h-[80vh]">
+          <DialogHeader>
+            <DialogTitle>Create a Folder</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 overflow-y-auto">
+            <div className="flex flex-1 flex-col gap-2">
+              <div className="text-[14px] font-medium">Folder name</div>
+              <Input
+                value={folderName}
+                onChange={(e) => setFolderName(e.target.value)}
+                placeholder="Folder name"
+                error={error.folderName}
+              />
+            </div>
           </div>
-        </Button>
-      </DialogTrigger>
-      <DialogContent className="md:h-[50vh] h-[100dvh] md:max-w-[50%] max-h-[100dvh] md:max-h-[80vh]">
-        <DialogHeader>
-          <DialogTitle>Create a Folder</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-4 overflow-y-auto">
-          <div className="flex flex-1 flex-col gap-2">
-            <div className="text-[14px] font-medium">Folder name</div>
-            <Input
-              value={folderName}
-              onChange={(e) => setFolderName(e.target.value)}
-              placeholder="Folder name"
-              error={error.folderName}
-            />
-          </div>
-        </div>
-        <DialogFooter className="md:flex md:items-end md:justify-end">
-          <DialogClose asChild>
-            <Button variant="ghost" disabled={loading}>
-              Cancel
-            </Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button onClick={handleCreateSavedFolder} disabled={loading}>
-              {loading ? <LoaderCircle className="animate-spin" /> : "Create"}
-            </Button>
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <DialogFooter className="md:flex md:items-end md:justify-end">
+            <DialogClose asChild>
+              <Button variant="ghost" disabled={loading}>
+                Cancel
+              </Button>
+            </DialogClose>
+            <DialogClose asChild>
+              <Button onClick={handleCreateSavedFolder} disabled={loading}>
+                {loading ? <LoaderCircle className="animate-spin" /> : "Create"}
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 
