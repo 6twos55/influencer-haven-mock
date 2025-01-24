@@ -54,6 +54,8 @@ const EditProfile = ({
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("Crypto");
   const [loading, setLoading] = useState(false);
+  const [avatarLoading, setAvatarLoading] = useState(false);
+  const [backdropLoading, setBackdropLoading] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -88,6 +90,8 @@ const EditProfile = ({
   ]);
 
   const handleSave = async () => {
+    setLoading(true);
+
     try {
       const payload = {
         username: username?.trim(),
@@ -98,7 +102,6 @@ const EditProfile = ({
         backdrop: backdrop,
       };
       const response = await apiRequest("PATCH", "/user", payload);
-      setLoading(true);
       if (response.success) {
         toast({
           title: "Success",
@@ -137,6 +140,7 @@ const EditProfile = ({
 
     if (file) {
       const reader = new FileReader();
+      type === "avatar" ? setAvatarLoading(true) : setBackdropLoading(true);
 
       reader.onload = async () => {
         const base64String = reader.result as string;
@@ -148,27 +152,29 @@ const EditProfile = ({
 
         const payload = { image: base64String };
 
-        apiRequest("POST", "/upload/image", payload).then((res) => {
+        try {
+          const res = await apiRequest("POST", "/upload/image", payload);
           if (res.success) {
             const newPayload =
               type === "avatar" ? { avatar: res.data } : { backdrop: res.data };
 
-            apiRequest("PATCH", "/user", newPayload)
-              .then((response) => {
-                if (response.success) {
-                  toast({
-                    description: "Uploaded ✅",
-                  });
-                }
-              })
-              .catch((error) => {
-                toast({
-                  title: "Error",
-                  description: "Failed to upload image",
-                });
+            const response = await apiRequest("PATCH", "/user", newPayload);
+            if (response.success) {
+              toast({
+                description: "Uploaded ✅",
               });
+            }
           }
-        });
+        } catch (error) {
+          toast({
+            title: "Error",
+            description: `Failed to upload image, ${error}`,
+          });
+        } finally {
+          type === "avatar"
+            ? setAvatarLoading(false)
+            : setBackdropLoading(false);
+        }
       };
 
       reader.readAsDataURL(file);
@@ -192,20 +198,26 @@ const EditProfile = ({
         </DialogHeader>
         <div className="space-y-4 overflow-y-auto">
           <div className="relative flex justify-center items-center ">
-            <Image
-              src={backdrop || ""}
-              height={1000}
-              alt={""}
-              width={1000}
-              className="rounded-lg w-full  object-cover h-[18vh] bg-[#D9D9D9] dark:bg-[#13141E]"
-            />
+            {backdropLoading ? (
+              <div className="rounded-lg w-full h-[18vh] flex items-center justify-center bg-[#D9D9D9] dark:bg-[#13141E]">
+                <LoaderCircle className="animate-spin" />
+              </div>
+            ) : (
+              <Image
+                src={backdrop || ""}
+                height={1000}
+                alt="Banner"
+                width={1000}
+                className="rounded-lg w-full object-cover h-[18vh] bg-[#D9D9D9] dark:bg-[#13141E]"
+              />
+            )}
             <div className="absolute top-2 left-2 text-white bg-[#0000003d] px-2 py-[2px] text-[13px] rounded-full">
               Edit your banner
             </div>
             <div className="p-2 dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-2 top-2 w-fit">
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/gif,image/webp"
+                accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
                 className="hidden"
                 id="backdropUpload"
                 onChange={(e) => handleImageChange(e, "backdrop")}
@@ -218,18 +230,24 @@ const EditProfile = ({
 
           <div className="flex items-center -mt-10 justify-center">
             <div className="relative w-fit">
-              <Image
-                src={avatar || ""}
-                height={1000}
-                width={1000}
-                className="h-[5rem] w-[5rem] object-cover rounded-full"
-                alt={"Profile"}
-              />
+              {avatarLoading ? (
+                <div className="h-[5rem] w-[5rem] rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                  <LoaderCircle className="animate-spin" />
+                </div>
+              ) : (
+                <Image
+                  src={avatar || "/Profile_avatar_placeholder.png"}
+                  height={1000}
+                  width={1000}
+                  className="h-[5rem] w-[5rem] object-cover rounded-full border-4 border-white dark:border-[#13141E]"
+                  alt="Profile"
+                />
+              )}
 
-              <div className="p-2 dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-0 top-0 w-fit">
+              <div className="p-2 shadow-lg dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-0 top-0 w-fit">
                 <input
                   type="file"
-                  accept="image/jpeg,image/png,image/gif,image/webp"
+                  accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
                   className="hidden"
                   id="avatarUpload"
                   onChange={(e) => handleImageChange(e, "avatar")}
@@ -371,14 +389,14 @@ const EditProfile = ({
             </div>
           </div> */}
         </div>
-        <DialogFooter className="md:flex nd:items-end md:justify-end ">
+        <DialogFooter className="md:flex md:justify-end ">
           <DialogClose asChild>
             <Button variant="ghost">Cancel</Button>
           </DialogClose>
           <Button onClick={handleSave} disabled={!isDirty || loading}>
             {loading ? (
               <>
-                <LoaderCircle className="animate-spin" /> Saving...
+                <LoaderCircle className="animate-spin mr-2" /> Saving...
               </>
             ) : (
               "Save"
