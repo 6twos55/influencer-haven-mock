@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import {
   DropdownMenuContent,
@@ -23,17 +23,41 @@ import {
   IoSwapHorizontalOutline,
   IoWalletOutline,
 } from "react-icons/io5";
-
-
 import Link from "next/link";
+import Cookies from "js-cookie";
+import { useRouter } from "next/navigation"
 
 export default function ProfileDropdown() {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const router = useRouter();
+  
+  useEffect(() => {
+    setMounted(true);
+    const storedTheme = localStorage.getItem("theme");
+    if (storedTheme) {
+      setTheme(storedTheme);
+    } else {
+      setTheme("system");
+    }
+  }, [setTheme]);
 
   const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    const newTheme = theme === "dark" ? "light" : "dark";
+    setTheme(newTheme);
+    localStorage.setItem("theme", newTheme);
   };
 
+  const handleLogout = () => {
+    Object.keys(Cookies.get()).forEach((cookieName) => {
+      Cookies.remove(cookieName);
+    });
+
+    router.push("/signin");
+  };
+  if (!mounted) {
+    return null;
+  }
   return (
     <DropdownMenuContent
       className="w-[220px] sm:w-[278px] md:w-64 dark:bg-[#101010] rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden"
@@ -129,7 +153,6 @@ export default function ProfileDropdown() {
         </DropdownMenuItem>
 
         <DropdownMenuItem asChild>
-          
           <div
             onClick={toggleTheme}
             className="w-full dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
@@ -160,13 +183,13 @@ export default function ProfileDropdown() {
         </DropdownMenuItem>
 
         <DropdownMenuItem asChild>
-          <Link
-            href={"/logout"}
-            className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+          <div
+            onClick={handleLogout}
+            className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2 cursor-pointer"
           >
             <IoLogOutOutline className="w-4 h-4 sm:w-5 sm:h-5" />
             <p className="text-sm sm:text-[15px]">Log out</p>
-          </Link>
+          </div>
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>

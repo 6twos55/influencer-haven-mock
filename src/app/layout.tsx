@@ -36,13 +36,11 @@ export default function RootLayout({
       <body className={`${inter.className} ${raleway.className}`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <SubLayout>
-            {children}
-          </SubLayout>
+          <SubLayout>{children}</SubLayout>
         </ThemeProvider>
         <Toaster />
       </body>

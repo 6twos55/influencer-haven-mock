@@ -164,7 +164,7 @@ export default function Navbar() {
           onOpenChange={setIsMobileDropdownOpen}
         >
           <DropdownMenuTrigger asChild>
-            <IoPersonCircleOutline className="text-[2rem] text-primary" />
+            <IoPersonCircleOutline className="text-[2rem] text-primary dark:text-white " />
           </DropdownMenuTrigger>
           <ProfileDropdown />
         </DropdownMenu>
