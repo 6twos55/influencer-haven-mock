@@ -144,6 +144,7 @@ const EditProfile = ({
 
       reader.onload = async () => {
         const base64String = reader.result as string;
+
         if (type === "avatar") {
           setAvatar(base64String);
         } else if (type === "backdrop") {
@@ -154,6 +155,7 @@ const EditProfile = ({
 
         try {
           const res = await apiRequest("POST", "/upload/image", payload);
+
           if (res.success) {
             const newPayload =
               type === "avatar" ? { avatar: res.data } : { backdrop: res.data };
@@ -178,6 +180,10 @@ const EditProfile = ({
       };
 
       reader.readAsDataURL(file);
+    } else {
+      toast({
+        description: "No file selected",
+      });
     }
   };
 

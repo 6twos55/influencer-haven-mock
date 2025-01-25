@@ -12,10 +12,6 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import {
   MdDescription,
-  MdCategory,
-  MdTextSnippet,
-  MdAttachMoney,
-  MdTimer,
 } from "react-icons/md";
 
 interface ViewPackageProps {
@@ -119,7 +115,7 @@ const ViewPackage = ({
                 <div className="text-[14px] font-medium flex items-center gap-2">
                   Price (USD)
                 </div>
-                <div className="pl-6">{priceValue.toLocaleString()}</div>
+                <div className="pl-6">${priceValue.toLocaleString()}</div>
               </div>
               <div className="flex flex-1 flex-col gap-2 p-1.5 rounded-lg border border-[#BCBCBC] dark:border-[#888]">
                 <div className="text-[14px] font-medium flex items-center gap-2">

@@ -251,6 +251,10 @@ const SignUp = () => {
       };
 
       reader.readAsDataURL(file);
+    } else {
+      toast({
+        description: "No file selected",
+      });
     }
   };
 
