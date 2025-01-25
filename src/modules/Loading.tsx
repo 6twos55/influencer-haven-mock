@@ -6,7 +6,7 @@ const Loading = () => {
     <div className="h-[80dvh] gap-5 flex flex-col items-center justify-center">
       <div className="relative">
         <div className="absolute -inset-1 bg-[#c295fcbf] overflow-hidden !rounded-full animate-pulse-glow opacity-75"></div>
-        <div className="rounded-full border-[1rem] outline-[1.4rem] outline outline-[#d1aeff2b] border-[#aa6cfaa1] bg-[white] dark:bg-[#1a1a1a] p-3 relative z-10">
+        <div className="rounded-full border-[1rem] md:outline-[1.4rem] md:outline outline-[#d1aeff2b] border-[#aa6cfaa1] bg-[white] dark:bg-[#1a1a1a] p-3 relative z-10">
           <Image
             src={logo}
             height={1000}
