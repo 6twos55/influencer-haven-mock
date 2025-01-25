@@ -18,11 +18,15 @@ const Navbar = () => {
         <Image
           src={logo}
           alt="logo"
+          quality={100}
+          priority
           className="lg:w-[10rem] dark:hidden md:w-[6rem] w-[6rem]"
         />
         <Image
           src={logoDark}
           alt="logo"
+          quality={100}
+          priority
           className="lg:w-[10rem] hidden dark:flex md:w-[6rem] w-[6rem]"
         />
       </Link>

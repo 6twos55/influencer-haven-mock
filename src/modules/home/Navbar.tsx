@@ -82,6 +82,7 @@ export default function Navbar() {
             src={logo}
             alt="IH Logo"
             quality={100}
+            priority
             className="object-contain w-[105px] sm:w-[115px] md:w-[120px] lg:w-[155px]"
           />
         </Link>
