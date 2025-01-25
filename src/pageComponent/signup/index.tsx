@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
 import Input from "@/modules/Input";
-import { PiUserFill, PiPlus } from "react-icons/pi";
 import apiRequest from "../../../utils/apiRequest";
 import Cookies from "js-cookie";
 import { useToast } from "@/hooks/use-toast";
@@ -11,6 +10,8 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { isValidInput, validateInputs } from "../../../utils/validation";
 import { ValidationErrors } from "../../../utils/type";
+import Image from "next/image";
+import { PiPencilSimple } from "react-icons/pi";
 
 const SignUp = () => {
   const localstorageFunction = () => {
@@ -33,6 +34,8 @@ const SignUp = () => {
   const [error, setError] = useState<ValidationErrors>({});
   const [timer, setTimer] = useState(0);
   const [isResending, setIsResending] = useState(false);
+  const [avatarLoading, setAvatarLoading] = useState(false);
+  const [avatar, setAvatar] = useState("");
 
   const { toast } = useToast();
   const router = useRouter();
@@ -206,6 +209,51 @@ const SignUp = () => {
     }
   }, [timer]);
 
+  const handleImageChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    type: "avatar" | "backdrop"
+  ) => {
+    const file = e.target.files?.[0];
+
+    if (file) {
+      const reader = new FileReader();
+      type === "avatar" ? setAvatarLoading(true) : null;
+
+      reader.onload = async () => {
+        const base64String = reader.result as string;
+        if (type === "avatar") {
+          setAvatar(base64String);
+        }
+
+        const payload = { image: base64String };
+
+        try {
+          const res = await apiRequest("POST", "/upload/image", payload);
+          if (res.success) {
+            const newPayload =
+              type === "avatar" ? { avatar: res.data } : { backdrop: res.data };
+
+            const response = await apiRequest("PATCH", "/user", newPayload);
+            if (response.success) {
+              toast({
+                description: "Uploaded ✅",
+              });
+            }
+          }
+        } catch (error) {
+          toast({
+            title: "Error",
+            description: `Failed to upload image, ${error}`,
+          });
+        } finally {
+          type === "avatar" ? setAvatarLoading(false) : null;
+        }
+      };
+
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleProfileSubmit = async () => {
     try {
       const errors = validateInputs({
@@ -375,10 +423,32 @@ const SignUp = () => {
                 Fill in your account details
               </span>
               <div className="flex gap-3 items-center">
-                <div className="p-5 cursor-pointer relative bg-[#C5C5C5] rounded-full w-fit">
-                  <PiUserFill size={24} />
-                  <div className="absolute bg-white bottom-0 right-0 p-1 border-[#C5C5C5] rounded-full w-fit border">
-                    <PiPlus size={10} className="text-black " />
+                <div className="relative w-fit">
+                  {avatarLoading ? (
+                    <div className="h-[5rem] w-[5rem] rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                      <LoaderCircle className="animate-spin" />
+                    </div>
+                  ) : (
+                    <Image
+                      src={avatar || "/Profile_avatar_placeholder.png"}
+                      height={1000}
+                      width={1000}
+                      className="h-[5rem] w-[5rem] object-cover rounded-full border-4 border-white dark:border-[#13141E]"
+                      alt="Profile"
+                    />
+                  )}
+
+                  <div className="p-2 shadow-lg dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-0 top-0 w-fit">
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
+                      className="hidden"
+                      id="avatarUpload"
+                      onChange={(e) => handleImageChange(e, "avatar")}
+                    />
+                    <label htmlFor="avatarUpload" className="cursor-pointer">
+                      <PiPencilSimple />
+                    </label>
                   </div>
                 </div>
                 <div className="flex flex-col">
@@ -414,7 +484,14 @@ const SignUp = () => {
                 placeholder="Username"
                 type="text"
                 value={username}
-                onChange={(e) => setusername(e.target.value)}
+                onChange={(e) => {
+                  const inputValue = e.target.value;
+                  if (!inputValue.startsWith("@")) {
+                    setusername(inputValue);
+                  } else {
+                    setusername(inputValue.slice(1));
+                  }
+                }}
                 error={error.username}
               />
             </div>

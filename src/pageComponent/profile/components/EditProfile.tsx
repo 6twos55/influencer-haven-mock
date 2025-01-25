@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import btc from "../../../../public/blonderedshirt.png";
 import Image from "next/image";
-import { PiPencilSimple, PiLock, PiCheck } from "react-icons/pi";
+import { PiPencilSimple } from "react-icons/pi";
 import Input from "@/modules/Input";
 import { categories } from "@/pageComponent/onboarding/components/ListExport";
 import instagram from "../../../../public/icons-instagram.svg";
@@ -264,7 +264,14 @@ const EditProfile = ({
             <Input
               name="username"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e) => {
+                const inputValue = e.target.value;
+                if (!inputValue.startsWith("@")) {
+                  setUsername(inputValue);
+                } else {
+                  setUsername(inputValue.slice(1));
+                }
+              }}
               placeholder="e.g @username"
             />
           </div>
