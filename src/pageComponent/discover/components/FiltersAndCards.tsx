@@ -120,7 +120,7 @@ export const FiltersAndCards = () => {
                 </RadioGroup>
               </div>
 
-              <div className="p-4 sm:p-5 xl:p-7">
+              <div className="p-4 sm:p-5 xl:p-7 flex items-start flex-col space-y-2">
                 <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
                   Platforms
                 </h2>
@@ -143,7 +143,7 @@ export const FiltersAndCards = () => {
               </div>
             </aside>
 
-            <DrawerFooter className="sticky bottom-0 z-10 flex justify-between p-4">
+            <DrawerFooter className="border-t border-[#cccccc97] sticky bottom-0 z-10 flex justify-between p-4">
               <DrawerClose>
                 <Button variant="ghost">Cancel</Button>
               </DrawerClose>
