@@ -21,8 +21,9 @@ const Header = ({
   return (
     <div className="flex items-center justify-between ">
       <div className="flex md:gap-1 items-baseline">
-
-        <span className="lg:text-[2rem] text-[1.2rem] font-medium ">{label}</span>
+        <span className="lg:text-[2rem] text-[1.2rem] font-medium ">
+          {label}
+        </span>
         {labelButton && (
           <Button
             onClick={labelButtonAction}

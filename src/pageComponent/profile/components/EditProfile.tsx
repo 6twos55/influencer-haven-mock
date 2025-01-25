@@ -190,9 +190,9 @@ const EditProfile = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <Button variant="ghost">Edit Profile</Button>
+        <Button variant="outline">Edit Profile</Button>
       </DialogTrigger>
-      <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[80%] max-h-[100dvh] md:max-h-[80vh]">
+      <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[80vh]">
         <DialogHeader>
           <DialogTitle>Edit Profile</DialogTitle>
         </DialogHeader>

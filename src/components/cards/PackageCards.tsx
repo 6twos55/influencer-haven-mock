@@ -18,19 +18,22 @@ const PackageCards = ({
   editComponent,
 }: PackageCardsProps) => {
   return (
-    <div className="p-[1rem] cursor-pointer flex flex-col gap-[1rem] border-[#888] border rounded-xl">
-      <div className="relative">
+    <div className="p-[0.5rem] md:p-[1rem] cursor-pointer flex flex-col gap-[0.5rem] border-[#888] border rounded-xl">
+      <div className="relative h-[200px] overflow-hidden rounded-lg">
         <Image
           src={display}
           height={1000}
           width={1000}
-          className="h-[250px] object-cover rounded-tr-lg rounded-tl-lg"
+          className="h-[200px] object-cover"
           alt={""}
         />
         {editComponent}
       </div>
 
-      <div className="flex items-start justify-between">
+      <div className="flex items-start relative">
+        <div className="flex text-nowrap absolute top-0 right-0 gap-2 justify-end items-end">
+          <span className="text-[14px]">From</span> ${price.toLocaleString()}
+        </div>
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             {platform === "X" && (
@@ -74,9 +77,6 @@ const PackageCards = ({
           <span className="text-[#888] line-clamp-2 text-[14px]">
             {description}
           </span>
-        </div>
-        <div className="flex text-nowrap gap-2 justify-end items-end">
-          <span className="text-[14px]">From</span> ${price.toLocaleString()}
         </div>
       </div>
     </div>

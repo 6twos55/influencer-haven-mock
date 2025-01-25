@@ -429,24 +429,23 @@ const ProfilePage = () => {
               <></>
             )}
 
-            <div className="p-[1rem] cursor-pointer flex flex-col gap-[1rem] border-[#888] border rounded-xl">
-              <div className="relative">
+            <div className="md:p-[1rem] p-[0.5rem] flex flex-col gap-[1rem] border-[#888] border rounded-xl">
+              <div className="relative h-[180px] overflow-hidden rounded-lg">
                 <Image
                   src={btc}
                   height={1000}
                   width={1000}
-                  className="h-[200px] object-cover rounded-tr-lg rounded-tl-lg"
+                  className="h-[180px] object-cover"
                   alt={""}
                 />
+                <span className="text-[15px] absolute font-medium bottom-2 left-2 p-1 px-3 bg-white rounded-full ">{`Can't find the package? `}</span>
               </div>
 
               <div className="flex items-start flex-col justify-between">
-                <span className="text-[15px] font-medium">{`Can't find the package? `}</span>
                 <span className="text-[#888] text-[14px]">
-                  Create a personalized offer package by customizing the
-                  pricing, platform, and duration to fit your specific needs.
-                  Send it directly to{" "}
-                  <span className="dark:text-white">
+                  Customize pricing, platform, and duration to create a tailored
+                  offer and send it directly to{" "}
+                  <span className="dark:text-white font-semibold">
                     {" "}
                     {newUserprofileData && newUserprofileData.profile && (
                       <>{newUserprofileData.profile.firstname}</>

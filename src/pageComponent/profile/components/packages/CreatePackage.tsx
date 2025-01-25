@@ -161,9 +161,9 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <Button variant="ghost">Create Package</Button>
+        <Button variant="outline">Create</Button>
       </DialogTrigger>
-      <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[80%] max-h-[100dvh] md:max-h-[80vh]">
+      <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[70%] max-h-[100dvh] md:max-h-[80vh]">
         <DialogHeader>
           <DialogTitle>Add your content packages</DialogTitle>
           <DialogDescription>

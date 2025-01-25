@@ -12,7 +12,8 @@ const Loading = () => {
             height={1000}
             width={1000}
             className="w-[5rem] p-3 object-cover"
-            alt={""}
+            alt={"loading"}
+            priority
           />
         </div>
       </div>
