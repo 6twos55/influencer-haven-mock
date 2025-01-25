@@ -8,7 +8,7 @@ import DeleteFolder from "./components/DeleteFolder";
 import { useParams } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../utils/apiRequest";
-import { GetSavedFolderContent, packageCardProps } from "../../../utils/type";
+import { GetSavedFolderContent } from "../../../utils/type";
 
 const SavedItem = () => {
   const params = useParams();

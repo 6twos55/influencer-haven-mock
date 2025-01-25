@@ -84,11 +84,7 @@ export type packageCardProps = {
 export type GetSavedFolder = {
   _id: string;
   folderName: string;
-  savedContent?: FolderContent[] | null;
-};
-
-type FolderContent = {
-  packageId: string;
+  savedContent?: SavedContent[] | null;
 };
 
 export type GetSavedFolderContent = {
@@ -97,7 +93,7 @@ export type GetSavedFolderContent = {
   savedContent?: SavedContent[];
 };
 
-type SavedContent = {
+export type SavedContent = {
   description: string;
   display: string;
   price: number;

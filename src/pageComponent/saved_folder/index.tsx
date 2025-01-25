@@ -42,24 +42,6 @@ const SavedFolder = () => {
     fetchSavedFolderData();
   }, [fetchSavedFolderData]);
 
-  const dummyImage = [
-    {
-      id: 1,
-      image:
-        "https://images.pexels.com/photos/15838266/pexels-photo-15838266/free-photo-of-camping-among-trees-with-city-behind-at-night.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load",
-    },
-    {
-      id: 2,
-      image:
-        "https://images.pexels.com/photos/29836306/pexels-photo-29836306/free-photo-of-misty-forested-mountains-in-slovakia.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load",
-    },
-    {
-      id: 3,
-      image:
-        "https://images.pexels.com/photos/29472456/pexels-photo-29472456/free-photo-of-jack-russell-terrier-standing-on-grass-outdoors.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load",
-    },
-  ];
-
   if (loading) return <Loading />;
 
   return (
@@ -84,7 +66,7 @@ const SavedFolder = () => {
             className="flex flex-col cursor-pointer items-start w-full gap-2 group "
           >
             <div className="relative max-w-sm w-full h-56 mx-auto">
-              {dummyImage.map((item, index) => (
+              {(folder.savedContent ?? []).slice(0, 3).map((item, index) => (
                 <div
                   key={index}
                   className="absolute top-0 left-0 w-full h-full"
@@ -97,13 +79,13 @@ const SavedFolder = () => {
                     height={200}
                     width={200}
                     src={
-                      item.image ||
+                      item.display ||
                       "https://images.pexels.com/photos/15838266/pexels-photo-15838266/free-photo-of-camping-among-trees-with-city-behind-at-night.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load"
                     }
                     alt={"placeholder"}
                     className={`w-full transition-all duration-300 ease-in-out rounded-lg shadow-md h-full object-cover    
-                      ${index === 1 ? "group-hover:-rotate-2" : ""}
-                      ${index === 2 ? "group-hover:rotate-2" : ""}`}
+                ${index === 1 ? "group-hover:-rotate-2" : ""}
+                ${index === 2 ? "group-hover:rotate-2" : ""}`}
                   />
                 </div>
               ))}
@@ -112,7 +94,7 @@ const SavedFolder = () => {
             <div className="flex items-start mt-[1rem] flex-col">
               <span className="text-[1.4rem]">{folder.folderName}</span>
               <span className="text-[14px] text-[#888]">
-                ({folder.savedContent?.length} Influencer)
+                ({folder?.savedContent?.length || 0} Influencer)
               </span>
             </div>
           </Link>
