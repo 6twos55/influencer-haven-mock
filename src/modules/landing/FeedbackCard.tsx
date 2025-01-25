@@ -50,6 +50,7 @@ export default function FeedbackCard({
       <p className="text-xs sm:text-sm md:text-base lg:text-lg text-white leading-snug">
         {feedback}
       </p>
+      
     </div>
   );
 }
