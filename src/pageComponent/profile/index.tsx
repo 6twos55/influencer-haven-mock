@@ -183,7 +183,7 @@ const ProfilePage = () => {
         <div className="rounded-lg md:p-5 p-2 w-[95%] gap-4 md:gap-0 flex flex-col md:flex-row items-start justify-between shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
           <div className="flex md:items-center items-start gap-4 ">
             <Image
-              src={newUserprofileData.avatar || ""}
+              src={newUserprofileData.avatar || "/Profile_avatar_placeholder.png"}
               height={1000}
               width={1000}
               className="h-[5rem] w-[5rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] object-cover rounded-full "
@@ -482,7 +482,7 @@ const ProfilePage = () => {
           )}
         </div>
 
-        {/* <div className="flex flex-col gap-[1rem]">
+        <div className="flex flex-col gap-[1rem]">
           <Header label="Ratings and Reviews" />
           <div className="flex md:gap-[3rem] gap-[1rem] flex-col md:flex-row pb-[1rem] ">
             <div className="md:pb-0 pb-[1.5rem] flex flex-col justify-center flex-[1] md:border-[#888888b2] md:border-r md:border-b-0 border-r-0 border-b">
@@ -571,7 +571,7 @@ const ProfilePage = () => {
               }}
             />
           </div>
-        </div> */}
+        </div>
       </div>
     </div>
   );
