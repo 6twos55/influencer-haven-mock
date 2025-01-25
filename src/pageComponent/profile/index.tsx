@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import btc from "../../../public/blonderedshirt.png";
 import {
   PiStarFill,
@@ -52,7 +52,6 @@ type GetMyFaq = {
 };
 
 const ProfilePage = () => {
-  const [isExpanded, setIsExpanded] = useState(false);
   const [newUserprofileData, setNewUserProfileData] =
     useState<UserProfileDataProps>({});
 
@@ -69,6 +68,19 @@ const ProfilePage = () => {
   } | null>({ faqId: "", question: "", answer: "" });
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
   const [storedId, setStoredId] = useState<string | null>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isOverflowing, setIsOverflowing] = useState(false);
+  const descriptionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (descriptionRef.current) {
+      // Check if the text is actually overflowing
+      setIsOverflowing(
+        descriptionRef.current.scrollHeight >
+          descriptionRef.current.clientHeight
+      );
+    }
+  }, [newUserprofileData?.description]);
 
   useEffect(() => {
     const value = localStorage.getItem("_id");
@@ -183,7 +195,9 @@ const ProfilePage = () => {
         <div className="rounded-lg md:p-5 p-2 w-[95%] gap-4 md:gap-0 flex flex-col md:flex-row items-start justify-between shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
           <div className="flex md:items-center items-start gap-4 ">
             <Image
-              src={newUserprofileData.avatar || "/Profile_avatar_placeholder.png"}
+              src={
+                newUserprofileData.avatar || "/Profile_avatar_placeholder.png"
+              }
               height={1000}
               width={1000}
               className="h-[5rem] w-[5rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] object-cover rounded-full "
@@ -358,10 +372,11 @@ const ProfilePage = () => {
       </div>
 
       <div className=" mt-[1.5rem] md:mt-[3rem] flex flex-col gap-[4rem] md:gap-[8rem]  ">
-        <div className="relative flex flex-col items-end px-[0.5rem] md:px-[3rem]">
+        <div className="relative flex flex-col items-start px-[0.5rem] md:px-[3rem]">
           {newUserprofileData && newUserprofileData.description && (
             <>
               <div
+                ref={descriptionRef}
                 className="text-[14px] overflow-hidden"
                 style={{
                   display: "-webkit-box",
@@ -371,12 +386,15 @@ const ProfilePage = () => {
               >
                 {newUserprofileData.description}
               </div>
-              <Button
-                variant={"link"}
-                onClick={() => setIsExpanded(!isExpanded)}
-              >
-                {isExpanded ? "Show Less" : "Show More"}
-              </Button>
+
+              {isOverflowing && (
+                <Button
+                  variant={"link"}
+                  onClick={() => setIsExpanded(!isExpanded)}
+                >
+                  {isExpanded ? "Show Less" : "Show More"}
+                </Button>
+              )}
             </>
           )}
         </div>
