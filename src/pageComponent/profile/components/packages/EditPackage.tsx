@@ -176,7 +176,7 @@ const EditPackage = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
-        <div className="p-2 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] absolute right-2 top-2 w-fit">
+        <div className="p-2 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] w-fit">
           <PiPencilSimple />
         </div>
       </DialogTrigger>

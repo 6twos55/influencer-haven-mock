@@ -8,6 +8,7 @@ interface PackageCardsProps {
   platform: string;
   price: number;
   editComponent?: React.ReactNode;
+  viewComponent?: React.ReactNode;
 }
 const PackageCards = ({
   description,
@@ -16,18 +17,22 @@ const PackageCards = ({
   price,
   title,
   editComponent,
+  viewComponent,
 }: PackageCardsProps) => {
   return (
-    <div className="p-[0.5rem] md:p-[1rem] cursor-pointer flex flex-col gap-[0.5rem] border-[#888] border rounded-xl">
-      <div className="relative h-[200px] overflow-hidden rounded-lg">
+    <div className="p-[0.5rem] md:p-[1rem] flex flex-col gap-[0.5rem] border-[#888] border rounded-xl">
+      <div className="relative h-[200px] rounded-lg">
         <Image
           src={display}
           height={1000}
           width={1000}
-          className="h-[200px] object-cover"
+          className="h-[200px] object-cover rounded-lg"
           alt={""}
         />
-        {editComponent}
+        <div className="flex justify-end w-full items-center gap-3 absolute right-2 top-2">
+          {viewComponent}
+          {editComponent}
+        </div>
       </div>
 
       <div className="flex items-start relative">

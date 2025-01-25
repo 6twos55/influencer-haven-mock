@@ -29,6 +29,7 @@ import CreatePackage from "./components/packages/CreatePackage";
 import { packageCardProps, UserProfileDataProps } from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
 import Loading from "../../modules/Loading";
+import ViewPackage from "./components/packages/ViewPackage";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -428,6 +429,20 @@ const ProfilePage = () => {
                     price={item.price}
                     editComponent={
                       <EditPackage
+                        _id={item._id}
+                        onClose={fetchPackageData}
+                        initial_price={item.price.toString()}
+                        initial_description={item.description}
+                        initial_image={
+                          item.display || item.createdBy?.avatar || ""
+                        }
+                        initial_platform={item.service[0].platform}
+                        initial_category={item.service[0].category}
+                        initial_duration={item.duration}
+                      />
+                    }
+                    viewComponent={
+                      <ViewPackage
                         _id={item._id}
                         onClose={fetchPackageData}
                         initial_price={item.price.toString()}
