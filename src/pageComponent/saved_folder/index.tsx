@@ -18,7 +18,6 @@ const SavedFolder = () => {
   const fetchSavedFolderData = useCallback(async () => {
     try {
       const response = await apiRequest("GET", "/save/folder");
-      console.log("API Response:", response);
       if (response?.data?.results) {
         setGetSavedFolder(response.data.results);
       } else {
@@ -28,7 +27,6 @@ const SavedFolder = () => {
         });
       }
     } catch (err) {
-      console.error("Fetch Error:", err);
       toast({
         title: "Error",
         description: `Failed to fetch Folders. ${err}`,
