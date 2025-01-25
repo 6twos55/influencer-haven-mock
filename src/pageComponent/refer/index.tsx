@@ -2,13 +2,19 @@ import { IoSearch, IoWalletOutline } from "react-icons/io5";
 
 export const ReferPage = () => {
   return (
-    <main className="pt-20 md:pt-28">
-      <section className="w-full h-[48vh] xs:h-[35vh] sm:h-[40vh] md:h-[48vh] lg:h-[60vh] xl:h-[67vh] bg-[url('/referbanner.png')] bg-cover bg-bottom relative z-10">
-        <div className="absolute inset-0 bg-black bg-opacity-15 h-full"></div>
+    <main className="">
+      <section className="w-full h-[48vh] xs:h-[35vh] sm:h-[40vh] md:h-[50vh] lg:h-[70vh]  bg-[url('/referbanner.png')] bg-cover bg-top relative">
+        <div
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(0, 0, 0, 0.289), rgba(0, 0, 0, 0.5))",
+          }}
+          className="absolute z-10 inset-0  h-full"
+        ></div>
 
         <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-center h-full">
-          <div className="w-[100%] xs:w-[83%] sm:w-[64%] md:w-[57%] lg:w-[60%] xl:w-[50%] pl-4 lg:pl-8 xl:pl-14 pr-1 sm:pr-0 flex flex-col gap-2 lg:gap-4">
-            <h1 className="text-[#E5E5FF] text-[24px] sm:text-[30px] md:text-[36px] lg:text-[48px] xl:text-[60px] font-semibold py-2 leading-none">
+          <div className="w-[100%] z-20 xs:w-[83%] sm:w-[64%] md:w-[57%] lg:w-[60%] xl:w-[50%] pl-4 lg:pl-8 xl:pl-14 pr-1 sm:pr-0 flex flex-col gap-2 lg:gap-4">
+            <h1 className="text-[#fff] text-[24px] sm:text-[30px] md:text-[36px] lg:text-[48px] xl:text-[60px] font-semibold py-2 leading-none">
               Earn 2% sales from Every Influencer You Refer to Influencer Haven
             </h1>
 
@@ -25,7 +31,7 @@ export const ReferPage = () => {
       </section>
 
       <section className="flex flex-col gap-8 md:gap-14 py-20 px-4 sm:px-10 md:px-24 lg:px-40 xl:px-52">
-        <span className="flex flex-col sm:flex-row gap-10 sm:gap-0 justify-between items-center sm:px-3 lg:px-6">
+        <span className="flex gap-10 sm:gap-0 justify-between items-center lg:px-6">
           <div className="flex flex-col gap-0 items-center">
             <h2 className="text-lg md:text-xl lg:text-2xl xl:text-[26px] font-bold">
               Total Commission
@@ -63,9 +69,16 @@ export const ReferPage = () => {
               </span>
             </div>
 
+            <div className="relative my-5 border-t w-full flex items-center justify-center">
+              <div className="w-full border-t border-[#888]"></div>
+              <span className="absolute bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-white px-4">
+                OR
+              </span>
+            </div>
+
             <div className="flex flex-col gap-2">
               <p className="text-gray-700 dark:text-white text-sm md:text-base font-medium">
-                Or share your personal referral link
+                share your personal referral link
               </p>
 
               <span className="flex w-full">
@@ -83,8 +96,8 @@ export const ReferPage = () => {
         </span>
       </section>
 
-      <section className="mt-20 mb-48 px-2 md:px-10 lg:px-20">
-        <h2 className="text-2xl md:text-3xl font-bold mb-8 md:mb-12">
+      <section className="mt-10 mb-20 px-2 md:px-10 lg:px-20">
+        <h2 className="text-2xl text-center md:text-3xl font-bold mb-8 md:mb-12">
           How to earn through referrals
         </h2>
 
@@ -96,7 +109,7 @@ export const ReferPage = () => {
 
             <div className="p-6 bg-gray-100 dark:bg-gray-900 rounded-lg shadow-md md:h-[190px] lg:h-[164px] xl:h-36">
               <span className="flex items-center gap-1 md:gap-2 mb-3">
-                <IoSearch className="text-xl" />
+                <IoSearch className="text-[2rem]" />
                 <h3 className="text-lg md:text-xl font-semibold">
                   Invite friends
                 </h3>
@@ -117,15 +130,15 @@ export const ReferPage = () => {
 
             <div className="p-6 bg-gray-100 dark:bg-gray-900 rounded-lg shadow-md md:h-[190px] lg:h-[164px] xl:h-36">
               <span className="flex items-center gap-1 md:gap-2 mb-3">
-                <IoWalletOutline className="text-xl" />
+                <IoWalletOutline className="text-[2rem]" />
                 <h3 className="text-lg md:text-xl font-semibold">
                   Earn 2% of invitee sales
                 </h3>
               </span>
 
               <p className="text-sm md:text-base text-gray-600 dark:text-gray-400">
-                Earn 2% of every influencer&apos;s sales that sign up through your
-                referral,
+                Earn 2% of every influencer&apos;s sales that sign up through
+                your referral,
               </p>
             </div>
           </div>
