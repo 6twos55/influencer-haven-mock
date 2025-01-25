@@ -8,43 +8,47 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import Link from "next/link";
-
 import { Button } from "@/components/ui/button";
 import { FiMenu } from "react-icons/fi";
-
 import {
-  IoGlobeOutline,
-  IoHammerOutline,
-  IoLogInOutline,
-  IoTelescopeOutline,
-  IoNotificationsOutline,
-} from "react-icons/io5";
+  PiBell,
+  PiGlobe,
+  PiMagnifyingGlass,
+  PiInfo,
+  PiBriefcase,
+  PiSignIn,
+} from "react-icons/pi";
 
 export default function Hamburger() {
   const navItems = [
     {
       href: "/notifications",
-      icon: IoNotificationsOutline,
+      icon: PiBell,
       label: "notifications",
     },
     {
       href: "/services",
-      icon: IoGlobeOutline,
+      icon: PiGlobe,
       label: "Services",
     },
     {
       href: "/discover",
-      icon: IoTelescopeOutline,
+      icon: PiMagnifyingGlass,
       label: "Discover",
     },
     {
       href: "/how-it-works",
-      icon: IoHammerOutline,
+      icon: PiInfo,
       label: "How it Works",
     },
     {
+      href: "/job-board",
+      icon: PiBriefcase,
+      label: "Job Board",
+    },
+    {
       href: "/signin",
-      icon: IoLogInOutline,
+      icon: PiSignIn,
       label: "Login",
     },
   ];

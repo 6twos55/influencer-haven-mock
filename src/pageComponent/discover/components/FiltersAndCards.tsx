@@ -4,7 +4,6 @@ import { useState } from "react";
 import { LuSettings2 } from "react-icons/lu";
 import { FiX } from "react-icons/fi";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Checkbox } from "@/components/ui/checkbox";
 import ProductCard from "@/modules/landing/ProductCard";
 import apiRequest from "../../../../utils/apiRequest";
 import { packageCardProps } from "../../../../utils/type";
@@ -24,7 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 const sortByOptions = ["Relevant", "Newest", "Oldest"];
-const priceOptions = ["50", "100", "150", "200", "250", "300"];
+const priceOptions = ["50", "100", "150", "200", "250", "300", "100", "150", "200", "250", "300", "100", "150", "200", "250", "300"];
 const platformOptions = ["Twitter (X)", "Instagram", "Youtube", "TiKTok"];
 
 export const FiltersAndCards = () => {
@@ -64,22 +63,23 @@ export const FiltersAndCards = () => {
         <Drawer>
           <DrawerOverlay />
           <DrawerTrigger asChild>
-            <div className="cursor-pointer my-4 flex gap-[6px] items-center py-2 sm:py-3 pr-0 pl-2 md:pl-3 lg:pl-4 ">
+            <div className="cursor-pointer my-4 flex gap-[6px] items-center py-2 sm:py-3 pr-0 pl-2 md:pl-3 lg:pl-4">
               <p className="text-base sm:text-[17px] lg:text-[19px] xl:text-xl font-bold leading-none">
                 Filters
-              </p>{" "}
+              </p>
               <LuSettings2 className="text-lg" />
             </div>
           </DrawerTrigger>
-          <DrawerContent>
-            <DrawerHeader>
+          <DrawerContent className="overflow-hidden md:h-[calc(100vh-100px)]">
+            <DrawerHeader className="sticky top-0 z-10 border-b border-[#cccccc97]">
               <DrawerTitle>Filters</DrawerTitle>
               <DrawerDescription>
                 Adjust your search filters here
               </DrawerDescription>
             </DrawerHeader>
-            <aside className="border border-b-0 border-l-0 border-r-0 border-gray-400">
-              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-gray-400">
+
+            <aside className="overflow-y-scroll max-h-[60vh] flex flex-col gap-6">
+              <div className="border-b border-[#cccccc97] p-4 sm:p-5 xl:p-7 flex items-start flex-col space-y-2">
                 <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
                   Sort by
                 </h2>
@@ -99,9 +99,9 @@ export const FiltersAndCards = () => {
                     </div>
                   ))}
                 </RadioGroup>
-              </span>
+              </div>
 
-              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-gray-400">
+              <div className="border-b border-[#cccccc97] p-4 sm:p-5 xl:p-7 flex items-start flex-col space-y-2">
                 <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
                   Prices
                 </h2>
@@ -118,9 +118,9 @@ export const FiltersAndCards = () => {
                     </div>
                   ))}
                 </RadioGroup>
-              </span>
+              </div>
 
-              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7">
+              <div className="p-4 sm:p-5 xl:p-7">
                 <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
                   Platforms
                 </h2>
@@ -140,9 +140,10 @@ export const FiltersAndCards = () => {
                     </div>
                   ))}
                 </RadioGroup>
-              </span>
+              </div>
             </aside>
-            <DrawerFooter>
+
+            <DrawerFooter className="sticky bottom-0 z-10 flex justify-between p-4">
               <DrawerClose>
                 <Button variant="ghost">Cancel</Button>
               </DrawerClose>
@@ -167,7 +168,7 @@ export const FiltersAndCards = () => {
 
       <div className="flex items-start gap-[2rem] relative">
         {open && (
-          <div className="hidden md:block border w-[200px] md:w-[25%] lg:w-[17%] md:sticky top-[6rem] md:top-[5rem] left-0 h-fit lg:h-auto bg-white dark:bg-[#101010] border-gray-400 lg:border-none shadow-md lg:shadow-none">
+          <div className="hidden md:block border w-[200px] md:w-[25%] lg:w-[17%] md:sticky top-[6rem] md:top-[5rem] left-0 h-fit lg:h-auto bg-white dark:bg-[#101010] border-[#cccccc97] lg:border-none shadow-md lg:shadow-none">
             <div className="flex gap-2 xl:gap-3 items-center pb-3 pt-3 lg:pt-1 pr-2 lg:pr-0 pl-4 lg:pl-5 xl:pl-6">
               <LuSettings2
                 className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
@@ -184,8 +185,8 @@ export const FiltersAndCards = () => {
               </span>
             </div>
 
-            <aside className="border border-b-0 border-l-0 border-r-0 lg:border-r border-gray-400">
-              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-gray-400">
+            <aside className="border border-b-0 border-l-0 border-r-0 lg:border-r border-[#cccccc97]">
+              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-[#cccccc97]">
                 <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
                   Sort by
                 </h2>
@@ -207,7 +208,7 @@ export const FiltersAndCards = () => {
                 </RadioGroup>
               </span>
 
-              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-gray-400">
+              <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-[#cccccc97]">
                 <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
                   Prices
                 </h2>
