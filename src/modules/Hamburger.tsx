@@ -52,8 +52,9 @@ export default function Hamburger() {
   return (
     <Sheet>
       <SheetTrigger className="cursor-pointer" asChild>
-        {/* <FiMenu className="w-[1rem] h-[1rem] " /> */}
-        <p>Menu</p>
+        <div className="p-2 rounded-full bg-[#d1aeffad]">
+          <FiMenu className="w-[1rem] h-[1rem] " />
+        </div>
       </SheetTrigger>
 
       <SheetContent className="bg-white dark:bg-[#121212] border-none px-3 sm:px-4 z-[120] flex flex-col justify-between w-[240px] sm:w-[300px]">

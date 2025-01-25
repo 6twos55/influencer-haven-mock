@@ -62,7 +62,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[100] shadow-sm  backdrop-blur-2xl ${
+      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[50] shadow-sm backdrop-blur-2xl ${
         isHomePage
           ? scrolling
             ? "fixed bg-[rgba(229,229,229,0.46)] dark:bg-[rgba(44,44,44,0.4)]"
@@ -73,14 +73,19 @@ export default function Navbar() {
       }
       `}
     >
-      <Link href="/home">
-        <Image
-          src={logo}
-          alt="IH Logo"
-          quality={100}
-          className="object-contain w-[105px] sm:w-[115px] md:w-[120px] lg:w-[155px]"
-        />
-      </Link>
+      <div className="flex gap-2 items-center">
+        <div className="md:hidden flex">
+          <Hamburger />
+        </div>
+        <Link href="/home">
+          <Image
+            src={logo}
+            alt="IH Logo"
+            quality={100}
+            className="object-contain w-[105px] sm:w-[115px] md:w-[120px] lg:w-[155px]"
+          />
+        </Link>
+      </div>
 
       <div className="hidden md:flex space-x-0 lg:space-x-6 gap-6 xl:gap-20 items-center">
         <span
@@ -140,13 +145,13 @@ export default function Navbar() {
             </div>
           </DropdownMenuTrigger>
 
-          {/* <ProfileDropdown /> */}
+          <ProfileDropdown />
         </DropdownMenu>
       </div>
 
       <div className="md:hidden flex items-center gap-4">
         <Link href={"/messages"} className="relative inline-block">
-          <IoMailOpenOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+          <IoMailOpenOutline className="text-[1.8rem]" />
           {shopCount > 0 && (
             <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
               {shopCount}
@@ -159,11 +164,10 @@ export default function Navbar() {
           onOpenChange={setIsMobileDropdownOpen}
         >
           <DropdownMenuTrigger asChild>
-            <IoPersonCircleOutline className="text-[1.2rem] text-primary" />
+            <IoPersonCircleOutline className="text-[2rem] text-primary" />
           </DropdownMenuTrigger>
           <ProfileDropdown />
         </DropdownMenu>
-        <Hamburger />
       </div>
     </nav>
   );
