@@ -40,8 +40,8 @@ export default function InputsAndSearch() {
           type="text"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full focus:outline-none font-semibold text-[13px] sm:text-sm md:text-[17px] bg-transparent"
-          placeholder="Enter any keyword, niches or categories"
+          className="w-full focus:outline-none font-semibold text-[16px] sm:text-sm bg-transparent"
+          placeholder="Enter any keyword or categories"
         />
       </div>
 

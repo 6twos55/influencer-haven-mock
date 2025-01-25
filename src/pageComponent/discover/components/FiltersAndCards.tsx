@@ -23,11 +23,7 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 
-const sortByOptions = [
-  "Relevant",
-  "Newest",
-  "Oldest",
-];
+const sortByOptions = ["Relevant", "Newest", "Oldest"];
 const priceOptions = ["50", "100", "150", "200", "250", "300"];
 const platformOptions = ["Twitter (X)", "Instagram", "Youtube", "TiKTok"];
 
@@ -256,10 +252,10 @@ export const FiltersAndCards = () => {
         )}
 
         <div
-          className={` gap-3 grid grid-cols-1 ${
+          className={`w-[100%] gap-3 grid grid-cols-1 ${
             open
               ? "lg:gap-3 w-[75%] md:grid-cols-2 lg:grid-cols-3"
-              : "lg:gap-4 w-[100%] md:grid-cols-3 lg:grid-cols-4"
+              : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
           }`}
         >
           {getPackage && getPackage.length > 0 ? (
