@@ -27,11 +27,11 @@ export default function ProductCard({
   market,
   description,
   stars,
-  width = "w-[210px] sm:w-[270px] md:w-[350px]",
+  width = "w-[260px] md:w-[350px]",
 }: ProductCardProps) {
   return (
     <div
-      className={`${width} h-auto mr-2 sm:mr-4 p-1 sm:p-2 md:p-[10px] flex-shrink-0 border-2 border-[#ccc] hover:border-[#ccc]/50 dark:hover:border-[#999]/30 dark:border-[#999]/50 hover:transition rounded-2xl sm:rounded-[22px]`}
+      className={`${width} h-auto mr-2 sm:mr-4 p-2 md:p-[10px] flex-shrink-0 border-2 border-[#ccc] hover:border-[#ccc]/50 dark:hover:border-[#999]/30 dark:border-[#999]/50 hover:transition rounded-2xl sm:rounded-[22px]`}
     >
       <div
         className="w-full h-52 bg-cover bg-center relative rounded-xl"

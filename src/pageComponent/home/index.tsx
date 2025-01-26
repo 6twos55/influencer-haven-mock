@@ -8,11 +8,6 @@ import Features from "../landing/components/Features";
 import Feedback from "../landing/components/Feedback";
 import FAQ from "../landing/components/FAQ";
 
-import { FaYoutube } from "react-icons/fa";
-import { BiLogoFacebookSquare } from "react-icons/bi";
-import { AiFillTikTok } from "react-icons/ai";
-import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
-
 import handOnLaptop from "../../../public/handonlaptop.png";
 import blondeRed from "../../../public/blonderedshirt.png";
 import handOnLaptop2 from "../../../public/handonlaptop.png";

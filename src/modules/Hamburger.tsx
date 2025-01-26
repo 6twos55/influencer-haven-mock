@@ -24,7 +24,7 @@ export default function Hamburger() {
     {
       href: "/notifications",
       icon: PiBell,
-      label: "notifications",
+      label: "Notifications",
     },
     {
       href: "/services",
@@ -68,7 +68,7 @@ export default function Hamburger() {
               <Link
                 key={index}
                 href={href}
-                className="text-[15px] sm:text-base flex gap-3 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-2 transition-all duration-300"
+                className="text-[15px] capitalize sm:text-base flex gap-3 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-2 transition-all duration-300"
               >
                 <Icon className="text-lg" />
                 <p>{label}</p>
