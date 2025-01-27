@@ -9,6 +9,11 @@ import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { ValidationErrors } from "../../../utils/type";
 import { isValidInput, validateInputs } from "../../../utils/validation";
+import { useAppDispatch } from "@/store/hooks";
+import { setToken, setUser } from "@/store/slice/authSlice";
+import { getUrl } from "../../../utils/geturl";
+import Image from "next/image";
+import google_logo from "../../../public/google_icon.svg";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
@@ -18,6 +23,26 @@ const SignIn = () => {
 
   const { toast } = useToast();
   const router = useRouter();
+  const dispatch = useAppDispatch();
+
+  const getUserData = async () => {
+    const response = await apiRequest("GET", "/user");
+
+    if (response.success) {
+      dispatch(
+        setUser({
+          firstName: response.data.profile?.firstname,
+          lastName: response.data.profile?.lastname,
+          username: response.data.profile?.username,
+          accountType: response.data.accountType,
+        })
+      );
+
+      
+    } else {
+      throw new Error(response.message || "Failed to fetch user data");
+    }
+  };
 
   const handleSigninSubmit = () => {
     try {
@@ -37,15 +62,33 @@ const SignIn = () => {
         .then((response) => {
           if (response.success) {
             document.cookie = `Access=${
-              response.token
+              response.token.access
             }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
-            document.cookie = `_id=${response.id}; path=/; secure; max-age=${
-              2 * 24 * 60 * 60
-            }; samesite=strict`;
+            document.cookie = `expiresIn=${
+              parseInt(response.token.expiresIn) / 86400
+            }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
 
-            toast({ title: "Success", description: "Sign-in successful!" });
-            router.push("/home");
+            dispatch(
+              setUser({
+                id: response.data?.id,
+                email: response.data?.email,
+                verified: response.data?.verified,
+              }),
+              setToken({
+                token: response.data?.token?.access,
+                expiresIn: response.data?.token?.expiresIn,
+              })
+            );
+
+            toast({
+              title: "Success",
+              description: "Sign-in successful! Redirecting...",
+            });
+            getUserData();
+            setLoading(true);
+      router.push("/home");
           } else {
+            setLoading(false);
             toast({
               title: "Error",
               description:
@@ -54,24 +97,28 @@ const SignIn = () => {
           }
         })
         .catch((error) => {
+          setLoading(false);
           console.error("Sign-in error:", error);
           toast({
             title: "Error",
             description: "An unexpected error occurred. Please try again.",
           });
-        })
-        .finally(() => {
-          setLoading(false);
         });
     } catch (error) {
-      console.error("Unexpected error:", error);
       setLoading(false);
+      console.error("Unexpected error:", error);
       toast({
         title: "Error",
         description: "An unexpected error occurred.",
       });
     }
   };
+
+  const signInWithGoogle = () => {
+    const url = getUrl();
+    window.location.href = `${url}/googleOauth/google`;
+  };
+
   return (
     <div className="flex relative items-center justify-center w-full overflow-hidden">
       <div className="fixed pointer-events-none inset-0 z-0 overflow-hidden">
@@ -106,13 +153,40 @@ const SignIn = () => {
           <Button
             className="w-full py-[1.5rem]"
             disabled={loading}
-            onClick={handleSigninSubmit}
+            onClick={!loading ? handleSigninSubmit : undefined}
           >
-            {loading ? <LoaderCircle className="animate-spin" /> : "Sign in"}
+            {loading ? (
+              <div className="flex items-center gap-2">
+                <LoaderCircle className="animate-spin" /> Redirecting...
+              </div>
+            ) : (
+              "Login"
+            )}
           </Button>
           <div className="flex items-end w-full justify-end">
             <Button variant="ghost">Forgot Password?</Button>
           </div>
+
+          <div className="relative w-full flex items-center justify-center py-4">
+            <div className="border-b w-full border-[#ccc]"></div>
+            <div className="absolute px-[1rem] bg-white dark:bg-[#121212] text-[14px] w-fit font-medium text-[#888]">
+              OR
+            </div>
+          </div>
+          <Button
+            onClick={signInWithGoogle}
+            variant="outline"
+            className="py-5 hover:bg-[#f9f0ffb2] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
+          >
+            <Image
+              src={google_logo}
+              height="100"
+              width="100"
+              className="w-10 object-cover"
+              alt="google"
+            />
+            Login with Google
+          </Button>
         </div>
       </div>
     </div>

@@ -10,9 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import {
-  MdDescription,
-} from "react-icons/md";
+import { MdDescription } from "react-icons/md";
 
 interface ViewPackageProps {
   _id?: string;
@@ -79,8 +77,8 @@ const ViewPackage = ({
           <DialogTitle>Package Details</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 overflow-y-auto">
-          <div className="flex flex-col md:gap-[2rem] gap-[1rem] md:flex-row ">
-            <div className="md:w-[50%] relative lg:w-[40%] md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
+          <div className="flex flex-col md:gap-[2rem] gap-[1rem]">
+            <div className="relative lg:w-[40%] md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
               <Image
                 src={packageImage || ""}
                 alt="Package Cover"
@@ -89,7 +87,7 @@ const ViewPackage = ({
               />
             </div>
 
-            <div className="md:w-[60%] w-full flex flex-col gap-[1.3rem] ">
+            <div className="w-full flex flex-col gap-[1.3rem] ">
               <div className="flex flex-1 flex-col gap-2 p-1.5 rounded-lg border border-[#BCBCBC] dark:border-[#888]">
                 <div className="text-[14px] font-medium flex items-center gap-2">
                   Platform
