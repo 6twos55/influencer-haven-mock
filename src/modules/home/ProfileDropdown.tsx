@@ -25,13 +25,16 @@ import {
 } from "react-icons/io5";
 import Link from "next/link";
 import Cookies from "js-cookie";
-import { useRouter } from "next/navigation"
+import { useRouter } from "next/navigation";
+import { useAppDispatch } from "@/store/hooks";
+import { clearState } from "@/store/slice/authSlice";
 
 export default function ProfileDropdown() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
-  
+  const dispatch = useAppDispatch();
+
   useEffect(() => {
     setMounted(true);
     const storedTheme = localStorage.getItem("theme");
@@ -43,7 +46,7 @@ export default function ProfileDropdown() {
   }, [setTheme]);
 
   const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
+    const newTheme = theme === "system" ? "light" : "dark";
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
   };
@@ -52,7 +55,7 @@ export default function ProfileDropdown() {
     Object.keys(Cookies.get()).forEach((cookieName) => {
       Cookies.remove(cookieName);
     });
-
+    dispatch(clearState());
     router.push("/signin");
   };
   if (!mounted) {

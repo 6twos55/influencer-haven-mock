@@ -75,7 +75,6 @@ const ProfilePage = () => {
 
   useEffect(() => {
     if (descriptionRef.current) {
-      // Check if the text is actually overflowing
       setIsOverflowing(
         descriptionRef.current.scrollHeight >
           descriptionRef.current.clientHeight

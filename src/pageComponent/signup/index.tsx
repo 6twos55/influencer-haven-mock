@@ -12,6 +12,10 @@ import { isValidInput, validateInputs } from "../../../utils/validation";
 import { ValidationErrors } from "../../../utils/type";
 import Image from "next/image";
 import { PiPencilSimple } from "react-icons/pi";
+import { getUrl } from "../../../utils/geturl";
+import { useAppDispatch } from "@/store/hooks";
+import { setUser } from "@/store/slice/authSlice";
+import google_logo from "../../../public/google_icon.svg";
 
 const SignUp = () => {
   const localstorageFunction = () => {
@@ -36,6 +40,7 @@ const SignUp = () => {
   const [isResending, setIsResending] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(false);
   const [avatar, setAvatar] = useState("");
+  const dispatch = useAppDispatch();
 
   const { toast } = useToast();
   const router = useRouter();
@@ -51,6 +56,11 @@ const SignUp = () => {
       }
     }
   }, [currentStep, steps.length]);
+
+  const signInWithGoogle = () => {
+    const url = getUrl();
+    window.location.href = `${url}/googleOauth/google`;
+  };
 
   const handleNext = () => {
     if (currentStep < steps.length) {
@@ -84,6 +94,18 @@ const SignUp = () => {
           expires: 2,
           sameSite: "Strict",
         });
+
+        // Cookies.set("expirationDate", expirationDate.toString(), {
+        //   expires: parseInt(response.expiresIn) / 86400,
+        // });
+
+        dispatch(
+          setUser({
+            id: res.data?.userId,
+            email: res.data?.email,
+            verified: res.data?.verified,
+          })
+        );
 
         toast({
           title: "Success",
@@ -360,9 +382,20 @@ const SignUp = () => {
                 OR
               </div>
             </div>
-            <div className="flex border hover:bg-[#f9f0ffb2] border-[#888] cursor-pointer w-full md:w-[80%] justify-center py-3 rounded-lg">
-              Sign up with Google
-            </div>
+            <Button
+            onClick={signInWithGoogle}
+            variant="outline"
+            className="py-5 hover:bg-[#f9f0ffb2] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
+          >
+            <Image
+              src={google_logo}
+              height="100"
+              width="100"
+              className="w-10 object-cover"
+              alt="google"
+            />
+            Sign up with Google
+          </Button>
 
             <span className="text-[12px] text-[#5C5C5C]">
               By signing up, you agree to our{" "}
@@ -504,7 +537,13 @@ const SignUp = () => {
               onClick={handleProfileSubmit}
               disabled={loading}
             >
-              {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
+              {loading ? (
+                <div className="flex items-center gap-2">
+                  <LoaderCircle className="animate-spin" /> Redirecting...
+                </div>
+              ) : (
+                "Continue"
+              )}
             </Button>
           </div>
         )}
