@@ -86,7 +86,7 @@ const SignIn = () => {
             });
             getUserData();
             setLoading(true);
-      router.push("/home");
+      router.push("/");
           } else {
             setLoading(false);
             toast({
