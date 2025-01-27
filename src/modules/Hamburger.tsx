@@ -16,7 +16,6 @@ import {
   PiMagnifyingGlass,
   PiInfo,
   PiBriefcase,
-  PiSignIn,
 } from "react-icons/pi";
 
 export default function Hamburger() {
@@ -46,11 +45,6 @@ export default function Hamburger() {
       icon: PiBriefcase,
       label: "Job Board",
     },
-    {
-      href: "/signin",
-      icon: PiSignIn,
-      label: "Login",
-    },
   ];
 
   return (
@@ -74,24 +68,18 @@ export default function Hamburger() {
                 <p>{label}</p>
               </Link>
             ))}
-
-            <div className="flex gap-2 sm:gap-3 mt-4">
-              <Button asChild className="text-[13px] sm:text-base">
-                <Link href="/signup">Join as Influencer</Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="text-black dark:text-white text-[13px] sm:text-base px-3 sm:px-5"
-              >
-                <Link href="/signup">Sign up</Link>
-              </Button>
-            </div>
           </div>
         </SheetHeader>
 
-        <SheetFooter className="space-x-0 text-[15px] sm:text-base">
-          <sub>Copyright &copy; 2024 Influencer Haven</sub>
+        <SheetFooter className="mb-5">
+          <div className="flex gap-3 flex-col">
+            <Button asChild>
+              <Link href="/signup">Create an account</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/signin">Login</Link>
+            </Button>
+          </div>
         </SheetFooter>
       </SheetContent>
     </Sheet>
