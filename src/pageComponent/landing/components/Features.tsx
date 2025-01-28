@@ -24,6 +24,8 @@ const Features = ({ features }: Features) => {
 
           <Image
             src={feature.icon}
+            width={100}
+            height={100}
             alt="Feature icon"
             className="mb-3 md:mb-4 lg:mt-0 px-4 h-24 w-24 sm:h-28 sm:w-28 md:h-36 md:w-36 lg:h-44 lg:w-44 flex-shrink-0"
           />

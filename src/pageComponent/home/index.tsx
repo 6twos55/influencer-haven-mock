@@ -81,8 +81,6 @@ export const HomePage = () => {
     { social: "Instagram", coverImg: "/whitehatlady.png" },
     { social: "Tiktok", coverImg: "/redshirtlady.png" },
   ];
- 
- 
 
   return (
     <main>

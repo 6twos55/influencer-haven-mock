@@ -39,6 +39,8 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
         src={activeImage}
         alt="Section image"
         quality={100}
+        width={100}
+        height={100}
         className="object-contain sm:h-[560px] w-full lg:w-[470px] max-w-md lg:max-w-none xl:w-[510px]"
       />
 

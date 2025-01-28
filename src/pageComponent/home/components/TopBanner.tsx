@@ -16,7 +16,7 @@ export default function TopBanner() {
       heading: "Complete your profile",
       label: "Help clients know more about you.",
       icon: (
-        <BsPersonFill className="text-base sm:text-lg lg:text-xl text-white" />
+        <BsPersonFill className="text-[12px] sm:text-lg lg:text-xl text-white" />
       ),
       href: "/profile",
       buttonLabel: "Complete",
@@ -25,7 +25,7 @@ export default function TopBanner() {
       heading: "Earn money through referrals",
       label: "Invite friends and earn",
       icon: (
-        <PiMoneyWavy className="text-base sm:text-lg lg:text-xl text-white" />
+        <PiMoneyWavy className="text-[12px] sm:text-lg lg:text-xl text-white" />
       ),
       href: "/refer",
       buttonLabel: "Refer",
@@ -34,7 +34,7 @@ export default function TopBanner() {
       heading: "Find your first client",
       label: "Explore opportunities to get started.",
       icon: (
-        <PiMagnifyingGlass className="text-base sm:text-lg lg:text-xl text-white" />
+        <PiMagnifyingGlass className="text-[12px] sm:text-lg lg:text-xl text-white" />
       ),
       href: "/discover",
       buttonLabel: "Discover",
@@ -45,19 +45,21 @@ export default function TopBanner() {
     <section className="w-full h-[68vh] sm:h-[64vh] md:h-[76vh] lg:h-[78vh] xl:h-[80vh] bg-[url('/banner.png')] bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10">
       <div className="absolute inset-0  bg-black bg-opacity-0 dark:bg-opacity-50 h-full"></div>
 
-      <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 lg:gap-[100px] xl:gap-32 justify-center sm:justify-end h-full">
-        <div className="w-[83%] z-10 sm:w-[360px] md:w-[420px] lg:w-[500px] pl-3 sm:pl-5 md:pl-7 lg:pl-8 xl:pl-16">
-          <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[24px] sm:text-[35px] md:text-[40px] lg:text-[44px] xl:text-5xl font-semibold py-2 leading-none">
+      <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 lg:gap-[100px] xl:gap-32 justify-center sm:justify-end h-full border border-[red] ">
+        <div className="w-full z-10 sm:w-[360px] md:w-[420px] lg:w-[500px] pl-3 sm:pl-5 md:pl-7 lg:pl-8 xl:pl-16">
+          <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[34px] sm:text-[35px] md:text-[40px] lg:text-[44px] xl:text-5xl font-semibold py-2 leading-none">
             Welcome back, <br />
-            <span className="text-black dark:text-white">{userData.lastName}</span>
+            <span className="text-black dark:text-white">
+              {userData.lastName}
+            </span>
           </h1>
         </div>
 
-        <div className="flex w-full overflow-x-scroll gap-4 md:gap-6 xl:gap-8 justify-between px-3 sm:px-5 md:px-7 lg:px-8 xl:px-16">
+        <div className="flex w-full border border-[red] h-fit overflow-x-scroll lg:flex-row lg:overflow-x-auto gap-4 md:gap-6 xl:gap-8  px-3 sm:px-5 md:px-7 lg:px-8 xl:px-16">
           {cards.map((card, index) => (
             <span
               key={index}
-              className="w-[400px] md:w-[40%] bg-white dark:bg-[#1a1a1a] flex flex-col justify-between items-start gap-4 px-3 sm:px-4 py-3 sm:py-5 md:p-4 rounded-2xl border border-gray-400 dark:border-gray-500 "
+              className="w-[80%] lg:w-[40%] xl:w-[23%] bg-white dark:bg-[#1a1a1a] flex flex-col justify-between items-start gap-4 px-3 sm:px-4 py-3 sm:py-5 md:p-4 rounded-2xl border border-gray-400 dark:border-gray-500 flex-shrink-0 lg:flex-shrink"
             >
               <div className="flex gap-2 items-center">
                 <div className="h-8 sm:h-12 w-8 sm:w-12 flex items-center justify-center rounded-full bg-primary">
