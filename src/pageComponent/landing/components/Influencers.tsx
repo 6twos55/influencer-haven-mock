@@ -1,8 +1,6 @@
 import { BsArrowRight } from "react-icons/bs";
 import ProductCard from "@/modules/landing/ProductCard";
 import { Button } from "@/components/ui/button";
-
-import { ReactNode } from "react";
 import Link from "next/link";
 
 interface PopularCard {

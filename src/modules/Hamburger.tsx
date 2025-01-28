@@ -1,5 +1,8 @@
 "use client";
 
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
+import Image from "next/image";
 import {
   Sheet,
   SheetContent,
@@ -19,6 +22,8 @@ import {
 } from "react-icons/pi";
 
 export default function Hamburger() {
+  const userData = useSelector((state: RootState) => state.auth);
+
   const navItems = [
     {
       href: "/notifications",
@@ -72,14 +77,38 @@ export default function Hamburger() {
         </SheetHeader>
 
         <SheetFooter className="mb-5">
-          <div className="flex gap-3 flex-col">
-            <Button asChild>
-              <Link href="/signup">Create an account</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/signin">Login</Link>
-            </Button>
-          </div>
+          {userData.isAuthenticated === true ? (
+            <>
+              <Link href={"/profile"} className="flex items-start gap-3">
+                <Image
+                  // src={userData.profilePic}
+                  src={"/redshirtlady.png"}
+                  height={100}
+                  width={100}
+                  className=" w-10 h-10 rounded-full object-cover"
+                  alt="profile"
+                />
+
+                <div className="flex flex-col w-full items-start">
+                  <span className="font-medium w-full whitespace-nowrap overflow-hidden text-ellipsis max-w-[60%]">
+                    {userData.lastName} {userData.firstName}
+                  </span>
+                  <span className="font-light text-[12px]">
+                    {userData.email.replace(/(.{5}).+@(.+)/, "$1***@$2")}
+                  </span>
+                </div>
+              </Link>
+            </>
+          ) : (
+            <div className="flex gap-3 flex-col">
+              <Button asChild>
+                <Link href="/signup">Create an account</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/signin">Login</Link>
+              </Button>
+            </div>
+          )}
         </SheetFooter>
       </SheetContent>
     </Sheet>

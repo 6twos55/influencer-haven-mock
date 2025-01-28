@@ -1,40 +1,34 @@
-import { Button } from "@/components/ui/button";
-import HowItWorks from "@/pageComponent/landing/components/HowItWorks";
+"use client";
 
-import { FaYoutube } from "react-icons/fa";
-import { BiLogoFacebookSquare } from "react-icons/bi";
-import { AiFillTikTok } from "react-icons/ai";
-import { FaSquareInstagram, FaSquareXTwitter } from "react-icons/fa6";
-
-import { useTheme } from "next-themes";
-
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
 import React from "react";
 import TopBanner from "./components/TopBanner";
 import Influencers from "./components/Influencers";
 import GetStarted from "./components/GetStarted";
+import HowItWorks from "./components/HowItWorks";
 import CheckByPlatform from "./components/CheckByPlatform";
 import Features from "./components/Features";
 import Feedback from "./components/Feedback";
-import FAQ from "@/pageComponent/landing/components/FAQ";
-
-import handOnLaptop from "../../../public/handonlaptop.png";
-import blondeRed from "../../../public/blonderedshirt.png";
-import handOnLaptop2 from "../../../public/handonlaptop.png";
-
-import wallet from "../../../public/wallet.svg";
-import verified from "../../../public/verified.svg";
-import chat from "../../../public/chat.svg";
-import padlock from "../../../public/padlock.svg";
+import FAQ from "./components/FAQ";
+import InputsAndSearch from "@/modules/home/InputsAndSearch";
+import {
+  faqs,
+  features,
+  feedbacks,
+  howItWorksItems,
+} from "../onboarding/components/ListExport";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-const LandingPage = () => {
+export const HomePage = () => {
   const popularCards = [
     {
       id: 1,
       name: "Alex Bumgarner",
       username: "@alex_bum",
       coverImg: "/twogirlsselfie.png",
-      socials: " Instagram",
+      socials: "instagram",
       price: 500,
       market: "Crypto, Art & Technology",
       description:
@@ -46,7 +40,7 @@ const LandingPage = () => {
       name: "Felicia Hunter",
       username: "@feliciahunter",
       coverImg: "/blonderedshirt.png",
-      socials: " Instagram",
+      socials: "instagram",
       price: 200,
       market: "Music & Fashion",
       description:
@@ -58,7 +52,8 @@ const LandingPage = () => {
       name: "Jasmine Harry",
       username: "@jasmine_harry",
       coverImg: "/blonderedshirt.png",
-      socials: " Youtube",
+      socials: "instagram",
+
       price: 50,
       market: "Culture & Lifestyle",
       description:
@@ -70,7 +65,7 @@ const LandingPage = () => {
       name: "Che Williams",
       username: "@che_willi",
       coverImg: "/twogirlsselfie.png",
-      socials: "Tiktok",
+      socials: "instagram",
       price: 450,
       market: "Crypto, Art & Technology",
       description:
@@ -82,7 +77,7 @@ const LandingPage = () => {
       name: "Alex Bumgarner",
       username: "Los Angeles CA, US",
       coverImg: "/blonderedshirt.png",
-      socials: "X",
+      socials: "instagram",
       price: 350,
       market: "Crypto, Art & Technology",
       description:
@@ -90,202 +85,103 @@ const LandingPage = () => {
       stars: 4.5,
     },
   ];
-  const howItWorksItems = [
-    {
-      key: "1",
-      title: "Search Influencers",
-      content:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online.",
-      image: handOnLaptop,
-    },
-    {
-      key: "2",
-      title: "Purchase Securely",
-      content:
-        "Safely purchase through iHaven We hold your payment until the work is completed.",
-      image: blondeRed,
-    },
-    {
-      key: "3",
-      title: "Receive Quality Content",
-      content:
-        "Receive your high-quality content from influencers directly through the platform.",
-      image: handOnLaptop2,
-    },
-  ];
+
+  const userData = useSelector((state: RootState) => state.auth);
+
   const platforms = [
     { social: "Twitter", coverImg: "/whitehatlady.png" },
     { social: "Youtube", coverImg: "/headsetman.png" },
     { social: "Instagram", coverImg: "/whitehatlady.png" },
     { social: "Tiktok", coverImg: "/redshirtlady.png" },
   ];
-  const features = [
-    {
-      icon: wallet,
-      title: "No upfront Cost",
-      body: "Search for influencer for free, No subscription, contracts or fees",
-    },
-    {
-      icon: verified,
-      title: "Verified Creators",
-      body: "Every creator is verified by us. Always receive high quality content.",
-    },
-    {
-      icon: chat,
-      title: "Live chat",
-      body: "Reach out to influencers and stay in touch throughtout the whole transaction",
-    },
-    {
-      icon: padlock,
-      title: "Safe Checkout",
-      body: "Your money is held with us untill you approve the creator’s work.",
-    },
-  ];
-  const feedbacks = [
-    {
-      id: 1,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-    {
-      id: 2,
-      name: "Jason Duches",
-      picture: "/feedbackman.png",
-      kind: "Influencer",
-      feedback:
-        "InfluenceHaven has opened doors to amazing opportunities with brands that truly resonate with my audience. It's been a game-changer for my career.",
-      rating: 4,
-    },
-    {
-      id: 3,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-    {
-      id: 4,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-  ];
-  const faqs = [
-    {
-      faqId: "item-1",
-      question: "What is Influencer Marketing?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "item-2",
-      question: "What is Influencer Haven?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "item-3",
-      question: " Are there any cost to join as an influencer?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "item-4",
-      question: "How Can I Find the Right Influencers for My Brand?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "item-5",
-      question: "How do I get matched with brands?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-  ];
 
   return (
     <main>
       <TopBanner />
 
-      <section className="relative overflow-x-clip">
-        <div className="text-center px-1 sm:px-0 py-[100px] sm:py-[125px] md:py-[150px] lg:py-[170px]">
-          <h1 className="text-primary font-[700] leading-none text-[22px] sm:text-[32px] md:text-[40px] lg:text-[45px] mb-[10px]">
-            Find an Influencer for your brand
+      {userData.isAuthenticated === true ? (
+        <span className="h-[265px] mt-6 sm:h-56 md:h-52 sm:px-12 px-3 flex flex-col gap-6 md:gap-10 items-center">
+          <h1
+            className="text-[24px] sm:text-[35px] md:text-[40px] lg:text-5xl font-bold text-center text-transparent bg-clip-text !leading-[1.2]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #DA95FF 21%, #9746FF 63%)",
+            }}
+          >
+            Shaping Influence by Design
           </h1>
 
-          <span>
-            <p className="text-[14px] sm:text-sm md:text-base lg:text-[18.5px] leading-none text-[#374A68] dark:text-[#b8b8bc]">
-              Reach out to all kinds of influencers across all platforms
-            </p>
-            <hr className="h-[0.5px] bg-[#A7A7A7] dark:bg-[#aeaeb2] border-none w-[28%] m-auto mt-4 sm:mt-6 md:mt-7 lg:mt-7" />
-          </span>
-        </div>
+          <InputsAndSearch />
+        </span>
+      ) : (
+        <section className="relative overflow-hidden">
+          <div className="text-center px-1 sm:px-0 py-[100px] sm:py-[125px] md:py-[150px] lg:py-[170px]">
+            <h1 className="text-primary font-[700] leading-none text-[22px] sm:text-[32px] md:text-[40px] lg:text-[45px] mb-[10px]">
+              Find an Influencer for your brand
+            </h1>
 
-        <div
-          className="absolute right-0 top-1/2 transform translate-x-[70%] lg:translate-x-[60%] xl:translate-x-[50%] -translate-y-1/2 w-[300px] h-[300px] md:w-[390px] md:h-[390px] lg:w-[420px] lg:h-[420px] xl:w-[490px] xl:h-[490px] bg-purple-500 rounded-full filter opacity-[0.89] z-0"
-          style={{ filter: "blur(130px)" }}
-        ></div>
-      </section>
+            <span>
+              <p className="text-[14px] sm:text-sm md:text-base lg:text-[18.5px] leading-none text-[#374A68] dark:text-[#b8b8bc]">
+                Reach out to all kinds of influencers across all platforms
+              </p>
+              <hr className="h-[0.5px] bg-[#A7A7A7] dark:bg-[#aeaeb2] border-none w-[28%] m-auto mt-4 sm:mt-6 md:mt-7 lg:mt-7" />
+            </span>
+          </div>
+
+          <div className="absolute right-0 top-1/2 transform translate-x-[70%] lg:translate-x-[60%] xl:translate-x-[50%] -translate-y-1/2 w-[300px] h-[300px] md:w-[390px] md:h-[390px] lg:w-[420px] lg:h-[420px] xl:w-[490px] xl:h-[490px] bg-purple-500 rounded-full filter opacity-[0.4]  blur-[256px] z-0"></div>
+        </section>
+      )}
 
       <Influencers popularCards={popularCards} />
 
-      <GetStarted />
+      {userData.isAuthenticated === false && <GetStarted />}
 
       <HowItWorks howItWorksItems={howItWorksItems} />
 
-      <section className="relative z-10 mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
-        <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
+      {userData.isAuthenticated === false && (
+        <section className="relative z-10 mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
+          <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
 
-        <div className="relative flex flex-col gap-8 h-full text-white">
-          <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
-            Let influencers do the storytelling for your marketing campaign
-          </h1>
-          <Button variant="outline" asChild>
-            <Link href={"/signup"} className="w-fit">
-              Sign up now
-            </Link>
-          </Button>
-        </div>
-      </section>
+          <div className="relative flex flex-col gap-8 h-full text-white">
+            <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
+              Let influencers do the storytelling for your marketing campaign
+            </h1>
+            <Button asChild>
+              <Link href={"/signup"} className="w-fit">
+                Create an account
+              </Link>
+            </Button>
+          </div>
+        </section>
+      )}
 
       <CheckByPlatform platforms={platforms} />
 
-      <Features features={features} />
+      {userData.isAuthenticated === false && <Features features={features} />}
 
-      <Feedback feedbacks={feedbacks} />
+      {userData.isAuthenticated === false && <Feedback feedbacks={feedbacks} />}
 
       <FAQ faqs={faqs} />
 
-      <section className="relative overflow-x-clip">
+      <section className="relative overflow-hidden">
         <div
-          className="absolute left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
+          className="absolute blur-[256px] left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
              w-[500px] h-[400px] sm:w-[700px] sm:h-[600px] md:w-[800px] md:h-[700px] lg:w-[900px] lg:h-[800px] 
-             bg-purple-500 rounded-full opacity-[0.89] z-0"
-          style={{ filter: "blur(240px)" }}
+             bg-purple-500 rounded-full opacity-[0.4] z-0"
         ></div>
-
-        <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
-          <Button variant="outline" asChild>
-            <Link
-              href={"/signup"}
-              className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold !rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10"
-            >
-              Sign up
-            </Link>
-          </Button>
-        </div>
+        {userData.isAuthenticated === false && (
+          <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
+            <Button variant="outline" asChild>
+              <Link
+                href={"/signup"}
+                className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold !rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10"
+              >
+                Sign up
+              </Link>
+            </Button>
+          </div>
+        )}
       </section>
     </main>
   );
 };
-
-export default LandingPage;
