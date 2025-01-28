@@ -12,7 +12,7 @@ const Features = ({ features }: Features) => {
   return (
     <section className="my-28 sm:my-32 md:my-36 lg:my-64 mx-4 sm:mx-8 md:mx-14 xl:mx-32 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 lg:gap-10 xl:gap-14">
       {features.map((feature, index) => (
-        <div className="flex flex-col-reverse lg:flex-row lg:items-center justify-between rounded-2xl border-b-4 border-primary shadow-md shadow-gray-400/80 dark:shadow-none bg-[#f5f5f5] dark:bg-[#13141E] p-4">
+        <div key={index} className="flex flex-col-reverse lg:flex-row lg:items-center justify-between rounded-2xl border-b-4 border-primary shadow-md shadow-gray-400/80 dark:shadow-none bg-[#f5f5f5] dark:bg-[#13141E] p-4">
           <span className="w-full lg:w-[60%] flex flex-col gap-2 md:gap-4 lg:gap-6 py-2 md:py-4 lg:py-8 pl-4 lg:pl-5 xl:pl-8 pr-0 ">
             <h2 className="text-lg md:text-xl lg:text-2xl font-bold">
               {feature.title}
