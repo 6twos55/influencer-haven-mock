@@ -1,4 +1,4 @@
-import { HomePage } from '@/pageComponent/home';
+import { HomePage } from '@/pageComponent/landing';
 
 const Home = () => {
   return (

@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 
 type HowItWorksProps = {
   howItWorksItems: {
@@ -34,17 +34,8 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
     }
   };
   return (
-    <section className="my-28 sm:my-32 lg:my-[225px] mx-4 sm:mx-12 md:mx-20 xl:mx-32 flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20">
-      <Image
-        src={activeImage}
-        alt="Section image"
-        quality={100}
-        width={100}
-        height={100}
-        className="object-contain sm:h-[560px] w-full lg:w-[470px] max-w-md lg:max-w-none xl:w-[510px]"
-      />
-
-      <div className="flex flex-col gap-[40px] sm:gap-[60px] lg:gap-[70px] xl:gap-[80px] w-full mt-4 md:mt-7">
+    <section className="mt-[5rem] sm:mx-12 md:mx-20 xl:mx-32 flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20">
+      <div className="flex md:w-[50%] flex-col gap-4 sm:gap-5 md:gap-[30px] w-full">
         <span>
           <h2 className="font-bold text-[19px] sm:text-2xl md:text-[27px] xl:text-[30px] text-primary mb-1">
             How it works
@@ -58,7 +49,7 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
           type="single"
           collapsible
           defaultValue={howItWorksItems[0].key}
-          className="w-full xl:w-[85%] space-y-4 sm:space-y-6 xl:space-y-7"
+          className="w-full space-y-4 sm:space-y-6 xl:space-y-7"
           onValueChange={handleValueChange}
         >
           {howItWorksItems && howItWorksItems.length > 0 ? (
@@ -93,6 +84,16 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
           )}
         </Accordion>
       </div>
+
+      <Image
+        src={activeImage}
+        alt="Section image"
+        quality={100}
+        priority
+        width={100}
+        height={100}
+        className="object-cover rounded-lg h-[400px] w-full lg:w-[50%]"
+      />
     </section>
   );
 }

@@ -1,32 +1,116 @@
-import InputsAndSearch from "@/modules/landing/InputsAndSearch";
+"use client";
 
-const TopBanner = () => {
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { BsPersonFill } from "react-icons/bs";
+import { PiMagnifyingGlass, PiMoneyWavy } from "react-icons/pi";
+import { BsArrowRight } from "react-icons/bs";
+import InputsAndSearch from "@/modules/home/InputsAndSearch";
+
+export default function TopBanner() {
+  const userData = useSelector((state: RootState) => state.auth);
+
+  const cards = [
+    {
+      heading: "Complete your profile",
+      label: "Help clients know more about you.",
+      icon: (
+        <BsPersonFill className="text-[12px] sm:text-lg lg:text-xl text-white" />
+      ),
+      href: "/profile",
+      buttonLabel: "Complete",
+    },
+    {
+      heading: "Earn money through referrals",
+      label: "Invite friends and earn",
+      icon: (
+        <PiMoneyWavy className="text-[12px] sm:text-lg lg:text-xl text-white" />
+      ),
+      href: "/refer",
+      buttonLabel: "Refer",
+    },
+    {
+      heading: "Find your first client",
+      label: "Explore opportunities to get started.",
+      icon: (
+        <PiMagnifyingGlass className="text-[12px] sm:text-lg lg:text-xl text-white" />
+      ),
+      href: "/discover",
+      buttonLabel: "Discover",
+    },
+  ];
+
   return (
-    <section className="w-full h-[73vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] bg-[url('/banner.png')] bg-cover bg-bottom relative pt-32 sm:pt-36 pb-10 md:pb-12 lg:pb-16 z-10">
+    <section
+      className={` ${
+        userData.isAuthenticated === true
+          ? " h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[78vh] xl:h-[80vh]"
+          : " h-[73vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
+      } w-full  bg-[url('/banner.png')] bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
+    >
+      <div className="absolute inset-0  bg-black bg-opacity-0 dark:bg-opacity-50 h-full"></div>
+      {userData.isAuthenticated === true ? (
+        <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 lg:gap-[100px] xl:gap-32 justify-center sm:justify-end h-full ">
+          <div className="w-full z-10 sm:w-[360px] md:w-[420px] lg:w-[500px] pl-3 sm:pl-5 md:pl-7 lg:pl-8 xl:pl-16">
+            <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[34px] sm:text-[35px] md:text-[40px] lg:text-[44px] xl:text-5xl font-semibold py-2 leading-none">
+              Welcome back, <br />
+              <span className="text-black dark:text-white">
+                {userData.lastName}
+              </span>
+            </h1>
+          </div>
 
-      <div className="absolute inset-0 bg-black bg-opacity-0 dark:bg-opacity-80 h-full"></div>
-
-
-      <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between sm:justify-end h-full">
- 
-        <div className="w-[83%] sm:w-[420px] md:w-[500px] pl-4 lg:pl-8 xl:pl-16 flex flex-col gap-2">
-          <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[24px] sm:text-[35px] md:text-[40px] lg:text-[80px] font-semibold py-2 leading-none">
-            Shaping <span className="text-primary">Influence</span> By Design
-          </h1>
-
-          <p
-            className="text-[#374A68] dark:text-[#E5E5FF] text-sm sm:text-base md:text-[18px] lg:text-[20px] font-[500] leading-6"
-            style={{ letterSpacing: "0.2px" }}
-          >
-            Connect with social media influencers to elevate your brand with
-            compelling content.
-          </p>
+          <div className="flex w-full h-fit overflow-x-scroll lg:flex-row lg:overflow-x-auto gap-4 md:gap-6 xl:gap-8  px-3 sm:px-5 md:px-7 lg:px-8 xl:px-16">
+            {cards.map((card, index) => (
+              <div
+                key={index}
+                className="w-[80%] lg:w-[90%] bg-white dark:bg-[#1a1a1a] flex flex-col justify-between items-start gap-4 p-4 rounded-2xl border border-gray-400 dark:border-gray-500 flex-shrink-0 lg:flex-shrink"
+              >
+                <div className="flex gap-2 items-center">
+                  <div className="h-8 sm:h-12 w-8 sm:w-12 flex items-center justify-center rounded-full bg-primary">
+                    {card.icon}
+                  </div>
+                  <span className="flex flex-col gap-[2px] lg:gap-[3px]">
+                    <h6 className="text-sm sm:text-base xl:text-[17px] font-semibold dark:text-white tracking-wide dark:tracking-wider">
+                      {card.heading}
+                    </h6>
+                    <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm tracking-wide">
+                      {card.label}
+                    </p>
+                  </span>
+                </div>
+                <div className="flex w-full items-end justify-end">
+                  <Button asChild>
+                    <Link href={card.href}>
+                      {card.buttonLabel} <BsArrowRight />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
+      ) : (
+        <div className="px-4 lg:px-8 xl:px-16 relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between sm:justify-end h-full">
+          <div className="w-[83%] md:w-[50%] flex flex-col gap-2">
+            <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[40px] md:text-[50px] lg:text-[70px] font-semibold py-2 leading-none">
+              Shaping <span className="dark:text-white text-primary">Influence</span> By Design
+            </h1>
 
-        <InputsAndSearch />
-      </div>
+            <p
+              className="text-[#374A68] dark:text-[#E5E5FF] md:text-[18px] lg:text-[20px] font-[500] leading-6"
+              style={{ letterSpacing: "0.2px" }}
+            >
+              Connect with social media influencers to elevate your brand with
+              compelling content.
+            </p>
+          </div>
+
+          <InputsAndSearch />
+        </div>
+      )}
     </section>
   );
-};
-
-export default TopBanner;
+}

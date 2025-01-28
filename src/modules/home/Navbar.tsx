@@ -1,5 +1,7 @@
 "use client";
 
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -21,12 +23,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import ProfileDropdown from "./ProfileDropdown";
+import { Button } from "@/components/ui/button";
 
 export default function Navbar() {
   const { theme } = useTheme();
   const [logo, setLogo] = useState(logoComboDark);
   const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+
+  const userData = useSelector((state: RootState) => state.auth);
 
   let notificationCount = 0,
     shopCount = 4,
@@ -74,9 +79,12 @@ export default function Navbar() {
       `}
     >
       <div className="flex gap-2 items-center">
-        <div className="md:hidden flex">
-          <Hamburger />
-        </div>
+        {userData.isAuthenticated === true && (
+          <div className="md:hidden flex">
+            <Hamburger />
+          </div>
+        )}
+
         <Link href="/home">
           <Image
             src={logo}
@@ -87,6 +95,12 @@ export default function Navbar() {
           />
         </Link>
       </div>
+
+      {userData.isAuthenticated === false && (
+        <div className="md:hidden flex">
+          <Hamburger />
+        </div>
+      )}
 
       <div className="hidden md:flex space-x-0 lg:space-x-6 gap-6 xl:gap-20 items-center">
         <span
@@ -99,77 +113,96 @@ export default function Navbar() {
           <Link href="/job-board">Job Board</Link>
         </span>
 
-        <span
-          className={`flex gap-3 lg:gap-5 dark:text-white ${
-            isHomePage
-              ? scrolling
-                ? "text-black"
-                : "text-white"
-              : "text-black"
-          }`}
-        >
-          <Link href={"/notifications"} className="relative inline-block">
-            <IoNotificationsOutline className="w-5 h-5 lg:w-6 lg:h-6" />
-            {notificationCount > 0 && (
-              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
-                {notificationCount}
-              </Badge>
-            )}
-          </Link>
+        {userData.isAuthenticated === true ? (
+          <>
+            <span
+              className={`flex gap-3 lg:gap-5 dark:text-white ${
+                isHomePage
+                  ? scrolling
+                    ? "text-black"
+                    : "text-white"
+                  : "text-black"
+              }`}
+            >
+              <Link href={"/notifications"} className="relative inline-block">
+                <IoNotificationsOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+                {notificationCount > 0 && (
+                  <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
+                    {notificationCount}
+                  </Badge>
+                )}
+              </Link>
+              <Link href={"/messages"} className="relative inline-block">
+                <IoMailOpenOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+                {shopCount > 0 && (
+                  <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
+                    {shopCount}
+                  </Badge>
+                )}
+              </Link>
+              <Link href={"/saved_folder"} className="relative inline-block">
+                <IoBookmarkOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+                {bookMarkCount > 0 && (
+                  <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
+                    {bookMarkCount}
+                  </Badge>
+                )}
+              </Link>
+            </span>
+
+            <DropdownMenu
+              modal={false}
+              open={isDesktopDropdownOpen}
+              onOpenChange={setIsDesktopDropdownOpen}
+            >
+              <DropdownMenuTrigger asChild>
+                <div className="flex p-1 rounded-3xl border-2 dark:border-gray-300">
+                  <BiMenuAltLeft className="w-6 h-6 lg:w-8 lg:h-8 dark:text-white" />
+                  <IoPersonCircleOutline className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
+                </div>
+              </DropdownMenuTrigger>
+
+              <ProfileDropdown />
+            </DropdownMenu>
+          </>
+        ) : (
+          <div className="flex space-x-2 lg:space-x-4">
+            <Button asChild>
+              <Link href={"/signup"}>Create an account</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="text-black dark:text-white"
+            >
+              <Link href="/signin">Login</Link>
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {userData.isAuthenticated === true && (
+        <div className="md:hidden flex items-center gap-4">
           <Link href={"/messages"} className="relative inline-block">
-            <IoMailOpenOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+            <IoMailOpenOutline className="text-[1.8rem]" />
             {shopCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                 {shopCount}
               </Badge>
             )}
           </Link>
-          <Link href={"/saved_folder"} className="relative inline-block">
-            <IoBookmarkOutline className="w-5 h-5 lg:w-6 lg:h-6" />
-            {bookMarkCount > 0 && (
-              <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
-                {bookMarkCount}
-              </Badge>
-            )}
-          </Link>
-        </span>
-
-        <DropdownMenu
-          modal={false}
-          open={isDesktopDropdownOpen}
-          onOpenChange={setIsDesktopDropdownOpen}
-        >
-          <DropdownMenuTrigger asChild>
-            <div className="flex p-1 rounded-3xl border-2 dark:border-gray-300">
-              <BiMenuAltLeft className="w-6 h-6 lg:w-8 lg:h-8 dark:text-white" />
-              <IoPersonCircleOutline className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
-            </div>
-          </DropdownMenuTrigger>
-
-          <ProfileDropdown />
-        </DropdownMenu>
-      </div>
-
-      <div className="md:hidden flex items-center gap-4">
-        <Link href={"/messages"} className="relative inline-block">
-          <IoMailOpenOutline className="text-[1.8rem]" />
-          {shopCount > 0 && (
-            <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
-              {shopCount}
-            </Badge>
-          )}
-        </Link>
-        <DropdownMenu
-          modal={false}
-          open={isMobileDropdownOpen}
-          onOpenChange={setIsMobileDropdownOpen}
-        >
-          <DropdownMenuTrigger asChild>
-            <IoPersonCircleOutline className="text-[2rem] text-primary dark:text-white " />
-          </DropdownMenuTrigger>
-          <ProfileDropdown />
-        </DropdownMenu>
-      </div>
+          <DropdownMenu
+            modal={false}
+            open={isMobileDropdownOpen}
+            onOpenChange={setIsMobileDropdownOpen}
+          >
+            <DropdownMenuTrigger asChild>
+              <IoPersonCircleOutline className="text-[2rem] text-primary dark:text-white " />
+            </DropdownMenuTrigger>
+            <ProfileDropdown />
+          </DropdownMenu>
+        </div>
+      )}
     </nav>
   );
 }
