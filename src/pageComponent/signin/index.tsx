@@ -25,25 +25,6 @@ const SignIn = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const getUserData = async () => {
-    const response = await apiRequest("GET", "/user");
-
-    if (response.success) {
-      dispatch(
-        setUser({
-          firstName: response.data.profile?.firstname,
-          lastName: response.data.profile?.lastname,
-          username: response.data.profile?.username,
-          accountType: response.data.accountType,
-        })
-      );
-
-      
-    } else {
-      throw new Error(response.message || "Failed to fetch user data");
-    }
-  };
-
   const handleSigninSubmit = () => {
     try {
       const errors = validateInputs({ email, password });
@@ -64,29 +45,52 @@ const SignIn = () => {
             document.cookie = `Access=${
               response.token.access
             }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
-            document.cookie = `expiresIn=${
-              parseInt(response.token.expiresIn) / 86400
-            }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
 
+            const expirationInSeconds =
+              Math.floor(Date.now() / 1000) + response.token.expiresIn;
+            document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
+
+            console.log("this is response", response);
             dispatch(
               setUser({
-                id: response.data?.id,
-                email: response.data?.email,
-                verified: response.data?.verified,
-              }),
-              setToken({
-                token: response.data?.token?.access,
-                expiresIn: response.data?.token?.expiresIn,
+                id: response.id,
+                email: response.email,
+                verified: response.verified,
+                isAuthenticated: true,
               })
             );
-
+            dispatch(
+              setToken({
+                token: response.token?.access,
+                expiresIn: response.token?.expiresIn,
+              })
+            );
             toast({
               title: "Success",
               description: "Sign-in successful! Redirecting...",
             });
+            const getUserData = async () => {
+              const response = await apiRequest("GET", "/user");
+
+              if (response.success) {
+                dispatch(
+                  setUser({
+                    firstName: response.data.profile?.firstname,
+                    lastName: response.data.profile?.lastname,
+                    username: response.data.profile?.username,
+                    accountType: response.data.accountType,
+                    verified: response.data.verified,
+                  })
+                );
+                setLoading(true);
+                router.push("/");
+              } else {
+                throw new Error(
+                  response.message || "Failed to fetch user data"
+                );
+              }
+            };
             getUserData();
-            setLoading(true);
-      router.push("/");
           } else {
             setLoading(false);
             toast({
@@ -164,7 +168,7 @@ const SignIn = () => {
             )}
           </Button>
           <div className="flex items-end w-full justify-end">
-            <Button variant="ghost">Forgot Password?</Button>
+            <Button variant="link">Forgot Password?</Button>
           </div>
 
           <div className="relative w-full flex items-center justify-center py-4">
@@ -176,7 +180,7 @@ const SignIn = () => {
           <Button
             onClick={signInWithGoogle}
             variant="outline"
-            className="py-5 hover:bg-[#f9f0ffb2] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
+            className="py-5 hover:bg-[#e6c0ff4a] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
           >
             <Image
               src={google_logo}
@@ -185,7 +189,7 @@ const SignIn = () => {
               className="w-10 object-cover"
               alt="google"
             />
-            Login with Google
+            Continue with Google
           </Button>
         </div>
       </div>

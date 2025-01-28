@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import SubLayout from "./subLayout";
 import { Providers } from "@/components/provider/reduxProvider";
+import OfflineDetector from "@/components/OfflineDetector";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} ${raleway.className}`}>
         <Providers>
+          <OfflineDetector />
           <ThemeProvider
             attribute="class"
             defaultTheme="system"

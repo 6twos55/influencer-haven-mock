@@ -1,33 +1,46 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const path = request.nextUrl.pathname
+  const path = request.nextUrl.pathname;
 
-  const publicPaths = ['/', '/signin', '/discover', '/signup', '/forgot-password', '/redirect', '/privacy', '/terms-and-condition']
+  const publicPaths = [
+    "/",
+    "/signin",
+    "/discover",
+    "/signup",
+    "/forgot-password",
+    "/redirect",
+    "/privacy",
+    "/terms-and-condition",
+  ];
 
-  const isPublicPath = publicPaths.includes(path)
-  
-  const token = request.cookies.get('Access')?.value
-  const expirationDate = request.cookies.get('expiresIn')?.value
+  const isPublicPath = publicPaths.includes(path);
 
-  const isTokenValid = token && expirationDate && Date.now() < parseInt(expirationDate)
+  const token = request.cookies.get("Access")?.value;
+  const expirationDate = request.cookies.get("expiresIn")?.value;
+
+  const expirationInMs = expirationDate
+    ? parseInt(expirationDate) * 1000
+    : null;
+
+  const isTokenValid = token && expirationInMs && Date.now() < expirationInMs;
 
   if (!isPublicPath && !isTokenValid) {
-    return NextResponse.redirect(new URL('/signin', request.url))
+    return NextResponse.redirect(new URL("/signin", request.url));
   }
 
-  if ((path === '/signin') && isTokenValid) {
-    return NextResponse.redirect(new URL('/home', request.url))
+  if (path === "/signin" && isTokenValid) {
+    return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  if ((path === '/signup') && isTokenValid) {
-    return NextResponse.redirect(new URL('/home', request.url))
+  if (path === "/signup" && isTokenValid) {
+    return NextResponse.redirect(new URL("/home", request.url));
   }
 
-  return NextResponse.next()
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
-}
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+};

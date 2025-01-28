@@ -35,23 +35,36 @@ export default function RedirectPage() {
           dispatch(
             setToken({ token, expiresIn: parseInt(expiresIn).toString() })
           );
-          dispatch(setUser({ email, id }));
 
-          Cookies.set("Access", token, {
-            expires: parseInt(expiresIn) / 86400,
-            secure: true,
-            sameSite: "strict",
-          });
+          document.cookie = `Access=${token}; path=/; secure; max-age=${
+            2 * 24 * 60 * 60
+          }; samesite=strict`;
 
-          const res = await apiRequest("GET", "/user");
+          const expirationInSeconds = Math.floor(Date.now() / 1000) + expiresIn;
+          document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${expiresIn}; samesite=strict`;
 
-          if (res.success) {
-            dispatch(setUser(res.data));
-            console.log(res.data);
-            router.push("/home");
-          } else {
-            throw new Error(res.message || "Failed to fetch user data");
-          }
+          const getUserData = async () => {
+            const response = await apiRequest("GET", "/user");
+
+            console.log("this is user data", response);
+            if (response.success) {
+              dispatch(
+                setUser({
+                  firstName: response.data.profile?.firstname,
+                  lastName: response.data.profile?.lastname,
+                  username: response.data.profile?.username,
+                  accountType: response.data.accountType,
+                  verified: response.data.verified,
+                  email: email,
+                  id: id,
+                })
+              );
+              router.push("/");
+            } else {
+              throw new Error(response.message || "Failed to fetch user data");
+            }
+          };
+          getUserData();
         } else {
           throw new Error("Invalid redirect type");
         }

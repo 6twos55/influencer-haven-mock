@@ -383,19 +383,19 @@ const SignUp = () => {
               </div>
             </div>
             <Button
-            onClick={signInWithGoogle}
-            variant="outline"
-            className="py-5 hover:bg-[#f9f0ffb2] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
-          >
-            <Image
-              src={google_logo}
-              height="100"
-              width="100"
-              className="w-10 object-cover"
-              alt="google"
-            />
-            Sign up with Google
-          </Button>
+              onClick={signInWithGoogle}
+              variant="outline"
+              className="py-5 hover:bg-[#e6c0ff4a] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
+            >
+              <Image
+                src={google_logo}
+                height="100"
+                width="100"
+                className="w-10 object-cover"
+                alt="google"
+              />
+              Continue with Google
+            </Button>
 
             <span className="text-[12px] text-[#5C5C5C]">
               By signing up, you agree to our{" "}

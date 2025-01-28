@@ -46,7 +46,7 @@ export default function ProfileDropdown() {
   }, [setTheme]);
 
   const toggleTheme = () => {
-    const newTheme = theme === "system" ? "light" : "dark";
+    const newTheme = theme === "dark" ? "light" : "dark";
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
   };

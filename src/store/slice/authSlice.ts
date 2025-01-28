@@ -10,6 +10,7 @@ interface UserState {
   expiresIn: string;
   username: string;
   accountType: string;
+  isAuthenticated: boolean;
 }
 
 const initialState: UserState = {
@@ -22,6 +23,7 @@ const initialState: UserState = {
   expiresIn: "",
   username: "",
   accountType: "",
+  isAuthenticated: false,
 };
 
 export const authSlice = createSlice({
@@ -40,6 +42,7 @@ export const authSlice = createSlice({
         expiresIn?: string;
         username?: string;
         accountType?: string;
+        isAuthenticated?: boolean;
       }>
     ) {
       state.id = action.payload.id || "";
@@ -49,6 +52,7 @@ export const authSlice = createSlice({
       state.verified = action.payload.verified || "";
       state.username = action.payload.username || "";
       state.accountType = action.payload.accountType || "";
+      state.isAuthenticated = action.payload.isAuthenticated || false;
     },
 
     setToken(
@@ -68,6 +72,7 @@ export const authSlice = createSlice({
       state.expiresIn = "";
       state.username = "";
       state.accountType = "";
+      state.isAuthenticated = false;
     },
   },
 });

@@ -11,12 +11,12 @@ import FAQ from "../landing/components/FAQ";
 import handOnLaptop from "../../../public/handonlaptop.png";
 import blondeRed from "../../../public/blonderedshirt.png";
 import handOnLaptop2 from "../../../public/handonlaptop.png";
-import { Activities } from "./components/Activities";
 
 import wallet from "../../../public/wallet.svg";
 import verified from "../../../public/verified.svg";
 import chat from "../../../public/chat.svg";
 import padlock from "../../../public/padlock.svg";
+import InputsAndSearch from "@/modules/home/InputsAndSearch";
 
 export const HomePage = () => {
   const popularCards = [
@@ -208,7 +208,19 @@ export const HomePage = () => {
     <main>
       <TopBanner />
 
-      <Activities />
+      <span className="h-[265px] sm:h-56 md:h-52 w-full flex flex-col gap-6 md:gap-10 items-center">
+        <h1
+          className="text-[24px] sm:text-[35px] md:text-[40px] lg:text-5xl font-bold text-center text-transparent bg-clip-text !leading-[1.2]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #DA95FF 21%, #9746FF 63%)",
+          }}
+        >
+          Shaping Influence by Design
+        </h1>
+
+        <InputsAndSearch />
+      </span>
 
       <Influencers popularCards={popularCards} />
 
