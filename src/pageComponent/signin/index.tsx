@@ -40,7 +40,7 @@ const SignIn = () => {
 
       setLoading(true);
       apiRequest("POST", "/auth/sign-in", payload)
-        .then((response) => {
+        .then(async (response) => {
           if (response.success) {
             document.cookie = `Access=${
               response.token.access
@@ -50,47 +50,39 @@ const SignIn = () => {
               Math.floor(Date.now() / 1000) + response.token.expiresIn;
             document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
 
-            console.log("this is response", response);
-            dispatch(
-              setUser({
-                id: response.id,
-                email: response.email,
-                verified: response.verified,
-                isAuthenticated: true,
-              })
-            );
             dispatch(
               setToken({
                 token: response.token?.access,
                 expiresIn: response.token?.expiresIn,
               })
             );
-            toast({
-              title: "Success",
-              description: "Sign-in successful! Redirecting...",
-            });
-            const getUserData = async () => {
-              const response = await apiRequest("GET", "/user");
 
-              if (response.success) {
-                dispatch(
-                  setUser({
-                    firstName: response.data.profile?.firstname,
-                    lastName: response.data.profile?.lastname,
-                    username: response.data.profile?.username,
-                    accountType: response.data.accountType,
-                    verified: response.data.verified,
-                  })
-                );
-                setLoading(true);
-                router.push("/");
-              } else {
-                throw new Error(
-                  response.message || "Failed to fetch user data"
-                );
-              }
-            };
-            getUserData();
+            console.log(response);
+
+            const userData = await apiRequest("GET", "/user");
+
+            if (userData.success) {
+              dispatch(
+                setUser({
+                  id: response.id,
+                  email: response.email,
+                  verified: response.verified,
+                  firstName: userData.data.profile?.firstname,
+                  lastName: userData.data.profile?.lastname,
+                  username: userData.data.profile?.username,
+                  accountType: userData.data.accountType,
+                  isAuthenticated: true,
+                })
+              );
+
+              toast({
+                title: "Success",
+                description: "Sign-in successful! Redirecting...",
+              });
+
+              setLoading(true);
+              router.push("/");
+            }
           } else {
             setLoading(false);
             toast({

@@ -46,7 +46,6 @@ const CreateFolder = ({
       setLoading(true);
 
       const response = await apiRequest("POST", "/save/folder", payload);
-      console.log(response);
 
       if (response.success) {
         toast({

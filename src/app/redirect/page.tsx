@@ -43,28 +43,25 @@ export default function RedirectPage() {
           const expirationInSeconds = Math.floor(Date.now() / 1000) + expiresIn;
           document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${expiresIn}; samesite=strict`;
 
-          const getUserData = async () => {
-            const response = await apiRequest("GET", "/user");
+          const response = await apiRequest("GET", "/user");
 
-            console.log("this is user data", response);
-            if (response.success) {
-              dispatch(
-                setUser({
-                  firstName: response.data.profile?.firstname,
-                  lastName: response.data.profile?.lastname,
-                  username: response.data.profile?.username,
-                  accountType: response.data.accountType,
-                  verified: response.data.verified,
-                  email: email,
-                  id: id,
-                })
-              );
-              router.push("/");
-            } else {
-              throw new Error(response.message || "Failed to fetch user data");
-            }
-          };
-          getUserData();
+          console.log("this is user data", response);
+          if (response.success) {
+            dispatch(
+              setUser({
+                firstName: response.data.profile?.firstname,
+                lastName: response.data.profile?.lastname,
+                username: response.data.profile?.username,
+                accountType: response.data.accountType,
+                verified: response.data.verified,
+                email: email,
+                id: id,
+              })
+            );
+            router.push("/");
+          } else {
+            throw new Error(response.message || "Failed to fetch user data");
+          }
         } else {
           throw new Error("Invalid redirect type");
         }

@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { BsPersonVcardFill, BsPersonFill } from "react-icons/bs";
+import { BsPersonFill } from "react-icons/bs";
 import { PiMagnifyingGlass, PiMoneyWavy } from "react-icons/pi";
 import { BsArrowRight } from "react-icons/bs";
 
