@@ -142,3 +142,122 @@ export const platformOptions = [
   { value: "X", label: "X" },
   { value: "Youtube", label: "YouTube" },
 ];
+
+export const faqs = [
+  {
+    faqId: "faqId-1",
+    question: "What is Influencer Marketing?",
+    answer:
+      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+  },
+  {
+    faqId: "faqId-2",
+    question: "What is Influencer Haven?",
+    answer:
+      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+  },
+  {
+    faqId: "faqId-3",
+    question: " Are there any cost to join as an influencer?",
+    answer:
+      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+  },
+  {
+    faqId: "faqId-4",
+    question: "How Can I Find the Right Influencers for My Brand?",
+    answer:
+      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+  },
+  {
+    faqId: "faqId-5",
+    question: "How do I get matched with brands?",
+    answer:
+      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+  },
+];
+
+export const feedbacks = [
+  {
+    id: 1,
+    name: "Jennifer Edward",
+    picture: "/feedbacklady.png",
+    kind: "User",
+    feedback:
+      "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
+    rating: 5,
+  },
+  {
+    id: 2,
+    name: "Jason Duches",
+    picture: "/feedbackman.png",
+    kind: "Influencer",
+    feedback:
+      "InfluenceHaven has opened doors to amazing opportunities with brands that truly resonate with my audience. It's been a game-changer for my career.",
+    rating: 4,
+  },
+  {
+    id: 3,
+    name: "Jennifer Edward",
+    picture: "/feedbacklady.png",
+    kind: "User",
+    feedback:
+      "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
+    rating: 5,
+  },
+  {
+    id: 4,
+    name: "Jennifer Edward",
+    picture: "/feedbacklady.png",
+    kind: "User",
+    feedback:
+      "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
+    rating: 5,
+  },
+];
+
+export const features = [
+  {
+    icon: "/wallet.svg",
+    title: "No upfront Cost",
+    body: "Search for influencer for free, No subscription, contracts or fees",
+  },
+  {
+    icon: "/verified.svg",
+    title: "Verified Creators",
+    body: "Every creator is verified by us. Always receive high quality content.",
+  },
+  {
+    icon: "/chat.svg",
+    title: "Live chat",
+    body: "Reach out to influencers and stay in touch throughtout the whole transaction",
+  },
+  {
+    icon: "/padlock.svg",
+    title: "Safe Checkout",
+    body: "Your money is held with us untill you approve the creator’s work.",
+  },
+];
+
+export const howItWorksItems = [
+  {
+    key: "1",
+    title: "Search Influencers",
+    content:
+      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online.",
+    image: "/handonlaptop.png",
+  },
+  {
+    key: "2",
+    title: "Purchase Securely",
+    content:
+      "Safely purchase through iHaven We hold your payment until the work is completed.",
+    image: "/blonderedshirt.png",
+  },
+  {
+    key: "3",
+    title: "Receive Quality Content",
+    content:
+      "Receive your high-quality content from influencers directly through the platform.",
+    image: "/handonlaptop.png",
+  },
+];

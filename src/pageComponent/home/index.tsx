@@ -7,16 +7,8 @@ import CheckByPlatform from "../landing/components/CheckByPlatform";
 import Features from "../landing/components/Features";
 import Feedback from "../landing/components/Feedback";
 import FAQ from "../landing/components/FAQ";
-
-import handOnLaptop from "../../../public/handonlaptop.png";
-import blondeRed from "../../../public/blonderedshirt.png";
-import handOnLaptop2 from "../../../public/handonlaptop.png";
-
-import wallet from "../../../public/wallet.svg";
-import verified from "../../../public/verified.svg";
-import chat from "../../../public/chat.svg";
-import padlock from "../../../public/padlock.svg";
 import InputsAndSearch from "@/modules/home/InputsAndSearch";
+import { faqs, features, feedbacks, howItWorksItems } from "../onboarding/components/ListExport";
 
 export const HomePage = () => {
   const popularCards = [
@@ -82,127 +74,15 @@ export const HomePage = () => {
       stars: 4.5,
     },
   ];
-  const howItWorksItems = [
-    {
-      key: "1",
-      title: "Search Influencers",
-      content:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online.",
-      image: handOnLaptop,
-    },
-    {
-      key: "2",
-      title: "Purchase Securely",
-      content:
-        "Safely purchase through iHaven We hold your payment until the work is completed.",
-      image: blondeRed,
-    },
-    {
-      key: "3",
-      title: "Receive Quality Content",
-      content:
-        "Receive your high-quality content from influencers directly through the platform.",
-      image: handOnLaptop2,
-    },
-  ];
+ 
   const platforms = [
     { social: "Twitter", coverImg: "/whitehatlady.png" },
     { social: "Youtube", coverImg: "/headsetman.png" },
     { social: "Instagram", coverImg: "/whitehatlady.png" },
     { social: "Tiktok", coverImg: "/redshirtlady.png" },
   ];
-  const features = [
-    {
-      icon: wallet,
-      title: "No upfront Cost",
-      body: "Search for influencer for free, No subscription, contracts or fees",
-    },
-    {
-      icon: verified,
-      title: "Verified Creators",
-      body: "Every creator is verified by us. Always receive high quality content.",
-    },
-    {
-      icon: chat,
-      title: "Live chat",
-      body: "Reach out to influencers and stay in touch throughtout the whole transaction",
-    },
-    {
-      icon: padlock,
-      title: "Safe Checkout",
-      body: "Your money is held with us untill you approve the creator’s work.",
-    },
-  ];
-  const feedbacks = [
-    {
-      id: 1,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-    {
-      id: 2,
-      name: "Jason Duches",
-      picture: "/feedbackman.png",
-      kind: "Influencer",
-      feedback:
-        "InfluenceHaven has opened doors to amazing opportunities with brands that truly resonate with my audience. It's been a game-changer for my career.",
-      rating: 4,
-    },
-    {
-      id: 3,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-    {
-      id: 4,
-      name: "Jennifer Edward",
-      picture: "/feedbacklady.png",
-      kind: "User",
-      feedback:
-        "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-      rating: 5,
-    },
-  ];
-  const faqs = [
-    {
-      faqId: "faqId-1",
-      question: "What is Influencer Marketing?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "faqId-2",
-      question: "What is Influencer Haven?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "faqId-3",
-      question: " Are there any cost to join as an influencer?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "faqId-4",
-      question: "How Can I Find the Right Influencers for My Brand?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-    {
-      faqId: "faqId-5",
-      question: "How do I get matched with brands?",
-      answer:
-        "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
-    },
-  ];
+ 
+ 
 
   return (
     <main>

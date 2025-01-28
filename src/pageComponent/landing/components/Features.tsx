@@ -1,27 +1,36 @@
-import FeaturesBox from "@/modules/landing/FeaturesBox";
-import { StaticImageData } from "next/image";
+import Image from "next/image";
 
 interface Features {
   features: {
-    icon: StaticImageData,
-    title: string,
-    body: string
+    icon: string;
+    title: string;
+    body: string;
   }[];
 }
 
-const Features = ({features}: Features) => {
+const Features = ({ features }: Features) => {
   return (
     <section className="my-28 sm:my-32 md:my-36 lg:my-64 mx-4 sm:mx-8 md:mx-14 xl:mx-32 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 lg:gap-10 xl:gap-14">
-        {features.map((feature, index) => (
-          <FeaturesBox
-            key={index}
-            icon={feature.icon}
-            title={feature.title}
-            body={feature.body}
+      {features.map((feature, index) => (
+        <div className="flex flex-col-reverse lg:flex-row lg:items-center justify-between rounded-2xl border-b-4 border-primary shadow-md shadow-gray-400/80 dark:shadow-none bg-[#f5f5f5] dark:bg-[#13141E] p-4">
+          <span className="w-full lg:w-[60%] flex flex-col gap-2 md:gap-4 lg:gap-6 py-2 md:py-4 lg:py-8 pl-4 lg:pl-5 xl:pl-8 pr-0 ">
+            <h2 className="text-lg md:text-xl lg:text-2xl font-bold">
+              {feature.title}
+            </h2>
+            <p className="text-sm md:text-base lg:text-lg text-gray-600 dark:text-[#c4c4c5] leading-relaxed">
+              {feature.body}
+            </p>
+          </span>
+
+          <Image
+            src={feature.icon}
+            alt="Feature icon"
+            className="mb-3 md:mb-4 lg:mt-0 px-4 h-24 w-24 sm:h-28 sm:w-28 md:h-36 md:w-36 lg:h-44 lg:w-44 flex-shrink-0"
           />
-        ))}
-      </section>
-  )
-}
+        </div>
+      ))}
+    </section>
+  );
+};
 
 export default Features;
