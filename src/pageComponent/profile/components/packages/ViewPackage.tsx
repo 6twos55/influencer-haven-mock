@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { MdDescription } from "react-icons/md";
+import { PiArrowSquareIn } from "react-icons/pi";
 
 interface ViewPackageProps {
   _id?: string;
@@ -69,7 +69,7 @@ const ViewPackage = ({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
         <div className="p-2 flex items-center gap-1 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] w-fit">
-          <span className="text-[12px]">View</span> <MdDescription />
+          <span className="text-[12px]">View</span> <PiArrowSquareIn />
         </div>
       </DialogTrigger>
       <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[70%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[70vh]">
@@ -77,8 +77,8 @@ const ViewPackage = ({
           <DialogTitle>Package Details</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 overflow-y-auto">
-          <div className="flex flex-col md:gap-[2rem] gap-[1rem]">
-            <div className="relative lg:w-[40%] md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
+          <div className="flex flex-col md:flex-row md:gap-[2rem] gap-[1rem]">
+            <div className="relative lg:w-[60%] md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
               <Image
                 src={packageImage || ""}
                 alt="Package Cover"
@@ -87,39 +87,77 @@ const ViewPackage = ({
               />
             </div>
 
-            <div className="w-full flex flex-col gap-[1.3rem] ">
-              <div className="flex flex-1 flex-col gap-2 p-1.5 rounded-lg border border-[#BCBCBC] dark:border-[#888]">
-                <div className="text-[14px] font-medium flex items-center gap-2">
-                  Platform
+            <div className="w-full flex flex-col gap-[1rem] ">
+              <div className="flex flex-1 justify-between p-1.5 px-[1rem] rounded-lg border border-[#BCBCBC] dark:border-[#888]">
+                <div className="text-[16px] font-semibold flex items-center gap-2">
+                  Platform:
                 </div>
-                <div className="pl-6">{selectedPlatform}</div>
+
+                <div className="flex items-center gap-2">
+                  {selectedPlatform === "X" && (
+                    <Image
+                      src={"/icons-twitterx.svg"}
+                      height={1000}
+                      width={1000}
+                      className="h-[25px] w-[25px] object-cover"
+                      alt={""}
+                    />
+                  )}
+                  {selectedPlatform === "Youtube" && (
+                    <Image
+                      src={"/icons-youtube.svg"}
+                      height={1000}
+                      width={1000}
+                      className="h-[25px] w-[25px] object-cover"
+                      alt={""}
+                    />
+                  )}
+                  {selectedPlatform === "Instagram" && (
+                    <Image
+                      src={"/icons-instagram.svg"}
+                      height={1000}
+                      width={1000}
+                      className="h-[25px] w-[25px] object-cover"
+                      alt={""}
+                    />
+                  )}
+                  {selectedPlatform === "Tiktok" && (
+                    <Image
+                      src={"/icons-tiktok.svg"}
+                      height={1000}
+                      width={1000}
+                      className="h-[25px] w-[25px] object-cover"
+                      alt={""}
+                    />
+                  )}
+                </div>
               </div>
 
-              <div className="flex flex-1 flex-col gap-2 p-1.5 rounded-lg border border-[#BCBCBC] dark:border-[#888]">
-                <div className="text-[14px] font-medium flex items-center gap-2">
-                  Category
+              <div className="flex flex-1 justify-between p-1.5 px-[1rem] rounded-lg border border-[#BCBCBC] dark:border-[#888]">
+                <div className="text-[16px] font-semibold flex items-center gap-2">
+                  Category:
                 </div>
-                <div className="pl-6">{selectedCategory}</div>
+                <div className="font-light">{selectedCategory}</div>
               </div>
 
-              <div className="flex flex-1 flex-col gap-2 p-1.5 rounded-lg border border-[#BCBCBC] dark:border-[#888]">
-                <div className="text-[14px] font-medium flex items-center gap-2">
-                  Description
+              <div className="flex flex-1 flex-col p-1.5 px-[1rem] rounded-lg border border-[#BCBCBC] dark:border-[#888]">
+                <div className="text-[16px] font-semibold flex items-center gap-2">
+                  Description:
                 </div>
-                <div className="pl-6">{description}</div>
+                <div className="font-light">{description} lorem</div>
               </div>
 
-              <div className="flex flex-1 flex-col gap-2 p-1.5 rounded-lg border border-[#BCBCBC] dark:border-[#888]">
-                <div className="text-[14px] font-medium flex items-center gap-2">
-                  Price (USD)
+              <div className="flex flex-1 justify-between p-1.5 px-[1rem] rounded-lg border border-[#BCBCBC] dark:border-[#888]">
+                <div className="text-[16px] font-semibold flex items-center gap-2">
+                  Price (USD):
                 </div>
-                <div className="pl-6">${priceValue.toLocaleString()}</div>
+                <div className="font-light">${priceValue.toLocaleString()}</div>
               </div>
-              <div className="flex flex-1 flex-col gap-2 p-1.5 rounded-lg border border-[#BCBCBC] dark:border-[#888]">
-                <div className="text-[14px] font-medium flex items-center gap-2">
-                  Duration
+              <div className="flex flex-1 justify-between p-1.5 px-[1rem] rounded-lg border border-[#BCBCBC] dark:border-[#888]">
+                <div className="text-[16px] font-semibold flex items-center gap-2">
+                  Duration:
                 </div>
-                <div className="pl-6">{selectedDuration}</div>
+                <div className="font-light">{selectedDuration}</div>
               </div>
             </div>
           </div>

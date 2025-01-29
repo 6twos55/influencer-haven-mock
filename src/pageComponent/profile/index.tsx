@@ -26,10 +26,16 @@ import youtube from "../../../public/icons-youtube.svg";
 import tiktoc from "../../../public/icons-tiktok.svg";
 import twitterx from "../../../public/icons-twitterx.svg";
 import CreatePackage from "./components/packages/CreatePackage";
-import { packageCardProps, UserProfileDataProps } from "../../../utils/type";
+import {
+  packageCardProps,
+  PaginationData,
+  UserProfileDataProps,
+} from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
 import Loading from "../../modules/Loading";
 import ViewPackage from "./components/packages/ViewPackage";
+import { useToast } from "@/hooks/use-toast";
+import { CustomPagination } from "@/modules/CustomPagination";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -68,10 +74,16 @@ const ProfilePage = () => {
     answer: string;
   } | null>({ faqId: "", question: "", answer: "" });
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
-  const [storedId, setStoredId] = useState<string | null>(null);
+  const [paginationData, setPaginationData] = useState<PaginationData>({
+    totalItems: 0,
+    currentPage: 1,
+    totalPages: 1,
+    pageSize: 10,
+  });
   const [isExpanded, setIsExpanded] = useState(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const descriptionRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     if (descriptionRef.current) {
@@ -81,11 +93,6 @@ const ProfilePage = () => {
       );
     }
   }, [newUserprofileData?.description]);
-
-  useEffect(() => {
-    const value = localStorage.getItem("_id");
-    setStoredId(value);
-  }, []);
 
   const handleFaqEdit = (faqId: string, question: string, answer: string) => {
     setSelectedFaq({ faqId, question, answer });
@@ -122,15 +129,19 @@ const ProfilePage = () => {
     }
   };
 
-  const fetchPackageData = async () => {
+  const fetchPackageData = async (page = 1) => {
     try {
       const response = await apiRequest(
         "GET",
-        `/package/user?includeUser=true`
+        `/package/user?includeUser=true&page=${page}`
       );
       setGetPackage(response?.data?.results);
+      setPaginationData(response?.data?.pagination);
     } catch (err) {
-      setError("Failed to fetch user data");
+      toast({
+        title: "Error",
+        description: `An unexpected error occurred. Please try again. ${err}`,
+      });
     } finally {
       setLoading(false);
     }
@@ -377,12 +388,9 @@ const ProfilePage = () => {
             <>
               <div
                 ref={descriptionRef}
-                className="text-[14px] overflow-hidden"
-                style={{
-                  display: "-webkit-box",
-                  WebkitLineClamp: isExpanded ? "none" : 2,
-                  WebkitBoxOrient: "vertical",
-                }}
+                className={`text-[14px] overflow-hidden ${
+                  isExpanded ? "" : "line-clamp-2"
+                }`}
               >
                 {newUserprofileData.description}
               </div>
@@ -403,91 +411,95 @@ const ProfilePage = () => {
           <Header
             label="Packages"
             labelButton="How it works?"
-            // rightButtonLabel="See More"
             rightDisplay={<CreatePackage onClose={fetchPackageData} />}
           />
 
-          <div className="grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-3 lg:grid-cols-4 ">
-            {getPackage && getPackage.length > 0 ? (
-              <>
-                {getPackage.map((item, index) => (
-                  <PackageCards
-                    key={index}
-                    description={item.description}
-                    platform={
-                      item.service && item.service.length > 0
-                        ? item.service[0].platform
-                        : "No Platform"
-                    }
-                    display={item.display || item.createdBy?.avatar || ""}
-                    title={
-                      item.service && item.service.length > 0
-                        ? `${item.service[0].platform}, ${item.service[0].category}`
-                        : "No Title"
-                    }
-                    price={item.price}
-                    editComponent={
-                      <EditPackage
-                        _id={item._id}
-                        onClose={fetchPackageData}
-                        initial_price={item.price.toString()}
-                        initial_description={item.description}
-                        initial_image={
-                          item.display || item.createdBy?.avatar || ""
-                        }
-                        initial_platform={item.service[0].platform}
-                        initial_category={item.service[0].category}
-                        initial_duration={item.duration}
-                      />
-                    }
-                    viewComponent={
-                      <ViewPackage
-                        _id={item._id}
-                        onClose={fetchPackageData}
-                        initial_price={item.price.toString()}
-                        initial_description={item.description}
-                        initial_image={
-                          item.display || item.createdBy?.avatar || ""
-                        }
-                        initial_platform={item.service[0].platform}
-                        initial_category={item.service[0].category}
-                        initial_duration={item.duration}
-                      />
-                    }
+          <div className="flex flex-col">
+            <div className="grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-3 lg:grid-cols-4 ">
+              {getPackage && getPackage.length > 0 ? (
+                <>
+                  {getPackage.map((item, index) => (
+                    <PackageCards
+                      key={index}
+                      description={item.description}
+                      platform={
+                        item.service && item.service.length > 0
+                          ? item.service[0].platform
+                          : "No Platform"
+                      }
+                      display={item.display || item.createdBy?.avatar || ""}
+                      title={
+                        item.service && item.service.length > 0
+                          ? `${item.service[0].platform}, ${item.service[0].category}`
+                          : "No Title"
+                      }
+                      price={item.price}
+                      editComponent={
+                        <EditPackage
+                          _id={item._id}
+                          onClose={fetchPackageData}
+                          initial_price={item.price.toString()}
+                          initial_description={item.description}
+                          initial_image={
+                            item.display || item.createdBy?.avatar || ""
+                          }
+                          initial_platform={item.service[0].platform}
+                          initial_category={item.service[0].category}
+                          initial_duration={item.duration}
+                        />
+                      }
+                      viewComponent={
+                        <ViewPackage
+                          _id={item._id}
+                          onClose={fetchPackageData}
+                          initial_price={item.price.toString()}
+                          initial_description={item.description}
+                          initial_image={
+                            item.display || item.createdBy?.avatar || ""
+                          }
+                          initial_platform={item.service[0].platform}
+                          initial_category={item.service[0].category}
+                          initial_duration={item.duration}
+                        />
+                      }
+                    />
+                  ))}
+                </>
+              ) : (
+                <></>
+              )}
+
+              <div className="md:p-[1rem] p-[0.5rem] flex flex-col gap-[1rem] border-[#888] border rounded-xl">
+                <div className="relative h-[180px] overflow-hidden rounded-lg">
+                  <Image
+                    src={btc}
+                    height={1000}
+                    width={1000}
+                    className="h-[180px] object-cover"
+                    alt={""}
                   />
-                ))}
-              </>
-            ) : (
-              <></>
-            )}
+                  <span className="text-[15px] absolute font-medium bottom-2 left-2 p-1 px-3 bg-white rounded-full ">{`Can't find the package? `}</span>
+                </div>
 
-            <div className="md:p-[1rem] p-[0.5rem] flex flex-col gap-[1rem] border-[#888] border rounded-xl">
-              <div className="relative h-[180px] overflow-hidden rounded-lg">
-                <Image
-                  src={btc}
-                  height={1000}
-                  width={1000}
-                  className="h-[180px] object-cover"
-                  alt={""}
-                />
-                <span className="text-[15px] absolute font-medium bottom-2 left-2 p-1 px-3 bg-white rounded-full ">{`Can't find the package? `}</span>
-              </div>
-
-              <div className="flex items-start flex-col justify-between">
-                <span className="text-[#888] text-[14px]">
-                  Customize pricing, platform, and duration to create a tailored
-                  offer and send it directly to{" "}
-                  <span className="dark:text-white font-semibold">
-                    {" "}
-                    {newUserprofileData && newUserprofileData.profile && (
-                      <>{newUserprofileData.profile.firstname}</>
-                    )}
+                <div className="flex items-start flex-col justify-between">
+                  <span className="text-[#888] text-[14px]">
+                    Customize pricing, platform, and duration to create a
+                    tailored offer and send it directly to{" "}
+                    <span className="dark:text-white font-semibold">
+                      {" "}
+                      {newUserprofileData && newUserprofileData.profile && (
+                        <>{newUserprofileData.profile.firstname}</>
+                      )}
+                    </span>
                   </span>
-                </span>
-                <Button className="py-[.5rem] mt-2 w-full font-semibold  ">
-                  Make a custom offer
-                </Button>
+                  <Button className="py-[.5rem] mt-2 w-full font-semibold  ">
+                    Make a custom offer
+                  </Button>
+                </div>
               </div>
+            </div>
+            <div className="mt-8 flex justify-center">
+              <CustomPagination paginationData={paginationData} />
             </div>
           </div>
         </div>
