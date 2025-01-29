@@ -10,6 +10,10 @@ import ada from "../../../../public/coin-logo/cardano-ada-logo.png";
 import trx from "../../../../public/coin-logo/tron-trx-logo.png";
 import ton from "../../../../public/coin-logo/toncoin-ton-logo.png";
 import sui from "../../../../public/coin-logo/sui-sui-logo.png";
+import wallet from "../../../../public/wallet.svg";
+import verified from "../../../../public/verified.svg";
+import chat from "../../../../public/chat.svg";
+import padlock from "../../../../public/padlock.svg";
 
 const Coin = ({
   coinLogo,
@@ -217,22 +221,22 @@ export const feedbacks = [
 
 export const features = [
   {
-    icon: "/wallet.svg",
+    icon: wallet.src,
     title: "No upfront Cost",
     body: "Search for influencer for free, No subscription, contracts or fees",
   },
   {
-    icon: "/verified.svg",
+    icon: verified.src,
     title: "Verified Creators",
     body: "Every creator is verified by us. Always receive high quality content.",
   },
   {
-    icon: "/chat.svg",
+    icon: chat.src,
     title: "Live chat",
     body: "Reach out to influencers and stay in touch throughtout the whole transaction",
   },
   {
-    icon: "/padlock.svg",
+    icon: padlock.src,
     title: "Safe Checkout",
     body: "Your money is held with us untill you approve the creator’s work.",
   },

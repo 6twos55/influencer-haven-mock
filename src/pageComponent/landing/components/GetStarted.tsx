@@ -1,9 +1,30 @@
 import { Button } from "@/components/ui/button";
-import GetStartedBox from "@/modules/landing/GetStartedBox";
 import Link from "next/link";
 import React from "react";
 
 const GetStarted = () => {
+  const getStartedList = [
+    {
+      main: "Influencer",
+      description:
+        "Connect with top influencers in your niche who engage with your content, building trust and targeted campaigns for your brand.",
+    },
+    {
+      main: "Services",
+      description:
+        "Customized influencer services, including posts and videos, tailored to meet your unique needs and amplify your message.",
+    },
+    {
+      main: "Branding",
+      description:
+        "Elevate your brand from just a name to a recognizable force, endorsed by the most influential voices in your industry.",
+    },
+    {
+      main: "Secure Payments",
+      description:
+        "Your safety is our priority. Payments are securely held until the job is done to your satisfaction, with customer reviews ensuring promoters deliver quality work.",
+    },
+  ];
   return (
     <section className="relative overflow-x-clip">
       <div className="absolute left-0 top-1/2 blur-[160px] transform -translate-x-[40%] sm:-translate-x-[30%] md:-translate-x-[20%] lg:-translate-x-[15%] -translate-y-64 lg:-translate-y-5 w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] lg:w-[400px] lg:h-[400px] bg-purple-500 rounded-full opacity-[0.4] z-0"></div>
@@ -39,27 +60,35 @@ const GetStarted = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-[17px] z-10">
           <span className="flex flex-col gap-3 sm:gap-[17px] mt-0 lg:mt-20">
-            <GetStartedBox
-              main="Influencer"
-              description="Connect with top influencers in your niche who engage with your content, building trust and targeted campaigns for your brand."
-            />
-
-            <GetStartedBox
-              main="Services"
-              description="Customized influencer services, including posts and videos, tailored to meet your unique needs and amplify your message."
-            />
+            {getStartedList.slice(0, 2).map((item, index) => (
+              <div
+                key={index}
+                className="flex flex-col gap-3 sm:gap-8 border-[3.5px] border-primary rounded-[15px] px-3 sm:px-5 py-3 sm:py-6 sm:h-60 xl:h-64 transition-transform duration-200 sm:hover:scale-105"
+              >
+                <h2 className="text-[16px] sm:text-[22px] md:text-[20px] xl:text-[22px] font-bold w-fit relative after:w-7 after:h-[3px] sm:after:h-[4px] after:bg-primary after:absolute after:left-0 after:bottom-[-2px] sm:after:bottom-[-5px] after:rounded-lg">
+                  {item.main}
+                </h2>
+                <p className="text-[13.5px] sm:text-sm md:text-[15px] xl:text-base">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </span>
 
           <span className="flex flex-col gap-3 sm:gap-[17px]">
-            <GetStartedBox
-              main="Branding"
-              description="Elevate your brand from just a name to a recognizable force, endorsed by the most influential voices in your industry."
-            />
-
-            <GetStartedBox
-              main="Secure Payments"
-              description="Your safety is our priority. Payments are securely held until the job is done to your satisfaction, with customer reviews ensuring promoters deliver quality work."
-            />
+             {getStartedList.slice(2, 4).map((item, index) => (
+              <div
+                key={index}
+                className="flex flex-col gap-3 sm:gap-8 border-[3.5px] border-primary rounded-[15px] px-3 sm:px-5 py-3 sm:py-6 sm:h-60 xl:h-64 transition-transform duration-200 sm:hover:scale-105"
+              >
+                <h2 className="text-[16px] sm:text-[22px] md:text-[20px] xl:text-[22px] font-bold w-fit relative after:w-7 after:h-[3px] sm:after:h-[4px] after:bg-primary after:absolute after:left-0 after:bottom-[-2px] sm:after:bottom-[-5px] after:rounded-lg">
+                  {item.main}
+                </h2>
+                <p className="text-[13.5px] sm:text-sm md:text-[15px] xl:text-base">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </span>
         </div>
       </div>

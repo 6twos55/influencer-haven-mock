@@ -63,11 +63,11 @@ export default function Navbar() {
     };
   }, []);
 
-  const isHomePage = pathname === "/home";
+  const isHomePage = pathname === "/";
 
   return (
     <nav
-      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[50] shadow-sm backdrop-blur-2xl ${
+      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[50] shadow-sm backdrop-blur-2xl box-border ${
         isHomePage
           ? scrolling
             ? "fixed bg-[rgba(229,229,229,0.46)] dark:bg-[rgba(44,44,44,0.4)]"
@@ -75,8 +75,7 @@ export default function Navbar() {
           : scrolling
           ? "sticky top-0 bg-[rgba(229,229,229,0.75)] dark:bg-[rgba(44,44,44,0.75)]"
           : "sticky top-0 bg-transparent"
-      }
-      `}
+      }`}
     >
       <div className="flex gap-2 items-center">
         {userData.isAuthenticated === true && (

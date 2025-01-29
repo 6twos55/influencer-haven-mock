@@ -11,8 +11,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function InputsAndSearch() {
-  const [platform, setPlatform] = useState("");
   const [category, setCategory] = useState("");
+  const [selectedPlatform, setSelectedPlatform] = useState("Choose Platform"); // State to store the selected platform
 
   const triggerRef = useRef<HTMLDivElement>(null);
   const [triggerWidth, setTriggerWidth] = useState<number>(0);
@@ -25,9 +25,13 @@ export default function InputsAndSearch() {
 
   const [isOpen, setIsOpen] = useState(false);
 
+  const handlePlatformSelect = (platform: string) => {
+    setSelectedPlatform(platform);
+    setIsOpen(false);
+  };
+
   return (
     <div className="h-fit w-[100%] flex flex-col sm:flex-row gap-0">
-
       <div className="w-full px-4 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-white dark:bg-[#101010] flex flex-col gap-[2px] cursor-pointer border-2 border-primary">
         <label
           htmlFor="search"
@@ -41,10 +45,9 @@ export default function InputsAndSearch() {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           className="w-full focus:outline-none font-semibold text-[16px] sm:text-sm bg-transparent"
-          placeholder="Enter any keyword or categories"
+          placeholder={selectedPlatform}
         />
       </div>
-
 
       <DropdownMenu
         modal={false}
@@ -61,7 +64,7 @@ export default function InputsAndSearch() {
             </span>
             <span className="font-semibold text-gray-400 text-sm sm:text-base flex justify-between">
               <p className="text-[13px] sm:text-sm md:text-[17px]">
-                Choose Platform
+                {selectedPlatform}
               </p>
               {isOpen ? (
                 <FaChevronUp className="text-black dark:text-white" />
@@ -77,20 +80,38 @@ export default function InputsAndSearch() {
           align="start"
           style={{ width: `${triggerWidth}px` }}
         >
-          <DropdownMenuItem className="cursor-pointer dark:hover:bg-gray-800">Any</DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer dark:hover:bg-gray-800">
+          <DropdownMenuItem
+            className="cursor-pointer dark:hover:bg-gray-800"
+            onClick={() => handlePlatformSelect("Any")}
+          >
+            Any
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="cursor-pointer dark:hover:bg-gray-800"
+            onClick={() => handlePlatformSelect("Instagram")}
+          >
             Instagram
           </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer dark:hover:bg-gray-800">Tiktok</DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer dark:hover:bg-gray-800">
+          <DropdownMenuItem
+            className="cursor-pointer dark:hover:bg-gray-800"
+            onClick={() => handlePlatformSelect("Tiktok")}
+          >
+            Tiktok
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="cursor-pointer dark:hover:bg-gray-800"
+            onClick={() => handlePlatformSelect("Twitter")}
+          >
             Twitter
           </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer dark:hover:bg-gray-800">
+          <DropdownMenuItem
+            className="cursor-pointer dark:hover:bg-gray-800"
+            onClick={() => handlePlatformSelect("Youtube")}
+          >
             Youtube
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
 
       <button className="bg-primary px-6 md:px-8 py-4 sm:py-0 w-full sm:w-auto h-full rounded-b-2xl sm:rounded-e-3xl sm:rounded-none hover:bg-purple-600 transition flex justify-center items-center">
         <p className="text-white text-sm sm:text-base md:text-xl font-semibold">

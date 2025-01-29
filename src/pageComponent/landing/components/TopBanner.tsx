@@ -8,6 +8,7 @@ import { BsPersonFill } from "react-icons/bs";
 import { PiMagnifyingGlass, PiMoneyWavy } from "react-icons/pi";
 import { BsArrowRight } from "react-icons/bs";
 import InputsAndSearch from "@/modules/home/InputsAndSearch";
+import bannerImage from "../../../../public/banner.png"
 
 export default function TopBanner() {
   const userData = useSelector((state: RootState) => state.auth);
@@ -44,11 +45,12 @@ export default function TopBanner() {
 
   return (
     <section
+    style={{backgroundImage: `url(${bannerImage.src})`}}
       className={` ${
         userData.isAuthenticated === true
           ? " h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[78vh] xl:h-[80vh]"
-          : " h-[73vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
-      } w-full  bg-[url('/banner.png')] bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
+          : " h-[80vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
+      } w-full bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
     >
       <div className="absolute inset-0  bg-black bg-opacity-0 dark:bg-opacity-50 h-full"></div>
       {userData.isAuthenticated === true ? (

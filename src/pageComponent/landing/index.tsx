@@ -20,6 +20,11 @@ import {
 } from "../onboarding/components/ListExport";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import twitterBanner from "../../../public/whitehatlady.png";
+import youtubeBanner from "../../../public/headsetman.png";
+import instagramBanner from "../../../public/whitehatlady.png";
+import tiktokBanner from "../../../public/redshirtlady.png";
+import middlebanner from "../../../public/middlebanner.png";
 
 export const HomePage = () => {
   const popularCards = [
@@ -89,10 +94,10 @@ export const HomePage = () => {
   const userData = useSelector((state: RootState) => state.auth);
 
   const platforms = [
-    { social: "Twitter", coverImg: "/whitehatlady.png" },
-    { social: "Youtube", coverImg: "/headsetman.png" },
-    { social: "Instagram", coverImg: "/whitehatlady.png" },
-    { social: "Tiktok", coverImg: "/redshirtlady.png" },
+    { social: "Twitter", coverImg: twitterBanner.src },
+    { social: "Youtube", coverImg: youtubeBanner.src },
+    { social: "Instagram", coverImg: instagramBanner.src },
+    { social: "Tiktok", coverImg: tiktokBanner.src },
   ];
 
   return (
@@ -139,20 +144,23 @@ export const HomePage = () => {
       <HowItWorks howItWorksItems={howItWorksItems} />
 
       {userData.isAuthenticated === false && (
-        <section className="relative z-10 mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-[url('/middlebanner.png')] bg-cover bg-center rounded-none sm:rounded-[30px]">
+        <section
+          style={{ backgroundImage: `url(${middlebanner.src})` }}
+          className="relative z-10 mt-[3rem] mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-cover bg-center rounded-none sm:rounded-[30px]"
+        >
           <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
 
-          <div className="relative flex flex-col gap-8 h-full text-white">
-            <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
-              Let influencers do the storytelling for your marketing campaign
-            </h1>
-            <Button asChild>
-              <Link href={"/signup"} className="w-fit">
-                Create an account
-              </Link>
-            </Button>
-          </div>
-        </section>
+        <div className="relative flex flex-col gap-8 h-full text-white">
+          <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
+            Let influencers do the storytelling for your marketing campaign
+          </h1>
+          <Button variant="outline" asChild>
+            <Link href={"/signup"} className="w-fit">
+              Sign up now
+            </Link>
+          </Button>
+        </div>
+      </section>
       )}
 
       <CheckByPlatform platforms={platforms} />
@@ -163,13 +171,8 @@ export const HomePage = () => {
 
       <FAQ faqs={faqs} />
 
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute blur-[256px] left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
-             w-[500px] h-[400px] sm:w-[700px] sm:h-[600px] md:w-[800px] md:h-[700px] lg:w-[900px] lg:h-[800px] 
-             bg-purple-500 rounded-full opacity-[0.4] z-0"
-        ></div>
-        {userData.isAuthenticated === false && (
+      {userData.isAuthenticated === false && (
+        <section className="relative overflow-hidden">
           <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
             <Button variant="outline" asChild>
               <Link
@@ -180,8 +183,13 @@ export const HomePage = () => {
               </Link>
             </Button>
           </div>
-        )}
-      </section>
+        </section>
+      )}
+      <div
+        className="absolute blur-[256px] left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
+             w-[500px] h-[400px] sm:w-[700px] sm:h-[600px] md:w-[800px] md:h-[700px] lg:w-[900px] lg:h-[800px] 
+             bg-purple-500 rounded-full opacity-[0.4] z-0"
+      ></div>
     </main>
   );
 };

@@ -7,8 +7,8 @@ export function middleware(request: NextRequest) {
   const publicPaths = [
     "/",
     "/signin",
-    "/discover",
     "/signup",
+    "/discover",
     "/forgot-password",
     "/redirect",
     "/privacy",
@@ -31,11 +31,11 @@ export function middleware(request: NextRequest) {
   }
 
   if (path === "/signin" && isTokenValid) {
-    return NextResponse.redirect(new URL("/home", request.url));
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   if (path === "/signup" && isTokenValid) {
-    return NextResponse.redirect(new URL("/home", request.url));
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   return NextResponse.next();

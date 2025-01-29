@@ -95,10 +95,6 @@ const SignUp = () => {
           sameSite: "Strict",
         });
 
-        // Cookies.set("expirationDate", expirationDate.toString(), {
-        //   expires: parseInt(response.expiresIn) / 86400,
-        // });
-
         dispatch(
           setUser({
             id: res.data?.userId,
