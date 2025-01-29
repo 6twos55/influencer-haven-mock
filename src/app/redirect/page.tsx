@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useAppDispatch } from "@/store/hooks";
-import Cookies from "js-cookie";
 import { setToken, setUser } from "@/store/slice/authSlice";
 import apiRequest from "../../../utils/apiRequest";
 import Image from "next/image";
@@ -32,10 +31,6 @@ export default function RedirectPage() {
         }
 
         if (type === "login" || type === "signup") {
-          dispatch(
-            setToken({ token, expiresIn: parseInt(expiresIn).toString() })
-          );
-
           document.cookie = `Access=${token}; path=/; secure; max-age=${
             2 * 24 * 60 * 60
           }; samesite=strict`;
@@ -43,25 +38,49 @@ export default function RedirectPage() {
           const expirationInSeconds = Math.floor(Date.now() / 1000) + expiresIn;
           document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${expiresIn}; samesite=strict`;
 
-          const response = await apiRequest("GET", "/user");
+          dispatch(
+            setToken({ token, expiresIn: parseInt(expiresIn).toString() })
+          );
 
-          console.log("this is user data", response);
-          if (response.success) {
-            dispatch(
-              setUser({
-                firstName: response.data.profile?.firstname,
-                lastName: response.data.profile?.lastname,
-                username: response.data.profile?.username,
-                accountType: response.data.accountType,
-                verified: response.data.verified,
-                email: email,
-                id: id,
-              })
-            );
-            router.push("/");
-          } else {
-            throw new Error(response.message || "Failed to fetch user data");
+          dispatch(
+            setUser({
+              email: email,
+              id: id,
+              isAuthenticated: true,
+            })
+          );
+
+          if (type === "login") {
+            const response = await apiRequest("GET", "/user");
+
+            console.log("this is user data", response);
+
+            if (response.success) {
+              dispatch(
+                setUser({
+                  firstName: response.data.profile?.firstname,
+                  lastName: response.data.profile?.lastname,
+                  username: response.data.profile?.username,
+                  accountType: response.data.accountType,
+                  verified: response.data.verified,
+                  email: email,
+                  id: id,
+                  isAuthenticated: true,
+                })
+              );
+            } else {
+              toast({
+                title: "Error",
+                description: response.message,
+              });
+            }
           }
+
+          if (type === "signup") {
+            
+          }
+
+          router.push("/");
         } else {
           throw new Error("Invalid redirect type");
         }

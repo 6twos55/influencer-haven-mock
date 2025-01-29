@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { CustomPagination } from "@/modules/CustomPagination";
-import { useSearchParams } from "next/navigation";
 
 const sortByOptions = ["Relevant", "Newest", "Oldest"];
 const priceOptions = [
@@ -37,14 +36,12 @@ const platformOptions = ["Twitter (X)", "Instagram", "Youtube", "TiKTok"];
 
 export const FiltersAndCards = () => {
   const { toast } = useToast();
-   const searchParams = useSearchParams()
-
 
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<PaginationData>({
     totalItems: 0,
-    currentPage: 1,
+    currentPage: 1, 
     totalPages: 1,
     pageSize: 10,
   });
@@ -55,8 +52,10 @@ export const FiltersAndCards = () => {
         "GET",
         `/package?includeUser=true&page=${page}`
       );
-      setGetPackage(response?.data?.results);
-      setPaginationData(response?.data?.pagination);
+      if (response.success) {
+        setGetPackage(response?.data?.results);
+        setPaginationData(response?.data?.pagination);
+      }
     } catch (err) {
       toast({
         title: "Error",
@@ -68,21 +67,25 @@ export const FiltersAndCards = () => {
   };
 
   useEffect(() => {
-    const page = Number(searchParams.get("page")) || 1;
-    fetchPackageData(page);
-  }, [searchParams, fetchPackageData]);
+    fetchPackageData(paginationData.currentPage);
+  }, [paginationData.currentPage]);
+
+  const handlePageChange = (pageNumber: number) => {
+    setPaginationData((prev) => ({ ...prev, currentPage: pageNumber }));
+  };
 
   const [open, setOpen] = useState<Boolean>(false);
   const handleOpen = () => {
     setOpen((prev) => !prev);
   };
+
   if (loading) return <Loading />;
 
   return (
     <section className="">
       <div className="flex items-center md:hidden justify-between">
         <div className=""></div>
-        <Drawer>
+        <Drawer>getSavedFolder
           <DrawerOverlay />
           <DrawerTrigger asChild>
             <div className="cursor-pointer my-4 flex gap-[6px] items-center py-2 sm:py-3 pr-0 pl-2 md:pl-3 lg:pl-4">
@@ -274,7 +277,7 @@ export const FiltersAndCards = () => {
           </div>
         )}
 
-        <div className={`flex w-[100%] flex-col ${open ? " w-[75%]" : ""}`}>
+        <div className={`flex w-[100%] flex-col ${open ? "w-[75%]" : ""}`}>
           <div
             className={`w-[100%] gap-3 grid grid-cols-1 ${
               open
@@ -313,7 +316,10 @@ export const FiltersAndCards = () => {
             )}
           </div>
           <div className="mt-8 flex justify-center">
-            <CustomPagination paginationData={paginationData} />
+            <CustomPagination
+              paginationData={paginationData}
+              onPageChange={handlePageChange}
+            />
           </div>
         </div>
       </div>

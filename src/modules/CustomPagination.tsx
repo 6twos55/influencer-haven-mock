@@ -16,21 +16,16 @@ interface CustomPaginationProps {
   paginationData: PaginationData;
 }
 
-export function CustomPagination({ paginationData }: CustomPaginationProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+interface CustomPaginationProps {
+  paginationData: PaginationData;
+  onPageChange: (pageNumber: number) => void;
+}
 
+export function CustomPagination({
+  paginationData,
+  onPageChange,
+}: CustomPaginationProps) {
   const { currentPage, totalPages } = paginationData;
-
-  const createPageURL = (pageNumber: number | string) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("page", pageNumber.toString());
-    return `?${params.toString()}`;
-  };
-
-  const handlePageChange = (pageNumber: number) => {
-    router.push(createPageURL(pageNumber));
-  };
 
   return (
     <Pagination>
@@ -38,7 +33,7 @@ export function CustomPagination({ paginationData }: CustomPaginationProps) {
         <PaginationItem>
           <PaginationPrevious
             className="cursor-pointer"
-            onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)}
+            onClick={() => currentPage > 1 && onPageChange(currentPage - 1)}
           />
         </PaginationItem>
 
@@ -54,7 +49,7 @@ export function CustomPagination({ paginationData }: CustomPaginationProps) {
               <PaginationItem key={pageNumber}>
                 <PaginationLink
                   className="cursor-pointer"
-                  onClick={() => handlePageChange(pageNumber)}
+                  onClick={() => onPageChange(pageNumber)}
                   isActive={isCurrentPage}
                 >
                   {pageNumber}
@@ -71,7 +66,7 @@ export function CustomPagination({ paginationData }: CustomPaginationProps) {
           <PaginationNext
             className="cursor-pointer"
             onClick={() =>
-              currentPage < totalPages && handlePageChange(currentPage + 1)
+              currentPage < totalPages && onPageChange(currentPage + 1)
             }
           />
         </PaginationItem>
