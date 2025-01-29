@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuSettings2 } from "react-icons/lu";
 import { FiX } from "react-icons/fi";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import ProductCard from "@/modules/landing/ProductCard";
 import apiRequest from "../../../../utils/apiRequest";
-import { packageCardProps } from "../../../../utils/type";
+import { packageCardProps, PaginationData } from "../../../../utils/type";
 import { useToast } from "@/hooks/use-toast";
 import Loading from "@/modules/Loading";
 import {
@@ -21,21 +21,42 @@ import {
   DrawerClose,
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
+import { CustomPagination } from "@/modules/CustomPagination";
+import { useSearchParams } from "next/navigation";
 
 const sortByOptions = ["Relevant", "Newest", "Oldest"];
-const priceOptions = ["50", "100", "150", "200", "250", "300", "100", "150", "200", "250", "300", "100", "150", "200", "250", "300"];
+const priceOptions = [
+  "50 - 150",
+  "150 - 300",
+  "300 - 450",
+  "450 - 700",
+  " 700 - 850 ",
+  "850 above",
+];
 const platformOptions = ["Twitter (X)", "Instagram", "Youtube", "TiKTok"];
 
 export const FiltersAndCards = () => {
   const { toast } = useToast();
+   const searchParams = useSearchParams()
+
 
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [paginationData, setPaginationData] = useState<PaginationData>({
+    totalItems: 0,
+    currentPage: 1,
+    totalPages: 1,
+    pageSize: 10,
+  });
 
-  const fetchPackageData = async () => {
+  const fetchPackageData = async (page = 1) => {
     try {
-      const response = await apiRequest("GET", `/package?includeUser=true`);
+      const response = await apiRequest(
+        "GET",
+        `/package?includeUser=true&page=${page}`
+      );
       setGetPackage(response?.data?.results);
+      setPaginationData(response?.data?.pagination);
     } catch (err) {
       toast({
         title: "Error",
@@ -46,9 +67,10 @@ export const FiltersAndCards = () => {
     }
   };
 
-  useState(() => {
-    fetchPackageData();
-  });
+  useEffect(() => {
+    const page = Number(searchParams.get("page")) || 1;
+    fetchPackageData(page);
+  }, [searchParams, fetchPackageData]);
 
   const [open, setOpen] = useState<Boolean>(false);
   const handleOpen = () => {
@@ -168,7 +190,7 @@ export const FiltersAndCards = () => {
 
       <div className="flex items-start gap-[2rem] relative">
         {open && (
-          <div className="hidden md:block border w-[200px] md:w-[25%] lg:w-[17%] md:sticky top-[6rem] md:top-[5rem] left-0 h-fit lg:h-auto bg-white dark:bg-[#101010] border-[#cccccc97] lg:border-none shadow-md lg:shadow-none">
+          <div className="hidden md:block border w-[200px] md:w-[25%] lg:w-[17%] md:sticky  md:top-[7rem] left-0 bg-white dark:bg-[#101010] border-[#cccccc97] lg:border-none shadow-md lg:shadow-none">
             <div className="flex gap-2 xl:gap-3 items-center pb-3 pt-3 lg:pt-1 pr-2 lg:pr-0 pl-4 lg:pl-5 xl:pl-6">
               <LuSettings2
                 className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
@@ -185,7 +207,7 @@ export const FiltersAndCards = () => {
               </span>
             </div>
 
-            <aside className="border border-b-0 border-l-0 border-r-0 lg:border-r border-[#cccccc97]">
+            <aside className="border h-[75vh] overflow-y-scroll border-b-0 border-l-0 border-r-0 lg:border-r border-[#cccccc97]">
               <span className="flex flex-col gap-3 lg:gap-4 xl:gap-5 p-4 sm:p-5 xl:p-7 border-b border-b-[#cccccc97]">
                 <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold leading-none">
                   Sort by
@@ -252,42 +274,47 @@ export const FiltersAndCards = () => {
           </div>
         )}
 
-        <div
-          className={`w-[100%] gap-3 grid grid-cols-1 ${
-            open
-              ? "lg:gap-3 w-[75%] md:grid-cols-2 lg:grid-cols-3"
-              : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
-          }`}
-        >
-          {getPackage && getPackage.length > 0 ? (
-            <>
-              {getPackage.map((item, index) => (
-                <ProductCard
-                  key={index}
-                  id={item._id}
-                  name={"Samuel Meshach"}
-                  username={item.createdBy?.profile?.username || "Anonymous"}
-                  description={item.description}
-                  socials={
-                    item.service && item.service.length > 0
-                      ? item.service[0].platform
-                      : "No Platform"
-                  }
-                  coverImg={item.display || item.createdBy?.avatar || ""}
-                  price={item.price}
-                  stars={5}
-                  width="w-full"
-                  market={
-                    item.service && item.service.length > 0
-                      ? `${item.service[0].platform}, ${item.service[0].category}`
-                      : "No Title"
-                  }
-                />
-              ))}
-            </>
-          ) : (
-            <></>
-          )}
+        <div className={`flex w-[100%] flex-col ${open ? " w-[75%]" : ""}`}>
+          <div
+            className={`w-[100%] gap-3 grid grid-cols-1 ${
+              open
+                ? "lg:gap-3 md:grid-cols-2 lg:grid-cols-3"
+                : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
+            }`}
+          >
+            {getPackage && getPackage.length > 0 ? (
+              <>
+                {getPackage.map((item, index) => (
+                  <ProductCard
+                    key={index}
+                    id={item._id}
+                    name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
+                    username={item.createdBy?.profile?.username || "Anonymous"}
+                    description={item.description}
+                    socials={
+                      item.service && item.service.length > 0
+                        ? item.service[0].platform
+                        : "No Platform"
+                    }
+                    coverImg={item.display || item.createdBy?.avatar || ""}
+                    price={item.price}
+                    stars={5}
+                    width="w-full"
+                    market={
+                      item.service && item.service.length > 0
+                        ? `${item.service[0].platform}, ${item.service[0].category}`
+                        : "No Title"
+                    }
+                  />
+                ))}
+              </>
+            ) : (
+              <></>
+            )}
+          </div>
+          <div className="mt-8 flex justify-center">
+            <CustomPagination paginationData={paginationData} />
+          </div>
         </div>
       </div>
     </section>

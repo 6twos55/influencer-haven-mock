@@ -28,12 +28,15 @@ import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/store/hooks";
 import { clearState } from "@/store/slice/authSlice";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
 
 export default function ProfileDropdown() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const userData = useSelector((state: RootState) => state.auth);
 
   useEffect(() => {
     setMounted(true);
@@ -73,7 +76,7 @@ export default function ProfileDropdown() {
     >
       <DropdownMenuLabel className="flex gap-2 py-1 px-4 items-center">
         <Avatar className="h-14 w-14">
-          <AvatarImage src={"/feedbacklady.png"} />
+          <AvatarImage src={userData.avatar} className="object-cover" />
           <AvatarFallback className="bg-gray-200">
             <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
           </AvatarFallback>
@@ -81,10 +84,10 @@ export default function ProfileDropdown() {
 
         <span className="flex flex-col">
           <h6 className="text-sm sm:text-[15px] font-semibold dark:text-white">
-            Joseph Edward
+             {userData.lastName} {userData.firstName}
           </h6>
           <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
-            influencer
+            {userData.accountType === "influencing" ? "An influencer" : "User"}
           </p>
         </span>
       </DropdownMenuLabel>

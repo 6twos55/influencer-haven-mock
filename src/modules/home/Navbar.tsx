@@ -84,7 +84,7 @@ export default function Navbar() {
           </div>
         )}
 
-        <Link href="/home">
+        <Link href="/">
           <Image
             src={logo}
             alt="IH Logo"

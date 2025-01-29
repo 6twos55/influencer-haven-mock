@@ -66,6 +66,8 @@ type Service = {
 type CreatedBy = {
   profile: {
     username: string;
+    firstname?: string;
+    lastname?: string;
   };
   category: string[];
   avatar: string;
@@ -98,4 +100,11 @@ export type SavedContent = {
   display: string;
   price: number;
   _id: string;
+};
+
+export type PaginationData = {
+  totalItems: number;
+  currentPage: number;
+  totalPages: number;
+  pageSize: number;
 };

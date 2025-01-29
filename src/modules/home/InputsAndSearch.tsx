@@ -37,7 +37,7 @@ export default function InputsAndSearch() {
           htmlFor="search"
           className="block font-semibold text-black text-sm sm:text-base md:text-[17px] dark:text-white"
         >
-          Niches
+          Category
         </label>
         <input
           id="search"
@@ -45,7 +45,7 @@ export default function InputsAndSearch() {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           className="w-full focus:outline-none font-semibold text-[16px] sm:text-sm bg-transparent"
-          placeholder={selectedPlatform}
+          placeholder={"Search for a category e.g crypto"}
         />
       </div>
 

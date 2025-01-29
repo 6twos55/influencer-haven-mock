@@ -79,22 +79,23 @@ export default function Hamburger() {
         <SheetFooter className="mb-5">
           {userData.isAuthenticated === true ? (
             <>
-              <Link href={"/profile"} className="flex items-start gap-3">
+              <hr />
+
+              <Link href={"/profile"} className="flex pt-[1rem] items-start gap-3">
                 <Image
-                  // src={userData.profilePic}
-                  src={"/redshirtlady.png"}
+                  src={userData.avatar}
                   height={100}
                   width={100}
-                  className="w-10 h-10 rounded-full object-cover"
+                  className="w-12 h-10 border border-primary rounded-full object-cover"
                   alt="profile"
                 />
 
                 <div className="flex flex-col w-full items-start">
-                  <span className="font-medium w-full whitespace-nowrap overflow-hidden text-ellipsis max-w-[60%]">
+                  <span className="font-medium w-full text-left line-clamp-1">
                     {userData.lastName} {userData.firstName}
                   </span>
-                  <span className="font-light text-[12px]">
-                    {userData.email.replace(/(.{5}).+@(.+)/, "$1***@$2")}
+                  <span className="font-light text-left text-[12px] line-clamp-1">
+                    {userData.email.replace(/(.{10}).+@(.+)/, "$1****@$2")}
                   </span>
                 </div>
               </Link>

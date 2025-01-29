@@ -57,11 +57,11 @@ const SignIn = () => {
               })
             );
 
-            console.log(response);
 
             const userData = await apiRequest("GET", "/user");
 
             if (userData.success) {
+              console.log(userData.data)
               dispatch(
                 setUser({
                   id: response.id,
@@ -71,6 +71,7 @@ const SignIn = () => {
                   lastName: userData.data.profile?.lastname,
                   username: userData.data.profile?.username,
                   accountType: userData.data.accountType,
+                  avatar: userData.data.avatar,
                   isAuthenticated: true,
                 })
               );
