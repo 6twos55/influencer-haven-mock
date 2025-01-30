@@ -39,6 +39,8 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
   const fetchSavedFolderData = useCallback(async () => {
     try {
       const response = await apiRequest("GET", "/save/folder");
+
+      console.log(response);
       setGetSavedFolder(response?.data?.results);
 
       const isPackageSaved: boolean = response?.data?.results.some(
@@ -111,15 +113,21 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
           </div>
         </DialogHeader>
         <div className="overflow-y-auto space-y-4">
-          {getSavedFolder.map((folder) => (
-            <div className="flex gap-2" key={folder._id}>
-              <Radio
-                checked={selectedFolderId === folder._id}
-                onChange={() => setSelectedFolderId(folder._id)}
-              />
-              <label className="cursor-pointer">{folder.folderName}</label>
-            </div>
-          ))}
+          {getSavedFolder && getSavedFolder.length > 0 ? (
+            <>
+              {getSavedFolder.map((folder) => (
+                <div className="flex gap-2" key={folder._id}>
+                  <Radio
+                    checked={selectedFolderId === folder._id}
+                    onChange={() => setSelectedFolderId(folder._id)}
+                  />
+                  <label className="cursor-pointer">{folder.folderName}</label>
+                </div>
+              ))}
+            </>
+          ) : (
+            <></>
+          )}
         </div>
         <DialogFooter className="md:flex md:items-end md:justify-end">
           <DialogClose asChild>

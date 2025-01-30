@@ -35,7 +35,7 @@ import PackageCards from "@/components/cards/PackageCards";
 import Loading from "../../modules/Loading";
 import ViewPackage from "./components/packages/ViewPackage";
 import { useToast } from "@/hooks/use-toast";
-import { CustomPagination } from "@/modules/CustomPagination";
+import PaginationComp from "@/modules/PaginationComp";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -129,14 +129,18 @@ const ProfilePage = () => {
     }
   };
 
-  const fetchPackageData = async (page = 1) => {
+  const fetchPackageData = async (page: number = 1) => {
     try {
       const response = await apiRequest(
         "GET",
         `/package/user?includeUser=true&page=${page}`
       );
-      setGetPackage(response?.data?.results);
-      setPaginationData(response?.data?.pagination);
+
+      console.log(response);
+      if (response.data) {
+        setGetPackage(response.data.results);
+        setPaginationData(response.data.pagination);
+      }
     } catch (err) {
       toast({
         title: "Error",
@@ -144,6 +148,12 @@ const ProfilePage = () => {
       });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage >= 1 && newPage <= paginationData.totalPages) {
+      setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
     }
   };
 
@@ -155,10 +165,18 @@ const ProfilePage = () => {
     })) || [];
 
   useEffect(() => {
-    fetchUserData();
-    fetchFAQData();
-    fetchPackageData();
+    const initializeData = async () => {
+      await Promise.all([fetchUserData(), fetchFAQData(), fetchPackageData(1)]);
+    };
+
+    initializeData();
   }, []);
+
+  useEffect(() => {
+    if (paginationData.currentPage > 0) {
+      fetchPackageData(paginationData.currentPage);
+    }
+  }, [paginationData.currentPage]);
 
   if (loading) {
     return <Loading />;
@@ -180,23 +198,25 @@ const ProfilePage = () => {
             <PiHeart />
             <span className="hidden md:flex">Save</span>
           </div>
-          <EditProfile
-            initial_username={newUserprofileData.profile?.username}
-            initial_firstName={newUserprofileData.profile?.firstname}
-            initial_lastName={newUserprofileData.profile?.lastname}
-            initial_description={newUserprofileData.description}
-            initial_avatar={newUserprofileData.avatar}
-            initial_backdrop={newUserprofileData.backdrop}
-            onClose={() => {
-              fetchUserData();
-              fetchPackageData();
-            }}
-          />
+          {newUserprofileData && (
+            <EditProfile
+              initial_username={newUserprofileData.profile?.username}
+              initial_firstName={newUserprofileData.profile?.firstname}
+              initial_lastName={newUserprofileData.profile?.lastname}
+              initial_description={newUserprofileData.description}
+              initial_avatar={newUserprofileData.avatar}
+              initial_backdrop={newUserprofileData?.backdrop}
+              onClose={() => {
+                fetchUserData();
+                fetchPackageData(paginationData.currentPage);
+              }}
+            />
+          )}
         </div>
       </div>
 
       <Image
-        src={newUserprofileData.backdrop || btc}
+        src={newUserprofileData?.backdrop || btc}
         height={1000}
         width={1000}
         alt={"backdrop"}
@@ -207,7 +227,7 @@ const ProfilePage = () => {
           <div className="flex md:items-center items-start gap-4 ">
             <Image
               src={
-                newUserprofileData.avatar || "/Profile_avatar_placeholder.png"
+                newUserprofileData?.avatar || "/Profile_avatar_placeholder.png"
               }
               height={1000}
               width={1000}
@@ -478,7 +498,7 @@ const ProfilePage = () => {
                     className="h-[180px] object-cover"
                     alt={""}
                   />
-                  <span className="text-[15px] absolute font-medium bottom-2 left-2 p-1 px-3 bg-white rounded-full ">{`Can't find the package? `}</span>
+                  <span className="text-[15px] absolute font-medium bottom-2 left-2 p-1 px-3 bg-white rounded-full text-black">{`Can't find the package? `}</span>
                 </div>
 
                 <div className="flex items-start flex-col justify-between">
@@ -499,7 +519,11 @@ const ProfilePage = () => {
               </div>
             </div>
             <div className="mt-8 flex justify-center">
-              <CustomPagination paginationData={paginationData} />
+              <PaginationComp
+                currentPage={paginationData.currentPage}
+                totalPages={paginationData.totalPages}
+                onPageChange={handlePageChange}
+              />
             </div>
           </div>
         </div>

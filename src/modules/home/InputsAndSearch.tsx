@@ -12,7 +12,7 @@ import {
 
 export default function InputsAndSearch() {
   const [category, setCategory] = useState("");
-  const [selectedPlatform, setSelectedPlatform] = useState("Choose Platform"); // State to store the selected platform
+  const [selectedPlatform, setSelectedPlatform] = useState("Choose Platform");
 
   const triggerRef = useRef<HTMLDivElement>(null);
   const [triggerWidth, setTriggerWidth] = useState<number>(0);

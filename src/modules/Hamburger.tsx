@@ -81,7 +81,10 @@ export default function Hamburger() {
             <>
               <hr />
 
-              <Link href={"/profile"} className="flex pt-[1rem] items-start gap-3">
+              <Link
+                href={"/profile"}
+                className="flex pt-[1rem] items-start gap-3"
+              >
                 <Image
                   src={userData.avatar}
                   height={100}
@@ -92,7 +95,7 @@ export default function Hamburger() {
 
                 <div className="flex flex-col w-full items-start">
                   <span className="font-medium w-full text-left line-clamp-1">
-                    {userData.lastName} {userData.firstName}
+                    {userData.firstName} {userData.lastName}
                   </span>
                   <span className="font-light text-left text-[12px] line-clamp-1">
                     {userData.email.replace(/(.{10}).+@(.+)/, "$1****@$2")}

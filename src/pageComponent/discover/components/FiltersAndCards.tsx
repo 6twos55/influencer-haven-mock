@@ -21,7 +21,7 @@ import {
   DrawerClose,
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
-import { CustomPagination } from "@/modules/CustomPagination";
+import PaginationComp from "@/modules/PaginationComp";
 
 const sortByOptions = ["Relevant", "Newest", "Oldest"];
 const priceOptions = [
@@ -41,17 +41,18 @@ export const FiltersAndCards = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<PaginationData>({
     totalItems: 0,
-    currentPage: 1, 
+    currentPage: 1,
     totalPages: 1,
     pageSize: 10,
   });
 
-  const fetchPackageData = async (page = 1) => {
+  const fetchPackageData = async (page: number) => {
     try {
       const response = await apiRequest(
         "GET",
         `/package?includeUser=true&page=${page}`
       );
+      console.log(response);
       if (response.success) {
         setGetPackage(response?.data?.results);
         setPaginationData(response?.data?.pagination);
@@ -70,8 +71,10 @@ export const FiltersAndCards = () => {
     fetchPackageData(paginationData.currentPage);
   }, [paginationData.currentPage]);
 
-  const handlePageChange = (pageNumber: number) => {
-    setPaginationData((prev) => ({ ...prev, currentPage: pageNumber }));
+  const handlePageChange = (newPage: number) => {
+    if (newPage >= 1 && newPage <= paginationData.totalPages) {
+      setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
+    }
   };
 
   const [open, setOpen] = useState<Boolean>(false);
@@ -85,7 +88,7 @@ export const FiltersAndCards = () => {
     <section className="">
       <div className="flex items-center md:hidden justify-between">
         <div className=""></div>
-        <Drawer>getSavedFolder
+        <Drawer>
           <DrawerOverlay />
           <DrawerTrigger asChild>
             <div className="cursor-pointer my-4 flex gap-[6px] items-center py-2 sm:py-3 pr-0 pl-2 md:pl-3 lg:pl-4">
@@ -193,7 +196,7 @@ export const FiltersAndCards = () => {
 
       <div className="flex items-start gap-[2rem] relative">
         {open && (
-          <div className="hidden md:block border w-[200px] md:w-[25%] lg:w-[17%] md:sticky  md:top-[7rem] left-0 bg-white dark:bg-[#101010] border-[#cccccc97] lg:border-none shadow-md lg:shadow-none">
+          <div className="hidden md:block border w-[200px] md:w-[25%] lg:w-[17%] md:sticky  md:top-[7rem] left-0 border-[#cccccc97] lg:border-none shadow-md lg:shadow-none">
             <div className="flex gap-2 xl:gap-3 items-center pb-3 pt-3 lg:pt-1 pr-2 lg:pr-0 pl-4 lg:pl-5 xl:pl-6">
               <LuSettings2
                 className="hover:cursor-pointer text-base sm:text-lg md:text-xl"
@@ -316,8 +319,9 @@ export const FiltersAndCards = () => {
             )}
           </div>
           <div className="mt-8 flex justify-center">
-            <CustomPagination
-              paginationData={paginationData}
+            <PaginationComp
+              currentPage={paginationData.currentPage}
+              totalPages={paginationData.totalPages}
               onPageChange={handlePageChange}
             />
           </div>

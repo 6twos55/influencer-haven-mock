@@ -4,6 +4,8 @@ import { FaStar } from "react-icons/fa";
 import Image from "next/image";
 import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
 
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
 interface ProductCardProps {
   id?: string;
   name: string;
@@ -29,6 +31,8 @@ export default function ProductCard({
   stars,
   width = "w-[260px] md:w-[350px]",
 }: ProductCardProps) {
+  const userData = useSelector((state: RootState) => state.auth);
+
   return (
     <div
       className={`${width} h-auto mr-2 sm:mr-4 p-2 md:p-[10px] flex-shrink-0 border-2 border-[#ccc] hover:border-[#ccc]/50 dark:hover:border-[#999]/30 dark:border-[#999]/50 hover:transition rounded-2xl sm:rounded-[22px]`}
@@ -56,9 +60,11 @@ export default function ProductCard({
               </p>
             </div>
 
-            <div className="rounded-full p-[5px] flex items-center bg-white cursor-pointer">
-              {id && <AllFolder packageId={id} />}
-            </div>
+            {userData.isAuthenticated === true && (
+              <div className="rounded-full p-[5px] flex items-center bg-white cursor-pointer">
+                {id && <AllFolder packageId={id} />}
+              </div>
+            )}
           </div>
         </div>
       </div>

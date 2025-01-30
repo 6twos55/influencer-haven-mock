@@ -60,34 +60,46 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
     setPriceValue(formatCurrency(inputValue));
   };
 
-  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64String = reader.result as string;
-        setPackageImage(base64String);
-        setImageUploadLoading(true);
-        const payload = { image: base64String };
-        try {
-          const response = await apiRequest("POST", "/upload/image", payload);
-          if (response.success) {
-            toast({
-              description: "Uploaded ✅",
-            });
-            setPackageUpload(response.data);
-          }
-        } catch (error) {
-          toast({
-            title: "Error",
-            description: "Failed to upload image, Try again.",
-          });
-          setPackageImage(null);
-        } finally {
-          setImageUploadLoading(false);
-        }
-      };
-      reader.readAsDataURL(file);
+    if (!file) {
+      toast({
+        description: "No file selected",
+      });
+      return;
+    }
+
+    setImageUploadLoading(true);
+
+    try {
+      const base64String = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsDataURL(file);
+      });
+
+      const uploadResponse = await apiRequest("POST", "/upload/image", {
+        image: base64String,
+      });
+
+      if (!uploadResponse.success) {
+        throw new Error("Failed to upload image");
+      }
+
+      setPackageImage(base64String);
+      setPackageUpload(uploadResponse.data);
+
+      toast({
+        description: "Uploaded ✅",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: `Failed to upload image: ${error}`,
+      });
+      setPackageImage(null);
+    } finally {
+      setImageUploadLoading(false);
     }
   };
 
@@ -122,6 +134,8 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
         price: Number(priceValue.replace("$", "").replace(",", "")),
         display: packageUpload,
       };
+
+      console.log(payload);
 
       setLoading(true);
       const response = await apiRequest("POST", "/package", payload);

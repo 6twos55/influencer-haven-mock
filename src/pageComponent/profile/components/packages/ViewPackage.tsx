@@ -77,8 +77,8 @@ const ViewPackage = ({
           <DialogTitle>Package Details</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 overflow-y-auto">
-          <div className="flex flex-col md:flex-row md:gap-[2rem] gap-[1rem]">
-            <div className="relative lg:w-[60%] md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
+          <div className="flex flex-col lg:flex-row md:gap-[2rem] gap-[1rem]">
+            <div className="relative lg:w-[60%] lg:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
               <Image
                 src={packageImage || ""}
                 alt="Package Cover"

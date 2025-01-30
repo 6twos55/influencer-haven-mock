@@ -23,7 +23,7 @@ export default async function apiRequest(
       url,
       headers,
       data: data ?? undefined,
-      timeout: 10000,
+      // timeout: 10000,
     });
 
     return {
@@ -32,7 +32,7 @@ export default async function apiRequest(
       ...response.data,
     };
   } catch (error: unknown) {
-    console.error("API Request Error:", error);
+    // console.error("API Request Error:", error.response.data);
 
     if (axios.isAxiosError(error)) {
       return {

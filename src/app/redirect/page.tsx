@@ -74,20 +74,26 @@ export default function RedirectPage() {
                 description: response.message,
               });
             }
+
+            router.push("/");
           }
 
           if (type === "signup") {
-            
+            const response = await apiRequest("GET", "/user");
+
+            console.log("this is user data", response);
+
+            router.push("/onboarding");
           }
 
-          router.push("/");
+          
         } else {
           throw new Error("Invalid redirect type");
         }
       } catch (err) {
         toast({
           title: "Error",
-          description: "An error occurred during authentication. Try again",
+          description: `${err}, Try again.`,
         });
         router.push("/signin");
       }

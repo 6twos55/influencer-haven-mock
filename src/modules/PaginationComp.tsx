@@ -1,0 +1,100 @@
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+import { useState, useCallback } from "react";
+
+interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (newPage: number) => void;
+}
+
+export default function PaginationComp({
+  currentPage,
+  totalPages,
+  onPageChange,
+}: PaginationProps) {
+  const [isLocked, setIsLocked] = useState(false);
+
+  const handlePageChange = useCallback(
+    (newPage: number) => {
+      if (newPage >= 1 && newPage <= totalPages && !isLocked) {
+        setIsLocked(true);
+        onPageChange(newPage);
+        setTimeout(() => setIsLocked(false), 1000);
+      }
+    },
+    [onPageChange, totalPages, isLocked]
+  );
+
+  const handlePreviousClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    handlePageChange(currentPage - 1);
+  };
+
+  const handleNextClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    handlePageChange(currentPage + 1);
+  };
+
+  const handlePageClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: number
+  ) => {
+    e.preventDefault();
+    handlePageChange(page);
+  };
+
+  const startPage = Math.max(currentPage - 1, 1);
+  const endPage = Math.min(currentPage + 1, totalPages);
+
+  const pageNumbers = Array.from(
+    { length: endPage - startPage + 1 },
+    (_, index) => startPage + index
+  );
+
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious
+            className="cursor-pointer"
+            onClick={handlePreviousClick}
+          />
+        </PaginationItem>
+        {pageNumbers.map((page) => (
+          <PaginationItem key={page}>
+            <PaginationLink
+              className={`cursor-pointer border ${
+                page === currentPage
+                  ? "font-bold border border-primary  "
+                  : "border-none"
+              }`}
+              href="#"
+              onClick={(e) => handlePageClick(e, page)}
+            >
+              {page}
+            </PaginationLink>
+          </PaginationItem>
+        ))}
+        {endPage < totalPages && (
+          <PaginationItem>
+            <PaginationEllipsis />
+          </PaginationItem>
+        )}
+        <PaginationItem>
+          <PaginationNext
+            className="cursor-pointer"
+            onClick={handleNextClick}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  );
+}

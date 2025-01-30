@@ -9,18 +9,12 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import btc from "../../../../public/blonderedshirt.png";
 import Image from "next/image";
 import { PiPencilSimple } from "react-icons/pi";
 import Input from "@/modules/Input";
-import { categories } from "@/pageComponent/onboarding/components/ListExport";
-import instagram from "../../../../public/icons-instagram.svg";
-import youtube from "../../../../public/icons-youtube.svg";
-import tiktoc from "../../../../public/icons-tiktok.svg";
-import twitterx from "../../../../public/icons-twitterx.svg";
+import { LoaderCircle } from "lucide-react";
 import apiRequest from "../../../../utils/apiRequest";
 import { useToast } from "@/hooks/use-toast";
-import { LoaderCircle } from "lucide-react";
 
 interface UserDataProps {
   initial_username?: string;
@@ -32,10 +26,6 @@ interface UserDataProps {
   onClose: () => void;
 }
 
-interface Platform {
-  name: string;
-  icon: string;
-}
 const EditProfile = ({
   initial_username = "",
   initial_firstName = "",
@@ -51,13 +41,12 @@ const EditProfile = ({
   const [description, setDescription] = useState(initial_description);
   const [avatar, setAvatar] = useState(initial_avatar);
   const [backdrop, setBackdrop] = useState(initial_backdrop);
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState("Crypto");
   const [loading, setLoading] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(false);
   const [backdropLoading, setBackdropLoading] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
   const [open, setOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("Crypto");
 
   const { toast } = useToast();
 
@@ -101,6 +90,7 @@ const EditProfile = ({
         avatar: avatar,
         backdrop: backdrop,
       };
+
       const response = await apiRequest("PATCH", "/user", payload);
       if (response.success) {
         toast({
@@ -120,9 +110,56 @@ const EditProfile = ({
         title: "Error",
         description: "An unexpected error occurred while updating Profile.",
       });
-      setLoading(false);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleImageChange = async (
+    e: ChangeEvent<HTMLInputElement>,
+    type: "avatar" | "backdrop"
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      toast({
+        description: "No file selected",
+      });
+      return;
+    }
+
+    type === "avatar" ? setAvatarLoading(true) : setBackdropLoading(true);
+
+    try {
+      const base64String = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsDataURL(file);
+      });
+
+      const uploadResponse = await apiRequest("POST", "/upload/image", {
+        image: base64String,
+      });
+
+      if (!uploadResponse.success) {
+        throw new Error("Failed to upload image");
+      }
+
+      if (type === "avatar") {
+        setAvatar(uploadResponse.data);
+      } else {
+        setBackdrop(uploadResponse.data);
+      }
+
+      toast({
+        description: "Uploaded ✅",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: `Failed to upload image: ${error}`,
+      });
+    } finally {
+      type === "avatar" ? setAvatarLoading(false) : setBackdropLoading(false);
     }
   };
 
@@ -132,67 +169,6 @@ const EditProfile = ({
     }
   };
 
-  const handleImageChange = (
-    e: ChangeEvent<HTMLInputElement>,
-    type: "avatar" | "backdrop"
-  ) => {
-    const file = e.target.files?.[0];
-
-    if (file) {
-      const reader = new FileReader();
-      type === "avatar" ? setAvatarLoading(true) : setBackdropLoading(true);
-
-      reader.onload = async () => {
-        const base64String = reader.result as string;
-
-        if (type === "avatar") {
-          setAvatar(base64String);
-        } else if (type === "backdrop") {
-          setBackdrop(base64String);
-        }
-
-        const payload = { image: base64String };
-
-        try {
-          const res = await apiRequest("POST", "/upload/image", payload);
-
-          if (res.success) {
-            const newPayload =
-              type === "avatar" ? { avatar: res.data } : { backdrop: res.data };
-
-            const response = await apiRequest("PATCH", "/user", newPayload);
-            if (response.success) {
-              toast({
-                description: "Uploaded ✅",
-              });
-            }
-          }
-        } catch (error) {
-          toast({
-            title: "Error",
-            description: `Failed to upload image, ${error}`,
-          });
-        } finally {
-          type === "avatar"
-            ? setAvatarLoading(false)
-            : setBackdropLoading(false);
-        }
-      };
-
-      reader.readAsDataURL(file);
-    } else {
-      toast({
-        description: "No file selected",
-      });
-    }
-  };
-
-  const platforms: Platform[] = [
-    { name: "Youtube", icon: youtube },
-    { name: "Instagram", icon: instagram },
-    { name: "X (Twitter)", icon: twitterx },
-    { name: "Tiktok", icon: tiktoc },
-  ];
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
@@ -203,7 +179,7 @@ const EditProfile = ({
           <DialogTitle>Edit Profile</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 overflow-y-auto">
-          <div className="relative flex justify-center items-center ">
+          <div className="relative flex justify-center items-center">
             {backdropLoading ? (
               <div className="rounded-lg w-full h-[18vh] flex items-center justify-center bg-[#D9D9D9] dark:bg-[#13141E]">
                 <LoaderCircle className="animate-spin" />
@@ -249,7 +225,6 @@ const EditProfile = ({
                   alt="Profile"
                 />
               )}
-
               <div className="p-2 shadow-lg dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-0 top-0 w-fit">
                 <input
                   type="file"
@@ -265,6 +240,7 @@ const EditProfile = ({
             </div>
           </div>
 
+          {/* Form Fields */}
           <div className="flex flex-1 flex-col gap-2">
             <div className="text-[14px] font-medium">Username</div>
             <Input
@@ -316,93 +292,9 @@ const EditProfile = ({
               placeholder="Tell us who you are, what you do and how you do it."
             />
           </div>
-
-          {/* <div className="flex flex-1 flex-col gap-2">
-            <div className="text-[14px] font-medium">Choose Platform</div>
-            <div className="flex gap-2 flex-col md:flex-row md:flex-wrap">
-              {platforms.map((item, index) => (
-                <div
-                  key={index}
-                  className={`rounded-lg p-2 cursor-pointer px-2.5 flex-1 md:flex-none md:w-[250px] relative border flex items-center justify-between ${
-                    selectedPlatforms.includes(item.name)
-                      ? "border-[#BCBCBC] dark:border-primary"
-                      : "border-[#BCBCBC] py-3 dark:border-[#888]"
-                  }`}
-                  onClick={() => {
-                    setSelectedPlatforms((prev) =>
-                      prev.includes(item.name)
-                        ? prev.filter((name) => name !== item.name)
-                        : [...prev, item.name]
-                    );
-                  }}
-                >
-                  <div className="flex items-center gap-2">
-                    <Image
-                      src={item.icon}
-                      height={1000}
-                      width={1000}
-                      className="h-[25px] w-[25px] object-cover"
-                      alt={item.name}
-                    />
-                    <span className="text-[14px]">{item.name}</span>
-                  </div>
-                  {selectedPlatforms.includes(item.name) ? (
-                    <div className="text-[14px] text-primary">Selected</div>
-                  ) : (
-                    <div className="text-[14px] text-primary">Select</div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div> */}
-
-          {/* <div className="flex flex-1 flex-col gap-2">
-            <div className="text-[14px] font-medium">Choose Categories</div>
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => {
-                const isSelected = selectedCategory.includes(category.name);
-                const isCrypto = category.name === "Crypto";
-
-                return (
-                  <div
-                    key={category.id}
-                    onClick={() => toggleCategory(category.name)}
-                    className={`flex relative items-center px-[3rem] justify-center border ${
-                      isCrypto
-                        ? "border-[#BCBCBC] dark:border-primary"
-                        : "border-gray-400 dark:border-gray-600 cursor-not-allowed"
-                    } rounded-lg p-3 ${
-                      isCrypto ? "cursor-pointer" : "opacity-50"
-                    } lg:hover:bg-[#f9f0ffb2] dark:lg:hover:bg-[#27212eb2] ${
-                      isSelected && isCrypto
-                        ? "bg-[#f9f0ffb2] dark:bg-[#27212eb2]"
-                        : ""
-                    }`}
-                  >
-                    {category.name}
-
-                    <div
-                      className={`transition absolute top-0 right-0 p-[5px] rounded-bl-lg rounded-tr-[7px] ${
-                        isSelected
-                          ? "bg-primary flex"
-                          : !isCrypto
-                          ? "bg-gray-500 flex"
-                          : "hidden"
-                      }`}
-                    >
-                      {isCrypto ? (
-                        <PiCheck color="white" size={10} />
-                      ) : (
-                        <PiLock color="white" size={10} />
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div> */}
         </div>
-        <DialogFooter className="md:flex md:justify-end ">
+
+        <DialogFooter className="md:flex md:justify-end">
           <DialogClose asChild>
             <Button variant="ghost">Cancel</Button>
           </DialogClose>
