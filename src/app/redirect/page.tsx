@@ -25,6 +25,7 @@ export default function RedirectPage() {
         const expiresIn = searchParams.get("expiresIn")?.replace("$", "");
         const email = searchParams.get("email");
         const id = searchParams.get("id");
+        const regularProfile = searchParams.get("regularProfile");
 
         if (!token || !expiresIn || !email || !id) {
           throw new Error("Missing required parameters");
@@ -51,42 +52,41 @@ export default function RedirectPage() {
           );
 
           if (type === "login") {
-            const response = await apiRequest("GET", "/user");
-
-            console.log("this is user data", response);
-
-            if (response.success) {
-              dispatch(
-                setUser({
-                  firstName: response.data.profile?.firstname,
-                  lastName: response.data.profile?.lastname,
-                  username: response.data.profile?.username,
-                  accountType: response.data.accountType,
-                  verified: response.data.verified,
-                  email: email,
-                  id: id,
-                  isAuthenticated: true,
-                })
-              );
-            } else {
-              toast({
-                title: "Error",
-                description: response.message,
-              });
+            if (regularProfile === "false") {
+              router.push('/signup?type=setName')
             }
+            if (regularProfile === "true") {
+              const response = await apiRequest("GET", "/user");
 
-            router.push("/");
+              console.log("this is user data", response);
+
+              if (response.success) {
+                dispatch(
+                  setUser({
+                    firstName: response.data.profile?.firstname,
+                    lastName: response.data.profile?.lastname,
+                    username: response.data.profile?.username,
+                    accountType: response.data.accountType,
+                    verified: response.data.verified,
+                    email: email,
+                    id: id,
+                    isAuthenticated: true,
+                  })
+                );
+              } else {
+                toast({
+                  title: "Error",
+                  description: response.message,
+                });
+              }
+
+              router.push("/");
+            }
           }
 
           if (type === "signup") {
-            const response = await apiRequest("GET", "/user");
-
-            console.log("this is user data", response);
-
-            router.push("/onboarding");
+            router.push("/signup?type=setName");
           }
-
-          
         } else {
           throw new Error("Invalid redirect type");
         }

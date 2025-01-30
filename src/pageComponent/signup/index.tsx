@@ -7,7 +7,7 @@ import apiRequest from "../../../utils/apiRequest";
 import Cookies from "js-cookie";
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { isValidInput, validateInputs } from "../../../utils/validation";
 import { ValidationErrors } from "../../../utils/type";
 import Image from "next/image";
@@ -18,6 +18,8 @@ import { setUser } from "@/store/slice/authSlice";
 import google_logo from "../../../public/google_icon.svg";
 
 const SignUp = () => {
+  const searchParams = useSearchParams();
+
   const localstorageFunction = () => {
     const savedStep =
       typeof window !== "undefined" ? localStorage.getItem("signupStep") : null;
@@ -38,9 +40,18 @@ const SignUp = () => {
   const [error, setError] = useState<ValidationErrors>({});
   const [timer, setTimer] = useState(0);
   const [isResending, setIsResending] = useState(false);
+  const [avatar, setAvatar] = useState<string | null>(null);
   const [avatarLoading, setAvatarLoading] = useState(false);
-  const [avatar, setAvatar] = useState("");
+  const [avatarUpload, setAvatarUpload] = useState("");
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    const type = searchParams.get("type");
+
+    if (type === "setName") {
+      setCurrentStep(3);
+    }
+  }, [searchParams]);
 
   const { toast } = useToast();
   const router = useRouter();
@@ -227,52 +238,53 @@ const SignUp = () => {
     }
   }, [timer]);
 
-  const handleImageChange = (
-    e: ChangeEvent<HTMLInputElement>,
-    type: "avatar" | "backdrop"
-  ) => {
+  const handleImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-
-    if (file) {
-      const reader = new FileReader();
-      type === "avatar" ? setAvatarLoading(true) : null;
-
-      reader.onload = async () => {
-        const base64String = reader.result as string;
-        if (type === "avatar") {
-          setAvatar(base64String);
-        }
-
-        const payload = { image: base64String };
-
-        try {
-          const res = await apiRequest("POST", "/upload/image", payload);
-          if (res.success) {
-            const newPayload =
-              type === "avatar" ? { avatar: res.data } : { backdrop: res.data };
-
-            const response = await apiRequest("PATCH", "/user", newPayload);
-            if (response.success) {
-              toast({
-                description: "Uploaded ✅",
-              });
-            }
-          }
-        } catch (error) {
-          toast({
-            title: "Error",
-            description: `Failed to upload image, ${error}`,
-          });
-        } finally {
-          type === "avatar" ? setAvatarLoading(false) : null;
-        }
-      };
-
-      reader.readAsDataURL(file);
-    } else {
+    if (!file) {
       toast({
         description: "No file selected",
       });
+      return;
+    }
+
+    setAvatarLoading(true);
+
+    try {
+      const base64String = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsDataURL(file);
+      });
+
+      const uploadResponse = await apiRequest("POST", "/upload/image", {
+        image: base64String,
+      });
+
+      if (!uploadResponse.success) {
+        throw new Error("Failed to upload image");
+      }
+
+      setAvatar(base64String);
+      setAvatarUpload(uploadResponse.data);
+
+      const newAvatarPayload = { avatar: avatarUpload };
+
+      const response = await apiRequest("PATCH", "/user", newAvatarPayload);
+
+      console.log(avatarUpload);
+      if (response.success) {
+        toast({
+          description: "Uploaded ✅",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: `Failed to upload image: ${error}`,
+      });
+      setAvatar(null);
+    } finally {
+      setAvatarLoading(false);
     }
   };
 
@@ -477,7 +489,7 @@ const SignUp = () => {
                       accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
                       className="hidden"
                       id="avatarUpload"
-                      onChange={(e) => handleImageChange(e, "avatar")}
+                      onChange={handleImageChange}
                     />
                     <label htmlFor="avatarUpload" className="cursor-pointer">
                       <PiPencilSimple />

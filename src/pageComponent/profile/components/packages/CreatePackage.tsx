@@ -231,7 +231,7 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
               )}
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/gif,image/webp"
+                accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
                 className="hidden"
                 id="packageDisplayUpload"
                 onChange={handleImageChange}
