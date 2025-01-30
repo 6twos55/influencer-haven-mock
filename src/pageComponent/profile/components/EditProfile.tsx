@@ -82,16 +82,31 @@ const EditProfile = ({
   ]);
 
   const handleSave = async () => {
-    setLoading(true);
+  setLoading(true);
 
-    try {
-      const payload = {
-        username: username?.trim(),
-        description: description?.trim(),
-        avatar: avatar,
-        backdrop: backdrop,
-      };
+  try {
+    const payload: Record<string, any> = {};
 
+    if (username.trim() !== initial_username) {
+      payload.username = username.trim();
+    }
+    if (firstName.trim() !== initial_firstName) {
+      payload.firstName = firstName.trim();
+    }
+    if (lastName.trim() !== initial_lastName) {
+      payload.lastName = lastName.trim();
+    }
+    if (description.trim() !== initial_description) {
+      payload.description = description.trim();
+    }
+    if (avatar !== initial_avatar) {
+      payload.avatar = avatar;
+    }
+    if (backdrop !== initial_backdrop) {
+      payload.backdrop = backdrop;
+    }
+
+    if (Object.keys(payload).length > 0) {
       const response = await apiRequest("PATCH", "/user", payload);
       if (response.success) {
         toast({
@@ -102,8 +117,8 @@ const EditProfile = ({
         setOpen(false);
         dispatch(
           setUser({
-            username: payload.username,
-            avatar: payload.avatar ?? undefined,
+            username: payload.username || initial_username,
+            avatar: payload.avatar || initial_avatar,
           })
         );
       } else {
@@ -112,15 +127,21 @@ const EditProfile = ({
           description: `Failed to update Profile, Try again later, ${response.message}`,
         });
       }
-    } catch (error) {
+    } else {
       toast({
-        title: "Error",
-        description: `An unexpected error occurred while updating Profile. ${error}`,
+        title: "No Changes",
+        description: "No changes were made to the profile.",
       });
-    } finally {
-      setLoading(false);
     }
-  };
+  } catch (error) {
+    toast({
+      title: "Error",
+      description: `An unexpected error occurred while updating Profile. ${error}`,
+    });
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleImageChange = async (
     e: ChangeEvent<HTMLInputElement>,

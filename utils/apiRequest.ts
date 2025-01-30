@@ -23,7 +23,6 @@ export default async function apiRequest(
       url,
       headers,
       data: data ?? undefined,
-      // timeout: 10000,
     });
 
     return {
@@ -32,20 +31,33 @@ export default async function apiRequest(
       ...response.data,
     };
   } catch (error: unknown) {
-    // console.error("API Request Error:", error.response.data);
 
     if (axios.isAxiosError(error)) {
-      return {
-        success: false,
-        status: error.response?.status || 500,
-        message: error.response?.data?.message || "Network Error",
-      };
+      if (error.response?.status !== 500) {
+        return {
+          success: false,
+          status: error.response?.status,
+          message:
+            error.response?.data?.message ||
+            error.response?.data.errorMessage ||
+            "Unknown Error",
+        };
+      } else if (error.response?.status === 500) {
+        return {
+          success: false,
+          status: error.response?.status || 500,
+          message:
+            error.response?.data?.message ||
+            error.response?.data.errorMessage ||
+            "Internal Server Error",
+        };
+      }
     }
 
     return {
       success: false,
       status: 500,
-      message: "Unexpected Error",
+      message: "Server Error",
     };
   }
 }
