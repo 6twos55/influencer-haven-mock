@@ -23,6 +23,8 @@ import apiRequest from "../../../../utils/apiRequest";
 import { coinOptions, categories } from "./ListExport";
 import { CoinOption, PaymentData } from "../../../../utils/type";
 import { useRouter } from "next/navigation";
+import { useAppDispatch } from "@/store/hooks";
+import { setUser } from "@/store/slice/authSlice";
 
 interface InfluencerProps {
   goBack: () => void;
@@ -61,6 +63,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
   const { toast } = useToast();
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const steps = [
     "Gender",
@@ -321,9 +324,28 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
       });
   };
 
-  const GoToHome = () => {
+  const GoToHome = async () => {
     onComplete();
     router.replace("/home");
+
+    const userData = await apiRequest("GET", "/user");
+
+    if (userData.success) {
+      console.log(userData.data);
+      dispatch(
+        setUser({
+          id: userData.data.id,
+          email: userData.data.email,
+          verified: userData.data.verified,
+          firstName: userData.data.profile?.firstname,
+          lastName: userData.data.profile?.lastname,
+          username: userData.data.profile?.username,
+          accountType: userData.data.accountType,
+          avatar: userData.data.avatar,
+          isAuthenticated: true,
+        })
+      );
+    }
   };
 
   return (
