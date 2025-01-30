@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import ProductCard from "@/modules/landing/ProductCard";
-import Loading from "@/modules/Loading";
+import { Loading } from "@/modules/Loading";
 import EditFolder from "./components/EditFolder";
 import DeleteFolder from "./components/DeleteFolder";
 import { useParams } from "next/navigation";

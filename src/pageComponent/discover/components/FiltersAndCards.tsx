@@ -8,7 +8,7 @@ import ProductCard from "@/modules/landing/ProductCard";
 import apiRequest from "../../../../utils/apiRequest";
 import { packageCardProps, PaginationData } from "../../../../utils/type";
 import { useToast } from "@/hooks/use-toast";
-import Loading from "@/modules/Loading";
+import { Loading } from "@/modules/Loading";
 import {
   Drawer,
   DrawerTrigger,

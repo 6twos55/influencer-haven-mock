@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import CreateFolder from "./components/CreateFolder";
 import apiRequest from "../../../utils/apiRequest";
 import { GetSavedFolder } from "../../../utils/type";
-import Loading from "@/modules/Loading";
+import { Loading } from "@/modules/Loading";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 
