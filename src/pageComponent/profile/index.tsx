@@ -32,7 +32,7 @@ import {
   UserProfileDataProps,
 } from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
-import Loading from "../../modules/Loading";
+import { Loading } from "../../modules/Loading";
 import ViewPackage from "./components/packages/ViewPackage";
 import { useToast } from "@/hooks/use-toast";
 import PaginationComp from "@/modules/PaginationComp";
