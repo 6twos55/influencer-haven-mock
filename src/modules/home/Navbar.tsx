@@ -14,8 +14,10 @@ import { BiMenuAltLeft } from "react-icons/bi";
 import {
   IoBookmarkOutline,
   IoMailOpenOutline,
+  IoMoonOutline,
   IoNotificationsOutline,
   IoPersonCircleOutline,
+  IoSunnyOutline,
 } from "react-icons/io5";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -26,12 +28,12 @@ import ProfileDropdown from "./ProfileDropdown";
 import { Button } from "@/components/ui/button";
 
 export default function Navbar() {
-  const { theme } = useTheme();
   const [logo, setLogo] = useState(logoComboDark);
   const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
 
   const userData = useSelector((state: RootState) => state.auth);
+  const { theme, setTheme } = useTheme();
 
   let notificationCount = 0,
     shopCount = 4,
@@ -65,6 +67,12 @@ export default function Navbar() {
 
   const isHomePage = pathname === "/";
 
+  const toggleTheme = () => {
+    const newTheme = theme === "dark" ? "light" : "dark";
+    setTheme(newTheme);
+    localStorage.setItem("theme", newTheme);
+  };
+
   return (
     <nav
       className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[50] shadow-sm backdrop-blur-2xl box-border ${
@@ -96,7 +104,17 @@ export default function Navbar() {
       </div>
 
       {userData.isAuthenticated === false && (
-        <div className="md:hidden flex">
+        <div className="md:hidden gap-4 items-center flex">
+          <div
+            onClick={toggleTheme}
+            className="w-fit dark:hover:bg-gray-700 cursor-pointer rounded-full hover:bg-white flex gap-2 items-center !p-2"
+          >
+            {theme === "dark" ? (
+              <IoMoonOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            ) : (
+              <IoSunnyOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+            )}
+          </div>
           <Hamburger />
         </div>
       )}
@@ -166,6 +184,16 @@ export default function Navbar() {
           </>
         ) : (
           <div className="flex space-x-2 lg:space-x-4">
+            <div
+              onClick={toggleTheme}
+              className="w-fit dark:hover:bg-gray-700 cursor-pointer rounded-full hover:bg-white flex gap-2 items-center !p-2"
+            >
+              {theme === "dark" ? (
+                <IoMoonOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+              ) : (
+                <IoSunnyOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+              )}
+            </div>
             <Button asChild>
               <Link href={"/signup"}>Create an account</Link>
             </Button>

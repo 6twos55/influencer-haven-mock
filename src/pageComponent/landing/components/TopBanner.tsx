@@ -48,7 +48,7 @@ export default function TopBanner() {
     style={{backgroundImage: `url(${bannerImage.src})`}}
       className={` ${
         userData.isAuthenticated === true
-          ? " h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[78vh] xl:h-[80vh]"
+          ? "h-[70vh] sm:h-[60vh] md:h-[70vh] lg:h-[78vh] xl:h-[80vh]"
           : " h-[80vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
       } w-full bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
     >

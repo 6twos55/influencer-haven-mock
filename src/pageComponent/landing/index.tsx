@@ -150,17 +150,17 @@ export const HomePage = () => {
         >
           <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
 
-        <div className="relative flex flex-col gap-8 h-full text-white">
-          <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
-            Let influencers do the storytelling for your marketing campaign
-          </h1>
-          <Button variant="outline" asChild>
-            <Link href={"/signup"} className="w-fit">
-              Sign up now
-            </Link>
-          </Button>
-        </div>
-      </section>
+          <div className="relative flex flex-col gap-8 h-full text-white">
+            <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
+              Let influencers do the storytelling for your marketing campaign
+            </h1>
+            <Button variant="outline" asChild>
+              <Link href={"/signup"} className="w-fit">
+                Sign up now
+              </Link>
+            </Button>
+          </div>
+        </section>
       )}
 
       <CheckByPlatform platforms={platforms} />
@@ -185,11 +185,6 @@ export const HomePage = () => {
           </div>
         </section>
       )}
-      <div
-        className="absolute blur-[256px] left-1/2 -bottom-40 transform -translate-x-1/2 translate-y-[45%] sm:translate-y-[65%] 
-             w-[500px] h-[400px] sm:w-[700px] sm:h-[600px] md:w-[800px] md:h-[700px] lg:w-[900px] lg:h-[800px] 
-             bg-purple-500 rounded-full opacity-[0.4] z-0"
-      ></div>
     </main>
   );
 };
