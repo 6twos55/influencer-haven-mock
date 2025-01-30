@@ -6,6 +6,8 @@ import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
 
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
+
+import dummyPic from "../../../public/dummy_image.jpg";
 interface ProductCardProps {
   id?: string;
   name: string;
@@ -39,7 +41,7 @@ export default function ProductCard({
     >
       <div
         className="w-full h-52 bg-cover bg-center relative rounded-xl"
-        style={{ backgroundImage: `url(${coverImg})` }}
+        style={{ backgroundImage: `url(${coverImg || dummyPic})` }}
       >
         <div
           className="absolute inset-0 h-full rounded-xl"

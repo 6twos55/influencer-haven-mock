@@ -10,7 +10,7 @@ interface UserState {
   expiresIn: string;
   username: string;
   accountType: string;
-  avatar: string;
+  avatar: string | undefined;
   isAuthenticated: boolean;
 }
 

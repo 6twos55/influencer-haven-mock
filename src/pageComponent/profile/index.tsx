@@ -216,7 +216,7 @@ const ProfilePage = () => {
       </div>
 
       <Image
-        src={newUserprofileData?.backdrop || btc}
+        src={newUserprofileData?.backdrop || "/dummy_image.jpg"}
         height={1000}
         width={1000}
         alt={"backdrop"}

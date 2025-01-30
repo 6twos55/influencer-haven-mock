@@ -45,6 +45,7 @@ export const FiltersAndCards = () => {
     totalPages: 1,
     pageSize: 10,
   });
+  const [paginationLoading, setPaginationLoading] = useState<boolean>(false);
 
   const fetchPackageData = async (page: number) => {
     try {
@@ -64,6 +65,7 @@ export const FiltersAndCards = () => {
       });
     } finally {
       setLoading(false);
+      setPaginationLoading(false);
     }
   };
 
@@ -73,6 +75,7 @@ export const FiltersAndCards = () => {
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= paginationData.totalPages) {
+      setPaginationLoading(true);
       setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
     }
   };

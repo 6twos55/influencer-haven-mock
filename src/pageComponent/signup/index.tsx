@@ -271,7 +271,7 @@ const SignUp = () => {
 
       const response = await apiRequest("PATCH", "/user", newAvatarPayload);
 
-      console.log(avatarUpload);
+      console.log(avatarUpload, newAvatarPayload);
       if (response.success) {
         toast({
           description: "Uploaded ✅",

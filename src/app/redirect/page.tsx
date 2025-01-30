@@ -53,7 +53,7 @@ export default function RedirectPage() {
 
           if (type === "login") {
             if (regularProfile === "false") {
-              router.push('/signup?type=setName')
+              router.push("/signup?type=setName");
             }
             if (regularProfile === "true") {
               const response = await apiRequest("GET", "/user");

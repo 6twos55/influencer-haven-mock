@@ -326,7 +326,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
   const GoToHome = async () => {
     onComplete();
-    router.replace("/home");
+    router.replace("/");
 
     const userData = await apiRequest("GET", "/user");
 

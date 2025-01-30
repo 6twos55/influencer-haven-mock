@@ -144,7 +144,7 @@ const ViewPackage = ({
                 <div className="text-[16px] font-semibold flex items-center gap-2">
                   Description:
                 </div>
-                <div className="font-light">{description} lorem</div>
+                <div className="font-light">{description}</div>
               </div>
 
               <div className="flex flex-1 justify-between p-1.5 px-[1rem] rounded-lg border border-[#BCBCBC] dark:border-[#888]">

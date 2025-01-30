@@ -154,9 +154,9 @@ export const HomePage = () => {
             <h1 className="text-lg leading-snug sm:text-[22px] md:text-[28px] font-bold w-full lg:w-[55%]">
               Let influencers do the storytelling for your marketing campaign
             </h1>
-            <Button variant="outline" asChild>
+            <Button asChild>
               <Link href={"/signup"} className="w-fit">
-                Sign up now
+                Create an account
               </Link>
             </Button>
           </div>

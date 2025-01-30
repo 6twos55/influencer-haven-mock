@@ -15,6 +15,8 @@ import Input from "@/modules/Input";
 import { LoaderCircle } from "lucide-react";
 import apiRequest from "../../../../utils/apiRequest";
 import { useToast } from "@/hooks/use-toast";
+import { useAppDispatch } from "@/store/hooks";
+import { setUser } from "@/store/slice/authSlice";
 
 interface UserDataProps {
   initial_username?: string;
@@ -49,6 +51,7 @@ const EditProfile = ({
   const [selectedCategory, setSelectedCategory] = useState("Crypto");
 
   const { toast } = useToast();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (
@@ -99,16 +102,22 @@ const EditProfile = ({
         });
         onClose();
         setOpen(false);
+        dispatch(
+          setUser({
+            username: payload.username,
+            avatar: payload.avatar ?? undefined,
+          })
+        );
       } else {
         toast({
           title: "Error",
-          description: "Failed to update Profile, Try again later",
+          description: `Failed to update Profile, Try again later, ${response.message}`,
         });
       }
     } catch (error) {
       toast({
         title: "Error",
-        description: "An unexpected error occurred while updating Profile.",
+        description: `An unexpected error occurred while updating Profile. ${error}`,
       });
     } finally {
       setLoading(false);
@@ -186,7 +195,7 @@ const EditProfile = ({
               </div>
             ) : (
               <Image
-                src={backdrop || ""}
+                src={backdrop || "/dummy_image.jpg"}
                 height={1000}
                 alt="Banner"
                 width={1000}

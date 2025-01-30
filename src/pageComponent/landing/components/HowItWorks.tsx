@@ -34,7 +34,7 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
     }
   };
   return (
-    <section className="mt-[5rem] sm:mx-12 md:mx-20 xl:mx-32 flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20">
+    <section className="mt-[5rem] px-4 md:px-6 sm:mx-12 md:mx-18 xl:mx-32 flex flex-col md:flex-row gap-10 lg:gap-14 xl:gap-20">
       <div className="flex md:w-[50%] flex-col gap-4 sm:gap-5 md:gap-[30px] w-full">
         <span>
           <h2 className="font-bold text-[19px] sm:text-2xl md:text-[27px] xl:text-[30px] text-primary mb-1">
@@ -92,7 +92,7 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
         priority
         width={100}
         height={100}
-        className="object-cover rounded-lg h-[400px] w-full lg:w-[50%]"
+        className="object-cover rounded-lg md:h-[400px] h-[200px] w-full md:w-[50%]"
       />
     </section>
   );

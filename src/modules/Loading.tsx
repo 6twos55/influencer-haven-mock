@@ -1,7 +1,9 @@
 import Image from "next/image";
 import logo from "../../public/logos/Logo Files-05.png";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
-const Loading = () => {
+export const Loading = () => {
   return (
     <div className="h-[80dvh] gap-5 flex flex-col items-center justify-center">
       <div className="relative">
@@ -22,4 +24,17 @@ const Loading = () => {
   );
 };
 
-export default Loading;
+export const PackageLoading = () => {
+  return (
+    <>
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4">
+        <Skeleton
+          height={300}
+          width={"100%"}
+          baseColor="#f0f0f0"
+          highlightColor="#e0e0e0"
+        />
+      </div>
+    </>
+  );
+};

@@ -20,6 +20,8 @@ import {
   PiInfo,
   PiBriefcase,
 } from "react-icons/pi";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { IoPersonSharp } from "react-icons/io5";
 
 export default function Hamburger() {
   const userData = useSelector((state: RootState) => state.auth);
@@ -53,13 +55,13 @@ export default function Hamburger() {
       icon: PiBriefcase,
       label: "Job Board",
     },
-  ].filter((item) => item.show !== false); // Filter out items where `show` is false
+  ].filter((item) => item.show !== false);
 
   return (
     <Sheet>
       <SheetTrigger className="cursor-pointer" asChild>
         <div className="p-2 rounded-full bg-[#d1aeffad]">
-          <FiMenu className="w-[1rem] h-[1rem] " />
+          <FiMenu className="w-[1rem] h-[1rem]" />
         </div>
       </SheetTrigger>
 
@@ -88,13 +90,12 @@ export default function Hamburger() {
                 href={"/profile"}
                 className="flex pt-[1rem] items-start gap-3"
               >
-                <Image
-                  src={userData.avatar}
-                  height={100}
-                  width={100}
-                  className="w-12 h-10 border border-primary rounded-full object-cover"
-                  alt="profile"
-                />
+                <Avatar className="h-12 w-12">
+                  <AvatarImage src={userData.avatar} className="object-cover" />
+                  <AvatarFallback className="bg-gray-200">
+                    <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
+                  </AvatarFallback>
+                </Avatar>
 
                 <div className="flex flex-col w-full items-start">
                   <span className="font-medium w-full text-left line-clamp-1">
