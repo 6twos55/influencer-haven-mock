@@ -24,11 +24,14 @@ import {
 export default function Hamburger() {
   const userData = useSelector((state: RootState) => state.auth);
 
+  const showNavLink = userData.isAuthenticated === true;
+
   const navItems = [
     {
       href: "/notifications",
       icon: PiBell,
       label: "Notifications",
+      show: showNavLink,
     },
     {
       href: "/services",
@@ -50,7 +53,7 @@ export default function Hamburger() {
       icon: PiBriefcase,
       label: "Job Board",
     },
-  ];
+  ].filter((item) => item.show !== false); // Filter out items where `show` is false
 
   return (
     <Sheet>
