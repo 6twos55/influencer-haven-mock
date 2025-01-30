@@ -87,8 +87,6 @@ const EditProfile = ({
     try {
       const payload = {
         username: username?.trim(),
-        firstName: firstName?.trim(),
-        lastName: lastName?.trim(),
         description: description?.trim(),
         avatar: avatar,
         backdrop: backdrop,
