@@ -8,7 +8,7 @@ import ProductCard from "@/modules/landing/ProductCard";
 import apiRequest from "../../../../utils/apiRequest";
 import { packageCardProps, PaginationData } from "../../../../utils/type";
 import { useToast } from "@/hooks/use-toast";
-import { Loading } from "@/modules/Loading";
+import { Loading, PackageLoading } from "@/modules/Loading";
 import {
   Drawer,
   DrawerTrigger,
@@ -80,7 +80,7 @@ export const FiltersAndCards = () => {
     }
   };
 
-  const [open, setOpen] = useState<Boolean>(false);
+  const [open, setOpen] = useState<boolean>(false);
   const handleOpen = () => {
     setOpen((prev) => !prev);
   };
@@ -283,52 +283,58 @@ export const FiltersAndCards = () => {
           </div>
         )}
 
-        <div className={`flex w-[100%] flex-col ${open ? "w-[75%]" : ""}`}>
-          <div
-            className={`w-[100%] gap-3 grid grid-cols-1 ${
-              open
-                ? "lg:gap-3 md:grid-cols-2 lg:grid-cols-3"
-                : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
-            }`}
-          >
-            {getPackage && getPackage.length > 0 ? (
-              <>
-                {getPackage.map((item, index) => (
-                  <ProductCard
-                    key={index}
-                    id={item._id}
-                    name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
-                    username={item.createdBy?.profile?.username || "Anonymous"}
-                    description={item.description}
-                    socials={
-                      item.service && item.service.length > 0
-                        ? item.service[0].platform
-                        : "No Platform"
-                    }
-                    coverImg={item.display || item.createdBy?.avatar || ""}
-                    price={item.price}
-                    stars={5}
-                    width="w-full"
-                    market={
-                      item.service && item.service.length > 0
-                        ? `${item.service[0].platform}, ${item.service[0].category}`
-                        : "No Title"
-                    }
-                  />
-                ))}
-              </>
-            ) : (
-              <></>
-            )}
+        {paginationLoading ? (
+          <PackageLoading open={open} />
+        ) : (
+          <div className={`flex w-[100%] flex-col ${open ? "w-[75%]" : ""}`}>
+            <div
+              className={`w-[100%] gap-3 grid grid-cols-1 ${
+                open
+                  ? "lg:gap-3 md:grid-cols-2 lg:grid-cols-3"
+                  : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
+              }`}
+            >
+              {getPackage && getPackage.length > 0 ? (
+                <>
+                  {getPackage.map((item, index) => (
+                    <ProductCard
+                      key={index}
+                      id={item._id}
+                      name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
+                      username={
+                        item.createdBy?.profile?.username || "Anonymous"
+                      }
+                      description={item.description}
+                      socials={
+                        item.service && item.service.length > 0
+                          ? item.service[0].platform
+                          : "No Platform"
+                      }
+                      coverImg={item.display || item.createdBy?.avatar || ""}
+                      price={item.price}
+                      stars={5}
+                      width="w-full"
+                      market={
+                        item.service && item.service.length > 0
+                          ? `${item.service[0].platform}, ${item.service[0].category}`
+                          : "No Title"
+                      }
+                    />
+                  ))}
+                </>
+              ) : (
+                <></>
+              )}
+            </div>
+            <div className="mt-8 flex justify-center">
+              <PaginationComp
+                currentPage={paginationData.currentPage}
+                totalPages={paginationData.totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
           </div>
-          <div className="mt-8 flex justify-center">
-            <PaginationComp
-              currentPage={paginationData.currentPage}
-              totalPages={paginationData.totalPages}
-              onPageChange={handlePageChange}
-            />
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

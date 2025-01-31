@@ -15,6 +15,9 @@ import CreateFolder from "./CreateFolder";
 import apiRequest from "../../../../utils/apiRequest";
 import { GetSavedFolder } from "../../../../utils/type";
 import { useToast } from "@/hooks/use-toast";
+import { LoaderCircle } from "lucide-react";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 interface AllFolderProps {
   packageId: string;
@@ -28,37 +31,15 @@ interface Folder {
 }
 
 const AllFolder = ({ packageId }: AllFolderProps) => {
+  const folderData = useSelector((state: RootState) => state.folder);
+
   const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [getSavedFolder, setGetSavedFolder] = useState<GetSavedFolder[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
   const [selectedFolderId, setSelectedFolderId] = useState<string>("");
   const [isSaved, setIsSaved] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   const { toast } = useToast();
-
-  const fetchSavedFolderData = useCallback(async () => {
-    try {
-      const response = await apiRequest("GET", "/save/folder");
-
-      console.log(response);
-      setGetSavedFolder(response?.data?.results);
-
-      const isPackageSaved: boolean = response?.data?.results.some(
-        (folder: Folder) =>
-          folder.contents?.some(
-            (content: FolderContent) => content.packageId === packageId
-          )
-      );
-      setIsSaved(isPackageSaved);
-    } catch (err) {
-      toast({
-        title: "Error",
-        description: `Failed to fetch Folders. ${err}`,
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [packageId, toast]);
 
   const handleSaveContent = async () => {
     if (!selectedFolderId) {
@@ -68,6 +49,8 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
       });
       return;
     }
+
+    setIsSaving(true);
 
     try {
       await apiRequest(
@@ -89,12 +72,10 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
         title: "Error",
         description: `Failed to save content to folder. ${err}`,
       });
+    } finally {
+      setIsSaving(false);
     }
   };
-
-  useEffect(() => {
-    fetchSavedFolderData();
-  }, [fetchSavedFolderData]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -109,31 +90,60 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
         <DialogHeader>
           <div className="flex items-center justify-between mt-8">
             <DialogTitle>Saved Folder</DialogTitle>
-            <CreateFolder fetchSavedFolderData={fetchSavedFolderData} />
+            <CreateFolder />
           </div>
         </DialogHeader>
         <div className="overflow-y-auto space-y-4">
-          {getSavedFolder && getSavedFolder.length > 0 ? (
-            <>
-              {getSavedFolder.map((folder) => (
-                <div className="flex gap-2" key={folder._id}>
-                  <Radio
-                    checked={selectedFolderId === folder._id}
-                    onChange={() => setSelectedFolderId(folder._id)}
-                  />
-                  <label className="cursor-pointer">{folder.folderName}</label>
-                </div>
-              ))}
-            </>
+          {loading ? (
+            <div className="flex justify-center items-center h-32">
+              <LoaderCircle className="animate-spin" />
+            </div>
           ) : (
-            <></>
+            <>
+              {folderData && folderData.folders.length > 0 ? (
+                <>
+                  {folderData.folders.map((folder) => (
+                    <div className="flex gap-2" key={folder._id}>
+                      <Radio
+                        checked={selectedFolderId === folder._id}
+                        onChange={() => setSelectedFolderId(folder._id)}
+                      />
+                      <label className="cursor-pointer">
+                        {folder.folderName}
+                      </label>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <div className="flex justify-center items-center h-32">
+                    <p className="text-gray-500">
+                      No folders available. Create one!
+                    </p>
+                  </div>
+                </>
+              )}
+            </>
           )}
         </div>
         <DialogFooter className="md:flex md:items-end md:justify-end">
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button disabled={isSaving} variant="ghost">
+              Cancel
+            </Button>
           </DialogClose>
-          <Button onClick={handleSaveContent}>Save</Button>
+          {/* {!folderData && !folderData.folders.length === 0 && ( */}
+            <Button onClick={handleSaveContent} disabled={isSaving}>
+              {isSaving ? (
+                <div className="flex items-center gap-2">
+                  <LoaderCircle className="animate-spin" />
+                  Saving...
+                </div>
+              ) : (
+                "Save"
+              )}
+            </Button>
+          {/* )} */}
         </DialogFooter>
       </DialogContent>
     </Dialog>

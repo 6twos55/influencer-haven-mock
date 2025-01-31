@@ -135,7 +135,6 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
         display: packageUpload,
       };
 
-      console.log(payload);
 
       setLoading(true);
       const response = await apiRequest("POST", "/package", payload);
@@ -199,7 +198,6 @@ const CreatePackage = ({ onClose }: { onClose: () => void }) => {
                   <Image
                     src={packageImage}
                     alt="Package Cover"
-                    fill
                     className="object-cover rounded-lg"
                   />
                   <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">

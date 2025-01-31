@@ -82,7 +82,6 @@ const ViewPackage = ({
               <Image
                 src={packageImage || ""}
                 alt="Package Cover"
-                fill
                 className="object-cover rounded-lg"
               />
             </div>

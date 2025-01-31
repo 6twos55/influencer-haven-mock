@@ -73,11 +73,12 @@ export default function PaginationComp({
             <PaginationLink
               className={`cursor-pointer border ${
                 page === currentPage
-                  ? "font-bold border border-primary  "
+                  ? "font-bold border cursor-not-allowed border-primary  "
                   : "border-none"
               }`}
-              href="#"
               onClick={(e) => handlePageClick(e, page)}
+              aria-disabled={page === currentPage}
+              isActive={page === currentPage}
             >
               {page}
             </PaginationLink>

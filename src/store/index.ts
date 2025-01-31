@@ -2,15 +2,17 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import authReducer from './slice/authSlice'; 
+import folderReducer from "./slice/folderSlice"
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth'], 
+  whitelist: ['auth', 'folder'], 
 };
 
 const rootReducer = combineReducers({
   auth: authReducer,
+  folder: folderReducer
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

@@ -27,7 +27,7 @@ const PackageCards = ({
           height={1000}
           width={1000}
           className="h-[200px] object-cover rounded-lg"
-          alt={""}
+          alt={"display"}
         />
         <div className="flex justify-end w-full items-center gap-3 absolute right-2 top-2">
           {viewComponent}

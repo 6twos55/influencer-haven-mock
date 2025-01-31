@@ -8,6 +8,8 @@ import { GetSavedFolder } from "../../../utils/type";
 import { Loading } from "@/modules/Loading";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
+import EmptyState from "@/modules/EmptyState";
+import { PiFolderPlus } from "react-icons/pi";
 
 const SavedFolder = () => {
   const [loading, setLoading] = useState<boolean>(true);
@@ -29,7 +31,7 @@ const SavedFolder = () => {
     } catch (err) {
       toast({
         title: "Error",
-        description: `Failed to fetch Folders. ${err}`,
+        description: `${err}`,
       });
     } finally {
       setLoading(false);
@@ -51,53 +53,66 @@ const SavedFolder = () => {
             ({getSavedFolder.length || 0})
           </span>
         </div>
-        <CreateFolder fetchSavedFolderData={fetchSavedFolderData} />
+        <CreateFolder />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-10 mt-8 px-[1rem] lg:px-0 pl-[1.6rem] lg:pl-0 ">
-        {getSavedFolder.map((folder, index) => (
-          <Link
-            key={index}
-            href={{
-              pathname: `/saved_folder/${folder._id}`,
-            }}
-            className="flex flex-col cursor-pointer items-start w-full gap-2 group "
-          >
-            <div className="relative max-w-sm w-full h-56 mx-auto">
-              {(folder.savedContent ?? []).slice(0, 3).map((item, index) => (
-                <div
-                  key={index}
-                  className="absolute top-0 left-0 w-full h-full"
-                  style={{
-                    transform: `translate(${index * -8}px, ${index * +8}px)`,
-                    zIndex: index + 1,
-                  }}
-                >
-                  <Image
-                    height={200}
-                    width={200}
-                    src={
-                      item.display ||
-                      "https://images.pexels.com/photos/15838266/pexels-photo-15838266/free-photo-of-camping-among-trees-with-city-behind-at-night.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load"
-                    }
-                    alt={"placeholder"}
-                    className={`w-full transition-all duration-300 ease-in-out rounded-lg shadow-md h-full object-cover    
+      {getSavedFolder.length === 0 ? (
+        <>
+          <EmptyState
+            icon={<PiFolderPlus size={30} />}
+            header="No Folder Found"
+            paragraph="Create a folder and add content"
+            button={
+              <CreateFolder />
+            }
+          />
+        </>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-10 mt-8 px-[1rem] lg:px-0 pl-[1.6rem] lg:pl-0 ">
+          {getSavedFolder.map((folder, index) => (
+            <Link
+              key={index}
+              href={{
+                pathname: `/saved_folder/${folder._id}`,
+              }}
+              className="flex flex-col cursor-pointer items-start w-full gap-2 group "
+            >
+              <div className="relative max-w-sm w-full h-56 mx-auto">
+                {(folder.savedContent ?? []).slice(0, 3).map((item, index) => (
+                  <div
+                    key={index}
+                    className="absolute top-0 left-0 w-full h-full"
+                    style={{
+                      transform: `translate(${index * -8}px, ${index * +8}px)`,
+                      zIndex: index + 1,
+                    }}
+                  >
+                    <Image
+                      height={200}
+                      width={200}
+                      src={
+                        item.display ||
+                        "https://images.pexels.com/photos/15838266/pexels-photo-15838266/free-photo-of-camping-among-trees-with-city-behind-at-night.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load"
+                      }
+                      alt={"placeholder"}
+                      className={`w-full transition-all duration-300 ease-in-out rounded-lg shadow-md h-full object-cover    
                 ${index === 1 ? "group-hover:-rotate-2" : ""}
                 ${index === 2 ? "group-hover:rotate-2" : ""}`}
-                  />
-                </div>
-              ))}
-            </div>
+                    />
+                  </div>
+                ))}
+              </div>
 
-            <div className="flex items-start mt-[1rem] flex-col">
-              <span className="text-[1.4rem]">{folder.folderName}</span>
-              <span className="text-[14px] text-[#888]">
-                ({folder?.savedContent?.length || 0} Influencer)
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
+              <div className="flex items-start mt-[1rem] flex-col">
+                <span className="text-[1.4rem]">{folder.folderName}</span>
+                <span className="text-[14px] text-[#888]">
+                  ({folder?.savedContent?.length || 0} Influencer)
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

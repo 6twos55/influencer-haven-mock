@@ -54,16 +54,16 @@ const DeleteFolder = ({ folderId }: { folderId: string  }) => {
       <DialogTrigger>
         <Button variant={"ghost"} className="bg-[#f9f9f9] dark:bg-[#313131ae] lg:bg-transparent">
           <div className="text-[#db1a1a] flex items-center gap-2">
-            <FiTrash /> <span className="hidden lg:flex">Delete</span>
+            <FiTrash /> <span className="hidden lg:flex">Delete All</span>
           </div>
         </Button>
       </DialogTrigger>
 
       <DialogContent className="max-w-[70%] md:max-w-[30%]">
         <DialogHeader>
-          <DialogTitle className="text-[#db1a1a]">Delete</DialogTitle>
+          <DialogTitle className="text-[#db1a1a]">Delete All</DialogTitle>
         </DialogHeader>
-        <DialogDescription>Are you sure you want to delete?</DialogDescription>
+        <DialogDescription>Are you sure you want to delete all content on this folder?</DialogDescription>
         <DialogFooter className="md:flex md:items-end md:justify-end">
           <DialogClose asChild>
             <Button variant="ghost">Cancel</Button>

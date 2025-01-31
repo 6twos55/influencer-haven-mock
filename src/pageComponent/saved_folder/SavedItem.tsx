@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import ProductCard from "@/modules/landing/ProductCard";
-import { Loading } from "@/modules/Loading";
+import { PackageLoading } from "@/modules/Loading";
 import EditFolder from "./components/EditFolder";
 import DeleteFolder from "./components/DeleteFolder";
 import { useParams } from "next/navigation";
@@ -39,8 +39,17 @@ const SavedItem = () => {
     fetchSavedFolderData();
   }, [fetchSavedFolderData]);
 
-  if (loading) return <Loading />;
-  if (!folderData) return <div>No folder data found</div>;
+  if (loading) {
+    return (
+      <div className="px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6">
+        <PackageLoading />
+      </div>
+    );
+  }
+
+  if (!folderData) {
+    return <div>No folder data found</div>;
+  }
 
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">

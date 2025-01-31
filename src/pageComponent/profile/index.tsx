@@ -447,7 +447,7 @@ const ProfilePage = () => {
                           ? item.service[0].platform
                           : "No Platform"
                       }
-                      display={item.display || item.createdBy?.avatar || ""}
+                      display={item.display || item.createdBy?.avatar || "/dummy_image.jpg"}
                       title={
                         item.service && item.service.length > 0
                           ? `${item.service[0].platform}, ${item.service[0].category}`

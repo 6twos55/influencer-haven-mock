@@ -24,16 +24,26 @@ export const Loading = () => {
   );
 };
 
-export const PackageLoading = () => {
+export const PackageLoading = ({ open }: { open?: boolean }) => {
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4">
-        <Skeleton
-          height={300}
-          width={"100%"}
-          baseColor="#f0f0f0"
-          highlightColor="#e0e0e0"
-        />
+      <div
+        className={`w-[100%] gap-3 grid grid-cols-1 ${
+          open
+            ? "lg:gap-3 md:grid-cols-2 lg:grid-cols-3"
+            : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
+        }`}
+      >
+        {Array.from({ length: open ? 6 : 8 }).map((_, index) => (
+          <Skeleton
+            key={index}
+            height={350}
+            width={300}
+            baseColor="#e8e8e8ac"
+            highlightColor="#8b8b8bac"
+            borderRadius={20}
+          />
+        ))}
       </div>
     </>
   );

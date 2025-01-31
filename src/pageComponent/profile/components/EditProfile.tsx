@@ -82,66 +82,70 @@ const EditProfile = ({
   ]);
 
   const handleSave = async () => {
-  setLoading(true);
+    setLoading(true);
 
-  try {
-    const payload: Record<string, any> = {};
+    try {
+      const payload: Record<string, any> = {};
 
-    if (username.trim() !== initial_username) {
-      payload.username = username.trim();
-    }
-    if (firstName.trim() !== initial_firstName) {
-      payload.firstName = firstName.trim();
-    }
-    if (lastName.trim() !== initial_lastName) {
-      payload.lastName = lastName.trim();
-    }
-    if (description.trim() !== initial_description) {
-      payload.description = description.trim();
-    }
-    if (avatar !== initial_avatar) {
-      payload.avatar = avatar;
-    }
-    if (backdrop !== initial_backdrop) {
-      payload.backdrop = backdrop;
-    }
+      if (username.trim() !== initial_username) {
+        payload.username = username.trim();
+      }
+      if (firstName.trim() !== initial_firstName) {
+        payload.firstName = firstName.trim();
+      }
+      if (lastName.trim() !== initial_lastName) {
+        payload.lastName = lastName.trim();
+      }
+      if (description.trim() !== initial_description) {
+        payload.description = description.trim();
+      }
+      if (avatar !== initial_avatar) {
+        payload.avatar = avatar;
+      }
+      if (backdrop !== initial_backdrop) {
+        payload.backdrop = backdrop;
+      }
 
-    if (Object.keys(payload).length > 0) {
-      const response = await apiRequest("PATCH", "/user", payload);
-      if (response.success) {
-        toast({
-          title: "Success",
-          description: "Profile updated successfully!",
-        });
-        onClose();
-        setOpen(false);
-        dispatch(
-          setUser({
-            username: payload.username || initial_username,
-            avatar: payload.avatar || initial_avatar,
-          })
-        );
+      if (Object.keys(payload).length > 0) {
+        const response = await apiRequest("PATCH", "/user", payload);
+        if (response.success) {
+          toast({
+            title: "Success",
+            description: "Profile updated successfully!",
+          });
+
+          const userUpdatePayload: Partial<{
+            username: string;
+            avatar: string;
+          }> = {};
+          if (payload.username) userUpdatePayload.username = payload.username;
+          if (payload.avatar) userUpdatePayload.avatar = payload.avatar;
+
+          dispatch(setUser(userUpdatePayload));
+
+          onClose();
+          setOpen(false);
+        } else {
+          toast({
+            title: "Error",
+            description: `Failed to update Profile, Try again later, ${response.message}`,
+          });
+        }
       } else {
         toast({
-          title: "Error",
-          description: `Failed to update Profile, Try again later, ${response.message}`,
+          title: "No Changes",
+          description: "No changes were made to the profile.",
         });
       }
-    } else {
+    } catch (error) {
       toast({
-        title: "No Changes",
-        description: "No changes were made to the profile.",
+        title: "Error",
+        description: `An unexpected error occurred while updating Profile. ${error}`,
       });
+    } finally {
+      setLoading(false);
     }
-  } catch (error) {
-    toast({
-      title: "Error",
-      description: `An unexpected error occurred while updating Profile. ${error}`,
-    });
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   const handleImageChange = async (
     e: ChangeEvent<HTMLInputElement>,

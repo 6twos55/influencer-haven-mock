@@ -54,43 +54,42 @@ export default function RedirectPage() {
           if (type === "login") {
             if (regularProfile === "false") {
               router.push("/signup?type=setName");
-            }
-            if (regularProfile === "true") {
-              const response = await apiRequest("GET", "/user");
+            } else if (regularProfile === "true") {
+              try {
+                const response = await apiRequest("GET", "/user");
 
-              console.log("this is user data", response);
-
-              if (response.success) {
-                dispatch(
-                  setUser({
-                    firstName: response.data.profile?.firstname,
-                    lastName: response.data.profile?.lastname,
-                    username: response.data.profile?.username,
-                    accountType: response.data.accountType,
-                    verified: response.data.verified,
-                    email: email,
-                    id: id,
-                    isAuthenticated: true,
-                  })
-                );
-              } else {
+                if (response.success) {
+                  dispatch(
+                    setUser({
+                      firstName: response.data.profile?.firstname,
+                      lastName: response.data.profile?.lastname,
+                      username: response.data.profile?.username,
+                      accountType: response.data.accountType,
+                      verified: response.data.verified,
+                      email: email,
+                      id: id,
+                      isAuthenticated: true,
+                    })
+                  );
+                  router.push("/");
+                } else {
+                  throw new Error(response.message);
+                }
+              } catch (error) {
                 toast({
                   title: "Error",
-                  description: response.message,
+                  description: "Failed to fetch user data. Please try again.",
                 });
               }
-
-              router.push("/");
             }
-          }
-
-          if (type === "signup") {
+          } else if (type === "signup") {
             router.push("/signup?type=setName");
           }
         } else {
           throw new Error("Invalid redirect type");
         }
       } catch (err) {
+        console.error("Redirect error:", err);
         toast({
           title: "Error",
           description: `${err}, Try again.`,

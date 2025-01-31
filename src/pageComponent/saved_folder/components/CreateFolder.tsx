@@ -18,12 +18,12 @@ import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../../utils/apiRequest";
 import { isValidInput, validateInputs } from "../../../../utils/validation";
 import { ValidationErrors } from "../../../../utils/type";
+import { setFolders } from "@/store/slice/folderSlice";
+import { useAppDispatch } from "@/store/hooks";
 
-const CreateFolder = ({
-  fetchSavedFolderData,
-}: {
-  fetchSavedFolderData: () => void;
-}) => {
+const CreateFolder = () => {
+  const dispatch = useAppDispatch();
+
   const [folderName, setFolderName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ValidationErrors>({});
@@ -52,7 +52,13 @@ const CreateFolder = ({
           title: "Success",
           description: "Saved Folder created successfully!",
         });
-        fetchSavedFolderData();
+
+        apiRequest("GET", "/save/folder").then((res) => {
+          
+          if (res.success) {
+            dispatch(setFolders(res.data.results));
+          }
+        });
         setOpen(false);
         setFolderName("");
       } else {
@@ -76,17 +82,23 @@ const CreateFolder = ({
 
   return (
     <>
-      <Button onClick={() => {
-        setOpen(true)
-      }} className="flex items-center gap-2">
+      <Button
+        onClick={() => {
+          setOpen(true);
+        }}
+        className="flex items-center gap-2"
+      >
         <FiPlus /> <span className="hidden lg:flex">Create</span>
       </Button>
 
-      <Dialog open={open} onOpenChange={() => {
-        setOpen(false)
-        setFolderName("")
-        setError({})
-      }}>
+      <Dialog
+        open={open}
+        onOpenChange={() => {
+          setOpen(false);
+          setFolderName("");
+          setError({});
+        }}
+      >
         <DialogContent className="md:h-[50vh] h-[100dvh] md:max-w-[50%] max-h-[100dvh] md:max-h-[80vh]">
           <DialogHeader>
             <DialogTitle>Create a Folder</DialogTitle>

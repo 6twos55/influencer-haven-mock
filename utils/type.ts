@@ -89,6 +89,7 @@ export type GetSavedFolder = {
   savedContent?: SavedContent[] | null;
 };
 
+
 export type GetSavedFolderContent = {
   folderId: string;
   folderName: string;
@@ -100,6 +101,7 @@ export type SavedContent = {
   display: string;
   price: number;
   _id: string;
+  packageId: string;
 };
 
 export type PaginationData = {

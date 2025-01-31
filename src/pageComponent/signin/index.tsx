@@ -20,6 +20,7 @@ const SignIn = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ValidationErrors>({});
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const { toast } = useToast();
   const router = useRouter();
@@ -57,11 +58,9 @@ const SignIn = () => {
               })
             );
 
-
             const userData = await apiRequest("GET", "/user");
 
             if (userData.success) {
-              console.log(userData.data)
               dispatch(
                 setUser({
                   id: response.id,
@@ -112,6 +111,7 @@ const SignIn = () => {
   };
 
   const signInWithGoogle = () => {
+    setGoogleLoading(true);
     const url = getUrl();
     window.location.href = `${url}/googleOauth/google`;
   };
@@ -149,7 +149,7 @@ const SignIn = () => {
 
           <Button
             className="w-full py-[1.5rem]"
-            disabled={loading}
+            disabled={loading || googleLoading}
             onClick={!loading ? handleSigninSubmit : undefined}
           >
             {loading ? (
@@ -172,17 +172,26 @@ const SignIn = () => {
           </div>
           <Button
             onClick={signInWithGoogle}
+            disabled={googleLoading}
             variant="outline"
             className="py-5 hover:bg-[#e6c0ff4a] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
           >
-            <Image
-              src={google_logo}
-              height="100"
-              width="100"
-              className="w-10 object-cover"
-              alt="google"
-            />
-            Continue with Google
+            <div className="flex items-center gap-2">
+              <Image
+                src={google_logo}
+                height="100"
+                width="100"
+                className="w-10 object-cover"
+                alt="google"
+              />
+              {googleLoading ? (
+                <>
+                  <LoaderCircle className="animate-spin" /> Redirecting...
+                </>
+              ) : (
+                <>Continue with Google</>
+              )}
+            </div>
           </Button>
         </div>
       </div>
