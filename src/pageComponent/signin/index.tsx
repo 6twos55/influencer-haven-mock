@@ -94,7 +94,6 @@ const SignIn = () => {
         })
         .catch((error) => {
           setLoading(false);
-          console.error("Sign-in error:", error);
           toast({
             title: "Error",
             description: "An unexpected error occurred. Please try again.",
@@ -102,7 +101,6 @@ const SignIn = () => {
         });
     } catch (error) {
       setLoading(false);
-      console.error("Unexpected error:", error);
       toast({
         title: "Error",
         description: "An unexpected error occurred.",

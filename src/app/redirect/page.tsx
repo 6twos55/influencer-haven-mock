@@ -89,7 +89,6 @@ export default function RedirectPage() {
           throw new Error("Invalid redirect type");
         }
       } catch (err) {
-        console.error("Redirect error:", err);
         toast({
           title: "Error",
           description: `${err}, Try again.`,

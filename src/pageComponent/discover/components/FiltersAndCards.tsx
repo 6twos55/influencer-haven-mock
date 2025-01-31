@@ -53,7 +53,6 @@ export const FiltersAndCards = () => {
         "GET",
         `/package?includeUser=true&page=${page}`
       );
-      console.log(response);
       if (response.success) {
         setGetPackage(response?.data?.results);
         setPaginationData(response?.data?.pagination);

@@ -111,7 +111,6 @@ const ProfilePage = () => {
       const response = await apiRequest("GET", "/user");
       setNewUserProfileData(response.data);
     } catch (err) {
-      console.error(err);
       setError("Failed to fetch user data");
     } finally {
       setLoading(false);
@@ -136,7 +135,6 @@ const ProfilePage = () => {
         `/package/user?includeUser=true&page=${page}`
       );
 
-      console.log(response);
       if (response.data) {
         setGetPackage(response.data.results);
         setPaginationData(response.data.pagination);

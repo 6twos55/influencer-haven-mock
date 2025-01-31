@@ -331,7 +331,6 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     const userData = await apiRequest("GET", "/user");
 
     if (userData.success) {
-      console.log(userData.data);
       dispatch(
         setUser({
           id: userData.data.id,
