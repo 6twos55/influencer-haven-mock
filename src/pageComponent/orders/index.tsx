@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { TbReceipt } from "react-icons/tb";
-import { IoHourglassOutline, IoSearch, IoFilterSharp } from "react-icons/io5";
+import { IoHourglassOutline, IoFilterSharp } from "react-icons/io5";
+import { PiMagnifyingGlass } from "react-icons/pi";
 import { SiTicktick } from "react-icons/si";
 import { HiOutlineCurrencyDollar } from "react-icons/hi2";
 import { FaUserAlt } from "react-icons/fa";
@@ -192,7 +193,7 @@ const OrdersPage = () => {
 
             <span className="flex gap-1.5 xs:justify-between">
               <div className="flex items-center gap-1 py-2 px-2 sm:py-[10px] sm:px-[14px] rounded-lg bg-[#E5E5E5] dark:bg-[#1a1a1a] min-w-0">
-                <IoSearch className="text-sm" />
+                <PiMagnifyingGlass className="text-sm" />
                 <input
                   id="search"
                   type="text"
