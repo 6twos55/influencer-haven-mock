@@ -233,7 +233,7 @@ const OrdersPage = () => {
                     STATUS
                   </TableHead>
                   <TableHead className="text-right text-[11px] sm:text-[12px] lg:text-[13px]">
-                    TOTAL
+                    AMOUNT
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -293,7 +293,10 @@ const OrdersPage = () => {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-[11px] sm:text-[12px] lg:text-[13px] font-medium sm:text-center py-4 md:py-5">
+                    <TableCell
+                      colSpan={6}
+                      className="text-[11px] sm:text-[12px] lg:text-[13px] font-medium sm:text-center py-4 md:py-5"
+                    >
                       No matches for this search
                     </TableCell>
                   </TableRow>
