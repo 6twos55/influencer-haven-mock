@@ -53,6 +53,7 @@ export const FiltersAndCards = () => {
         "GET",
         `/package?includeUser=true&page=${page}`
       );
+
       if (response.success) {
         setGetPackage(response?.data?.results);
         setPaginationData(response?.data?.pagination);
@@ -299,6 +300,7 @@ export const FiltersAndCards = () => {
                     <ProductCard
                       key={index}
                       id={item._id}
+                      createdById={item.createdBy?._id}
                       name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
                       username={
                         item.createdBy?.profile?.username || "Anonymous"

@@ -11,6 +11,7 @@ import ViewPackageDetails from "@/pageComponent/discover/components/ViewPackageD
 
 interface ProductCardProps {
   id?: string;
+  createdById?: string;
   name: string;
   username: string;
   coverImg: string;
@@ -24,6 +25,7 @@ interface ProductCardProps {
 
 export default function ProductCard({
   id,
+  createdById,
   name,
   username,
   coverImg,
@@ -70,7 +72,7 @@ export default function ProductCard({
                 </p>
               </div>
 
-              {userData.isAuthenticated && id && id !== userData.id && (
+              {userData.isAuthenticated && id && createdById !== userData.id && (
                 <div
                   onClick={(e) => e.stopPropagation()}
                   className="rounded-full p-[5px] flex items-center bg-white cursor-pointer"
