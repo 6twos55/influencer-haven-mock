@@ -99,18 +99,17 @@ const SignUp = () => {
 
       const res = await apiRequest("POST", "/auth/sign-up", payload);
 
-      if (res.success === true) {
-        Cookies.set("Access", res.data?.token, {
-          secure: true,
-          expires: 2,
-          sameSite: "Strict",
-        });
+      if (res.success) {
+        console.log(res.data);
+
+        document.cookie = `Access=${
+          res.data.token.access
+        }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
 
         dispatch(
           setUser({
-            id: res.data?.userId,
-            email: res.data?.email,
-            verified: res.data?.verified,
+            id: res.data.id,
+            email: res.data.email,
           })
         );
 
@@ -122,14 +121,18 @@ const SignUp = () => {
         handleNext();
       } else {
         toast({
-          title: "Error",
-          description: res.message || "Sign-up failed. Please try again.",
+          title: "Sign-up Failed",
+          description:
+            res.message ||
+            "Please check your email and password and try again.",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again.",
+        title: "Sign-up Error",
+        description:
+          error.message ||
+          "Network error. Please check your connection and try again.",
       });
     } finally {
       setLoading(false);
@@ -153,7 +156,7 @@ const SignUp = () => {
       if (isNaN(otpCode) || value.length !== 6) {
         toast({
           title: "Invalid OTP",
-          description: "Please enter a valid 6-digit OTP",
+          description: "Please enter a valid 6-digit OTP code",
         });
         setLoading(false);
         return;
@@ -164,40 +167,52 @@ const SignUp = () => {
       };
 
       const res = await apiRequest("POST", "/otp/verify", payload);
-      if (res.success === true) {
+
+      if (res.success) {
         setError({});
-        handleNext();
+
+        dispatch(
+          setUser({
+            verified: "true",
+          })
+        );
 
         toast({
           title: "Verification Successful",
           description: "Your email has been verified",
         });
+
+        handleNext();
       } else {
         switch (res.message) {
           case "OTP CODE NOT MATCH":
             toast({
               title: "Verification Failed",
-              description: "The OTP code does not match. Please try again.",
+              description:
+                "The OTP code you entered is incorrect. Please try again.",
             });
             break;
           case "OTP Code Expired":
             toast({
               title: "OTP Expired",
               description:
-                "The OTP code has expired. Please request a new code.",
+                "The verification code has expired. Please request a new code.",
             });
             break;
           default:
             toast({
               title: "Verification Error",
-              description: res.message || "An unexpected error occurred",
+              description:
+                res.message || "Failed to verify your email. Please try again.",
             });
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       toast({
-        title: "Error",
-        description: "Failed to verify OTP. Please try again.",
+        title: "Verification Error",
+        description:
+          error.message ||
+          "Network error during verification. Please try again.",
       });
     } finally {
       setLoading(false);
@@ -213,36 +228,35 @@ const SignUp = () => {
 
       if (res.success === true) {
         toast({
-          title: "Success",
-          description: "A new OTP has been sent to your registered email",
+          title: "OTP Sent",
+          description: "A new verification code has been sent to your email",
         });
       } else {
         toast({
-          title: "Error",
-          description: res.message || "Failed to resend OTP",
+          title: "Failed to Send OTP",
+          description:
+            res.message ||
+            "Could not send verification code. Please try again.",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       toast({
-        title: "Error",
-        description: "Failed to resend OTP. Please try again.",
+        title: "OTP Error",
+        description:
+          error.message ||
+          "Network error while sending verification code. Please try again.",
       });
     } finally {
       setIsResending(false);
     }
   };
-  useEffect(() => {
-    if (timer > 0) {
-      const countdown = setTimeout(() => setTimer(timer - 1), 1000);
-      return () => clearTimeout(countdown);
-    }
-  }, [timer]);
 
   const handleImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) {
       toast({
-        description: "No file selected",
+        title: "Upload Error",
+        description: "Please select an image file to upload",
       });
       return;
     }
@@ -261,25 +275,27 @@ const SignUp = () => {
       });
 
       if (!uploadResponse.success) {
-        throw new Error("Failed to upload image");
+        throw new Error(uploadResponse.message || "Failed to upload image");
       }
 
       setAvatar(base64String);
       setAvatarUpload(uploadResponse.data);
 
       const newAvatarPayload = { avatar: avatarUpload };
-
       const response = await apiRequest("PATCH", "/user", newAvatarPayload);
 
       if (response.success) {
         toast({
-          description: "Uploaded ✅",
+          title: "Success",
+          description: "Profile picture updated successfully",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       toast({
-        title: "Error",
-        description: `Failed to upload image: ${error}`,
+        title: "Upload Failed",
+        description:
+          error.message ||
+          "Failed to upload image. Please try a different image or try again later.",
       });
       setAvatar(null);
     } finally {
@@ -314,8 +330,8 @@ const SignUp = () => {
 
       if (res.success) {
         toast({
-          title: "Success",
-          description: "Profile completed successfully!",
+          title: "Profile Complete",
+          description: "Your profile has been set up successfully!",
         });
         if (typeof window !== "undefined") {
           localStorage.removeItem("signupStep");
@@ -324,14 +340,18 @@ const SignUp = () => {
         router.replace("/onboarding");
       } else {
         toast({
-          title: "Error",
-          description: res.message || "Failed to complete profile",
+          title: "Profile Update Failed",
+          description:
+            res.message ||
+            "Could not complete your profile. Please check your information and try again.",
         });
       }
-    } catch (error) {
+    } catch (error: any) {
       toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again.",
+        title: "Profile Error",
+        description:
+          error.message ||
+          "Network error while updating profile. Please try again.",
       });
     } finally {
       setLoading(false);
@@ -542,7 +562,7 @@ const SignUp = () => {
             <Button
               className="w-full py-[1.5rem]"
               onClick={handleProfileSubmit}
-              disabled={loading}
+              disabled={loading || avatarLoading}
             >
               {loading ? (
                 <div className="flex items-center gap-2">
