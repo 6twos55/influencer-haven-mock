@@ -9,7 +9,7 @@ interface EmptyStateProps {
 
 const EmptyState = ({ button, icon, header, paragraph }: EmptyStateProps) => {
   return (
-    <div className="flex h-[70vh] flex-1 text-center items-center justify-center flex-col gap-2">
+    <div className="flex h-[70vh] w-[100%] flex-1 text-center items-center justify-center flex-col gap-2">
       <div className="p-2 rounded-full dark:bg-[#5555557a] bg-[#b6b6b67a]">{icon}</div>
 
       <h2 className="font-medium">{header}</h2>
