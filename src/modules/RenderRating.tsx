@@ -69,12 +69,6 @@ interface ReviewCardProps {
   comment?: string;
   buttonLabel: string;
   onButtonClick: () => void;
-  response?: {
-    responderName: string;
-    responderImage: StaticImageData;
-    responderDate: string;
-    responseText: string;
-  };
 }
 export function ReviewCard({
   userName,
@@ -84,7 +78,6 @@ export function ReviewCard({
   comment,
   buttonLabel,
   onButtonClick,
-  response,
 }: ReviewCardProps) {
   return (
     <div className="snap-center flex-shrink-0 w-full sm:w-1/2 lg:w-1/4 flex flex-col gap-2">
@@ -108,28 +101,6 @@ export function ReviewCard({
         </Button>
       </div>
       <span className="text-[13px]">{comment}</span>
-
-      {response && (
-        <div className="flex pl-[3.5rem] mt-3 flex-col bg-[#fff] dark:bg-[#121212] relative gap-2">
-          <div className="border-b rounded-bl-xl border-[#888888b2] border-l w-[50px] h-[30px] absolute top-0 left-[2rem]"></div>
-          <div className="flex items-center z-[2] pl-3 bg-[#fff] dark:bg-[#121212] gap-2">
-            <Image
-              src={response.responderImage}
-              height={1000}
-              width={1000}
-              className="h-[2.5rem] w-[2.5rem] object-cover rounded-lg"
-              alt=""
-            />
-            <div className="flex flex-col">
-              <span className="font-medium">{response.responderName}</span>
-              <span className="text-[13px] text-[#888]">
-                {response.responderDate}
-              </span>
-            </div>
-          </div>
-          <span className="text-[13px]">{response.responseText}</span>
-        </div>
-      )}
     </div>
   );
 }

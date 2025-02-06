@@ -78,13 +78,13 @@ const ViewPackage = ({
         </Button>
       </>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[70%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[70vh]">
+        <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[80%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[70vh]">
           <DialogHeader>
             <DialogTitle>Package Details</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 overflow-y-auto">
-            <div className="flex flex-col lg:flex-row md:gap-[2rem] gap-[1rem]">
-              <div className="relative md:w-[60%] lg:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
+            <div className="flex flex-col md:flex-row md:gap-[2rem] gap-[1rem]">
+              <div className="relative w-full md:w-[60%] lg:sticky md:top-0 h-[15rem] md:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
                 <Image
                   src={packageImage || ""}
                   alt="Package Cover"
