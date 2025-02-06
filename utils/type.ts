@@ -83,6 +83,12 @@ export type packageCardProps = {
   createdBy?: CreatedBy;
 };
 
+export type GetMyFaq = {
+  _id: string;
+  answer: string;
+  question: string;
+};
+
 export type GetSavedFolder = {
   _id: string;
   folderName: string;
@@ -110,3 +116,26 @@ export type PaginationData = {
   totalPages: number;
   pageSize: number;
 };
+
+export type NewFaqData = {
+  faqId: string;
+  answer: string;
+  question: string;
+};
+
+export type profilePropsComponent = {
+  loading: boolean;
+  error: string | null;
+  owned: boolean,
+  edit?: boolean,
+  canEdit?: boolean,
+  userData: UserProfileDataProps,
+  packages: packageCardProps[]
+  getFaqs: NewFaqData[]
+  packagePaginationData: PaginationData;
+  closeFunc?: () => void;
+  fetchPackages?: () => void;
+  fetchFaqs?: () => void;
+  fetchUser?: () => void;
+  pageChange: (value: number) => void;
+}

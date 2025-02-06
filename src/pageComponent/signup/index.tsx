@@ -396,8 +396,8 @@ const SignUp = () => {
             >
               <Image
                 src={google_logo}
-                height="100"
-                width="100"
+                height={100}
+                width={100}
                 className="w-10 object-cover"
                 alt="google"
               />

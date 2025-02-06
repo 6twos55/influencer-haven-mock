@@ -20,6 +20,8 @@ const FAQ = ({ faqs }: FAQ) => {
           <Image
             src={questionmarks}
             alt="Question marks image"
+            height={1000}
+            width={1000}
             className="hidden sm:block w-20 sm:w-32 md:w-36 lg:w-44"
           />
           <div>

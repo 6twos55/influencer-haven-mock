@@ -29,14 +29,14 @@ import ConfirmPopUp from "@/modules/ConfirmPopUp";
 
 interface EditPackageProps {
   _id?: string;
-  onClose: () => void;
-
+  onClose?: () => void;
   initial_price: string;
   initial_description: string;
   initial_image: string;
   initial_platform: string;
   initial_category: string;
   initial_duration: string;
+  canEdit?: boolean;
 }
 
 const EditPackage = ({
@@ -48,6 +48,7 @@ const EditPackage = ({
   initial_platform,
   initial_category,
   initial_duration,
+  canEdit,
 }: EditPackageProps) => {
   const formatCurrency = (inputValue: string) => {
     const cleanValue = inputValue.replace(/[,$]/g, "");
@@ -126,7 +127,7 @@ const EditPackage = ({
           title: "Success",
           description: "Package updated successfully!",
         });
-        onClose();
+        onClose?.();
         setOpen(false);
       } else {
         toast({
@@ -155,7 +156,7 @@ const EditPackage = ({
           title: "Success",
           description: "Package deleted successfully!",
         });
-        onClose();
+        onClose?.();
         setOpen(false);
       } else {
         toast({
@@ -174,128 +175,140 @@ const EditPackage = ({
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <div className="p-2 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] w-fit">
+    <>
+      <>
+        <Button
+          onClick={() => setOpen(true)}
+          className="p-2 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] w-fit"
+        >
           <PiPencilSimple />
-        </div>
-      </DialogTrigger>
-      <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[80%] max-h-[100dvh] md:max-h-[80vh]">
-        <DialogHeader>
-          <DialogTitle>Edit your content packages</DialogTitle>
-          <DialogDescription>
-            Content packages are listed on your profile and can be purchased by
-            brands. Unsure what to charge? iHaven takes a 15% fee.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="space-y-4 overflow-y-auto">
-          <div className="flex flex-col md:gap-[2rem] gap-[1rem] md:flex-row ">
-            <div className="md:w-[50%] relative lg:w-[40%] md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
-              <Image
-                src={packageImage || ""}
-                alt="Package Cover"
-                className="object-cover rounded-lg"
-              />
-              <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">
-                (Not editable)
-              </span>
-            </div>
+        </Button>
+      </>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[80%] max-h-[100dvh] md:max-h-[80vh]">
+          <DialogHeader>
+            <DialogTitle>Edit your content packages</DialogTitle>
+            <DialogDescription>
+              Content packages are listed on your profile and can be purchased
+              by brands. Unsure what to charge? iHaven takes a 15% fee.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 overflow-y-auto">
+            <div className="flex flex-col md:gap-[2rem] gap-[1rem] md:flex-row ">
+              <div className="md:w-[50%] relative lg:w-[40%] md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg">
+                <Image
+                  src={packageImage || ""}
+                  alt="Package Cover"
+                  className="object-cover w-[100%] h-[100%] rounded-lg"
+                  height={1000}
+                  width={1000}
+                />
 
-            <div className="md:w-[60%] w-full flex flex-col gap-[1.3rem] ">
-              <div className="flex flex-1 flex-col gap-2 ">
-                <div className="text-[14px] font-medium">
-                  Platform{" "}
-                  <span className="text-[10px] text-[#888]">
-                    (Not editable)
-                  </span>
+                <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">
+                  (Not editable)
+                </span>
+              </div>
+
+              <div className="md:w-[60%] w-full flex flex-col gap-[1.3rem] ">
+                <div className="flex flex-1 flex-col gap-2 ">
+                  <div className="text-[14px] font-medium">
+                    Platform{" "}
+                    <span className="text-[10px] text-[#888]">
+                      (Not editable)
+                    </span>
+                  </div>
+                  <DynamicDropdown
+                    options={platformOptions}
+                    placeholder="Choose an option"
+                    value={selectedPlatform}
+                    onChange={(value) => setSelectedPlatform(value)}
+                    disabled={true}
+                  />
                 </div>
-                <DynamicDropdown
-                  options={platformOptions}
-                  placeholder="Choose an option"
-                  value={selectedPlatform}
-                  onChange={(value) => setSelectedPlatform(value)}
-                  disabled={true}
-                />
-              </div>
 
-              <div className="flex flex-1  flex-col gap-2 ">
-                <div className="text-[14px] font-medium">
-                  Category{" "}
-                  <span className="text-[10px] text-[#888]">
-                    (Not editable)
-                  </span>
+                <div className="flex flex-1  flex-col gap-2 ">
+                  <div className="text-[14px] font-medium">
+                    Category{" "}
+                    <span className="text-[10px] text-[#888]">
+                      (Not editable)
+                    </span>
+                  </div>
+                  <DynamicDropdown
+                    options={ValueCategories}
+                    placeholder="Choose an option"
+                    value={selectedCategory}
+                    onChange={(value) => setSelectedCategory(value)}
+                    disableSelectItem={(value) => value !== "Crypto"}
+                    disabled={true}
+                  />
                 </div>
-                <DynamicDropdown
-                  options={ValueCategories}
-                  placeholder="Choose an option"
-                  value={selectedCategory}
-                  onChange={(value) => setSelectedCategory(value)}
-                  disableSelectItem={(value) => value !== "Crypto"}
-                  disabled={true}
-                />
-              </div>
 
-              <div className="flex flex-1 flex-col gap-2 ">
-                <div className="text-[14px] font-medium">Description</div>
-                <Textarea
-                  placeholder="Package description..."
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  error={error.description}
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col gap-2 ">
-                <div className="text-[14px] font-medium">Price (USD)</div>
-                <Input
-                  placeholder="Add pricing"
-                  value={priceValue}
-                  onChange={handleInputChange}
-                  error={error.priceValue}
-                />
-              </div>
-              <div className="flex flex-1  flex-col gap-2 ">
-                <div className="text-[14px] font-medium">
-                  Duration{" "}
-                  <span className="text-[10px] text-[#888]">
-                    (Not editable)
-                  </span>
+                <div className="flex flex-1 flex-col gap-2 ">
+                  <div className="text-[14px] font-medium">Description</div>
+                  <Textarea
+                    placeholder="Package description..."
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    error={error.description}
+                  />
                 </div>
-                <DynamicDropdown
-                  options={durationOptions}
-                  placeholder="Choose an option"
-                  value={selectedDuration}
-                  onChange={(value) => setSelectedDuration(value)}
-                  disabled={true}
-                />
+
+                <div className="flex flex-1 flex-col gap-2 ">
+                  <div className="text-[14px] font-medium">Price (USD)</div>
+                  <Input
+                    placeholder="Add pricing"
+                    value={priceValue}
+                    onChange={handleInputChange}
+                    error={error.priceValue}
+                  />
+                </div>
+                <div className="flex flex-1  flex-col gap-2 ">
+                  <div className="text-[14px] font-medium">
+                    Duration{" "}
+                    <span className="text-[10px] text-[#888]">
+                      (Not editable)
+                    </span>
+                  </div>
+                  <DynamicDropdown
+                    options={durationOptions}
+                    placeholder="Choose an option"
+                    value={selectedDuration}
+                    onChange={(value) => setSelectedDuration(value)}
+                    disabled={true}
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <DialogFooter className="md:flex nd:items-end md:justify-end ">
-          <ConfirmPopUp
-            triggerText={deleteLoading ? <LoaderCircle /> : "Delete package"}
-            confirmText="Delete"
-            cancelText="Cancel"
-            title="Delete package?"
-            description="This action cannot be undone. Are you sure you want to delete this package?"
-            handleConfirm={handleDelete}
-            loading={deleteLoading || loading}
-          />
-          <DialogClose asChild>
-            <Button disabled={loading || deleteLoading} variant="ghost">
-              Cancel
-            </Button>
-          </DialogClose>
-          <Button
-            onClick={handleEditPackage}
-            disabled={loading || deleteLoading}
-          >
-            {loading ? <LoaderCircle /> : "Save"}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <DialogFooter className="md:flex nd:items-end md:justify-end ">
+            <ConfirmPopUp
+              triggerText={deleteLoading ? <LoaderCircle /> : "Delete package"}
+              confirmText="Delete"
+              cancelText="Cancel"
+              title="Delete package?"
+              description="This action cannot be undone. Are you sure you want to delete this package?"
+              handleConfirm={handleDelete}
+              loading={deleteLoading || loading}
+            />
+            <DialogClose asChild>
+              <Button disabled={loading || deleteLoading} variant="ghost">
+                Cancel
+              </Button>
+            </DialogClose>
+            {canEdit && (
+              <>
+                <Button
+                  onClick={handleEditPackage}
+                  disabled={loading || deleteLoading}
+                >
+                  {loading ? <LoaderCircle /> : "Save"}
+                </Button>
+              </>
+            )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 
