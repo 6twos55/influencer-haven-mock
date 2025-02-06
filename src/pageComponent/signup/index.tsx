@@ -100,8 +100,6 @@ const SignUp = () => {
       const res = await apiRequest("POST", "/auth/sign-up", payload);
 
       if (res.success) {
-        console.log(res.data);
-
         document.cookie = `Access=${
           res.data.token.access
         }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
@@ -285,6 +283,12 @@ const SignUp = () => {
       const response = await apiRequest("PATCH", "/user", newAvatarPayload);
 
       if (response.success) {
+        dispatch(
+          setUser({
+            avatar: response.avatar,
+          })
+        );
+        
         toast({
           title: "Success",
           description: "Profile picture updated successfully",
