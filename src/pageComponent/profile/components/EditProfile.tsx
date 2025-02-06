@@ -202,146 +202,154 @@ const EditProfile = ({
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <Button variant="outline">Edit Profile</Button>
-      </DialogTrigger>
-      <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[80vh]">
-        <DialogHeader>
-          <DialogTitle>Edit Profile</DialogTitle>
-        </DialogHeader>
-        <div className="space-y-4 overflow-y-auto">
-          <div className="relative flex justify-center items-center">
-            {backdropLoading ? (
-              <div className="rounded-lg w-full h-[18vh] flex items-center justify-center bg-[#D9D9D9] dark:bg-[#13141E]">
-                <LoaderCircle className="animate-spin" />
-              </div>
-            ) : (
-              <Image
-                src={backdrop || "/dummy_image.jpg"}
-                height={1000}
-                alt="Banner"
-                width={1000}
-                className="rounded-lg w-full object-cover h-[18vh] bg-[#D9D9D9] dark:bg-[#13141E]"
-              />
-            )}
-            <div className="absolute top-2 left-2 text-white bg-[#0000003d] px-2 py-[2px] text-[13px] rounded-full">
-              Edit your banner
-            </div>
-            <div className="p-2 dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-2 top-2 w-fit">
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
-                className="hidden"
-                id="backdropUpload"
-                onChange={(e) => handleImageChange(e, "backdrop")}
-              />
-              <label htmlFor="backdropUpload" className="cursor-pointer">
-                <PiPencilSimple />
-              </label>
-            </div>
-          </div>
+    <>
+      <Button
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
+        Edit Profile
+      </Button>
 
-          <div className="flex items-center -mt-10 justify-center">
-            <div className="relative w-fit">
-              {avatarLoading ? (
-                <div className="h-[5rem] w-[5rem] rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger></DialogTrigger>
+        <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[80vh]">
+          <DialogHeader>
+            <DialogTitle>Edit Profile</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 overflow-y-auto">
+            <div className="relative flex justify-center items-center">
+              {backdropLoading ? (
+                <div className="rounded-lg w-full h-[18vh] flex items-center justify-center bg-[#D9D9D9] dark:bg-[#13141E]">
                   <LoaderCircle className="animate-spin" />
                 </div>
               ) : (
                 <Image
-                  src={avatar || "/Profile_avatar_placeholder.png"}
+                  src={backdrop || "/dummy_image.jpg"}
                   height={1000}
+                  alt="Banner"
                   width={1000}
-                  className="h-[5rem] w-[5rem] object-cover rounded-full border-4 border-white dark:border-[#13141E]"
-                  alt="Profile"
+                  className="rounded-lg w-full object-cover h-[18vh] bg-[#D9D9D9] dark:bg-[#13141E]"
                 />
               )}
-              <div className="p-2 shadow-lg dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-0 top-0 w-fit">
+              <div className="absolute top-2 left-2 text-white bg-[#0000003d] px-2 py-[2px] text-[13px] rounded-full">
+                Edit your banner
+              </div>
+              <div className="p-2 dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-2 top-2 w-fit">
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
                   className="hidden"
-                  id="avatarUpload"
-                  onChange={(e) => handleImageChange(e, "avatar")}
+                  id="backdropUpload"
+                  onChange={(e) => handleImageChange(e, "backdrop")}
                 />
-                <label htmlFor="avatarUpload" className="cursor-pointer">
+                <label htmlFor="backdropUpload" className="cursor-pointer">
                   <PiPencilSimple />
                 </label>
               </div>
             </div>
-          </div>
 
-          {/* Form Fields */}
-          <div className="flex flex-1 flex-col gap-2">
-            <div className="text-[14px] font-medium">Username</div>
-            <Input
-              name="username"
-              value={username}
-              onChange={(e) => {
-                const inputValue = e.target.value;
-                if (!inputValue.startsWith("@")) {
-                  setUsername(inputValue);
-                } else {
-                  setUsername(inputValue.slice(1));
-                }
-              }}
-              placeholder="e.g @username"
-            />
-          </div>
+            <div className="flex items-center -mt-10 justify-center">
+              <div className="relative w-fit">
+                {avatarLoading ? (
+                  <div className="h-[5rem] w-[5rem] rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                    <LoaderCircle className="animate-spin" />
+                  </div>
+                ) : (
+                  <Image
+                    src={avatar || "/Profile_avatar_placeholder.png"}
+                    height={1000}
+                    width={1000}
+                    className="h-[5rem] w-[5rem] object-cover rounded-full border-4 border-white dark:border-[#13141E]"
+                    alt="Profile"
+                  />
+                )}
+                <div className="p-2 shadow-lg dark:border dark:border-[#cccccc25] cursor-pointer rounded-full bg-[#D9D9D9] dark:bg-[#13141E] absolute right-0 top-0 w-fit">
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"
+                    className="hidden"
+                    id="avatarUpload"
+                    onChange={(e) => handleImageChange(e, "avatar")}
+                  />
+                  <label htmlFor="avatarUpload" className="cursor-pointer">
+                    <PiPencilSimple />
+                  </label>
+                </div>
+              </div>
+            </div>
 
-          <div className="flex gap-3 flex-1 flex-col md:flex-row">
+            {/* Form Fields */}
             <div className="flex flex-1 flex-col gap-2">
-              <div className="text-[14px] font-medium">First Name</div>
+              <div className="text-[14px] font-medium">Username</div>
               <Input
-                name="firstName"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                placeholder="e.g John"
-                disabled
+                name="username"
+                value={username}
+                onChange={(e) => {
+                  const inputValue = e.target.value;
+                  if (!inputValue.startsWith("@")) {
+                    setUsername(inputValue);
+                  } else {
+                    setUsername(inputValue.slice(1));
+                  }
+                }}
+                placeholder="e.g @username"
               />
             </div>
 
+            <div className="flex gap-3 flex-1 flex-col md:flex-row">
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="text-[14px] font-medium">First Name</div>
+                <Input
+                  name="firstName"
+                  value={firstName}
+                  onChange={(e) => setFirstName(e.target.value)}
+                  placeholder="e.g John"
+                  disabled
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="text-[14px] font-medium">Last Name</div>
+                <Input
+                  name="lastName"
+                  value={lastName}
+                  onChange={(e) => setLastName(e.target.value)}
+                  placeholder="e.g Doe"
+                  disabled
+                />
+              </div>
+            </div>
+
             <div className="flex flex-1 flex-col gap-2">
-              <div className="text-[14px] font-medium">Last Name</div>
-              <Input
-                name="lastName"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                placeholder="e.g Doe"
-                disabled
+              <div className="text-[14px] font-medium">Description</div>
+              <textarea
+                name="description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]"
+                placeholder="Tell us who you are, what you do and how you do it."
               />
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col gap-2">
-            <div className="text-[14px] font-medium">Description</div>
-            <textarea
-              name="description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-[16px] border border-[#BCBCBC] dark:border-[#888]"
-              placeholder="Tell us who you are, what you do and how you do it."
-            />
-          </div>
-        </div>
-
-        <DialogFooter className="md:flex md:justify-end">
-          <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
-          </DialogClose>
-          <Button onClick={handleSave} disabled={!isDirty || loading}>
-            {loading ? (
-              <>
-                <LoaderCircle className="animate-spin mr-2" /> Saving...
-              </>
-            ) : (
-              "Save"
-            )}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <DialogFooter className="md:flex md:justify-end">
+            <DialogClose asChild>
+              <Button variant="ghost">Cancel</Button>
+            </DialogClose>
+            <Button onClick={handleSave} disabled={!isDirty || loading}>
+              {loading ? (
+                <>
+                  <LoaderCircle className="animate-spin mr-2" /> Saving...
+                </>
+              ) : (
+                "Save"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 

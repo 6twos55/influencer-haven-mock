@@ -19,6 +19,8 @@ const Navbar = () => {
           src={logo}
           alt="logo"
           quality={100}
+          height={1000}
+          width={1000}
           priority
           className="lg:w-[10rem] dark:hidden md:w-[6rem] w-[6rem]"
         />
@@ -26,6 +28,8 @@ const Navbar = () => {
           src={logoDark}
           alt="logo"
           quality={100}
+          height={1000}
+          width={1000}
           priority
           className="lg:w-[10rem] hidden dark:flex md:w-[6rem] w-[6rem]"
         />

@@ -177,8 +177,8 @@ const SignIn = () => {
             <div className="flex items-center gap-2">
               <Image
                 src={google_logo}
-                height="100"
-                width="100"
+                height={100}
+                width={1000}
                 className="w-10 object-cover"
                 alt="google"
               />

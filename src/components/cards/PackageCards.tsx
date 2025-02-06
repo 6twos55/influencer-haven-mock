@@ -7,6 +7,7 @@ interface PackageCardsProps {
   title: string;
   platform: string;
   price: number;
+  canEdit?: boolean;
   editComponent?: React.ReactNode;
   viewComponent?: React.ReactNode;
 }
@@ -16,6 +17,7 @@ const PackageCards = ({
   display,
   price,
   title,
+  canEdit,
   editComponent,
   viewComponent,
 }: PackageCardsProps) => {
@@ -31,7 +33,7 @@ const PackageCards = ({
         />
         <div className="flex justify-end w-full items-center gap-3 absolute right-2 top-2">
           {viewComponent}
-          {editComponent}
+          {canEdit && <>{editComponent}</>}
         </div>
       </div>
 

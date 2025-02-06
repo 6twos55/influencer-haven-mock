@@ -30,6 +30,7 @@ import {
   packageCardProps,
   PaginationData,
   UserProfileDataProps,
+  GetMyFaq,
 } from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
 import { Loading } from "../../modules/Loading";
@@ -52,11 +53,6 @@ type UserSocialMediaData = {
   youtube: string;
 };
 
-type GetMyFaq = {
-  _id: string;
-  answer: string;
-  question: string;
-};
 
 const ProfilePage = () => {
   const [newUserprofileData, setNewUserProfileData] =

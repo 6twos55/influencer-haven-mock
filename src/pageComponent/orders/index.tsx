@@ -289,7 +289,7 @@ const OrdersPage = () => {
                         </span>
                       </TableCell>
 
-                      <TableCell className="text-right text-[11px] sm:text-[12px] lg:text-[13px] text-gray-400">
+                      <TableCell className="text-right text-[11px] sm:text-[12px] lg:text-[13px] font-medium">
                         ${item.total.toFixed(2)}
                       </TableCell>
                     </TableRow>

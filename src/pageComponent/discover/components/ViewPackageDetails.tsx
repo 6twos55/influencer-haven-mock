@@ -68,7 +68,17 @@ export default function ViewPackageDetails({
                 <span className="font-medium">4.9</span>
                 <span className="text-sm text-[#888]">(159)</span>
               </div>
-              <div className="space-y-4">
+              <div className="space-y-2">
+              <h3 className="font-semibold">Description</h3>
+              <p className="text-[16px] text-[#888]">
+                I like to post videos on tiktok that are either about New
+                Zealand or capturing my life in the moment. I gained a lot of my
+                following due to my resemblance to Emma Chamberlain, but my
+                followers stayed due to my content being interesting as I am
+                from.
+              </p>
+            </div>
+              {/* <div className="space-y-4">
                 {reviews.map((review, i) => (
                   <div key={i} className="space-y-2">
                     <div className="flex items-center justify-between">
@@ -85,7 +95,7 @@ export default function ViewPackageDetails({
                     </p>
                   </div>
                 ))}
-              </div>
+              </div> */}
             </div>
           </div>
 
@@ -107,11 +117,11 @@ export default function ViewPackageDetails({
                 <RenderStars rating={4.9} />
                 <span className="text-sm font-medium ml-1">4.9</span>
               </div>
-              <Button className="bg-black dark:bg-white dark:text-black text-white">View Profile</Button>
+              <Button className="bg-black hover:bg-black/90 dark:bg-white dark:text-black text-white">View Profile</Button>
             </div>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-sm">Platform</span>
+                <span className="text-sm">Pllaatform</span>
                 <span className="font-medium">Instagram</span>
               </div>
               <hr />
@@ -128,23 +138,14 @@ export default function ViewPackageDetails({
 
             <div className="space-y-3">
               <Button className="w-full bg-[#9333EA] hover:bg-[#7928CA]">
-                Send offer now
+                Book now
               </Button>
             </div>
 
-            <div className="space-y-2">
-              <h3 className="font-semibold">Description</h3>
-              <p className="text-[12px] text-[#888]">
-                I like to post videos on tiktok that are either about New
-                Zealand or capturing my life in the moment. I gained a lot of my
-                following due to my resemblance to Emma Chamberlain, but my
-                followers stayed due to my content being interesting as I am
-                from.
-              </p>
-            </div>
+            
           </div>
 
-          <div className="space-y-4 md:hidden">
+          <div className="space-y-4 ">
             <hr />
             <div className="flex items-center gap-2">
               <h3 className="text-lg font-semibold">Reviews</h3>
@@ -153,7 +154,7 @@ export default function ViewPackageDetails({
               <span className="text-sm text-[#888]">(159)</span>
             </div>
             <div className="space-y-4">
-              {reviews.map((review, i) => (
+              {reviews.slice(0,1).map((review, i) => (
                 <div key={i} className="space-y-2">
                   <div className="flex items-center justify-between">
                     <h4 className="font-medium">{review.author}</h4>
