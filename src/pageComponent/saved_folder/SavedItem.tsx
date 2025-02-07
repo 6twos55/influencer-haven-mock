@@ -69,12 +69,20 @@ const SavedItem = () => {
         {folderData.savedContent?.map((content) => (
           <ProductCard
             key={content._id}
-            name={""}
-            username=""
+            name={`${content.createdBy?.profile?.firstname} ${content.createdBy?.profile?.lastname}`}
+            username={content.createdBy?.profile?.username || "Anonymous"}
             coverImg={content.display}
-            socials=""
+            socials={
+              content.service && content.service.length > 0
+                ? content.service[0].platform
+                : "No Platform"
+            }
             price={content.price}
-            market=""
+            market={
+              content.service && content.service.length > 0
+                ? `${content.service[0].platform}, ${content.service[0].category}`
+                : "No Title"
+            }
             description={content.description}
             stars={5}
             width="w-full"

@@ -12,6 +12,9 @@ interface UserState {
   accountType: string;
   avatar: string | undefined;
   isAuthenticated: boolean;
+  useCase: string;
+  influencerSet: string;
+  regularProfile: string;
 }
 
 const initialState: UserState = {
@@ -26,6 +29,9 @@ const initialState: UserState = {
   accountType: "",
   avatar: "",
   isAuthenticated: false,
+  useCase: "",
+  influencerSet: "",
+  regularProfile: "",
 };
 
 export const authSlice = createSlice({
@@ -47,16 +53,10 @@ export const authSlice = createSlice({
       state.expiresIn = action.payload.expiresIn;
     },
 
-   
-
     clearState: () => initialState,
   },
 });
 
-export const {
-  setUser,
-  setToken,
-  clearState,
-} = authSlice.actions;
+export const { setUser, setToken, clearState } = authSlice.actions;
 
 export default authSlice.reducer;

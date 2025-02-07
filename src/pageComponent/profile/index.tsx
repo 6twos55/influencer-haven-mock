@@ -53,7 +53,6 @@ type UserSocialMediaData = {
   youtube: string;
 };
 
-
 const ProfilePage = () => {
   const [newUserprofileData, setNewUserProfileData] =
     useState<UserProfileDataProps>({});
@@ -441,7 +440,11 @@ const ProfilePage = () => {
                           ? item.service[0].platform
                           : "No Platform"
                       }
-                      display={item.display || item.createdBy?.avatar || "/dummy_image.jpg"}
+                      display={
+                        item.display ||
+                        item.createdBy?.avatar ||
+                        "/dummy_image.jpg"
+                      }
                       title={
                         item.service && item.service.length > 0
                           ? `${item.service[0].platform}, ${item.service[0].category}`
@@ -608,13 +611,6 @@ const ProfilePage = () => {
               rating={5}
               buttonLabel="Edit"
               onButtonClick={() => {}}
-              response={{
-                responderName: "Alex Response",
-                responderImage: btc,
-                responderDate: "02-11-2024",
-                responseText:
-                  "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-              }}
             />
             <ReviewCard
               userName="Austin Jones"
@@ -624,13 +620,6 @@ const ProfilePage = () => {
               comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
               buttonLabel="Edit"
               onButtonClick={() => {}}
-              response={{
-                responderName: "Alex Response",
-                responderImage: btc,
-                responderDate: "02-11-2024",
-                responseText:
-                  "Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo.",
-              }}
             />
           </div>
         </div>

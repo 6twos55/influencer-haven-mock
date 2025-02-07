@@ -113,8 +113,6 @@ const UserProfileComponent = ({
     // fetchFAQData();
   };
 
-
-
   const fetchFAQData = async () => {
     try {
       const response = await apiRequest("GET", "/faq/user");
@@ -125,11 +123,6 @@ const UserProfileComponent = ({
       // setLoading(false);
     }
   };
-
-
-
-
-
 
   if (loading) {
     return <Loading />;
@@ -594,13 +587,6 @@ const UserProfileComponent = ({
                   rating={5}
                   buttonLabel="Edit"
                   onButtonClick={() => {}}
-                  response={{
-                    responderName: "Alex Response",
-                    responderImage: btc,
-                    responderDate: "02-11-2024",
-                    responseText:
-                      "Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-                  }}
                 />
                 <ReviewCard
                   userName="Austin Jones"
@@ -610,13 +596,6 @@ const UserProfileComponent = ({
                   comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
                   buttonLabel="Edit"
                   onButtonClick={() => {}}
-                  response={{
-                    responderName: "Alex Response",
-                    responderImage: btc,
-                    responderDate: "02-11-2024",
-                    responseText:
-                      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo.",
-                  }}
                 />
               </div>
             </div>

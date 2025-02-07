@@ -69,8 +69,9 @@ type CreatedBy = {
     firstname?: string;
     lastname?: string;
   };
-  category: string[];
-  avatar: string;
+  _id?: string;
+  category?: string[];
+  avatar?: string;
 };
 
 export type packageCardProps = {
@@ -95,10 +96,10 @@ export type GetSavedFolder = {
   savedContent?: SavedContent[] | null;
 };
 
-
 export type GetSavedFolderContent = {
   folderId: string;
   folderName: string;
+  _id?: string;
   savedContent?: SavedContent[];
 };
 
@@ -108,6 +109,8 @@ export type SavedContent = {
   price: number;
   _id: string;
   packageId: string;
+  createdBy: CreatedBy;
+  service: Service[];
 };
 
 export type PaginationData = {
@@ -126,16 +129,16 @@ export type NewFaqData = {
 export type profilePropsComponent = {
   loading: boolean;
   error: string | null;
-  owned: boolean,
-  edit?: boolean,
-  canEdit?: boolean,
-  userData: UserProfileDataProps,
-  packages: packageCardProps[]
-  getFaqs: NewFaqData[]
+  owned: boolean;
+  edit?: boolean;
+  canEdit?: boolean;
+  userData: UserProfileDataProps;
+  packages: packageCardProps[];
+  getFaqs: NewFaqData[];
   packagePaginationData: PaginationData;
   closeFunc?: () => void;
   fetchPackages?: () => void;
   fetchFaqs?: () => void;
   fetchUser?: () => void;
   pageChange: (value: number) => void;
-}
+};

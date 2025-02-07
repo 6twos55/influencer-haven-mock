@@ -1,7 +1,6 @@
 import Image from "next/image";
 import logo from "../../public/logos/Logo Files-05.png";
-import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const Loading = () => {
   return (
@@ -28,20 +27,16 @@ export const PackageLoading = ({ open }: { open?: boolean }) => {
   return (
     <>
       <div
-        className={`w-[100%] gap-3 grid grid-cols-1 ${
+        className={`w-[100%] gap-4 grid grid-cols-1 ${
           open
-            ? "lg:gap-3 md:grid-cols-2 lg:grid-cols-3"
-            : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
+            ? "md:grid-cols-2 lg:grid-cols-3"
+            : "md:grid-cols-3 lg:grid-cols-4"
         }`}
       >
         {Array.from({ length: open ? 6 : 8 }).map((_, index) => (
           <Skeleton
             key={index}
-            height={350}
-            width={300}
-            baseColor="#e8e8e8ac"
-            highlightColor="#8b8b8bac"
-            borderRadius={20}
+            className="h-[350px] w-[100%] rounded-2xl sm:rounded-[22px]"
           />
         ))}
       </div>
