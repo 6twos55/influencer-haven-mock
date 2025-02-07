@@ -109,7 +109,7 @@ export type SavedContent = {
   price: number;
   _id: string;
   packageId: string;
-  createdBy: CreatedBy[];
+  createdBy: CreatedBy;
   service: Service[];
 };
 
