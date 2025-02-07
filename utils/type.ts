@@ -69,9 +69,9 @@ type CreatedBy = {
     firstname?: string;
     lastname?: string;
   };
-  _id: string;
-  category: string[];
-  avatar: string;
+  _id?: string;
+  category?: string[];
+  avatar?: string;
 };
 
 export type packageCardProps = {
@@ -99,6 +99,7 @@ export type GetSavedFolder = {
 export type GetSavedFolderContent = {
   folderId: string;
   folderName: string;
+  _id?: string;
   savedContent?: SavedContent[];
 };
 
@@ -108,6 +109,8 @@ export type SavedContent = {
   price: number;
   _id: string;
   packageId: string;
+  createdBy: CreatedBy[];
+  service: Service[];
 };
 
 export type PaginationData = {

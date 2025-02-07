@@ -92,10 +92,10 @@ const SavedFolder = () => {
                       width={200}
                       src={
                         item.display ||
-                        "https://images.pexels.com/photos/15838266/pexels-photo-15838266/free-photo-of-camping-among-trees-with-city-behind-at-night.jpeg?auto=compress&cs=tinysrgb&w=800&lazy=load"
+                        "/dummy_image.jpg"
                       }
                       alt={"placeholder"}
-                      className={`w-full transition-all duration-300 ease-in-out rounded-lg shadow-md h-full object-cover    
+                      className={`w-full border dark:border-[#888] transition-all duration-300 ease-in-out rounded-lg shadow-lg h-full object-cover    
                 ${index === 1 ? "group-hover:-rotate-2" : ""}
                 ${index === 2 ? "group-hover:rotate-2" : ""}`}
                     />

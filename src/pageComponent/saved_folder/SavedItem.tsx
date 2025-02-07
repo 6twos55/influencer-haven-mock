@@ -25,6 +25,7 @@ const SavedItem = () => {
     try {
       const response = await apiRequest("GET", `/save/folder/${folderId}`);
       setFolderData(response?.data);
+      console.log(response?.data);
     } catch (err) {
       toast({
         title: "Error",
