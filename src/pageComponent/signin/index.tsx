@@ -42,9 +42,10 @@ const SignIn = () => {
       setLoading(true);
       apiRequest("POST", "/auth/sign-in", payload)
         .then(async (response) => {
+          console.log(response);
           if (response.success) {
             document.cookie = `Access=${
-              response.data.token.access
+              response.token.access
             }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
 
             const expirationInSeconds =
@@ -53,8 +54,8 @@ const SignIn = () => {
 
             dispatch(
               setToken({
-                token: response.data.token?.access,
-                expiresIn: response.data.token?.expiresIn,
+                token: response.token?.access,
+                expiresIn: response.token?.expiresIn,
               })
             );
 
@@ -63,9 +64,9 @@ const SignIn = () => {
             if (userData.success) {
               dispatch(
                 setUser({
-                  id: response.data.id,
-                  email: response.data.email,
-                  verified: response.data.verified,
+                  id: response.id,
+                  email: response.email,
+                  verified: response.verified,
                   firstName: userData.data.profile?.firstname,
                   lastName: userData.data.profile?.lastname,
                   username: userData.data.profile?.username,
