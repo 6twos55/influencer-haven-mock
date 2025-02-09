@@ -48,13 +48,22 @@ const CreateFolder = () => {
       const response = await apiRequest("POST", "/save/folder", payload);
 
       if (response.success) {
+        try {
+          await apiRequest("GET", "/save/folder");
+        } catch (err) {
+          toast({
+            title: "Error",
+            description: `${err}`,
+          });
+        } finally {
+          setLoading(false);
+        }
         toast({
           title: "Success",
           description: "Saved Folder created successfully!",
         });
 
         apiRequest("GET", "/save/folder").then((res) => {
-          
           if (res.success) {
             dispatch(setFolders(res.data.results));
           }

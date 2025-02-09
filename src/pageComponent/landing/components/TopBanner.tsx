@@ -8,21 +8,46 @@ import { BsPersonFill } from "react-icons/bs";
 import { PiMagnifyingGlass, PiMoneyWavy } from "react-icons/pi";
 import { BsArrowRight } from "react-icons/bs";
 import InputsAndSearch from "@/modules/home/InputsAndSearch";
-import bannerImage from "../../../../public/banner.png"
+import bannerImage from "../../../../public/banner.png";
 
 export default function TopBanner() {
   const userData = useSelector((state: RootState) => state.auth);
 
+  const regularProfile = userData.isProfileComplete.regularProfile;
+  const influencerSet = userData.isProfileComplete.influencerSet;
+
+  const profileCard = !regularProfile
+    ? {
+        heading: "Complete your profile",
+        label: "Help clients know more about you.",
+        icon: (
+          <BsPersonFill className="text-[12px] sm:text-lg lg:text-xl text-white" />
+        ),
+        href: "/profile",
+        buttonLabel: "Complete",
+      }
+    : !influencerSet
+    ? {
+        heading: "Set up your influencer profile",
+        label: "Create FAQs and packages to attract clients.",
+        icon: (
+          <BsPersonFill className="text-[12px] sm:text-lg lg:text-xl text-white" />
+        ),
+        href: "/profile",
+        buttonLabel: "Set Up",
+      }
+    : {
+        heading: "Your profile is complete!",
+        label: "You're all set to connect with clients.",
+        icon: (
+          <BsPersonFill className="text-[12px] sm:text-lg lg:text-xl text-white" />
+        ),
+        href: "/dashboard",
+        buttonLabel: "Go to Dashboard",
+      };
+
   const cards = [
-    {
-      heading: "Complete your profile",
-      label: "Help clients know more about you.",
-      icon: (
-        <BsPersonFill className="text-[12px] sm:text-lg lg:text-xl text-white" />
-      ),
-      href: "/profile",
-      buttonLabel: "Complete",
-    },
+    profileCard,
     {
       heading: "Earn money through referrals",
       label: "Invite friends and earn",
@@ -41,25 +66,25 @@ export default function TopBanner() {
       href: "/discover",
       buttonLabel: "Discover",
     },
-  ];
+  ].filter(Boolean);
 
   return (
     <section
-    style={{backgroundImage: `url(${bannerImage.src})`}}
+      style={{ backgroundImage: `url(${bannerImage.src})` }}
       className={` ${
         userData.isAuthenticated === true
-          ? "h-[70vh] sm:h-[60vh] md:h-[70vh] lg:h-[78vh] xl:h-[80vh]"
-          : " h-[80vh] sm:h-[60vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
+          ? "h-[70vh] lg:h-[78vh] xl:h-[80vh]"
+          : " h-[80vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
       } w-full bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
     >
       <div className="absolute inset-0  bg-black bg-opacity-0 dark:bg-opacity-50 h-full"></div>
       {userData.isAuthenticated === true ? (
-        <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 lg:gap-[100px] xl:gap-32 justify-center sm:justify-end h-full ">
+        <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between h-full ">
           <div className="w-full z-10 sm:w-[360px] md:w-[420px] lg:w-[500px] pl-3 sm:pl-5 md:pl-7 lg:pl-8 xl:pl-16">
             <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[34px] sm:text-[35px] md:text-[40px] lg:text-[44px] xl:text-5xl font-semibold py-2 leading-none">
               Welcome back, <br />
               <span className="text-black dark:text-white">
-                {userData.lastName}
+                {userData.profile.firstname}
               </span>
             </h1>
           </div>
@@ -98,7 +123,9 @@ export default function TopBanner() {
         <div className="px-4 lg:px-8 xl:px-16 relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between sm:justify-end h-full">
           <div className="w-[83%] md:w-[50%] flex flex-col gap-2">
             <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[40px] md:text-[50px] lg:text-[70px] font-semibold py-2 leading-none">
-              Shaping <span className="dark:text-white text-primary">Influence</span> By Design
+              Shaping{" "}
+              <span className="dark:text-white text-primary">Influence</span> By
+              Design
             </h1>
 
             <p

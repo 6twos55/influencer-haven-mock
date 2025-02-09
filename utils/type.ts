@@ -40,22 +40,26 @@ export interface UserProfileDataProps {
     mobileNumber?: string;
     gender?: string;
   };
-  balance?: {
-    refferalBalance?: number;
-    mainBalance?: number;
-  };
+  balance?: Balance;
   verified?: boolean;
   accountType?: "influencing" | "searching";
-  socialMedia?: {
-    twitter?: boolean;
-    youtube?: boolean;
-    instagram?: boolean;
-    tiktok?: boolean;
-  };
+  socialMedia?: SocialMedia;
   description?: string;
   category?: string[];
   avatar?: string;
   backdrop?: string;
+}
+
+export interface Balance {
+  refferalBalance?: number;
+  mainBalance?: number;
+}
+
+export interface SocialMedia {
+  twitter?: boolean;
+  youtube?: boolean;
+  instagram?: boolean;
+  tiktok?: boolean;
 }
 
 type Service = {
@@ -63,12 +67,16 @@ type Service = {
   category: string;
 };
 
+export interface Profile {
+  username?: string;
+  firstname?: string;
+  lastname?: string;
+  mobileNumber?: string;
+  gender?: string;
+}
+
 type CreatedBy = {
-  profile: {
-    username: string;
-    firstname?: string;
-    lastname?: string;
-  };
+  profile: Profile;
   _id?: string;
   category?: string[];
   avatar?: string;
@@ -142,3 +150,14 @@ export type profilePropsComponent = {
   fetchUser?: () => void;
   pageChange: (value: number) => void;
 };
+
+export interface IsProfileComplete {
+  regularProfile: boolean;
+  influencerSet: boolean;
+}
+
+export interface Referrals {
+  referralId: string;
+  referredBy: string;
+  totalReferred: number;
+}

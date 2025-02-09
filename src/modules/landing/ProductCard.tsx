@@ -8,6 +8,7 @@ import { RootState } from "@/store/index";
 import dummyPic from "../../../public/dummy_image.jpg";
 import { useState } from "react";
 import ViewPackageDetails from "@/pageComponent/discover/components/ViewPackageDetails";
+import { usePathname } from "next/navigation";
 
 interface ProductCardProps {
   id?: string;
@@ -21,6 +22,7 @@ interface ProductCardProps {
   description: string;
   stars: number;
   width?: string;
+  removeContent?: () => void;
 }
 
 export default function ProductCard({
@@ -35,12 +37,19 @@ export default function ProductCard({
   description,
   stars,
   width = "w-[260px] md:w-[350px]",
+  removeContent,
 }: ProductCardProps) {
   const userData = useSelector((state: RootState) => state.auth);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const pathname = usePathname();
 
   const handleCardClick = () => {
     setIsDialogOpen(true);
+  };
+
+  const handleRemoveContent = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    removeContent;
   };
 
   return (
@@ -72,14 +81,24 @@ export default function ProductCard({
                 </p>
               </div>
 
-              {userData.isAuthenticated && id && createdById !== userData.id && (
+              {pathname.startsWith("/saved_folder/") && (
                 <div
-                  onClick={(e) => e.stopPropagation()}
-                  className="rounded-full p-[5px] flex items-center bg-white cursor-pointer"
+                  onClick={handleRemoveContent}
+                  className="rounded-full hover:scale-[1.1] px-[8px] py-[2px] text-[12px] text-[#db1a1a] flex items-center bg-white cursor-pointer"
                 >
-                  <AllFolder packageId={id} />
+                  Remove
                 </div>
               )}
+              {userData.isAuthenticated &&
+                id &&
+                createdById !== userData.id && (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="rounded-full hover:scale-[1.1] p-[5px] flex items-center bg-white cursor-pointer"
+                  >
+                    <AllFolder packageId={id} />
+                  </div>
+                )}
             </div>
           </div>
         </div>

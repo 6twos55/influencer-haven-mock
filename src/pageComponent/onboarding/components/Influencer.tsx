@@ -331,19 +331,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     const userData = await apiRequest("GET", "/user");
 
     if (userData.success) {
-      dispatch(
-        setUser({
-          id: userData.data.id,
-          email: userData.data.email,
-          verified: userData.data.verified,
-          firstName: userData.data.profile?.firstname,
-          lastName: userData.data.profile?.lastname,
-          username: userData.data.profile?.username,
-          accountType: userData.data.accountType,
-          avatar: userData.data.avatar,
-          isAuthenticated: true,
-        })
-      );
+      dispatch(setUser({ ...userData.data, isAuthenticated: true }));
     }
   };
 

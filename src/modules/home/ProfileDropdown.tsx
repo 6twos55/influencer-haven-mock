@@ -84,10 +84,10 @@ export default function ProfileDropdown() {
 
         <span className="flex flex-col">
           <h6 className="text-sm sm:text-[15px] font-semibold dark:text-white">
-             {userData.lastName} {userData.firstName}
+             {userData.profile.lastname} {userData.profile.firstname}
           </h6>
           <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
-            {userData.accountType === "influencing" ? "An influencer" : "User"}
+            {userData.accountType === "influencing" ? "An influencer" : "Seeker"}
           </p>
         </span>
       </DropdownMenuLabel>

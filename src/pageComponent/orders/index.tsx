@@ -150,7 +150,7 @@ const OrdersPage = () => {
       <div className="flex flex-col gap-8 px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-8">
         <span className="flex flex-col gap-0.5 lg:gap-1">
           <h3 className="text-[15px] xs:text-[17px] sm:text-lg md:text-[22px] font-semibold">
-            Hey, {userData.lastName}!
+            Hey, {userData.profile.firstname}!
           </h3>
           <p className="text-[11px] sm:text-[12px] xs:text-xs md:text-[13px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
             Start your day by checking today&apos;s tasks and updates
