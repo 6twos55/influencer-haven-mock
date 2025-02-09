@@ -64,6 +64,7 @@ export default function ProfileDropdown() {
   if (!mounted) {
     return null;
   }
+  
   return (
     <DropdownMenuContent
       className="w-[220px] sm:w-[278px] md:w-64 dark:bg-[#101010] rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden"
