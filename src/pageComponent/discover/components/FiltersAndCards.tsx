@@ -112,7 +112,7 @@ export const FiltersAndCards = () => {
 
   useEffect(() => {
     applyFilters();
-  }, [paginationData.currentPage]);
+  }, [paginationData.currentPage, applyFilters]);
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= paginationData.totalPages) {

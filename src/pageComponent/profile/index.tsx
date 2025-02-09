@@ -163,13 +163,13 @@ const ProfilePage = () => {
     };
 
     initializeData();
-  }, []);
+  }, [fetchUserData, fetchFAQData, fetchPackageData]);
 
   useEffect(() => {
     if (paginationData.currentPage > 0) {
       fetchPackageData(paginationData.currentPage);
     }
-  }, [paginationData.currentPage]);
+  }, [paginationData.currentPage, fetchPackageData]);
 
   if (loading) {
     return <Loading />;

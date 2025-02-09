@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import UserProfileComponent from "@/components/userProfile/profileComp";
 // import ProfilePage from "@/pageComponent/profile";
@@ -13,7 +13,7 @@ import apiRequest from "../../../../utils/apiRequest";
 import { useToast } from "@/hooks/use-toast";
 
 const Profile = () => {
-//   const descriptionRef = useRef<HTMLDivElement>(null);
+  //   const descriptionRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   const [error, setError] = useState<string | null>(null);
@@ -71,26 +71,6 @@ const Profile = () => {
     }
   };
 
-  useEffect(() => {
-    const initializeData = async () => {
-      await Promise.all([fetchUserData(), fetchFAQData(), fetchPackageData(1)]);
-    };
-
-    initializeData();
-  }, []);
-
-  useEffect(() => {
-    if (paginationData.currentPage > 0) {
-      fetchPackageData(paginationData.currentPage);
-    }
-  }, [paginationData.currentPage]);
-
-  const handlePageChange = (newPage: number) => {
-    if (newPage >= 1 && newPage <= paginationData.totalPages) {
-      setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
-    }
-  };
-
   const fetchFAQData = async () => {
     try {
       const response = await apiRequest("GET", "/faq/user");
@@ -99,6 +79,26 @@ const Profile = () => {
       setError("Failed to fetch user data");
     } finally {
       setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const initializeData = async () => {
+      await Promise.all([fetchUserData(), fetchFAQData(), fetchPackageData(1)]);
+    };
+
+    initializeData();
+  }, [fetchUserData, fetchFAQData, fetchPackageData]);
+
+  useEffect(() => {
+    if (paginationData.currentPage > 0) {
+      fetchPackageData(paginationData.currentPage);
+    }
+  }, [paginationData.currentPage, fetchPackageData]);
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage >= 1 && newPage <= paginationData.totalPages) {
+      setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
     }
   };
 
