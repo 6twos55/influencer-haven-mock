@@ -10,10 +10,11 @@ import { LoaderCircle } from "lucide-react";
 import { ValidationErrors } from "../../../utils/type";
 import { isValidInput, validateInputs } from "../../../utils/validation";
 import { useAppDispatch } from "@/store/hooks";
-import { setToken, setUser } from "@/store/slice/authSlice";
+import { setUser } from "@/store/slice/authSlice";
 import { getUrl } from "../../../utils/geturl";
 import Image from "next/image";
 import google_logo from "../../../public/google_icon.svg";
+import { setToken } from "@/store/slice/userTokenSlice";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
@@ -42,7 +43,6 @@ const SignIn = () => {
       setLoading(true);
       apiRequest("POST", "/auth/sign-in", payload)
         .then(async (response) => {
-          console.log(response);
           if (response.success) {
             document.cookie = `Access=${
               response.token.access
@@ -62,19 +62,7 @@ const SignIn = () => {
             const userData = await apiRequest("GET", "/user");
 
             if (userData.success) {
-              dispatch(
-                setUser({
-                  id: response.id,
-                  email: response.email,
-                  verified: response.verified,
-                  firstName: userData.data.profile?.firstname,
-                  lastName: userData.data.profile?.lastname,
-                  username: userData.data.profile?.username,
-                  accountType: userData.data.accountType,
-                  avatar: userData.data.avatar,
-                  isAuthenticated: true,
-                })
-              );
+              dispatch(setUser({ ...userData.data, isAuthenticated: true }));
 
               toast({
                 title: "Success",

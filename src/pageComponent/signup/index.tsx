@@ -171,7 +171,7 @@ const SignUp = () => {
 
         dispatch(
           setUser({
-            verified: "true",
+            verified: true,
           })
         );
 

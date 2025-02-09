@@ -1,37 +1,67 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import {
+  Balance,
+  IsProfileComplete,
+  Profile,
+  Referrals,
+  SocialMedia,
+} from "../../../utils/type";
 
 interface UserState {
   id: string;
   email: string;
-  firstName: string;
-  lastName: string;
-  verified: string;
-  token: string;
-  expiresIn: string;
-  username: string;
+  profile: Profile;
+  balance: Balance;
+  influencer: boolean;
+  verified: boolean;
   accountType: string;
-  avatar: string | undefined;
+  socialMedia: SocialMedia;
+  description: string;
+  category: string[];
+  avatar: string;
+  backdrop: string;
+  referrals: Referrals;
+  isProfileComplete: IsProfileComplete;
   isAuthenticated: boolean;
-  useCase: string;
-  influencerSet: string;
-  regularProfile: string;
 }
 
 const initialState: UserState = {
   id: "",
   email: "",
-  firstName: "",
-  lastName: "",
-  verified: "",
-  token: "",
-  expiresIn: "",
-  username: "",
+  profile: {
+    username: "",
+    firstname: "",
+    lastname: "",
+    mobileNumber: "",
+    gender: "",
+  },
+  balance: {
+    refferalBalance: 0,
+    mainBalance: 0,
+  },
+  influencer: false,
+  verified: false,
   accountType: "",
+  socialMedia: {
+    twitter: false,
+    youtube: false,
+    instagram: false,
+    tiktok: false,
+  },
+  description: "",
+  category: [],
   avatar: "",
+  backdrop: "",
+  referrals: {
+    referralId: "",
+    referredBy: "",
+    totalReferred: 0,
+  },
+  isProfileComplete: {
+    regularProfile: false,
+    influencerSet: false,
+  },
   isAuthenticated: false,
-  useCase: "",
-  influencerSet: "",
-  regularProfile: "",
 };
 
 export const authSlice = createSlice({
@@ -45,18 +75,10 @@ export const authSlice = createSlice({
       };
     },
 
-    setToken(
-      state,
-      action: PayloadAction<{ token: string; expiresIn: string }>
-    ) {
-      state.token = action.payload.token;
-      state.expiresIn = action.payload.expiresIn;
-    },
-
     clearState: () => initialState,
   },
 });
 
-export const { setUser, setToken, clearState } = authSlice.actions;
+export const { setUser, clearState } = authSlice.actions;
 
 export default authSlice.reducer;

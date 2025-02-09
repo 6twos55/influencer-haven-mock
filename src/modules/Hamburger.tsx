@@ -99,7 +99,7 @@ export default function Hamburger() {
 
                 <div className="flex flex-col w-full items-start">
                   <span className="font-medium w-full text-left line-clamp-1">
-                    {userData.firstName} {userData.lastName}
+                    {userData.profile.lastname} {userData.profile.firstname}
                   </span>
                   <span className="font-light text-left text-[12px] line-clamp-1">
                     {userData.email.replace(/(.{10}).+@(.+)/, "$1****@$2")}

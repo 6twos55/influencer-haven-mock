@@ -22,11 +22,6 @@ const SavedFolder = () => {
       const response = await apiRequest("GET", "/save/folder");
       if (response?.data?.results) {
         setGetSavedFolder(response.data.results);
-      } else {
-        toast({
-          title: "Error",
-          description: "No folders found",
-        });
       }
     } catch (err) {
       toast({
@@ -62,9 +57,7 @@ const SavedFolder = () => {
             icon={<PiFolderPlus size={30} />}
             header="No Folder Found"
             paragraph="Create a folder and add content"
-            button={
-              <CreateFolder />
-            }
+            button={<CreateFolder />}
           />
         </>
       ) : (
@@ -78,29 +71,35 @@ const SavedFolder = () => {
               className="flex flex-col cursor-pointer items-start w-full gap-2 group "
             >
               <div className="relative max-w-sm w-full h-56 mx-auto">
-                {(folder.savedContent ?? []).slice(0, 3).map((item, index) => (
-                  <div
-                    key={index}
-                    className="absolute top-0 left-0 w-full h-full"
-                    style={{
-                      transform: `translate(${index * -8}px, ${index * +8}px)`,
-                      zIndex: index + 1,
-                    }}
-                  >
-                    <Image
-                      height={200}
-                      width={200}
-                      src={
-                        item.display ||
-                        "/dummy_image.jpg"
-                      }
-                      alt={"placeholder"}
-                      className={`w-full border dark:border-[#888] transition-all duration-300 ease-in-out rounded-lg shadow-lg h-full object-cover    
-                ${index === 1 ? "group-hover:-rotate-2" : ""}
-                ${index === 2 ? "group-hover:rotate-2" : ""}`}
-                    />
-                  </div>
-                ))}
+                {[
+                  ...(folder.savedContent ?? []),
+                  ...Array(3 - (folder.savedContent ?? []).length).fill({
+                    display: "/dummy_image.jpg",
+                  }),
+                ]
+                  .slice(-3)
+                  .map((item, index) => (
+                    <div
+                      key={index}
+                      className="absolute top-0 left-0 w-full h-full"
+                      style={{
+                        transform: `translate(${index * +8}px, ${
+                          index * -8
+                        }px)`,
+                        zIndex: 3 - index,
+                      }}
+                    >
+                      <Image
+                        height={200}
+                        width={200}
+                        src={item.display}
+                        alt={"placeholder"}
+                        className={`w-full border dark:border-[#888] transition-all duration-300 ease-in-out rounded-lg shadow-lg h-full object-cover    
+            ${index === 1 ? "group-hover:-rotate-2" : ""}
+            ${index === 2 ? "group-hover:rotate-2" : ""}`}
+                      />
+                    </div>
+                  ))}
               </div>
 
               <div className="flex items-start mt-[1rem] flex-col">

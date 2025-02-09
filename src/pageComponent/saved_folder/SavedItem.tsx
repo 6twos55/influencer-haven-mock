@@ -9,14 +9,18 @@ import { useParams } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../utils/apiRequest";
 import { GetSavedFolderContent } from "../../../utils/type";
+import { PiFolderPlus } from "react-icons/pi";
+import { Button } from "@/components/ui/button";
+import EmptyState from "@/modules/EmptyState";
+import Link from "next/link";
 
 const SavedItem = () => {
   const params = useParams();
   const folderId = params.id;
 
   const [loading, setLoading] = useState<boolean>(true);
-  const [folderData, setFolderData] = useState<GetSavedFolderContent | null>(
-    null
+  const [folderData, setFolderData] = useState<GetSavedFolderContent>(
+    {} as GetSavedFolderContent
   );
 
   const { toast } = useToast();
@@ -39,16 +43,41 @@ const SavedItem = () => {
     fetchSavedFolderData();
   }, [fetchSavedFolderData]);
 
+  const handleRemoveContent = async (contentId: string) => {
+    const payload = { contentPackageId: contentId };
+
+    try {
+      await apiRequest(
+        "DELETE",
+        `/save/folder/delete-content/${folderId}`,
+        payload
+      );
+
+      setFolderData((prev) => ({
+        ...prev,
+        savedContent:
+          prev.savedContent?.filter((content) => content._id !== contentId) ||
+          [],
+      }));
+
+      toast({
+        title: "Success",
+        description: "Content removed successfully!",
+      });
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `Failed to remove content. ${err}`,
+      });
+    }
+  };
+
   if (loading) {
     return (
       <div className="px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6">
         <PackageLoading />
       </div>
     );
-  }
-
-  if (!folderData) {
-    return <div>No folder data found</div>;
   }
 
   return (
@@ -65,30 +94,47 @@ const SavedItem = () => {
           <EditFolder />
         </div>
       </div>
-      <div className="grid mt-[1rem] grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {folderData.savedContent?.map((content) => (
-          <ProductCard
-            key={content._id}
-            name={`${content.createdBy?.profile?.firstname} ${content.createdBy?.profile?.lastname}`}
-            username={content.createdBy?.profile?.username || "Anonymous"}
-            coverImg={content.display}
-            socials={
-              content.service && content.service.length > 0
-                ? content.service[0].platform
-                : "No Platform"
+
+      {folderData.savedContent?.length === 0 ? (
+        <>
+          <EmptyState
+            icon={<PiFolderPlus size={30} />}
+            header="No Saved Content Found"
+            paragraph="Browse, discover, and save content/packages."
+            button={
+              <Button asChild>
+                <Link href="/discover">Discover</Link>
+              </Button>
             }
-            price={content.price}
-            market={
-              content.service && content.service.length > 0
-                ? `${content.service[0].platform}, ${content.service[0].category}`
-                : "No Title"
-            }
-            description={content.description}
-            stars={5}
-            width="w-full"
           />
-        ))}
-      </div>
+        </>
+      ) : (
+        <div className="grid mt-[1rem] grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {folderData.savedContent?.map((content, index) => (
+            <ProductCard
+              key={index}
+              name={`${content.createdBy?.profile?.firstname} ${content.createdBy?.profile?.lastname}`}
+              username={content.createdBy?.profile?.username || "Anonymous"}
+              coverImg={content.display}
+              socials={
+                content.service && content.service.length > 0
+                  ? content.service[0].platform
+                  : "No Platform"
+              }
+              price={content.price}
+              market={
+                content.service && content.service.length > 0
+                  ? `${content.service[0].platform}, ${content.service[0].category}`
+                  : "No Title"
+              }
+              description={content.description}
+              stars={5}
+              width="w-full"
+              removeContent={() => handleRemoveContent(content._id)}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

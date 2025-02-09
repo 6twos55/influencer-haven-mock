@@ -4,12 +4,13 @@ import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useAppDispatch } from "@/store/hooks";
-import { setToken, setUser } from "@/store/slice/authSlice";
+import { setUser } from "@/store/slice/authSlice";
 import apiRequest from "../../../utils/apiRequest";
 import Image from "next/image";
 import logo from "../../../public/logos/Logo Files-05.png";
 import google_logo from "../../../public/google_icon.svg";
 import { useToast } from "@/hooks/use-toast";
+import { setToken } from "@/store/slice/userTokenSlice";
 
 export default function RedirectPage() {
   const router = useRouter();
@@ -61,16 +62,13 @@ export default function RedirectPage() {
                 if (response.success) {
                   dispatch(
                     setUser({
-                      firstName: response.data.profile?.firstname,
-                      lastName: response.data.profile?.lastname,
-                      username: response.data.profile?.username,
-                      accountType: response.data.accountType,
-                      verified: response.data.verified,
+                      ...response.data,
                       email: email,
                       id: id,
                       isAuthenticated: true,
                     })
                   );
+
                   router.push("/");
                 } else {
                   throw new Error(response.message);
