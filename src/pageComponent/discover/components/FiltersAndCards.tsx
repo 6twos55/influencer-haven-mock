@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { LuSettings2 } from "react-icons/lu";
 import { FiX } from "react-icons/fi";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -50,7 +50,6 @@ const defaultFilters = {
 export const FiltersAndCards = () => {
   const { toast } = useToast();
   const [filters, setFilters] = useState(defaultFilters);
-
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<PaginationData>({
@@ -60,71 +59,74 @@ export const FiltersAndCards = () => {
     pageSize: 10,
   });
   const [paginationLoading, setPaginationLoading] = useState<boolean>(false);
+  const [open, setOpen] = useState<boolean>(false);
 
-  const clearFilters = async () => {
-    setFilters(defaultFilters);
-    setPaginationData((prev) => ({ ...prev, currentPage: 1 }));
-    await applyFilters(defaultFilters);
-  };
+  const fetchPackages = useCallback(
+    async (currentFilters: typeof defaultFilters, page: number) => {
+      try {
+        setPaginationLoading(true);
+        const queryParams = new URLSearchParams();
 
-  const applyFilters = async (currentFilters = filters) => {
-    try {
-      setPaginationLoading(true);
-      const queryParams = new URLSearchParams();
-
-      if (currentFilters.priceRange) {
-        const selectedRange = priceRanges.find(
-          (range) => range.label === currentFilters.priceRange
-        );
-        if (selectedRange) {
-          queryParams.append("min", selectedRange.min.toString());
-          if (selectedRange.max) {
-            queryParams.append("max", selectedRange.max.toString());
+        if (currentFilters.priceRange) {
+          const selectedRange = priceRanges.find(
+            (range) => range.label === currentFilters.priceRange
+          );
+          if (selectedRange) {
+            queryParams.append("min", selectedRange.min.toString());
+            if (selectedRange.max) {
+              queryParams.append("max", selectedRange.max.toString());
+            }
           }
         }
+
+        if (currentFilters.duration) {
+          queryParams.append("duration", currentFilters.duration);
+        }
+
+        queryParams.append("page", page.toString());
+
+        const response = await apiRequest(
+          "GET",
+          `/package?includeUser=true&${queryParams.toString()}`
+        );
+
+        if (response.success) {
+          setGetPackage(response?.data?.results);
+          setPaginationData(response?.data?.pagination);
+        }
+      } catch (err) {
+        toast({
+          title: "Error",
+          description: `An unexpected error occurred. Please try again. ${err}`,
+        });
+      } finally {
+        setLoading(false);
+        setPaginationLoading(false);
       }
-
-      if (currentFilters.duration) {
-        queryParams.append("duration", currentFilters.duration);
-      }
-
-      queryParams.append("page", paginationData.currentPage.toString());
-
-      const response = await apiRequest(
-        "GET",
-        `/package?includeUser=true&${queryParams.toString()}`
-      );
-
-      if (response.success) {
-        setGetPackage(response?.data?.results);
-        setPaginationData(response?.data?.pagination);
-      }
-    } catch (err) {
-      toast({
-        title: "Error",
-        description: `An unexpected error occurred. Please try again. ${err}`,
-      });
-    } finally {
-      setLoading(false);
-      setPaginationLoading(false);
-    }
-  };
+    },
+    [toast]
+  );
 
   useEffect(() => {
-    applyFilters();
-  }, [paginationData.currentPage, applyFilters]);
+    fetchPackages(filters, paginationData.currentPage);
+  }, [fetchPackages, filters, paginationData.currentPage]);
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= paginationData.totalPages) {
-      setPaginationLoading(true);
       setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
     }
   };
 
-  const [open, setOpen] = useState<boolean>(false);
-  const handleOpen = () => {
-    setOpen((prev) => !prev);
+  const clearFilters = () => {
+    setFilters(defaultFilters);
+    setPaginationData((prev) => ({ ...prev, currentPage: 1 }));
   };
+
+  const applyFilters = () => {
+    setPaginationData((prev) => ({ ...prev, currentPage: 1 }));
+  };
+
+  const handleOpen = () => setOpen((prev) => !prev);
 
   const FilterOptions = () => (
     <div className="flex flex-col gap-6">
