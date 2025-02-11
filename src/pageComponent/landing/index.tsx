@@ -91,7 +91,7 @@ export const HomePage = () => {
     },
   ];
 
-  const userData = useSelector((state: RootState) => state.auth);
+  const authentication = useSelector((state: RootState) => state.userToken);
 
   const platforms = [
     { social: "Twitter", coverImg: twitterBanner.src },
@@ -104,7 +104,7 @@ export const HomePage = () => {
     <main>
       <TopBanner />
 
-      {userData.isAuthenticated === true ? (
+      {authentication.isAuthenticated === true ? (
         <span className="h-[265px] mt-6 sm:h-56 md:h-52 sm:px-12 px-3 flex flex-col gap-6 md:gap-10 items-center">
           <h1
             className="text-[24px] sm:text-[35px] md:text-[40px] lg:text-5xl font-bold text-center text-transparent bg-clip-text !leading-[1.2]"
@@ -139,11 +139,11 @@ export const HomePage = () => {
 
       <Influencers popularCards={popularCards} />
 
-      {userData.isAuthenticated === false && <GetStarted />}
+      {authentication.isAuthenticated === false && <GetStarted />}
 
       <HowItWorks howItWorksItems={howItWorksItems} />
 
-      {userData.isAuthenticated === false && (
+      {authentication.isAuthenticated === false && (
         <section
           style={{ backgroundImage: `url(${middlebanner.src})` }}
           className="relative z-10 mt-[3rem] mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-cover bg-center rounded-none sm:rounded-[30px]"
@@ -165,13 +165,13 @@ export const HomePage = () => {
 
       <CheckByPlatform platforms={platforms} />
 
-      {userData.isAuthenticated === false && <Features features={features} />}
+      {authentication.isAuthenticated === false && <Features features={features} />}
 
-      {userData.isAuthenticated === false && <Feedback feedbacks={feedbacks} />}
+      {authentication.isAuthenticated === false && <Feedback feedbacks={feedbacks} />}
 
       <FAQ faqs={faqs} />
 
-      {userData.isAuthenticated === false && (
+      {authentication.isAuthenticated === false && (
         <section className="relative overflow-hidden">
           <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
             <Button variant="outline" asChild>

@@ -45,13 +45,18 @@ const SignUp = () => {
   const [avatarUpload, setAvatarUpload] = useState("");
   const dispatch = useAppDispatch();
 
+  const verify = searchParams.get("verify");
+
   useEffect(() => {
     const type = searchParams.get("type");
 
     if (type === "setName") {
       setCurrentStep(3);
     }
-  }, [searchParams]);
+    if (verify === "verifyEmail") {
+      setCurrentStep(2);
+    }
+  }, [searchParams, verify]);
 
   const { toast } = useToast();
   const router = useRouter();
@@ -288,7 +293,7 @@ const SignUp = () => {
             avatar: response.avatar,
           })
         );
-        
+
         toast({
           title: "Success",
           description: "Profile picture updated successfully",
@@ -448,12 +453,28 @@ const SignUp = () => {
               <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
                 Verify your email
               </span>
-              <div className="text-sm text-[#5C5C5C]">
-                We sent an email to{" "}
-                <span className="font-semibold text-[#757575]">{email}</span>.
-                Check your inbox and enter the 6-digit code to verify your email
-              </div>
+
+              {verify === "verifyEmail" ? (
+                <>
+                  <div className="text-sm text-[#5C5C5C]">
+                    {`Click the "Resend OTP" and Check your inbox and enter the
+                    6-digit code to verify your email`}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="text-sm text-[#5C5C5C]">
+                    We sent an email to{" "}
+                    <span className="font-semibold text-[#757575]">
+                      {email}
+                    </span>
+                    . Check your inbox and enter the 6-digit code to verify your
+                    email
+                  </div>
+                </>
+              )}
             </div>
+
             <Input
               placeholder="6-digit code"
               type="number"

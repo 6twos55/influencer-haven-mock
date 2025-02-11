@@ -37,7 +37,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
   const [packageUpload, setPackageUpload] = useState("");
   const [selectedPlatform, setSelectedPlatform] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
-  const [selectedDuration, setSelectedDuration] = useState<string>("");
+  const [selectedDuration, setSelectedDuration] = useState<number>(0);
   const [imageUploadLoading, setImageUploadLoading] = useState(false);
 
   const { toast } = useToast();
@@ -109,7 +109,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
         priceValue,
         selectedPlatform,
         selectedCategory,
-        selectedDuration,
+        selectedDuration: selectedDuration.toString(),
         description,
       });
       const requiredFields = [
@@ -135,6 +135,8 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
         display: packageUpload,
       };
 
+      console.log(payload);
+
       setLoading(true);
       const response = await apiRequest("POST", "/package", payload);
 
@@ -151,7 +153,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
         setPackageImage(null);
         setSelectedPlatform("");
         setSelectedCategory("");
-        setSelectedDuration("");
+        setSelectedDuration(0);
       } else {
         toast({
           title: "Error",
@@ -314,7 +316,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                   <DynamicDropdown
                     options={durationOptions}
                     placeholder="Choose an option"
-                    onChange={(value) => setSelectedDuration(value)}
+                    onChange={(value) => setSelectedDuration(Number(value))}
                     error={error.selectedDuration}
                   />
                 </div>

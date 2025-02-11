@@ -24,9 +24,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { IoPersonSharp } from "react-icons/io5";
 
 export default function Hamburger() {
+  const authentication = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
 
-  const showNavLink = userData.isAuthenticated === true;
+  const showNavLink = authentication.isAuthenticated === true;
 
   const navItems = [
     {
@@ -82,7 +83,7 @@ export default function Hamburger() {
         </SheetHeader>
 
         <SheetFooter className="mb-5">
-          {userData.isAuthenticated === true ? (
+          {authentication.isAuthenticated === true ? (
             <>
               <hr />
 

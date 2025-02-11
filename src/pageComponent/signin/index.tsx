@@ -56,13 +56,14 @@ const SignIn = () => {
               setToken({
                 token: response.token?.access,
                 expiresIn: response.token?.expiresIn,
+                isAuthenticated: true,
               })
             );
 
             const userData = await apiRequest("GET", "/user");
 
             if (userData.success) {
-              dispatch(setUser({ ...userData.data, isAuthenticated: true }));
+              dispatch(setUser({ ...userData.data }));
 
               toast({
                 title: "Success",
@@ -70,7 +71,12 @@ const SignIn = () => {
               });
 
               setLoading(true);
-              router.push("/");
+
+              if (userData.data.verified === true) {
+                router.push("/");
+              } else {
+                router.push("/signup?verify=verifyEmail");
+              }
             }
           } else {
             setLoading(false);

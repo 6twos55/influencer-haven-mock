@@ -16,7 +16,7 @@ import { LoaderCircle } from "lucide-react";
 import apiRequest from "../../../../utils/apiRequest";
 import { useToast } from "@/hooks/use-toast";
 import { useAppDispatch } from "@/store/hooks";
-import { setUser } from "@/store/slice/authSlice";
+import { updateUser } from "@/store/slice/authSlice";
 
 interface UserDataProps {
   initial_username?: string;
@@ -117,11 +117,15 @@ const EditProfile = ({
           const userUpdatePayload: Partial<{
             username: string;
             avatar: string;
+            description: string;
+            backdrop: string;
           }> = {};
           if (payload.username) userUpdatePayload.username = payload.username;
           if (payload.avatar) userUpdatePayload.avatar = payload.avatar;
+          if (payload.description) userUpdatePayload.description = payload.description;
+          if (payload.backdrop) userUpdatePayload.backdrop = payload.backdrop;
 
-          dispatch(setUser(userUpdatePayload));
+          dispatch(updateUser(userUpdatePayload));
 
           onClose();
           setOpen(false);

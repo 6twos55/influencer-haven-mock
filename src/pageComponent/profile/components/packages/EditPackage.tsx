@@ -35,7 +35,7 @@ interface EditPackageProps {
   initial_image: string;
   initial_platform: string;
   initial_category: string;
-  initial_duration: string;
+  initial_duration: number;
   canEdit?: boolean;
 }
 
@@ -273,7 +273,7 @@ const EditPackage = ({
                     options={durationOptions}
                     placeholder="Choose an option"
                     value={selectedDuration}
-                    onChange={(value) => setSelectedDuration(value)}
+                    onChange={(value) => setSelectedDuration(Number(value))}
                     disabled={true}
                   />
                 </div>

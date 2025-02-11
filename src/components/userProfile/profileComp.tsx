@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import btc from "../../../public/blonderedshirt.png";
 import {
   PiStarFill,
@@ -15,8 +15,6 @@ import {
 import FaqTiles from "@/modules/landing/FaqTiles";
 import Header from "@/modules/Header";
 import { RatingRow, RenderStars, ReviewCard } from "@/modules/RenderRating";
-import apiRequest from "../../../utils/apiRequest";
-
 import instagram from "../../../public/icons-instagram.svg";
 import youtube from "../../../public/icons-youtube.svg";
 import tiktoc from "../../../public/icons-tiktok.svg";
@@ -24,35 +22,20 @@ import twitterx from "../../../public/icons-twitterx.svg";
 import {
   packageCardProps,
   PaginationData,
-  UserProfileDataProps,
   GetMyFaq,
   profilePropsComponent,
 } from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
 import { Loading } from "../../modules/Loading";
-import { useToast } from "@/hooks/use-toast";
-import PaginationComp from "@/modules/PaginationComp";
 import EditProfile from "@/pageComponent/profile/components/EditProfile";
 import CreateFAQ from "@/pageComponent/profile/components/FAQ/CreateFAQ";
 import EditFAQ from "@/pageComponent/profile/components/FAQ/EditFAQ";
 import CreatePackage from "@/pageComponent/profile/components/packages/CreatePackage";
 import EditPackage from "@/pageComponent/profile/components/packages/EditPackage";
 import ViewPackage from "@/pageComponent/profile/components/packages/ViewPackage";
+import PaginationComp from "@/modules/PaginationComp";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
-
-type UserProfileData = {
-  firstname?: string;
-  lastname?: string;
-  username?: string;
-};
-
-type UserSocialMediaData = {
-  instagram: string;
-  tictok: string;
-  X: string;
-  youtube: string;
-};
 
 const UserProfileComponent = ({
   owned,
@@ -69,10 +52,6 @@ const UserProfileComponent = ({
   loading,
   error,
 }: profilePropsComponent) => {
-  const [newUserprofileData, setNewUserProfileData] =
-    useState<UserProfileDataProps>({});
-
-  const [getFaq, setGetFaq] = useState<GetMyFaq[]>([]);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedFaqId, setSelectedFaqId] = useState<string | null>(null);
   const [selectedFaq, setSelectedFaq] = useState<{
@@ -80,17 +59,9 @@ const UserProfileComponent = ({
     question: string;
     answer: string;
   } | null>({ faqId: "", question: "", answer: "" });
-  const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
-  const [paginationData, setPaginationData] = useState<PaginationData>({
-    totalItems: 0,
-    currentPage: 1,
-    totalPages: 1,
-    pageSize: 10,
-  });
   const [isExpanded, setIsExpanded] = useState(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const descriptionRef = useRef<HTMLDivElement>(null);
-  const { toast } = useToast();
 
   useEffect(() => {
     if (descriptionRef.current) {
@@ -101,28 +72,20 @@ const UserProfileComponent = ({
     }
   }, [userData?.description]);
 
-  const handleFaqEdit = (faqId: string, question: string, answer: string) => {
-    setSelectedFaq({ faqId, question, answer });
-    setSelectedFaqId(faqId);
-    setIsEditDialogOpen(true);
-  };
+  const handleFaqEdit = useCallback(
+    (faqId: string, question: string, answer: string) => {
+      setSelectedFaq({ faqId, question, answer });
+      setSelectedFaqId(faqId);
+      setIsEditDialogOpen(true);
+    },
+    []
+  );
 
-  const handleCloseEditDialog = () => {
+  const handleCloseEditDialog = useCallback(() => {
     setIsEditDialogOpen(false);
     setSelectedFaqId(null);
-    // fetchFAQData();
-  };
-
-  const fetchFAQData = async () => {
-    try {
-      const response = await apiRequest("GET", "/faq/user");
-      setGetFaq(response?.data?.results);
-    } catch (err) {
-      // setError("Failed to fetch user data");
-    } finally {
-      // setLoading(false);
-    }
-  };
+    fetchFaqs?.();
+  }, [fetchFaqs]);
 
   if (loading) {
     return <Loading />;
@@ -131,6 +94,51 @@ const UserProfileComponent = ({
   if (error) {
     return <div>Error: {error}</div>;
   }
+
+  const SocialMediaIcons = () => (
+    <div className="flex gap-2 bg-white p-0.5 rounded-lg dark:bg-[#13141E]">
+      {userData?.accountType === "influencing" && userData?.socialMedia && (
+        <>
+          {userData.socialMedia.instagram && (
+            <Image
+              src={instagram}
+              height={1000}
+              width={1000}
+              className="h-[25px] w-[25px] object-cover"
+              alt="instagram"
+            />
+          )}
+          {userData.socialMedia.youtube && (
+            <Image
+              src={youtube}
+              height={1000}
+              width={1000}
+              className="h-[25px] w-[25px] object-cover"
+              alt="youtube"
+            />
+          )}
+          {userData.socialMedia.tiktok && (
+            <Image
+              src={tiktoc}
+              height={1000}
+              width={1000}
+              className="h-[25px] w-[25px] object-cover"
+              alt="tiktoc"
+            />
+          )}
+          {userData.socialMedia.twitter && (
+            <Image
+              src={twitterx}
+              height={1000}
+              width={1000}
+              className="h-[25px] w-[25px] object-cover"
+              alt="twitterx"
+            />
+          )}
+        </>
+      )}
+    </div>
+  );
 
   return (
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
@@ -154,10 +162,6 @@ const UserProfileComponent = ({
                   initial_description={userData.description}
                   initial_avatar={userData.avatar}
                   initial_backdrop={userData?.backdrop}
-                  // onClose={() => {
-                  //   fetchUserData();
-                  //   fetchPackageData(paginationData.currentPage);
-                  // }}
                   onClose={() => {
                     closeFunc?.();
                   }}
@@ -211,138 +215,11 @@ const UserProfileComponent = ({
                 <span className="text-[#888] text-[14px] ">(40)</span>
               </div>
               <div className="md:flex hidden flex-wrap gap-2">
-                <div className="flex gap-2 p-1 bg-[#dabdff3c]  rounded-lg border border-[#ccc] items-center">
-                  {userData && userData.accountType === "influencing" && (
-                    <div className="flex gap-2 bg-white p-0.5 rounded-lg  dark:bg-[#13141E]">
-                      {userData && userData.socialMedia && (
-                        <>
-                          {userData.socialMedia.instagram && (
-                            <>
-                              <Image
-                                src={instagram}
-                                height={1000}
-                                width={1000}
-                                className="h-[25px] w-[25px] object-cover"
-                                alt={"instagram"}
-                              />
-                            </>
-                          )}
-
-                          {userData.socialMedia.youtube && (
-                            <>
-                              <Image
-                                src={youtube}
-                                height={1000}
-                                width={1000}
-                                className="h-[25px] w-[25px] object-cover"
-                                alt={"youtube"}
-                              />
-                            </>
-                          )}
-
-                          {userData.socialMedia.tiktok && (
-                            <>
-                              <Image
-                                src={tiktoc}
-                                height={1000}
-                                width={1000}
-                                className="h-[25px] w-[25px] object-cover"
-                                alt={"tiktoc"}
-                              />
-                            </>
-                          )}
-
-                          {userData.socialMedia.twitter && (
-                            <>
-                              <Image
-                                src={twitterx}
-                                height={1000}
-                                width={1000}
-                                className="h-[25px] w-[25px] object-cover"
-                                alt={"twitterx"}
-                              />
-                            </>
-                          )}
-                        </>
-                      )}
-                    </div>
-                  )}
-
-                  {/* <span className="text-[14px] flex gap-1">
-                      {platform.verified ? (
-                        <>{platform.followers} </>
-                      ) : (
-                        "Unverified"
-                      )}{" "}
-                      <span className="hidden lg:flex">
-                        {platform.platform === "youtube"
-                          ? "Subscribers"
-                          : "Followers"}
-                      </span>
-                    </span> */}
-                </div>
+                {SocialMediaIcons()}
               </div>
             </div>
           </div>
-          <div className="flex md:hidden">
-            <div className="flex gap-2 bg-white p-0.5 rounded-lg  dark:bg-[#13141E]">
-              {userData && userData.accountType === "influencing" && (
-                <>
-                  {userData && userData.socialMedia && (
-                    <>
-                      {userData.socialMedia.instagram && (
-                        <>
-                          <Image
-                            src={instagram}
-                            height={1000}
-                            width={1000}
-                            className="h-[25px] w-[25px] object-cover"
-                            alt={"instagram"}
-                          />
-                        </>
-                      )}
-
-                      {userData.socialMedia.youtube && (
-                        <>
-                          <Image
-                            src={youtube}
-                            height={1000}
-                            width={1000}
-                            className="h-[25px] w-[25px] object-cover"
-                            alt={"youtube"}
-                          />
-                        </>
-                      )}
-
-                      {userData.socialMedia.tiktok && (
-                        <>
-                          <Image
-                            src={tiktoc}
-                            height={1000}
-                            width={1000}
-                            className="h-[25px] w-[25px] object-cover"
-                            alt={"tiktoc"}
-                          />
-                        </>
-                      )}
-
-                      {userData.socialMedia.twitter && (
-                        <>
-                          <Image
-                            src={twitterx}
-                            height={1000}
-                            width={1000}
-                            className="h-[25px] w-[25px] object-cover"
-                            alt={"twitterx"}
-                          />
-                        </>
-                      )}
-                    </>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
+          <div className="flex md:hidden">{SocialMediaIcons()}</div>
           <div className="flex items-end justify-end">
             {userData && (
               <div className="flex gap-3 flex-col md:items-center ">
@@ -499,27 +376,31 @@ const UserProfileComponent = ({
           </>
         )}
 
-        {/* <div className="flex flex-col gap-[1rem]">
+        <div className="flex flex-col gap-[1rem]">
           <Header
             label="My FAQ"
-            rightDisplay={<CreateFAQ fetchFAQData={fetchFAQData} />}
+            rightDisplay={<CreateFAQ fetchFAQData={fetchFaqs || (() => {})} />}
           />
           <FaqTiles
-            faqs={faqs}
-            isEdit={true}
+            faqs={getFaqs}
+            isEdit={owned && canEdit}
             editAction={(faqId, question, answer) =>
               handleFaqEdit(faqId, question, answer)
             }
           />
-          {isEditDialogOpen && selectedFaqId && (
-            <EditFAQ
-              faqId={selectedFaq?.faqId || ""}
-              initialQuestion={selectedFaq?.question || ""}
-              initialAnswer={selectedFaq?.answer || ""}
-              onClose={handleCloseEditDialog}
-            />
+          {owned && canEdit && (
+            <>
+              {isEditDialogOpen && selectedFaqId && (
+                <EditFAQ
+                  faqId={selectedFaq?.faqId || ""}
+                  initialQuestion={selectedFaq?.question || ""}
+                  initialAnswer={selectedFaq?.answer || ""}
+                  onClose={handleCloseEditDialog}
+                />
+              )}
+            </>
           )}
-        </div> */}
+        </div>
 
         {userData && userData.accountType === "influencing" && (
           <>

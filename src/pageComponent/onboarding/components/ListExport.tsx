@@ -134,10 +134,11 @@ export const noIdCategories = [
 ];
 
 export const durationOptions = [
-  { value: "1 Week", label: "1 Week" },
-  { value: "1 Month", label: "1 Month" },
-  { value: "3 Months", label: "2 Months" },
-  { value: "6 Months", label: "6 Months" },
+  { value: "1", label: "1 Day" },
+  { value: "2", label: "2 Days" },
+  { value: "3", label: "3 Days" },
+  { value: "4", label: "4 Days" },
+  { value: "5", label: "5 Days" },
 ];
 
 export const platformOptions = [

@@ -13,7 +13,7 @@ export interface ValidationErrors {
   priceValue?: string;
   selectedPlatform?: string;
   selectedCategory?: string;
-  selectedDuration?: string;
+  selectedDuration?: number;
   description?: string;
 
   folderName?: string;
@@ -88,7 +88,7 @@ export type packageCardProps = {
   service: Service[];
   description: string;
   price: number;
-  duration: string;
+  duration: number;
   createdBy?: CreatedBy;
 };
 

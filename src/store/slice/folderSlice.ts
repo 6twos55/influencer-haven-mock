@@ -24,8 +24,9 @@ const folderSlice = createSlice({
         (folder) => folder._id !== action.payload
       );
     },
+    clearFolders: () => initialState,
   },
 });
 
-export const { setFolders, addFolder, removeFolder } = folderSlice.actions;
+export const { setFolders, addFolder, removeFolder, clearFolders } = folderSlice.actions;
 export default folderSlice.reducer;

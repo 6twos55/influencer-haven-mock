@@ -9,8 +9,10 @@ import { PiMagnifyingGlass, PiMoneyWavy } from "react-icons/pi";
 import { BsArrowRight } from "react-icons/bs";
 import InputsAndSearch from "@/modules/home/InputsAndSearch";
 import bannerImage from "../../../../public/banner.png";
+import { PiCheckCircle, PiInfo } from "react-icons/pi";
 
 export default function TopBanner() {
+  const authorization = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
 
   const regularProfile = userData.isProfileComplete.regularProfile;
@@ -72,13 +74,13 @@ export default function TopBanner() {
     <section
       style={{ backgroundImage: `url(${bannerImage.src})` }}
       className={` ${
-        userData.isAuthenticated === true
+        authorization.isAuthenticated === true
           ? "h-[70vh] lg:h-[78vh] xl:h-[80vh]"
           : " h-[80vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
       } w-full bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
     >
       <div className="absolute inset-0  bg-black bg-opacity-0 dark:bg-opacity-50 h-full"></div>
-      {userData.isAuthenticated === true ? (
+      {authorization.isAuthenticated === true ? (
         <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between h-full ">
           <div className="w-full z-10 sm:w-[360px] md:w-[420px] lg:w-[500px] pl-3 sm:pl-5 md:pl-7 lg:pl-8 xl:pl-16">
             <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[34px] sm:text-[35px] md:text-[40px] lg:text-[44px] xl:text-5xl font-semibold py-2 leading-none">

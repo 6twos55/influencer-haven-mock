@@ -14,9 +14,9 @@ interface DynamicDropdownProps {
   options: { value: string; label: string }[];
   placeholder?: string;
   onChange?: (value: string) => void;
-  error?: string;
+  error?: string | number;
   disableSelectItem?: (value: string) => boolean;
-  value?: string;
+  value?: string | number;
   disabled?: boolean;
 }
 
@@ -30,11 +30,11 @@ const DynamicDropdown = ({
   disabled = false,
 }: DynamicDropdownProps) => {
   const [selectedValue, setSelectedValue] = useState<string | undefined>(
-    value || undefined
+    value !== undefined ? String(value) : undefined
   );
 
   useEffect(() => {
-    setSelectedValue(value);
+    setSelectedValue(value !== undefined ? String(value) : undefined);
   }, [value]);
 
   const handleValueChange = (value: string) => {

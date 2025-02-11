@@ -43,13 +43,6 @@ const Profile = () => {
     }
   };
 
-  const faqs =
-    getFaq?.map((faq) => ({
-      faqId: faq._id,
-      question: faq.question,
-      answer: faq.answer,
-    })) || [];
-
   const fetchPackageData = async (page: number = 1) => {
     try {
       const response = await apiRequest(
@@ -72,6 +65,7 @@ const Profile = () => {
   };
 
   const fetchFAQData = async () => {
+    console.log("fetching faq");
     try {
       const response = await apiRequest("GET", "/faq/user");
       setGetFaq(response?.data?.results);
@@ -82,13 +76,19 @@ const Profile = () => {
     }
   };
 
-  useEffect(() => {
-    const initializeData = async () => {
-      await Promise.all([fetchUserData(), fetchFAQData(), fetchPackageData(1)]);
-    };
+  const initializeData = async () => {
+    await Promise.all([fetchUserData(), fetchFAQData(), fetchPackageData(1)]);
+  };
 
-    initializeData();
-  }, [fetchUserData, fetchFAQData, fetchPackageData]);
+  useEffect(() => {
+    let mounted = true;
+    if (mounted) {
+      initializeData();
+    }
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (paginationData.currentPage > 0) {
@@ -102,6 +102,13 @@ const Profile = () => {
     }
   };
 
+  const faqs =
+    getFaq?.map((faq) => ({
+      faqId: faq._id,
+      question: faq.question,
+      answer: faq.answer,
+    })) || [];
+
   return (
     <UserProfileComponent
       loading={loading}
@@ -111,6 +118,7 @@ const Profile = () => {
       userData={newUserprofileData}
       packages={getPackage}
       getFaqs={faqs}
+      fetchFaqs={fetchFAQData}
       packagePaginationData={paginationData}
       pageChange={handlePageChange}
       fetchPackages={fetchPackageData}

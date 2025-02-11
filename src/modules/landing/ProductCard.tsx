@@ -39,6 +39,7 @@ export default function ProductCard({
   width = "w-[260px] md:w-[350px]",
   removeContent,
 }: ProductCardProps) {
+  const authentication = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const pathname = usePathname();
@@ -89,7 +90,7 @@ export default function ProductCard({
                   Remove
                 </div>
               )}
-              {userData.isAuthenticated &&
+              {authentication.isAuthenticated &&
                 id &&
                 createdById !== userData.id && (
                   <div

@@ -32,7 +32,7 @@ export default function Navbar() {
   const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
 
-  const userData = useSelector((state: RootState) => state.auth);
+  const authentication = useSelector((state: RootState) => state.userToken);
   const { theme, setTheme } = useTheme();
 
   let notificationCount = 0,
@@ -86,7 +86,7 @@ export default function Navbar() {
       }`}
     >
       <div className="flex gap-2 items-center">
-        {userData.isAuthenticated === true && (
+        {authentication.isAuthenticated === true && (
           <div className="md:hidden flex">
             <Hamburger />
           </div>
@@ -105,7 +105,7 @@ export default function Navbar() {
         </Link>
       </div>
 
-      {userData.isAuthenticated === false && (
+      {authentication.isAuthenticated === false && (
         <div className="md:hidden gap-4 items-center flex">
           <div
             onClick={toggleTheme}
@@ -132,7 +132,7 @@ export default function Navbar() {
           <Link href="/job-board">Job Board</Link>
         </span>
 
-        {userData.isAuthenticated === true ? (
+        {authentication.isAuthenticated === true ? (
           <>
             <span
               className={`flex gap-3 lg:gap-5 dark:text-white ${
@@ -210,7 +210,7 @@ export default function Navbar() {
         )}
       </div>
 
-      {userData.isAuthenticated === true && (
+      {authentication.isAuthenticated === true && (
         <div className="md:hidden flex items-center gap-4">
           <Link href={"/messages"} className="relative inline-block">
             <IoMailOpenOutline className="text-[1.8rem]" />

@@ -1,6 +1,12 @@
+"use client";
+
+import { RootState } from "@/store";
 import { IoSearch, IoWalletOutline } from "react-icons/io5";
+import { useSelector } from "react-redux";
 
 export const ReferPage = () => {
+  const userData = useSelector((state: RootState) => state.auth);
+
   return (
     <main className="">
       <section className="w-full h-[48vh] xs:h-[35vh] sm:h-[40vh] md:h-[50vh] lg:h-[70vh]  bg-[url('/referbanner.png')] bg-cover bg-top relative">
@@ -37,7 +43,7 @@ export const ReferPage = () => {
               Total Commission
             </h2>
             <h1 className="text-[50px] sm:text-[60px] lg:text-[78px] xl:text-[80px] font-bold">
-              $0
+              ${userData.balance.refferalBalance}
             </h1>
           </div>
           <div className="flex flex-col gap-0 items-center">
@@ -45,7 +51,7 @@ export const ReferPage = () => {
               Total Referrals
             </h2>
             <h1 className="text-[50px] sm:text-[60px] lg:text-[78px] xl:text-[80px] font-bold">
-              0
+              {userData.referrals.totalReferred}
             </h1>
           </div>
         </span>

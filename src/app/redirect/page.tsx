@@ -41,14 +41,17 @@ export default function RedirectPage() {
           document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${expiresIn}; samesite=strict`;
 
           dispatch(
-            setToken({ token, expiresIn: parseInt(expiresIn).toString() })
+            setToken({
+              token,
+              expiresIn: parseInt(expiresIn).toString(),
+              isAuthenticated: true,
+            })
           );
 
           dispatch(
             setUser({
               email: email,
               id: id,
-              isAuthenticated: true,
             })
           );
 
@@ -65,7 +68,6 @@ export default function RedirectPage() {
                       ...response.data,
                       email: email,
                       id: id,
-                      isAuthenticated: true,
                     })
                   );
 

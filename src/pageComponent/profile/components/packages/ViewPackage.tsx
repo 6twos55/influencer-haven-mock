@@ -20,7 +20,7 @@ interface ViewPackageProps {
   initial_image: string;
   initial_platform: string;
   initial_category: string;
-  initial_duration: string;
+  initial_duration: number;
 }
 
 const ViewPackage = ({
