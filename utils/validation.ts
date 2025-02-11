@@ -12,7 +12,7 @@ export const validateInputs = (data: {
   priceValue?: string;
   selectedPlatform?: string;
   selectedCategory?: string;
-  selectedDuration?: string;
+  selectedDuration?: number;
   description?: string;
   folderName?: string;
 }): ValidationErrors => {

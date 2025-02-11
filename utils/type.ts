@@ -13,7 +13,7 @@ export interface ValidationErrors {
   priceValue?: string;
   selectedPlatform?: string;
   selectedCategory?: string;
-  selectedDuration?: number;
+  selectedDuration?: string;
   description?: string;
 
   folderName?: string;
