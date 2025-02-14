@@ -16,7 +16,7 @@ import Link from "next/link";
 interface ProductCardProps {
   id?: string;
   createdById?: string;
-  avatar: string;
+  avatar?: string;
   name: string;
   username: string;
   coverImg: string;
