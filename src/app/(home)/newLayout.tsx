@@ -36,7 +36,7 @@ export default function NewLayout({ children }: { children: React.ReactNode }) {
     if (authentication.isAuthenticated === true) {
       let mounted = true;
       if (mounted) {
-        initializeData();
+        // initializeData();
       }
       return () => {
         mounted = false;

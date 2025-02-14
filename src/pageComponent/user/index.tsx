@@ -9,7 +9,11 @@ import {
 } from "../../../utils/type";
 import apiRequest from "../../../utils/apiRequest";
 
-const ViewUser = ({ id }: { id?: string | string[] }) => {
+type propsData = {
+  id: string;
+};
+
+const ViewUser = ({ id }: propsData) => {
   const { toast } = useToast();
 
   const [error, setError] = useState<string | null>(null);
@@ -39,25 +43,30 @@ const ViewUser = ({ id }: { id?: string | string[] }) => {
     }
   };
 
-  const fetchPackageData = async (page: number = 1) => {
-    try {
-      const response = await apiRequest(
-        "GET",
-        `public/packages/${id}?includeUser=true&page=${page}`
-      );
+  const fetchPackageData = (page: number = 1) => {
+    apiRequest("GET", `/public/packages/${id}?includeUser=true&page=${page}`)
+      .then((res) => {
+        if (res.success === true) {
+          setGetPackage(res.data.results);
+          setPaginationData(res.data.pagination);
+        }
 
-      if (response.data) {
-        setGetPackage(response.data.results);
-        setPaginationData(response.data.pagination);
-      }
-    } catch (err) {
-      toast({
-        title: "Error",
-        description: `An unexpected error occurred. Please try again. ${err}`,
+        if (res.success === false) {
+          toast({
+            title: "Error",
+            description: `An unexpected error occurred. Please try again. ${res.message}`,
+          });
+        }
+      })
+      .catch((err) => {
+        toast({
+          title: "Error",
+          description: `An unexpected error occurred. Please try again. ${err}`,
+        });
+      })
+      .finally(() => {
+        setLoading(false);
       });
-    } finally {
-      setLoading(false);
-    }
   };
 
   const fetchFAQData = async () => {

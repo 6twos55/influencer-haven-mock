@@ -21,11 +21,13 @@ interface ViewPackageProps {
   initial_platform: string;
   initial_category: string;
   initial_duration: number;
+  canView: boolean;
 }
 
 const ViewPackage = ({
   _id,
   onClose,
+  canView,
   initial_price,
   initial_description,
   initial_image,
@@ -67,16 +69,19 @@ const ViewPackage = ({
 
   return (
     <>
-      <>
-        <Button
-          onClick={() => {
-            setOpen(true);
-          }}
-          className="p-2 flex items-center gap-1 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] w-fit"
-        >
-          <span className="text-[12px]">View</span> <PiArrowSquareIn />
-        </Button>
-      </>
+      {canView && (
+        <>
+          <Button
+            onClick={() => {
+              setOpen(true);
+            }}
+            className="p-2 flex items-center gap-1 text-white border border-[#cccccc25] cursor-pointer rounded-full bg-[#13141eb6] w-fit"
+          >
+            <span className="text-[12px]">View</span> <PiArrowSquareIn />
+          </Button>
+        </>
+      )}
+
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[80%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[70vh]">
           <DialogHeader>

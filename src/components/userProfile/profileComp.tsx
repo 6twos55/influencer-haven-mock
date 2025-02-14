@@ -20,9 +20,6 @@ import youtube from "../../../public/icons-youtube.svg";
 import tiktoc from "../../../public/icons-tiktok.svg";
 import twitterx from "../../../public/icons-twitterx.svg";
 import {
-  packageCardProps,
-  PaginationData,
-  GetMyFaq,
   profilePropsComponent,
 } from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
@@ -36,6 +33,7 @@ import ViewPackage from "@/pageComponent/profile/components/packages/ViewPackage
 import PaginationComp from "@/modules/PaginationComp";
 import EmptyState from "@/modules/EmptyState";
 import { PiPackage } from "react-icons/pi";
+import { PiChatCircleText } from "react-icons/pi";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -98,7 +96,7 @@ const UserProfileComponent = ({
   }
 
   const SocialMediaIcons = () => (
-    <div className="flex gap-2 bg-white p-0.5 rounded-lg dark:bg-[#13141E]">
+    <div className="flex gap-2 bg-[#ebebeb] p-0.5  items-center rounded-lg dark:bg-[#2f3149]">
       {userData?.accountType === "influencing" && userData?.socialMedia && (
         <>
           {userData.socialMedia.instagram && (
@@ -133,7 +131,7 @@ const UserProfileComponent = ({
               src={twitterx}
               height={1000}
               width={1000}
-              className="h-[25px] w-[25px] object-cover"
+              className="h-[22px] w-[22px] rounded-md object-cover"
               alt="twitterx"
             />
           )}
@@ -143,130 +141,135 @@ const UserProfileComponent = ({
   );
 
   return (
-    <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
-      <div className="flex gap-5 items-end justify-end">
-        <div className="flex items-center gap-3">
-          <div className="flex cursor-pointer gap-2 items-center ">
-            <PiShare />
-            <span className="hidden md:flex">Share</span>
+    <div className="">
+      <div className="md:h-[40vh] h-[30vh] w-full relative overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: "linear-gradient(#000000 5%, transparent 95%)",
+            zIndex: 10,
+            opacity: 0.3,
+          }}
+        ></div>
+
+        <Image
+          src={userData?.backdrop || "/dummy_image.jpg"}
+          height={1000}
+          width={1000}
+          alt={"backdrop"}
+          className="object-cover w-full h-full"
+        />
+
+        <div className="flex gap-5 p-2 items-end w-full absolute top-0 justify-end z-20">
+          <div className="flex items-center gap-2">
+            <div className="flex text-[14px] px-2 py-1 text-black bg-[#ffffffa4] rounded-full cursor-pointer gap-2 items-center">
+              <PiShare />
+              Share
+            </div>
+            {owned && userData && (
+              <EditProfile
+                initial_username={userData.profile?.username}
+                initial_firstName={userData.profile?.firstname}
+                initial_lastName={userData.profile?.lastname}
+                initial_description={userData.description}
+                initial_avatar={userData.avatar}
+                initial_backdrop={userData?.backdrop}
+                onClose={() => {
+                  closeFunc?.();
+                }}
+              />
+            )}
           </div>
-          <div className="flex ml-3 md:ml-0 cursor-pointer gap-2 items-center ">
-            <PiHeart />
-            <span className="hidden md:flex">Save</span>
-          </div>
-          {owned && (
-            <>
-              {userData && (
-                <EditProfile
-                  initial_username={userData.profile?.username}
-                  initial_firstName={userData.profile?.firstname}
-                  initial_lastName={userData.profile?.lastname}
-                  initial_description={userData.description}
-                  initial_avatar={userData.avatar}
-                  initial_backdrop={userData?.backdrop}
-                  onClose={() => {
-                    closeFunc?.();
-                  }}
-                />
-              )}
-            </>
-          )}
         </div>
       </div>
 
-      <Image
-        src={userData?.backdrop || "/dummy_image.jpg"}
-        height={1000}
-        width={1000}
-        alt={"backdrop"}
-        className="rounded-lg w-full mt-5 object-cover md:h-[30vh] h-[20vh] bg-[#D9D9D9] dark:bg-[#13141E]"
-      />
       <div className="flex items-start justify-center">
-        <div className="rounded-lg md:p-5 p-2 w-[95%] gap-4 md:gap-0 flex flex-col md:flex-row items-start justify-between shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
-          <div className="flex md:items-center items-start gap-4 ">
-            <Image
-              src={userData?.avatar || "/Profile_avatar_placeholder.png"}
-              height={1000}
-              width={1000}
-              className="h-[5rem] w-[5rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] object-cover rounded-full "
-              alt={"profile"}
-            />
-            <div className="flex flex-col md:gap-2 ">
-              <div className="flex flex-col md:flex-row md:gap-2 md:items-center">
-                {userData && userData.profile && (
-                  <span className="font-medium text-[16px] font-raleway">
-                    {userData.profile.firstname} {userData.profile.lastname}
+        <div className="rounded-lg md:p-5 p-2 w-[95%] relative z-[3] shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
+          <div className=" md:top-7 top-3 md:right-7 right-3 absolute">
+            {userData && !owned && (
+              <Button className="flex items-center gap-2 bg-[#000] hover:bg-black dark:hover:bg-white py-2 px-4 font-semibold dark:bg-[#fff] text-white dark:text-black">
+                <PiChatCircleText />
+                Message
+              </Button>
+            )}
+          </div>
+          <div className="flex flex-col md:flex-row w-full gap-4">
+            <div className="flex flex-col md:flex-row gap-4 flex-grow">
+              <div className="flex-shrink-0">
+                <Image
+                  src={userData?.avatar || "/Profile_avatar_placeholder.png"}
+                  height={1000}
+                  width={1000}
+                  className="h-[6rem] w-[6rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] object-cover rounded-full"
+                  alt={"profile"}
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-col md:flex-row md:gap-2 md:items-center">
+                  {userData && userData.profile && (
+                    <span className="font-medium line-clamp-1 text-[16px] font-raleway">
+                      {userData.profile.firstname} {userData.profile.lastname}
+                    </span>
+                  )}
+
+                  {userData && userData.profile && (
+                    <span className="text-[#888]">
+                      @{userData.profile.username}
+                    </span>
+                  )}
+                </div>
+
+                {userData && userData.category && (
+                  <span className="text-[#888] md:mt-0 text-[14px]">
+                    {userData.category.map((index) => index)}
                   </span>
                 )}
 
-                {userData && userData.profile && (
-                  <span className="text-[#888]">
-                    @{userData.profile.username}
-                  </span>
-                )}
-              </div>
-              {userData && userData.category && (
-                <span className="text-[#888] mt-2 md:mt-0 text-[14px]">
-                  {userData.category.map((index) => index)}
-                </span>
-              )}
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2">
+                    <PiStarFill />
+                    <span className="font-medium text-[16px]">4.5</span>
+                    <span className="text-[#888] text-[14px] ">(40)</span>
+                  </div>
+                  <div className=" border border-r h-5"></div>
 
-              <div className="flex items-center gap-2">
-                <PiStarFill />
-                <span className="font-medium text-[16px]">4.5</span>
-                <span className="text-[#888] text-[14px] ">(40)</span>
-              </div>
-              <div className="md:flex hidden flex-wrap gap-2">
-                {SocialMediaIcons()}
+                  <div className="flex flex-wrap gap-2">
+                    {SocialMediaIcons()}
+                  </div>
+                </div>
+
+                {userData &&
+                  userData.accountType === "influencing" &&
+                  userData.description && (
+                    <div className="mt-4 relative flex flex-col items-start w-full">
+                      <div
+                        ref={descriptionRef}
+                        className={`text-[14px] overflow-hidden ${
+                          isExpanded ? "" : "line-clamp-2"
+                        }`}
+                      >
+                        {userData.description}
+                      </div>
+
+                      {isOverflowing && (
+                        <Button
+                          variant={"link"}
+                          onClick={() => setIsExpanded(!isExpanded)}
+                          className="p-0 h-auto text-sm font-medium"
+                        >
+                          {isExpanded ? "Show Less" : "Show More"}
+                        </Button>
+                      )}
+                    </div>
+                  )}
               </div>
             </div>
           </div>
-          <div className="flex md:hidden">{SocialMediaIcons()}</div>
-          <div className="flex items-end justify-end">
-            {userData && (
-              <div className="flex gap-3 flex-col md:items-center ">
-                <Button className="bg-[#000] hover:bg-black dark:hover:bg-white py-[1rem] px-[3rem] font-semibold dark:bg-[#fff] text-white dark:text-black ">
-                  Consultation
-                </Button>
-                <span className="flex items-baseline gap-2">
-                  <span className="text-[#888] text-[14px]">
-                    Consultation fee:
-                  </span>{" "}
-                  <span className="font-medium">10$ Per hour</span>
-                </span>
-              </div>
-            )}
-          </div>
         </div>
       </div>
 
-      <div className=" mt-[1.5rem] md:mt-[3rem] flex flex-col gap-[4rem] md:gap-[8rem]  ">
-        {userData && userData.accountType === "influencing" && (
-          <div className="relative flex flex-col items-start px-[0.5rem] md:px-[3rem]">
-            {userData && userData.description && (
-              <>
-                <div
-                  ref={descriptionRef}
-                  className={`text-[14px] overflow-hidden ${
-                    isExpanded ? "" : "line-clamp-2"
-                  }`}
-                >
-                  {userData.description}
-                </div>
-
-                {isOverflowing && (
-                  <Button
-                    variant={"link"}
-                    onClick={() => setIsExpanded(!isExpanded)}
-                  >
-                    {isExpanded ? "Show Less" : "Show More"}
-                  </Button>
-                )}
-              </>
-            )}
-          </div>
-        )}
-
+      <div className="px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 mt-[1.5rem] md:mt-[3rem] flex flex-col gap-[4rem] md:gap-[8rem]  ">
         {userData && userData.accountType === "influencing" && (
           <>
             <div className="flex flex-col gap-[1rem]">
@@ -335,6 +338,7 @@ const UserProfileComponent = ({
                           }
                           viewComponent={
                             <ViewPackage
+                              canView={canEdit}
                               _id={item._id}
                               onClose={() => fetchPackages?.() || void 0}
                               initial_price={item.price.toString()}
@@ -354,15 +358,8 @@ const UserProfileComponent = ({
                     <EmptyState
                       icon={<PiPackage size={32} />}
                       header="No Package Found"
-                      paragraph="You have no packages available."
+                      paragraph="No packages available."
                       height="fit"
-                      button={
-                        <CreatePackage
-                          onClose={() => {
-                            fetchPackages?.();
-                          }}
-                        />
-                      }
                     />
                   )}
 

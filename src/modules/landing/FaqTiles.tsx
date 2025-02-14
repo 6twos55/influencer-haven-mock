@@ -93,7 +93,7 @@ export default function FaqTiles({
           <EmptyState
             icon={<PiQuestion size={32} />}
             header="No FAQ Found"
-            paragraph="You have no frequently asked questions available."
+            paragraph="No frequently asked questions available."
             height="fit"
           />
         </>

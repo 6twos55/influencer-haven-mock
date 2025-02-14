@@ -139,7 +139,7 @@ export type profilePropsComponent = {
   error: string | null;
   owned: boolean;
   edit?: boolean;
-  canEdit?: boolean;
+  canEdit: boolean;
   userData: UserProfileDataProps;
   packages: packageCardProps[];
   getFaqs: NewFaqData[];
