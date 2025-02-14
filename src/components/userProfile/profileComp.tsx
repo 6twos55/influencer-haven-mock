@@ -19,9 +19,7 @@ import instagram from "../../../public/icons-instagram.svg";
 import youtube from "../../../public/icons-youtube.svg";
 import tiktoc from "../../../public/icons-tiktok.svg";
 import twitterx from "../../../public/icons-twitterx.svg";
-import {
-  profilePropsComponent,
-} from "../../../utils/type";
+import { profilePropsComponent } from "../../../utils/type";
 import PackageCards from "@/components/cards/PackageCards";
 import { Loading } from "../../modules/Loading";
 import EditProfile from "@/pageComponent/profile/components/EditProfile";
@@ -160,7 +158,7 @@ const UserProfileComponent = ({
           className="object-cover w-full h-full"
         />
 
-        <div className="flex gap-5 p-2 items-end w-full absolute top-0 justify-end z-20">
+        <div className="flex gap-5 p-2 md:pr-[2rem]  items-end w-full absolute top-0 justify-end z-20">
           <div className="flex items-center gap-2">
             <div className="flex text-[14px] px-2 py-1 text-black bg-[#ffffffa4] rounded-full cursor-pointer gap-2 items-center">
               <PiShare />
@@ -363,7 +361,7 @@ const UserProfileComponent = ({
                     />
                   )}
 
-                  {!owned && (
+                  {/* {!owned && (
                     <div className="md:p-[1rem] p-[0.5rem] flex flex-col gap-[1rem] border-[#888] border rounded-xl">
                       <div className="relative h-[180px] overflow-hidden rounded-lg">
                         <Image
@@ -392,7 +390,7 @@ const UserProfileComponent = ({
                         </Button>
                       </div>
                     </div>
-                  )}
+                  )} */}
                 </div>
                 {packages && packages.length > 0 && (
                   <div className="mt-8 flex justify-center">

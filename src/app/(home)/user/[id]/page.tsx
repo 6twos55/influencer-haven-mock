@@ -3,12 +3,10 @@
 import React from "react";
 import ViewUserPage from "@/pageComponent/user";
 
-const ViewUser = ({ params }: { params: { id: string } }) => {
-  
-
+const ViewUser = () => {
   return (
     <div>
-      <ViewUserPage id={params.id} />
+      <ViewUserPage />
     </div>
   );
 };

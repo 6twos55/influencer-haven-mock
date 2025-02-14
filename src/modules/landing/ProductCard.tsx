@@ -81,7 +81,11 @@ export default function ProductCard({
           <div className="relative text-white p-2 sm:py-[10px] sm:px-[14px] h-full w-full rounded-2xl flex flex-col justify-between">
             <div className="flex justify-between items-center">
               <Link
-                href={createdById === userData.id ? "/profile" : `/user/${createdById}`}
+                href={
+                  createdById === userData.id
+                    ? { pathname: "/profile" }
+                    : { pathname: `/user/${createdById}` }
+                }
               >
                 <div
                   className="flex gap-2 items-center group hover:scale-[1.02] transition-transform duration-100 cursor-pointer"

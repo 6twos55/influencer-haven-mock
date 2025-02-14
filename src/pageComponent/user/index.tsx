@@ -8,13 +8,12 @@ import {
   UserProfileDataProps,
 } from "../../../utils/type";
 import apiRequest from "../../../utils/apiRequest";
+import { useParams } from "next/navigation";
 
-type propsData = {
-  id: string;
-};
-
-const ViewUser = ({ id }: propsData) => {
+const ViewUser = () => {
   const { toast } = useToast();
+  const params = useParams();
+  const id = params.id;
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
