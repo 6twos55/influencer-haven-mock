@@ -26,6 +26,7 @@ import {
 } from "@/pageComponent/onboarding/components/ListExport";
 import { isValidInput, validateInputs } from "../../../../../utils/validation";
 import ConfirmPopUp from "@/modules/ConfirmPopUp";
+import { PiTrash } from "react-icons/pi";
 
 interface EditPackageProps {
   _id?: string;
@@ -114,7 +115,6 @@ const EditPackage = ({
 
       setError({});
       const payload = {
-        duration: selectedDuration,
         description: description.trim(),
         price: Number(priceValue.replace("$", "").replace(",", "")),
       };
@@ -133,8 +133,7 @@ const EditPackage = ({
         toast({
           title: "Error",
           description:
-            response.errorMessage ||
-            "Package updating failed. Please try again.",
+            response.message || "Package updating failed. Please try again.",
         });
       }
     } catch (error) {
@@ -188,10 +187,7 @@ const EditPackage = ({
         <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[80%] max-h-[100dvh] md:max-h-[80vh]">
           <DialogHeader>
             <DialogTitle>Edit your content packages</DialogTitle>
-            <DialogDescription>
-              Content packages are listed on your profile and can be purchased
-              by brands. Unsure what to charge? iHaven takes a 15% fee.
-            </DialogDescription>
+            <DialogDescription></DialogDescription>
           </DialogHeader>
           <div className="space-y-4 overflow-y-auto">
             <div className="flex flex-col md:gap-[2rem] gap-[1rem] md:flex-row ">
@@ -280,31 +276,42 @@ const EditPackage = ({
               </div>
             </div>
           </div>
-          <DialogFooter className="md:flex nd:items-end md:justify-end ">
-            <ConfirmPopUp
-              triggerText={deleteLoading ? <LoaderCircle /> : "Delete package"}
-              confirmText="Delete"
-              cancelText="Cancel"
-              title="Delete package?"
-              description="This action cannot be undone. Are you sure you want to delete this package?"
-              handleConfirm={handleDelete}
-              loading={deleteLoading || loading}
-            />
-            <DialogClose asChild>
-              <Button disabled={loading || deleteLoading} variant="ghost">
-                Cancel
-              </Button>
-            </DialogClose>
-            {canEdit && (
-              <>
-                <Button
-                  onClick={handleEditPackage}
-                  disabled={loading || deleteLoading}
-                >
-                  {loading ? <LoaderCircle /> : "Save"}
+          <DialogFooter>
+            <div className="flex item-center gap-2">
+              <ConfirmPopUp
+                triggerText={
+                  deleteLoading ? (
+                    <LoaderCircle />
+                  ) : (
+                    <>
+                      <PiTrash /> Delete
+                    </>
+                  )
+                }
+                confirmText="Delete"
+                cancelText="Cancel"
+                title="Delete package?"
+                description="This action cannot be undone. Are you sure you want to delete this package?"
+                handleConfirm={handleDelete}
+                loading={deleteLoading || loading}
+              />
+              <DialogClose className="flex-1" asChild>
+                <Button disabled={loading || deleteLoading} variant="ghost">
+                  Cancel
                 </Button>
-              </>
-            )}
+              </DialogClose>
+              {canEdit && (
+                <>
+                  <Button
+                    className="flex-1"
+                    onClick={handleEditPackage}
+                    disabled={loading || deleteLoading}
+                  >
+                    {loading ? <LoaderCircle /> : "Save"}
+                  </Button>
+                </>
+              )}
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>

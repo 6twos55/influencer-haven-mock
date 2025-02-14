@@ -92,6 +92,7 @@ export const FiltersAndCards = () => {
 
         if (response.success) {
           setGetPackage(response?.data?.results);
+          console.log(response?.data?.results);
           setPaginationData(response?.data?.pagination);
         }
       } catch (err) {
@@ -296,6 +297,7 @@ export const FiltersAndCards = () => {
                       key={index}
                       id={item._id}
                       createdById={item.createdBy?._id}
+                      avatar={item.createdBy?.avatar || ""}
                       name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
                       username={
                         item.createdBy?.profile?.username || "Anonymous"
@@ -341,13 +343,15 @@ export const FiltersAndCards = () => {
                 />
               )}
             </div>
-            <div className="mt-8 flex justify-center">
-              <PaginationComp
-                currentPage={paginationData.currentPage}
-                totalPages={paginationData.totalPages}
-                onPageChange={handlePageChange}
-              />
-            </div>
+            {getPackage && getPackage.length > 0 && (
+              <div className="mt-8 flex justify-center">
+                <PaginationComp
+                  currentPage={paginationData.currentPage}
+                  totalPages={paginationData.totalPages}
+                  onPageChange={handlePageChange}
+                />
+              </div>
+            )}
           </div>
         )}
       </div>

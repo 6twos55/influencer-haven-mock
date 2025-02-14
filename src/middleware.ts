@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  console.log("is this path protected?", path)
 
   const publicPaths = [
     "/",
@@ -25,6 +26,8 @@ export function middleware(request: NextRequest) {
     : null;
 
   const isTokenValid = token && expirationInMs && Date.now() < expirationInMs;
+  console.log("IS user authenticated");
+  console.log(isTokenValid);
 
   if (!isPublicPath && !isTokenValid) {
     return NextResponse.redirect(new URL("/signin", request.url));
@@ -50,10 +53,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - Public assets (all files and folders inside /public)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*).*)",
+    // "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*).*)",
   ],
 };
-
-
-
-

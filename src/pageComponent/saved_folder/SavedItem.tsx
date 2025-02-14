@@ -113,6 +113,7 @@ const SavedItem = () => {
           {folderData.savedContent?.map((content, index) => (
             <ProductCard
               key={index}
+              avatar={content.createdBy?.avatar || ""}
               name={`${content.createdBy?.profile?.firstname} ${content.createdBy?.profile?.lastname}`}
               username={content.createdBy?.profile?.username || "Anonymous"}
               coverImg={content.display}

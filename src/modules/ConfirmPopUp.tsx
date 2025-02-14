@@ -42,7 +42,9 @@ const ConfirmPopUp = ({
 
       <DialogTrigger>
         <div>
-          <span className="text-[#db1a1a]">{triggerText}</span>
+          <span className="text-[#db1a1a] flex-1 flex gap-2 items-center">
+            {triggerText}
+          </span>
         </div>
       </DialogTrigger>
 

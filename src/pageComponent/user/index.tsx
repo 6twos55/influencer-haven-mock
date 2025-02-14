@@ -1,0 +1,125 @@
+import UserProfileComponent from "@/components/userProfile/profileComp";
+import { useToast } from "@/hooks/use-toast";
+import React, { useEffect, useState } from "react";
+import {
+  GetMyFaq,
+  packageCardProps,
+  PaginationData,
+  UserProfileDataProps,
+} from "../../../utils/type";
+import apiRequest from "../../../utils/apiRequest";
+
+const ViewUser = ({ id }: { id?: string | string[] }) => {
+  const { toast } = useToast();
+
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  const [newUserprofileData, setNewUserProfileData] =
+    useState<UserProfileDataProps>({});
+
+  const [getFaq, setGetFaq] = useState<GetMyFaq[]>([]);
+
+  const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
+  const [paginationData, setPaginationData] = useState<PaginationData>({
+    totalItems: 0,
+    currentPage: 1,
+    totalPages: 1,
+    pageSize: 10,
+  });
+
+  const fetchUserData = async () => {
+    try {
+      const response = await apiRequest("GET", `/public/profile/${id}`);
+      setNewUserProfileData(response.data);
+    } catch (err) {
+      setError("Failed to fetch user data");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchPackageData = async (page: number = 1) => {
+    try {
+      const response = await apiRequest(
+        "GET",
+        `public/packages/${id}?includeUser=true&page=${page}`
+      );
+
+      if (response.data) {
+        setGetPackage(response.data.results);
+        setPaginationData(response.data.pagination);
+      }
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `An unexpected error occurred. Please try again. ${err}`,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchFAQData = async () => {
+    try {
+      const response = await apiRequest("GET", `/public/faq/${id}`);
+      setGetFaq(response?.data?.results);
+    } catch (err) {
+      setError("Failed to fetch user data");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const initializeData = async () => {
+    await Promise.all([fetchUserData(), fetchFAQData(), fetchPackageData(1)]);
+  };
+
+  useEffect(() => {
+    let mounted = true;
+    if (mounted) {
+      initializeData();
+    }
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage >= 1 && newPage <= paginationData.totalPages) {
+      setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
+    }
+  };
+
+  const faqs =
+    getFaq?.map((faq) => ({
+      faqId: faq._id,
+      question: faq.question,
+      answer: faq.answer,
+    })) || [];
+
+  if (!id || Array.isArray(id)) {
+    return <div>Invalid or missing user ID</div>;
+  }
+
+  return (
+    <UserProfileComponent
+      loading={loading}
+      error={error}
+      owned={false}
+      canEdit={false}
+      userData={newUserprofileData}
+      packages={getPackage}
+      getFaqs={faqs}
+      fetchFaqs={fetchFAQData}
+      packagePaginationData={paginationData}
+      pageChange={handlePageChange}
+      fetchPackages={fetchPackageData}
+      closeFunc={() => {
+        fetchUserData();
+      }}
+    />
+  );
+};
+
+export default ViewUser;

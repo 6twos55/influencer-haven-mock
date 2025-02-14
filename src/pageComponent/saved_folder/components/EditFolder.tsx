@@ -19,15 +19,20 @@ const EditFolder = () => {
 
   return (
     <>
-      <Button onClick={() => {
-        setOpen(true);
-      }}>
+      <Button
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
         <FiEdit /> <span className="hidden lg:flex">Edit</span>
       </Button>
 
-      <Dialog open={open} onOpenChange={() => {
-        setOpen(false);
-      }}>
+      <Dialog
+        open={open}
+        onOpenChange={() => {
+          setOpen(false);
+        }}
+      >
         <DialogTrigger></DialogTrigger>
         <DialogContent className="md:h-[50vh] h-[100dvh] md:max-w-[90%] lg:max-w-[50%] max-h-[100dvh] md:max-h-[80vh]">
           <DialogHeader>
@@ -39,13 +44,15 @@ const EditFolder = () => {
               <Input placeholder="Edit name" />
             </div>
           </div>
-          <DialogFooter className="md:flex md:items-end md:justify-end">
-            <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
-            </DialogClose>
-            <DialogClose asChild>
-              <Button>Save</Button>
-            </DialogClose>
+          <DialogFooter>
+            <div className="flex item-center gap-2">
+              <DialogClose className="flex-1" asChild>
+                <Button variant="ghost">Cancel</Button>
+              </DialogClose>
+              <DialogClose className="flex-1" asChild>
+                <Button>Save</Button>
+              </DialogClose>
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -122,7 +122,8 @@ const EditProfile = ({
           }> = {};
           if (payload.username) userUpdatePayload.username = payload.username;
           if (payload.avatar) userUpdatePayload.avatar = payload.avatar;
-          if (payload.description) userUpdatePayload.description = payload.description;
+          if (payload.description)
+            userUpdatePayload.description = payload.description;
           if (payload.backdrop) userUpdatePayload.backdrop = payload.backdrop;
 
           dispatch(updateUser(userUpdatePayload));
@@ -337,19 +338,25 @@ const EditProfile = ({
             </div>
           </div>
 
-          <DialogFooter className="md:flex md:justify-end">
-            <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
-            </DialogClose>
-            <Button onClick={handleSave} disabled={!isDirty || loading}>
-              {loading ? (
-                <>
-                  <LoaderCircle className="animate-spin mr-2" /> Saving...
-                </>
-              ) : (
-                "Save"
-              )}
-            </Button>
+          <DialogFooter>
+            <div className="flex item-center gap-2">
+              <DialogClose asChild className="flex-1">
+                <Button variant="ghost">Cancel</Button>
+              </DialogClose>
+              <Button
+                onClick={handleSave}
+                disabled={!isDirty || loading}
+                className="flex-1"
+              >
+                {loading ? (
+                  <>
+                    <LoaderCircle className="animate-spin mr-2" /> Saving...
+                  </>
+                ) : (
+                  "Save"
+                )}
+              </Button>
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>

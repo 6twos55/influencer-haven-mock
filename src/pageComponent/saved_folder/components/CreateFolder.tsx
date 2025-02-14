@@ -123,17 +123,23 @@ const CreateFolder = () => {
               />
             </div>
           </div>
-          <DialogFooter className="md:flex md:items-end md:justify-end">
-            <DialogClose asChild>
-              <Button variant="ghost" disabled={loading}>
-                Cancel
-              </Button>
-            </DialogClose>
-            <DialogClose asChild>
-              <Button onClick={handleCreateSavedFolder} disabled={loading}>
-                {loading ? <LoaderCircle className="animate-spin" /> : "Create"}
-              </Button>
-            </DialogClose>
+          <DialogFooter>
+            <div className="flex item-center gap-2">
+              <DialogClose asChild className="flex-1">
+                <Button variant="ghost" disabled={loading}>
+                  Cancel
+                </Button>
+              </DialogClose>
+              <DialogClose asChild className="flex-1">
+                <Button onClick={handleCreateSavedFolder} disabled={loading}>
+                  {loading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    "Create"
+                  )}
+                </Button>
+              </DialogClose>
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>

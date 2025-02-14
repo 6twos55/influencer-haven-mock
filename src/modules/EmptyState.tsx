@@ -5,11 +5,19 @@ interface EmptyStateProps {
   icon: React.ReactNode;
   header: string;
   paragraph: string;
+  height?: "fit" | "50" | "70" | "100"; 
 }
 
-const EmptyState = ({ button, icon, header, paragraph }: EmptyStateProps) => {
+const EmptyState = ({ button, icon, header, paragraph, height = "70" }: EmptyStateProps) => {
+  const heightClasses = {
+    fit: "h-fit py-8",
+    "50": "h-[50vh]",
+    "70": "h-[70vh]",
+    "100": "h-[100vh]",
+  };
+
   return (
-    <div className="flex h-[70vh] w-[100%] flex-1 text-center items-center justify-center flex-col gap-2">
+    <div className={`flex w-full flex-1 text-center items-center justify-center flex-col gap-2 ${heightClasses[height]}`}>
       <div className="p-2 rounded-full dark:bg-[#5555557a] bg-[#b6b6b67a]">{icon}</div>
 
       <h2 className="font-medium">{header}</h2>

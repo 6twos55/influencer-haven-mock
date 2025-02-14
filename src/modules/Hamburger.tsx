@@ -2,7 +2,6 @@
 
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
-import Image from "next/image";
 import {
   Sheet,
   SheetContent,

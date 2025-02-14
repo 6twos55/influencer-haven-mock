@@ -8,7 +8,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PiPencilSimple } from "react-icons/pi";
-
+import EmptyState from "../EmptyState";
+import CreateFAQ from "@/pageComponent/profile/components/FAQ/CreateFAQ";
+import { PiQuestion } from "react-icons/pi";
 interface FAQProps {
   faqs?: Array<{ faqId: string; question: string; answer: string }>;
   isEdit?: boolean;
@@ -88,7 +90,12 @@ export default function FaqTiles({
         </>
       ) : (
         <>
-        <div>No Faqs!!!!</div>
+          <EmptyState
+            icon={<PiQuestion size={32} />}
+            header="No FAQ Found"
+            paragraph="You have no frequently asked questions available."
+            height="fit"
+          />
         </>
       )}
     </>

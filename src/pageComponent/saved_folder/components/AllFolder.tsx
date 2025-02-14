@@ -126,14 +126,18 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
             </>
           )}
         </div>
-        <DialogFooter className="md:flex md:items-end md:justify-end">
-          <DialogClose asChild>
-            <Button disabled={isSaving} variant="ghost">
-              Cancel
-            </Button>
-          </DialogClose>
-          {/* {!folderData && !folderData.folders.length === 0 && ( */}
-            <Button onClick={handleSaveContent} disabled={isSaving}>
+        <DialogFooter>
+          <div className="flex item-center gap-2">
+            <DialogClose asChild className="flex-1">
+              <Button disabled={isSaving} variant="ghost">
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button
+              onClick={handleSaveContent}
+              disabled={isSaving}
+              className="flex-1"
+            >
               {isSaving ? (
                 <div className="flex items-center gap-2">
                   <LoaderCircle className="animate-spin" />
@@ -143,7 +147,7 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
                 "Save"
               )}
             </Button>
-          {/* )} */}
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -1,8 +1,7 @@
 "use client";
 
 import UserProfileComponent from "@/components/userProfile/profileComp";
-// import ProfilePage from "@/pageComponent/profile";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   GetMyFaq,
   packageCardProps,
@@ -13,7 +12,6 @@ import apiRequest from "../../../../utils/apiRequest";
 import { useToast } from "@/hooks/use-toast";
 
 const Profile = () => {
-  //   const descriptionRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   const [error, setError] = useState<string | null>(null);
@@ -65,7 +63,6 @@ const Profile = () => {
   };
 
   const fetchFAQData = async () => {
-    console.log("fetching faq");
     try {
       const response = await apiRequest("GET", "/faq/user");
       setGetFaq(response?.data?.results);
@@ -89,12 +86,6 @@ const Profile = () => {
       mounted = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (paginationData.currentPage > 0) {
-      fetchPackageData(paginationData.currentPage);
-    }
-  }, [paginationData.currentPage, fetchPackageData]);
 
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= paginationData.totalPages) {

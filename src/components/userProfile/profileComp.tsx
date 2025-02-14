@@ -34,6 +34,8 @@ import CreatePackage from "@/pageComponent/profile/components/packages/CreatePac
 import EditPackage from "@/pageComponent/profile/components/packages/EditPackage";
 import ViewPackage from "@/pageComponent/profile/components/packages/ViewPackage";
 import PaginationComp from "@/modules/PaginationComp";
+import EmptyState from "@/modules/EmptyState";
+import { PiPackage } from "react-icons/pi";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -271,11 +273,28 @@ const UserProfileComponent = ({
               <Header
                 label="Packages"
                 labelButton="How it works?"
-                rightDisplay={<CreatePackage onClose={fetchPackages} />}
+                paragraph="Content packages are listed on your profile and can be purchased by brands. Unsure what to charge? iHaven takes a 15% fee."
+                rightDisplay={
+                  <>
+                    {owned && (
+                      <CreatePackage
+                        onClose={() => {
+                          fetchPackages?.();
+                        }}
+                      />
+                    )}
+                  </>
+                }
               />
 
               <div className="flex flex-col">
-                <div className="grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-3 lg:grid-cols-4 ">
+                <div
+                  className={
+                    packages.length > 0
+                      ? "grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-3 lg:grid-cols-4 "
+                      : "w-full"
+                  }
+                >
                   {packages && packages.length > 0 ? (
                     <>
                       {packages.map((item, index) => (
@@ -332,45 +351,61 @@ const UserProfileComponent = ({
                       ))}
                     </>
                   ) : (
-                    <></>
+                    <EmptyState
+                      icon={<PiPackage size={32} />}
+                      header="No Package Found"
+                      paragraph="You have no packages available."
+                      height="fit"
+                      button={
+                        <CreatePackage
+                          onClose={() => {
+                            fetchPackages?.();
+                          }}
+                        />
+                      }
+                    />
                   )}
 
-                  <div className="md:p-[1rem] p-[0.5rem] flex flex-col gap-[1rem] border-[#888] border rounded-xl">
-                    <div className="relative h-[180px] overflow-hidden rounded-lg">
-                      <Image
-                        src={btc}
-                        height={1000}
-                        width={1000}
-                        className="h-[180px] object-cover"
-                        alt={""}
-                      />
-                      <span className="text-[15px] absolute font-medium bottom-2 left-2 p-1 px-3 bg-white rounded-full text-black">{`Can't find the package? `}</span>
-                    </div>
+                  {!owned && (
+                    <div className="md:p-[1rem] p-[0.5rem] flex flex-col gap-[1rem] border-[#888] border rounded-xl">
+                      <div className="relative h-[180px] overflow-hidden rounded-lg">
+                        <Image
+                          src={btc}
+                          height={1000}
+                          width={1000}
+                          className="h-[180px] object-cover"
+                          alt={""}
+                        />
+                        <span className="text-[15px] absolute font-medium bottom-2 left-2 p-1 px-3 bg-white rounded-full text-black">{`Can't find the package? `}</span>
+                      </div>
 
-                    <div className="flex items-start flex-col justify-between">
-                      <span className="text-[#888] text-[14px]">
-                        Customize pricing, platform, and duration to create a
-                        tailored offer and send it directly to{" "}
-                        <span className="dark:text-white font-semibold">
-                          {" "}
-                          {userData && userData.profile && (
-                            <>{userData.profile.firstname}</>
-                          )}
+                      <div className="flex items-start flex-col justify-between">
+                        <span className="text-[#888] text-[14px]">
+                          Customize pricing, platform, and duration to create a
+                          tailored offer and send it directly to{" "}
+                          <span className="dark:text-white font-semibold">
+                            {" "}
+                            {userData && userData.profile && (
+                              <>{userData.profile.firstname}</>
+                            )}
+                          </span>
                         </span>
-                      </span>
-                      <Button className="py-[.5rem] mt-2 w-full font-semibold  ">
-                        Make a custom offer
-                      </Button>
+                        <Button className="py-[.5rem] mt-2 w-full font-semibold  ">
+                          Make a custom offer
+                        </Button>
+                      </div>
                     </div>
+                  )}
+                </div>
+                {packages && packages.length > 0 && (
+                  <div className="mt-8 flex justify-center">
+                    <PaginationComp
+                      currentPage={packagePaginationData.currentPage}
+                      totalPages={packagePaginationData.totalPages}
+                      onPageChange={pageChange}
+                    />
                   </div>
-                </div>
-                <div className="mt-8 flex justify-center">
-                  <PaginationComp
-                    currentPage={packagePaginationData.currentPage}
-                    totalPages={packagePaginationData.totalPages}
-                    onPageChange={pageChange}
-                  />
-                </div>
+                )}
               </div>
             </div>
           </>
@@ -379,7 +414,18 @@ const UserProfileComponent = ({
         <div className="flex flex-col gap-[1rem]">
           <Header
             label="My FAQ"
-            rightDisplay={<CreateFAQ fetchFAQData={fetchFaqs || (() => {})} />}
+            rightDisplay={
+              <>
+                {owned && (
+                  <CreateFAQ
+                    onClose={() => {
+                      fetchFaqs?.();
+                    }}
+                  />
+                )}
+              </>
+            }
+            paragraph="Frequently asked questions are listed on your profile and make it easy for brands to find answers to common questions."
           />
           <FaqTiles
             faqs={getFaqs}

@@ -30,6 +30,8 @@ import { useAppDispatch } from "@/store/hooks";
 import { clearState } from "@/store/slice/authSlice";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
+import { clearToken } from "@/store/slice/userTokenSlice";
+import { clearFolders } from "@/store/slice/folderSlice";
 
 export default function ProfileDropdown() {
   const { theme, setTheme } = useTheme();
@@ -37,6 +39,7 @@ export default function ProfileDropdown() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const userData = useSelector((state: RootState) => state.auth);
+  const userToken = useSelector((state: RootState) => state.userToken);
 
   useEffect(() => {
     setMounted(true);
@@ -59,12 +62,14 @@ export default function ProfileDropdown() {
       Cookies.remove(cookieName);
     });
     dispatch(clearState());
+    dispatch(clearToken());
+    dispatch(clearFolders());
     router.push("/signin");
   };
   if (!mounted) {
     return null;
   }
-  
+
   return (
     <DropdownMenuContent
       className="w-[220px] sm:w-[278px] md:w-64 dark:bg-[#101010] rounded-xl bg-white border-gray-400 !px-0 !py-2 overflow-hidden"
@@ -85,10 +90,12 @@ export default function ProfileDropdown() {
 
         <span className="flex flex-col">
           <h6 className="text-sm sm:text-[15px] font-semibold dark:text-white">
-             {userData.profile.lastname} {userData.profile.firstname}
+            {userData.profile.lastname} {userData.profile.firstname}
           </h6>
           <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
-            {userData.accountType === "influencing" ? "An influencer" : "Seeker"}
+            {userData.accountType === "influencing"
+              ? "An influencer"
+              : "Seeker"}
           </p>
         </span>
       </DropdownMenuLabel>

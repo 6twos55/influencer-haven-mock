@@ -18,7 +18,7 @@ import { isValidInput, validateInputs } from "../../../../../utils/validation";
 import apiRequest from "../../../../../utils/apiRequest";
 import Textarea from "@/modules/Textarea";
 
-const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
+const CreateFAQ = ({ onClose }: { onClose?: () => void }) => {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [loading, setLoading] = useState(false);
@@ -34,7 +34,6 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
 
       if (!isValidInput(errors, requiredFields)) {
         setError(errors);
-        setOpen(true);
         return;
       }
       setError({});
@@ -45,10 +44,11 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
 
       if (response.success) {
         toast({ title: "Success", description: "FAQ created successfully!" });
-        fetchFAQData();
+        setQuestion("");
+        setAnswer("");
         setOpen(false);
+        onClose?.();
       } else {
-        setOpen(true);
         toast({
           title: "Error",
           description:
@@ -72,11 +72,8 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
       </DialogTrigger>
       <DialogContent className="md:h-[60vh] h-[100dvh] md:max-w-[80%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[80vh]">
         <DialogHeader>
-          <DialogTitle>Add your frequently asked question</DialogTitle>
-          <DialogDescription>
-            Frequently asked questions are listed on your profile and make it
-            easy for brands to find answers to common queries.
-          </DialogDescription>
+          <DialogTitle>Add frequently asked question</DialogTitle>
+          <DialogDescription></DialogDescription>
         </DialogHeader>
         <div className="space-y-4 overflow-y-auto">
           <div className="flex flex-1 flex-col gap-2">
@@ -98,17 +95,24 @@ const CreateFAQ = ({ fetchFAQData }: { fetchFAQData: () => void }) => {
             />
           </div>
         </div>
-        <DialogFooter className="md:flex md:items-end md:justify-end">
-          <DialogClose asChild>
-            <Button variant="ghost" disabled={loading}>
+        <DialogFooter>
+          <div className="flex item-center gap-2">
+            <Button
+              variant="ghost"
+              disabled={loading}
+              onClick={() => setOpen(false)}
+              className="flex-1"
+            >
               Cancel
             </Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button onClick={handleCreateFAQ} disabled={loading}>
+            <Button
+              onClick={handleCreateFAQ}
+              className="flex-1"
+              disabled={loading}
+            >
               {loading ? <LoaderCircle className="animate-spin" /> : "Create"}
             </Button>
-          </DialogClose>
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>

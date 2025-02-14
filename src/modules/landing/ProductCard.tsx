@@ -9,10 +9,14 @@ import dummyPic from "../../../public/dummy_image.jpg";
 import { useState } from "react";
 import ViewPackageDetails from "@/pageComponent/discover/components/ViewPackageDetails";
 import { usePathname } from "next/navigation";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { IoPersonSharp } from "react-icons/io5";
+import Link from "next/link";
 
 interface ProductCardProps {
   id?: string;
   createdById?: string;
+  avatar: string;
   name: string;
   username: string;
   coverImg: string;
@@ -28,6 +32,7 @@ interface ProductCardProps {
 export default function ProductCard({
   id,
   createdById,
+  avatar,
   name,
   username,
   coverImg,
@@ -50,7 +55,9 @@ export default function ProductCard({
 
   const handleRemoveContent = (e: React.MouseEvent) => {
     e.stopPropagation();
-    removeContent;
+    if (removeContent) {
+      removeContent();
+    }
   };
 
   return (
@@ -73,14 +80,33 @@ export default function ProductCard({
 
           <div className="relative text-white p-2 sm:py-[10px] sm:px-[14px] h-full w-full rounded-2xl flex flex-col justify-between">
             <div className="flex justify-between items-center">
-              <div>
-                <h6 className="font-[500] text-[12.5px] sm:text-[13.5px] md:text-sm">
-                  {name}
-                </h6>
-                <p className="text-[10px] drop-shadow-lg sm:text-[11px] leading-none md:leading-snug tracking-widest">
-                  @{username}
-                </p>
-              </div>
+              <Link
+                href={createdById === userData.id ? "/profile" : `/user/${createdById}`}
+                passHref
+              >
+                <div
+                  className="flex gap-2 items-center group hover:scale-[1.02] transition-transform duration-100 cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                  }}
+                >
+                  <Avatar className="h-8 w-8 border group-hover:scale-[1.1] transition-transform duration-200">
+                    <AvatarImage src={avatar} className="object-cover" />
+                    <AvatarFallback className="bg-gray-200">
+                      <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <div>
+                    <h6 className="font-[500] text-[12.5px] sm:text-[13.5px] md:text-sm group-hover:underline">
+                      {name}
+                    </h6>
+                    <p className="text-[10px] sm:text-[11px] leading-none md:leading-snug tracking-widest group-hover:underline">
+                      @{username}
+                    </p>
+                  </div>
+                </div>
+              </Link>
 
               {pathname.startsWith("/saved_folder/") && (
                 <div

@@ -155,11 +155,11 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
         setSelectedCategory("");
         setSelectedDuration(0);
       } else {
+        setOpen(true);
         toast({
           title: "Error",
           description:
-            response.errorMessage ||
-            "Package creation failed. Please try again.",
+            response.message || "Package creation failed. Please try again.",
         });
       }
     } catch (error) {
@@ -187,10 +187,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
         <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[70%] max-h-[100dvh] md:max-h-[80vh]">
           <DialogHeader>
             <DialogTitle>Add your content packages</DialogTitle>
-            <DialogDescription>
-              Content packages are listed on your profile and can be purchased
-              by brands. Unsure what to charge? iHaven takes a 15% fee.
-            </DialogDescription>
+            <DialogDescription></DialogDescription>
           </DialogHeader>
           <div className="space-y-4 overflow-y-auto">
             <div className="flex flex-col md:gap-[2rem] gap-[1rem] md:flex-row ">
@@ -206,9 +203,9 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                     <Image
                       src={packageImage}
                       alt="Package Cover"
-                      className="object-cover rounded-lg"
-                      width={10000}
-                      height={10000}
+                      className="object-cover w-[100%] h-[100%] rounded-lg"
+                      height={1000}
+                      width={1000}
                     />
                     <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">
                       {`Won't be editable when saved`}
@@ -323,15 +320,21 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
               </div>
             </div>
           </div>
-          <DialogFooter className="md:flex nd:items-end md:justify-end ">
-            <DialogClose asChild>
-              <Button disabled={loading} variant="ghost">
-                Cancel
+          <DialogFooter>
+            <div className="flex item-center gap-2">
+              <DialogClose asChild className="flex-1">
+                <Button disabled={loading} variant="ghost">
+                  Cancel
+                </Button>
+              </DialogClose>
+              <Button
+                onClick={handleCreatePackage}
+                className="flex-1"
+                disabled={loading}
+              >
+                {loading ? <LoaderCircle /> : "Create"}
               </Button>
-            </DialogClose>
-            <Button onClick={handleCreatePackage} disabled={loading}>
-              {loading ? <LoaderCircle /> : "Create"}
-            </Button>
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>

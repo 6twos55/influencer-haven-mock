@@ -17,6 +17,7 @@ import ConfirmPopUp from "@/modules/ConfirmPopUp";
 import Textarea from "@/modules/Textarea";
 import { ValidationErrors } from "../../../../../utils/type";
 import { isValidInput, validateInputs } from "../../../../../utils/validation";
+import { PiTrash } from "react-icons/pi";
 
 interface EditFAQProps {
   faqId: string;
@@ -36,6 +37,7 @@ const EditFAQ = ({
   const [isDirty, setIsDirty] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ValidationErrors>({});
+  const [deleteLoading, setDeleteLoading] = useState(false);
 
   const { toast } = useToast();
 
@@ -67,7 +69,7 @@ const EditFAQ = ({
       setLoading(true);
       if (response.success) {
         toast({ title: "Success", description: "FAQ updated successfully!" });
-        onClose();
+        onClose?.();
       } else {
         toast({
           title: "Error",
@@ -87,6 +89,7 @@ const EditFAQ = ({
 
   const handleDelete = async () => {
     try {
+      setDeleteLoading(true);
       const response = await apiRequest("DELETE", `/faq/${faqId}`);
 
       if (response.success) {
@@ -106,6 +109,8 @@ const EditFAQ = ({
         title: "Error",
         description: "An unexpected error occurred while deleting FAQ.",
       });
+    } finally {
+      setDeleteLoading(false);
     }
   };
 
@@ -140,24 +145,38 @@ const EditFAQ = ({
               />
             </div>
           </div>
-          <DialogFooter className="md:flex md:items-end md:justify-end gap-2">
-            <ConfirmPopUp
-              triggerText="Delete FAQ"
-              confirmText="Delete"
-              cancelText="Cancel"
-              title="Delete FAQ?"
-              description="This action cannot be undone. Are you sure you want to delete this FAQ?"
-              handleConfirm={handleDelete}
-              loading={loading}
-            />
-            <DialogClose asChild>
-              <Button variant="ghost" disabled={loading}>
-                Cancel
+          <DialogFooter>
+            <div className="flex item-center gap-2">
+              <ConfirmPopUp
+                triggerText={
+                  deleteLoading ? (
+                    <LoaderCircle />
+                  ) : (
+                    <>
+                      <PiTrash /> Delete
+                    </>
+                  )
+                }
+                confirmText="Delete"
+                cancelText="Cancel"
+                title="Delete FAQ?"
+                description="This action cannot be undone. Are you sure you want to delete this FAQ?"
+                handleConfirm={handleDelete}
+                loading={loading}
+              />
+              <DialogClose className="flex-1" asChild>
+                <Button variant="ghost" disabled={loading}>
+                  Cancel
+                </Button>
+              </DialogClose>
+              <Button
+                className="flex-1"
+                onClick={handleSave}
+                disabled={!isDirty || loading}
+              >
+                {loading ? <LoaderCircle className="animate-spin" /> : "Save"}
               </Button>
-            </DialogClose>
-            <Button onClick={handleSave} disabled={!isDirty || loading}>
-              {loading ? <LoaderCircle className="animate-spin" /> : "Save"}
-            </Button>
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>
