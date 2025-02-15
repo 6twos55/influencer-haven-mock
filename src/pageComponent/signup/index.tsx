@@ -100,6 +100,7 @@ const SignUp = () => {
       const payload = {
         email: email.trim(),
         password: password.trim(),
+        referralCode: referral.trim(),
       };
 
       const res = await apiRequest("POST", "/auth/sign-up", payload);
