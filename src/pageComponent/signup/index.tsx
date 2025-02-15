@@ -17,6 +17,12 @@ import { useAppDispatch } from "@/store/hooks";
 import { setUser } from "@/store/slice/authSlice";
 import google_logo from "../../../public/google_icon.svg";
 
+interface ReferralCodeChangeEvent {
+  target: {
+    value: string;
+  };
+}
+
 const SignUp = () => {
   const searchParams = useSearchParams();
 
@@ -82,6 +88,27 @@ const SignUp = () => {
     if (currentStep < steps.length) {
       setCurrentStep((prev) => prev + 1);
     }
+  };
+
+  interface ReferralCodeFormatter {
+    (value: string): string;
+  }
+
+  const formatReferralCode: ReferralCodeFormatter = (value) => {
+    const cleaned = value.replace(/[^A-Z0-9]/gi, "");
+
+    const limited = cleaned.slice(0, 11);
+
+    if (limited.length > 3) {
+      return `${limited.slice(0, 3)}-${limited.slice(3)}`;
+    }
+
+    return limited;
+  };
+
+  const handleReferralCodeChange = (e: ReferralCodeChangeEvent): void => {
+    const formatted = formatReferralCode(e.target.value.toUpperCase());
+    setReferral(formatted);
   };
 
   const handleSignUpSubmit = async () => {
@@ -401,7 +428,8 @@ const SignUp = () => {
                 placeholder="Referral Code (Optional)"
                 type="text"
                 value={referral}
-                onChange={(e) => setReferral(e.target.value)}
+                // onChange={(e) => setReferral(e.target.value)}
+                onChange={handleReferralCodeChange}
               />
             </div>
 
