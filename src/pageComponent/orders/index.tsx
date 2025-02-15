@@ -9,8 +9,6 @@ import { PiMagnifyingGlass } from "react-icons/pi";
 import { SiTicktick } from "react-icons/si";
 import { HiOutlineCurrencyDollar } from "react-icons/hi2";
 import { FaUserAlt } from "react-icons/fa";
-import { RxCross2 } from "react-icons/rx";
-import { MdOutlineDone } from "react-icons/md";
 
 import {
   Table,
@@ -21,19 +19,27 @@ import {
   TableRow,
   TableFooter,
 } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+
+import OrderDialog from "./components/OrderDialog";
 
 const OrdersPage = () => {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState(search);
   const userData = useSelector((state: RootState) => state.auth);
+  const [user, setUser] = useState("customer");
 
   const [orders, setOrders] = useState([
     {
       order: "Instagram Reel",
       customer: { profile: "/feedbackman.png", name: "Darrell Steward" },
       date: "April 19, 8:01 AM",
+      paymentStatus: "Pending",
       status: "Approved",
       total: 250,
     },
@@ -41,6 +47,7 @@ const OrdersPage = () => {
       order: "Twitter Post",
       customer: { profile: "/feedbackman.png", name: "Darrell Steward" },
       date: "April 19, 8:01 AM",
+      paymentStatus: "Reversed",
       status: "Pending",
       total: 150,
     },
@@ -48,6 +55,7 @@ const OrdersPage = () => {
       order: "Instagram Reel",
       customer: { profile: "/feedbackman.png", name: "Darrell Steward" },
       date: "April 19, 8:01 AM",
+      paymentStatus: "Waiting",
       status: "Pending",
       total: 350,
     },
@@ -55,6 +63,7 @@ const OrdersPage = () => {
       order: "Youtube Short",
       customer: { profile: "/feedbackman.png", name: "Darrell Steward" },
       date: "April 19, 8:01 AM",
+      paymentStatus: "Success",
       status: "Pending",
       total: 450,
     },
@@ -62,13 +71,15 @@ const OrdersPage = () => {
       order: "Facebook Post",
       customer: { profile: "/feedbacklady.png", name: "Margaret Lowell" },
       date: "April 19, 8:01 AM",
-      status: "Pending",
+      paymentStatus: "Success",
+      status: "Declined",
       total: 550,
     },
     {
       order: "Twitter Live",
       customer: { profile: "/feedbackman.png", name: "Darrell Steward" },
       date: "April 19, 8:01 AM",
+      paymentStatus: "Failed",
       status: "Pending",
       total: 200,
     },
@@ -76,10 +87,12 @@ const OrdersPage = () => {
       order: "Youtube Short",
       customer: { profile: "/feedbacklady.png", name: "Margaret Lowell" },
       date: "April 19, 8:01 AM",
+      paymentStatus: "Waiting",
       status: "Pending",
       total: 300,
     },
   ]);
+
   const [filteredOrders, setFilteredOrders] = useState(orders);
 
   const handleOrdersFilter = useCallback(
@@ -150,7 +163,7 @@ const OrdersPage = () => {
       <div className="flex flex-col gap-8 px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-8">
         <span className="flex flex-col gap-0.5 lg:gap-1">
           <h3 className="text-[15px] xs:text-[17px] sm:text-lg md:text-[22px] font-semibold">
-            Hey, {userData.profile.firstname}!
+            Hey, {userData?.profile?.firstname}!
           </h3>
           <p className="text-[11px] sm:text-[12px] xs:text-xs md:text-[13px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
             Start your day by checking today&apos;s tasks and updates
@@ -216,7 +229,7 @@ const OrdersPage = () => {
             </span>
           </section>
 
-          <div className="overflow-x-auto scrollbar-hide">
+          <section className="overflow-x-auto scrollbar-hide">
             <Table className="min-w-[650px] xs:min-w-[700px] sm:min-w-[850px] mb-2">
               <TableHeader>
                 <TableRow className="text-gray-400 text-[11px] sm:text-[12px] lg:text-[13px]">
@@ -224,13 +237,14 @@ const OrdersPage = () => {
                     ORDER
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    CUSTOMER
+                    {user === "influencer" && "CUSTOMER"}
+                    {user === "customer" && "INFLUENCER"}
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
                     DATE
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    ACTION
+                    PAYMENT STATS
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
                     STATUS
@@ -240,59 +254,76 @@ const OrdersPage = () => {
                   </TableHead>
                 </TableRow>
               </TableHeader>
-
+              
               <TableBody>
                 {filteredOrders.length != 0 ? (
                   filteredOrders.map((item, index) => (
-                    <TableRow key={index}>
-                      <TableCell className="font-semibold py-4 md:py-5 text-[11px] sm:text-[12px] lg:text-[13px]">
-                        {item.order}
-                      </TableCell>
-                      <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold">
-                        <span className="flex gap-1 sm:gap-1.5 items-center w-fit">
-                          <Avatar className="h-5 w-5 sm:h-6 sm:w-6">
-                            <AvatarImage src={item.customer.profile} />
-                            <AvatarFallback className="bg-gray-200">
-                              <FaUserAlt className="text-gray-400" />
-                            </AvatarFallback>
-                          </Avatar>
-                          <p>{item.customer.name}</p>
-                        </span>
-                      </TableCell>
+                    <Dialog key={index}>
+                      <DialogTrigger asChild>
+                        <TableRow className="cursor-pointer">
+                          <TableCell className="font-semibold py-4 md:py-5 text-[11px] sm:text-[12px] lg:text-[13px]">
+                            {item.order}
+                          </TableCell>
+                          <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold">
+                            <span className="flex gap-1 sm:gap-1.5 items-center w-fit">
+                              <Avatar className="h-5 w-5 sm:h-6 sm:w-6">
+                                <AvatarImage src={item.customer.profile} />
+                                <AvatarFallback className="bg-gray-200">
+                                  <FaUserAlt className="text-gray-400" />
+                                </AvatarFallback>
+                              </Avatar>
+                              <p>{item.customer.name}</p>
+                            </span>
+                          </TableCell>
 
-                      <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] text-gray-400">
-                        {item.date}
-                      </TableCell>
-                      <TableCell>
-                        <span className="flex gap-2">
-                          <Button className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 h-7 px-2.5 text-[11px] sm:text-[12px] lg:text-[13px]">
-                            <RxCross2 className="text-red-500" />
-                          </Button>
-                          <Button className="flex gap-1.5 bg-green-700 hover:bg-green-600 h-7 text-[11px] sm:text-[12px] lg:text-[13px]">
-                            <MdOutlineDone />
-                            <p className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                              Approve
-                            </p>
-                          </Button>
-                        </span>
-                      </TableCell>
+                          <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] text-gray-400">
+                            {item.date}
+                          </TableCell>
 
-                      <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                        <span
-                          className={`px-3 py-1.5 rounded-2xl font-medium ${
-                            item.status === "Approved"
-                              ? "text-green-600 bg-green-100 dark:bg-green-200"
-                              : "text-blue-600 bg-blue-100 dark:bg-blue-200"
-                          }`}
-                        >
-                          {item.status}
-                        </span>
-                      </TableCell>
+                          <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                            <span
+                              className={`px-3 py-1.5 rounded-2xl font-medium ${
+                                item.paymentStatus === "Success"
+                                  ? "text-green-600 bg-green-100 dark:bg-green-300"
+                                  : item.paymentStatus === "Pending"
+                                  ? "text-blue-600 bg-blue-100 dark:bg-blue-300"
+                                  : item.paymentStatus === "Waiting"
+                                  ? "text-gray-600 bg-gray-200 dark:bg-gray-300"
+                                  : item.paymentStatus === "Reversed"
+                                  ? "text-yellow-600 bg-yellow-100 dark:bg-yellow-300"
+                                  : item.paymentStatus === "Failed"
+                                  ? "text-red-600 bg-red-100 dark:bg-red-300"
+                                  : ""
+                              }`}
+                            >
+                              {item.paymentStatus}
+                            </span>
+                          </TableCell>
 
-                      <TableCell className="text-right text-[11px] sm:text-[12px] lg:text-[13px] font-medium">
-                        ${item.total.toFixed(2)}
-                      </TableCell>
-                    </TableRow>
+                          <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                            <span
+                              className={`px-3 py-1.5 rounded-2xl font-medium ${
+                                item.status === "Approved"
+                                  ? "text-green-600 bg-green-100 dark:bg-green-300"
+                                  : item.status === "Pending"
+                                  ? "text-blue-600 bg-blue-100 dark:bg-blue-300"
+                                  : item.status === "Declined"
+                                  ? "text-red-600 bg-red-100 dark:bg-red-300"
+                                  : ""
+                              }`}
+                            >
+                              {item.status}
+                            </span>
+                          </TableCell>
+
+                          <TableCell className="text-right text-[11px] sm:text-[12px] lg:text-[13px] font-medium">
+                            ${item.total.toFixed(2)}
+                          </TableCell>
+                        </TableRow>
+                      </DialogTrigger>
+                      
+                      <OrderDialog />
+                    </Dialog>
                   ))
                 ) : (
                   <TableRow>
@@ -300,13 +331,13 @@ const OrdersPage = () => {
                       colSpan={6}
                       className="text-[11px] sm:text-[12px] lg:text-[13px] font-medium sm:text-center py-4 md:py-5"
                     >
-                      No matches for this search
+                      No available orders
                     </TableCell>
                   </TableRow>
                 )}
               </TableBody>
             </Table>
-          </div>
+          </section>
         </div>
       </div>
     </main>
