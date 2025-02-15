@@ -381,7 +381,7 @@ export const PackageOrderPage = () => {
               </header>
 
               <div className="flex flex-col gap-2">
-                <span className="flex items-center justify-center w-full flex-col gap-4 sm:flex-row">
+                <span className="flex items-center justify-center w-full flex-col-reverse gap-4 sm:flex-row">
                   <Button
                     disabled
                     onClick={() => handlePaymentMethod("crypto")}
