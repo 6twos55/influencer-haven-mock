@@ -8,11 +8,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
+import { IoBookmarkOutline } from "react-icons/io5";
 import { RenderStars } from "@/modules/RenderRating";
 
 interface ViewPackageDetailsProps {
   open: boolean;
+  canViewUserPackage?: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
@@ -43,6 +44,7 @@ const reviews: Review[] = [
 export default function ViewPackageDetails({
   open,
   onOpenChange,
+  canViewUserPackage,
 }: ViewPackageDetailsProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -99,64 +101,72 @@ export default function ViewPackageDetails({
             </div>
           </div>
 
-          <hr />
+          {!canViewUserPackage && (
+            <>
+              <hr />
 
-          <div className="flex gap-6 items-start flex-col-reverse md:flex-row">
-            <div className="flex flex-col md:w-[50%] gap-6">
-              <div className="flex items-center gap-2">
-                <h3 className="text-lg font-semibold">Reviews</h3>
-                <RenderStars rating={4.9} />
-                <span className="font-medium">4.9</span>
-                <span className="text-sm text-[#888]">(159)</span>
-              </div>
-              <div className="space-y-4">
-                {reviews.slice(0, 1).map((review, i) => (
-                  <div key={i} className="space-y-2">
+              <div className="flex gap-6 items-start flex-col-reverse md:flex-row">
+                <div className="flex flex-col md:w-[50%] gap-6">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-lg font-semibold">Reviews</h3>
+                    <RenderStars rating={4.9} />
+                    <span className="font-medium">4.9</span>
+                    <span className="text-sm text-[#888]">(159)</span>
+                  </div>
+                  <div className="space-y-4">
+                    {reviews.slice(0, 1).map((review, i) => (
+                      <div key={i} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <h4 className="font-medium">{review.author}</h4>
+                          <span className="text-sm text-[#888] text-muted-foreground">
+                            {review.date}
+                          </span>
+                        </div>
+                        <div className="flex">
+                          <RenderStars rating={review.rating} />
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          {review.content}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex flex-col w-full md:w-[50%] gap-6">
+                  <div className="flex-1 flex flex-col gap-2 border rounded-lg p-2">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-medium">{review.author}</h4>
-                      <span className="text-sm text-[#888] text-muted-foreground">
-                        {review.date}
-                      </span>
+                      <div className="flex gap-2">
+                        <span className="font-medium">Samuel Meshach</span>
+                        <div className="text-sm text-[#888]">@alexbaby</div>
+                      </div>
+                      <Button
+                        className="rounded-full"
+                        variant="ghost"
+                        size="icon"
+                      >
+                        <IoBookmarkOutline className="text-[18px]" />
+                      </Button>
                     </div>
-                    <div className="flex">
-                      <RenderStars rating={review.rating} />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {review.content}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-col w-full md:w-[50%] gap-6">
-              <div className="flex-1 flex flex-col gap-2 border rounded-lg p-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-2">
-                    <span className="font-medium">Samuel Meshach</span>
-                    <div className="text-sm text-[#888]">@alexbaby</div>
-                  </div>
-                  <Button className="rounded-full" variant="ghost" size="icon">
-                    <IoBookmarkOutline className="text-[18px]" />
-                  </Button>
-                </div>
-                <div className="flex items-end justify-between">
-                  <div className="flex flex-col">
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Crypto, Technology & Web3
-                    </p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <RenderStars rating={4.9} />
-                      <span className="text-sm font-medium ml-1">4.9</span>
-                    </div>
-                  </div>
+                    <div className="flex items-end justify-between">
+                      <div className="flex flex-col">
+                        <p className="text-sm text-muted-foreground mt-1">
+                          Crypto, Technology & Web3
+                        </p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <RenderStars rating={4.9} />
+                          <span className="text-sm font-medium ml-1">4.9</span>
+                        </div>
+                      </div>
 
-                  <Button className="bg-black hover:bg-black/90 dark:bg-white dark:text-black text-white">
-                    View Profile
-                  </Button>
+                      <Button className="bg-black hover:bg-black/90 dark:bg-white dark:text-black text-white">
+                        View Profile
+                      </Button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </>
+          )}
         </div>
       </DialogContent>
     </Dialog>

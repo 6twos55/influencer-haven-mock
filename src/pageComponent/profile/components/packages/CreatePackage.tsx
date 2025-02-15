@@ -195,9 +195,19 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                 htmlFor="packageDisplayUpload"
                 className="md:w-[50%] relative lg:w-[40%] cursor-pointer md:sticky md:top-0 h-[15rem] lg:h-[20rem] border-dashed border border-[#BCBCBC] dark:border-[#888] flex items-center gap-2 justify-center flex-col rounded-lg"
               >
-                <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">
+                {imageUploadLoading && (
+                  <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10 rounded-lg">
+                    <LoaderCircle
+                      className="text-white animate-spin"
+                      size={48}
+                    />
+                  </div>
+                )}
+
+                <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] z-20">
                   {`Won't be editable when saved`}
                 </span>
+
                 {packageImage ? (
                   <>
                     <Image
@@ -207,17 +217,6 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                       height={1000}
                       width={1000}
                     />
-                    <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] ">
-                      {`Won't be editable when saved`}
-                    </span>
-                    {imageUploadLoading && (
-                      <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
-                        <LoaderCircle
-                          className="text-white animate-spin"
-                          size={48}
-                        />
-                      </div>
-                    )}
                   </>
                 ) : (
                   <>
@@ -234,6 +233,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                     </div>
                   </>
                 )}
+
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/gif,image/webp,image/jpg"

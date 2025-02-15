@@ -301,6 +301,8 @@ const UserProfileComponent = ({
                       {packages.map((item, index) => (
                         <PackageCards
                           key={index}
+                          id={item._id}
+                          canViewUserPackage={!owned}
                           canEdit={canEdit}
                           description={item.description}
                           platform={
