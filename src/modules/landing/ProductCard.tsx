@@ -82,7 +82,7 @@ export default function ProductCard({
             <div className="flex justify-between items-center">
               <Link
                 href={
-                  createdById === userData.id
+                  userData.id === createdById
                     ? { pathname: "/profile" }
                     : { pathname: `/user/${createdById}` }
                 }
