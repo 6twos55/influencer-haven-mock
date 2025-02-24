@@ -260,7 +260,7 @@ const EditPackage = ({
                 </div>
                 <div className="flex flex-1  flex-col gap-2 ">
                   <div className="text-[14px] font-medium">
-                    Duration{" "}
+                    Delivery Date
                     <span className="text-[10px] text-[#888]">
                       (Not editable)
                     </span>

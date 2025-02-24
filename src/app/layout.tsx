@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import SubLayout from "./subLayout";
 import { Providers } from "@/components/provider/reduxProvider";
 import OfflineDetector from "@/components/OfflineDetector";
+import { WebSocketProvider } from "@/context/socketContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,7 +45,9 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <SubLayout>{children}</SubLayout>
+            <WebSocketProvider>
+              <SubLayout>{children}</SubLayout>
+            </WebSocketProvider>
           </ThemeProvider>
           <Toaster />
         </Providers>

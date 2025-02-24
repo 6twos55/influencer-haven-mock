@@ -90,7 +90,7 @@ export default function ProfileDropdown() {
 
         <span className="flex flex-col">
           <h6 className="text-sm sm:text-[15px] font-semibold dark:text-white">
-            {userData.profile.lastname} {userData.profile.firstname}
+            {userData.profile.firstname} {userData.profile.lastname}
           </h6>
           <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
             {userData.accountType === "influencing"

@@ -205,7 +205,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                 )}
 
                 <span className="text-[10px] absolute px-1.5 py-0.5 bg-[#0000006b] top-2 right-2 rounded-full text-[#fff] z-20">
-                  {`Won't be editable when saved`}
+                  {`Won't be editable when created`}
                 </span>
 
                 {packageImage ? (
@@ -250,7 +250,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                     <div className="relative inline-flex items-center group">
                       <FiInfo className="text-lg cursor-pointer text-gray-500 hover:text-gray-700" />
                       <span className="text-[10px] ml-1 px-1.5 py-0.5 bg-[#0000006b] rounded-full text-[#fff] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        {`Won't be editable when saved`}
+                        {`Won't be editable when created`}
                       </span>
                     </div>
                   </div>
@@ -268,7 +268,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                     <div className="relative inline-flex items-center group">
                       <FiInfo className="text-lg cursor-pointer text-gray-500 hover:text-gray-700" />
                       <span className="text-[10px] ml-1 px-1.5 py-0.5 bg-[#0000006b] rounded-full text-[#fff] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        {`Won't be editable when saved`}
+                        {`Won't be editable when created`}
                       </span>
                     </div>
                   </div>
@@ -302,11 +302,11 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                 </div>
                 <div className="flex flex-1  flex-col gap-2 ">
                   <div className="text-[14px] gap-2 flex items-center font-medium">
-                    Duration
+                    Delivery Date
                     <div className="relative inline-flex items-center group">
                       <FiInfo className="text-lg cursor-pointer text-gray-500 hover:text-gray-700" />
                       <span className="text-[10px] ml-1 px-1.5 py-0.5 bg-[#0000006b] rounded-full text-[#fff] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        {`Won't be editable when saved`}
+                        {`Won't be editable when created`}
                       </span>
                     </div>
                   </div>

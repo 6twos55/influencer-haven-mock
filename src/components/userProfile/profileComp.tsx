@@ -140,25 +140,7 @@ const UserProfileComponent = ({
 
   return (
     <div className="">
-      <div className="md:h-[40vh] h-[30vh] w-full relative overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "linear-gradient(#000000 5%, transparent 95%)",
-            zIndex: 10,
-            opacity: 0.3,
-          }}
-        ></div>
-
-        <Image
-          src={userData?.backdrop || "/dummy_image.jpg"}
-          height={1000}
-          width={1000}
-          alt={"backdrop"}
-          className="object-cover w-full h-full"
-        />
-
-        <div className="flex gap-5 p-2 md:pr-[2rem]  items-end w-full absolute top-0 justify-end z-20">
+      <div className="flex gap-5 p-2 md:pr-[2rem] justify-end items-end w-full ">
           <div className="flex items-center gap-2">
             <div className="flex text-[14px] px-2 py-1 text-black bg-[#ffffffa4] rounded-full cursor-pointer gap-2 items-center">
               <PiShare />
@@ -179,6 +161,23 @@ const UserProfileComponent = ({
             )}
           </div>
         </div>
+      <div className="md:h-[40vh] h-[30vh] w-full relative overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: "linear-gradient(#000000 5%, transparent 95%)",
+            zIndex: 10,
+            opacity: 0.3,
+          }}
+        ></div>
+
+        <Image
+          src={userData?.backdrop || "/dummy_image.jpg"}
+          height={1000}
+          width={1000}
+          alt={"backdrop"}
+          className="object-cover w-full h-full"
+        />
       </div>
 
       <div className="flex items-start justify-center">
@@ -274,7 +273,7 @@ const UserProfileComponent = ({
               <Header
                 label="Packages"
                 labelButton="How it works?"
-                paragraph="Content packages are listed on your profile and can be purchased by brands. Unsure what to charge? iHaven takes a 15% fee."
+                paragraph="Content packages are listed on your profile and can be purchased by brands."
                 rightDisplay={
                   <>
                     {owned && (
@@ -317,7 +316,7 @@ const UserProfileComponent = ({
                           }
                           title={
                             item.service && item.service.length > 0
-                              ? `${item.service[0].platform}, ${item.service[0].category}`
+                              ? `${item.service[0].platform}, ${item.service[0].category}, ${item.duration}`
                               : "No Title"
                           }
                           price={item.price}

@@ -169,7 +169,7 @@ const ViewPackage = ({
                 </div>
                 <div className="flex flex-1 justify-between p-1.5 px-[1rem] rounded-lg border border-[#BCBCBC] dark:border-[#888]">
                   <div className="text-[16px] font-semibold flex items-center gap-2">
-                    Duration:
+                    Delivery Date:
                   </div>
                   <div className="font-light">{selectedDuration}</div>
                 </div>

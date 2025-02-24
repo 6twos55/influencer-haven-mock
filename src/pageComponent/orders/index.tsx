@@ -234,7 +234,7 @@ const OrdersPage = () => {
               <TableHeader>
                 <TableRow className="text-gray-400 text-[11px] sm:text-[12px] lg:text-[13px]">
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    ORDER
+                    ORDER DETAILS
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
                     {user === "influencer" && "CUSTOMER"}
@@ -247,10 +247,10 @@ const OrdersPage = () => {
                     PAYMENT STATS
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    STATUS
+                    ORDER STATUS
                   </TableHead>
                   <TableHead className="text-right text-[11px] sm:text-[12px] lg:text-[13px]">
-                    AMOUNT
+                    AMOUNT PAID
                   </TableHead>
                 </TableRow>
               </TableHeader>

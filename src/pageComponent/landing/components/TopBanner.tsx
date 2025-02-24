@@ -15,8 +15,8 @@ export default function TopBanner() {
   const authorization = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
 
-  const regularProfile = userData.isProfileComplete.regularProfile;
-  const influencerSet = userData.isProfileComplete.influencerSet;
+  const regularProfile = userData.isProfileComplete?.regularProfile || "";
+  const influencerSet = userData.isProfileComplete?.influencerSet;
 
   const profileCard = !regularProfile
     ? {
