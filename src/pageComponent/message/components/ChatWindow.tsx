@@ -275,7 +275,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
       </div>
 
       {showMediaSelector && (
-        <div className="px-4 py-3 border-t dark:border-[#888] flex items-center gap-4">
+        <div className="px-4 py-3 md:w-[50%] flex items-center gap-4">
           <Button 
             onClick={() => handleFileSelect("document")} 
             variant="outline" 
