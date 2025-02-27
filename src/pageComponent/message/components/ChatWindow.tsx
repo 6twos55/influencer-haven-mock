@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { PiDotsThreeBold } from "react-icons/pi";
+import { PiDotsThreeBold, PiPaperPlaneRight, PiPlus } from "react-icons/pi";
 
 interface Message {
   id: string;
@@ -100,7 +100,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
     nextMsg: Message | null
   ) => {
     const base =
-      currentMsg.sender === "me" ? "bg-blue-500 text-white" : "bg-gray-200";
+      currentMsg.sender === "me" ? "bg-primary text-white" : "bg-gray-200";
 
     const sameAsPrev =
       prevMsg &&
@@ -211,16 +211,21 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
           );
         })}
       </div>
-      <div className="p-4 border-t">
-        <form onSubmit={handleSubmit} className="flex space-x-2">
+      <div className="p-2 mx-4 md:mx-0 rounded-xl border dark:border-[#888]">
+        <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          {inputLength <= 1 && (
+            <Button size={"icon"} variant={"ghost"}>
+              <PiPlus />
+            </Button>
+          )}
           <input
             value={input}
             onChange={handleInputChange}
             placeholder="Type your message..."
-            className="flex-grow p-2 border outline-none rounded-md text-[16px] "
+            className="flex-grow p-2 outline-none rounded-md text-[16px] "
           />
-          <Button type="submit" disabled={inputLength === 0}>
-            Send
+          <Button type="submit" size={"icon"} disabled={inputLength === 0}>
+            <PiPaperPlaneRight />
           </Button>
         </form>
       </div>

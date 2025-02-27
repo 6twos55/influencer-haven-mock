@@ -109,7 +109,7 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
           <input
             type="text"
             placeholder="Search here..."
-            className="flex-1 outline-none text-[16px] bg-gray-100 dark:bg-[#000000a9] px-3 py-2 rounded-lg"
+            className="flex-1 outline-none text-[16px] bg-gray-100 dark:bg-[#494949a9] px-3 py-2 rounded-lg"
           />
         </div>
         <div className="border-b dark:border-[#888] my-2"></div>
