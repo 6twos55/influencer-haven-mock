@@ -133,18 +133,21 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 flex-col">
-          <Avatar className="h-8 w-8 mx-2">
+      <div className="md:flex hidden items-center justify-between p-4 border-b dark:border-[#888]">
+        <div className="flex items-center gap-2 ">
+          <Avatar className="h-8 w-8">
             <AvatarImage
-              src={`https://api.dicebear.com/6.x/initials/svg?seed=`}
+            className="object-cover"
+              src={
+                "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+              }
             />
             <AvatarFallback>Y</AvatarFallback>
           </Avatar>
-          <h2 className="text-xl font-bold">Alice</h2>
+          <h2 className="text-xl font-bold">Adam Bitcoin</h2>
         </div>
 
-        <Button  variant="ghost">
+        <Button variant="ghost" size="icon">
           <PiDotsThreeBold className="h-6 w-6" />
         </Button>
       </div>
@@ -169,7 +172,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
                 }`}
               >
                 {showAvatarAndTime && (
-                  <Avatar className="h-8 w-8 mx-2">
+                  <Avatar className="h-5 w-5 md:h-6 md:w-6 mx-2">
                     <AvatarImage
                       src={`https://api.dicebear.com/6.x/initials/svg?seed=${
                         m.sender === "me" ? "You" : "Other"
@@ -187,11 +190,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
                   }`}
                 >
                   <div
-                    className={`p-2 px-4 ${getMessageStyle(
-                      m,
-                      prevMessage,
-                      nextMessage
-                    )}`}
+                    className={`p-2 px-4 ${
+                      m.sender != "me" && "dark:text-[#000] dark:bg-[#cbcbcb]"
+                    } ${getMessageStyle(m, prevMessage, nextMessage)}`}
                   >
                     {m.content}
                   </div>

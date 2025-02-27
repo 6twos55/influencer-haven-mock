@@ -26,10 +26,11 @@ const MessagingUI: React.FC = () => {
   }
 
   return (
-    <div className="flex h-[80vh]">
-      <div className="w-[30%] border-r">
+    <div className="flex md:gap-6 h-[89dvh] px-4 lg:px-8 xl:px-16">
+      <div className="w-[30%]">
         <ChatList onSelectChat={setSelectedChat} />
       </div>
+      <div className="border-r dark:border-[#888]"></div>
       <div className="w-[70%]">
         <ChatWindow selectedChat={selectedChat} />
       </div>

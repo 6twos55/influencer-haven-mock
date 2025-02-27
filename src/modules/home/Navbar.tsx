@@ -212,7 +212,7 @@ export default function Navbar() {
 
       {authentication.isAuthenticated === true && (
         <div className="md:hidden flex items-center gap-4">
-          <Link href={"/messages"} className="relative inline-block">
+          <Link href={"/message"} className="relative inline-block">
             <IoMailOpenOutline className="text-[1.8rem]" />
             {shopCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
