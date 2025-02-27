@@ -1,9 +1,17 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { PiDotsThreeBold, PiPaperPlaneRight, PiPlus, PiX, PiFile, PiImage, PiFilmStrip } from "react-icons/pi";
+import {
+  PiDotsThreeBold,
+  PiPaperPlaneRight,
+  PiPlus,
+  PiX,
+  PiFile,
+  PiImage,
+  PiFilmStrip,
+} from "react-icons/pi";
 
 interface Message {
   id: string;
@@ -54,13 +62,21 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
   ]);
   const [input, setInput] = useState("");
   const [showMediaSelector, setShowMediaSelector] = useState(false);
-  const [selectedAttachments, setSelectedAttachments] = useState<Attachment[]>([]);
+  const [selectedAttachments, setSelectedAttachments] = useState<Attachment[]>(
+    []
+  );
   const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const inputLength = input.trim().length;
+
+  // Auto-scroll to bottom when messages change
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
@@ -74,7 +90,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
         content: input.trim(),
         sender: "me",
         timestamp: new Date(),
-        attachments: selectedAttachments.length > 0 ? [...selectedAttachments] : undefined
+        attachments:
+          selectedAttachments.length > 0 ? [...selectedAttachments] : undefined,
       };
       setMessages([...messages, newMessage]);
       setInput("");
@@ -107,12 +124,15 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
     setShowMediaSelector(false);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, type: "image" | "video" | "document") => {
+  const handleFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: "image" | "video" | "document"
+  ) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
     // Process each selected file
-    Array.from(files).forEach(file => {
+    Array.from(files).forEach((file) => {
       // Create preview URL for images
       let previewUrl;
       if (type === "image") {
@@ -124,23 +144,23 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
         type,
         name: file.name,
         file: file,
-        previewUrl
+        previewUrl,
       };
-      
-      setSelectedAttachments(prev => [...prev, newAttachment]);
+
+      setSelectedAttachments((prev) => [...prev, newAttachment]);
     });
 
     // Reset the input value so the same file can be selected again
-    e.target.value = '';
+    e.target.value = "";
   };
 
   const removeAttachment = (id: string) => {
-    setSelectedAttachments(prev => {
-      const attachment = prev.find(a => a.id === id);
+    setSelectedAttachments((prev) => {
+      const attachment = prev.find((a) => a.id === id);
       if (attachment?.previewUrl) {
         URL.revokeObjectURL(attachment.previewUrl);
       }
-      return prev.filter(a => a.id !== id);
+      return prev.filter((a) => a.id !== id);
     });
   };
 
@@ -154,23 +174,23 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
 
   return (
     <div className="h-full flex flex-col">
-      <input 
-        type="file" 
+      <input
+        type="file"
         ref={fileInputRef}
         onChange={(e) => handleFileChange(e, "document")}
         className="hidden"
         accept=".pdf,.doc,.docx,.xls,.xlsx,.txt"
       />
-      <input 
-        type="file" 
+      <input
+        type="file"
         ref={imageInputRef}
         onChange={(e) => handleFileChange(e, "image")}
         className="hidden"
         accept="image/*"
         multiple
       />
-      <input 
-        type="file" 
+      <input
+        type="file"
         ref={videoInputRef}
         onChange={(e) => handleFileChange(e, "video")}
         className="hidden"
@@ -178,8 +198,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
         multiple
       />
 
+      {/* Desktop header - hidden on mobile since we have a header in MobileChat */}
       <div className="md:flex hidden items-center justify-between p-4 border-b dark:border-[#888]">
-        <div className="flex items-center gap-2 ">
+        <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8">
             <AvatarImage
               className="object-cover"
@@ -197,7 +218,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
         </Button>
       </div>
 
-      <div className="flex-1 overflow-y-scroll py-4 px-2">
+      {/* This is the scrollable messages area */}
+      <div className="flex-1 overflow-y-auto py-4 px-2">
         {messages.map((m) => {
           return (
             <div
@@ -236,13 +258,16 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
                   >
                     {m.attachments && m.attachments.length > 0 && (
                       <div className="mb-2 flex flex-wrap gap-2">
-                        {m.attachments.map(attachment => (
+                        {m.attachments.map((attachment) => (
                           <div key={attachment.id} className="relative">
                             {attachment.type === "image" && (
-                              <img 
-                                src={attachment.previewUrl || "/api/placeholder/80/80"} 
-                                alt="Image" 
-                                className="max-w-[40%] min-w-full h-[15rem] object-cover rounded-md" 
+                              <img
+                                src={
+                                  attachment.previewUrl ||
+                                  "/api/placeholder/80/80"
+                                }
+                                alt="Image"
+                                className="max-w-[40%] min-w-full h-[15rem] object-cover rounded-md"
                               />
                             )}
                             {attachment.type === "video" && (
@@ -272,83 +297,96 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
             </div>
           );
         })}
+        <div ref={messagesEndRef} /> {/* Reference for auto-scrolling */}
       </div>
 
-      {showMediaSelector && (
-        <div className="px-4 py-3 md:w-[50%] flex items-center gap-4">
-          <Button 
-            onClick={() => handleFileSelect("document")} 
-            variant="outline" 
-            className="flex flex-col items-center p-3 h-auto flex-1"
-          >
-            <PiFile className="h-6 w-6 mb-1" />
-            <span className="text-xs">File</span>
-          </Button>
-          <Button 
-            onClick={() => handleFileSelect("image")} 
-            variant="outline" 
-            className="flex flex-col items-center p-3 h-auto flex-1"
-          >
-            <PiImage className="h-6 w-6 mb-1" />
-            <span className="text-xs">Photo</span>
-          </Button>
-          <Button 
-            onClick={() => handleFileSelect("video")} 
-            variant="outline" 
-            className="flex flex-col items-center p-3 h-auto flex-1"
-          >
-            <PiFilmStrip className="h-6 w-6 mb-1" />
-            <span className="text-xs">Video</span>
-          </Button>
-        </div>
-      )}
+      {/* Fixed bottom section for media selector, attachments and input */}
+      <div className="mt-auto">
+        {showMediaSelector && (
+          <div className="px-4 py-3 md:w-[50%] flex items-center gap-4">
+            <Button
+              onClick={() => handleFileSelect("document")}
+              variant="outline"
+              className="flex flex-col items-center p-3 h-auto flex-1"
+            >
+              <PiFile className="h-6 w-6 mb-1" />
+              <span className="text-xs">File</span>
+            </Button>
+            <Button
+              onClick={() => handleFileSelect("image")}
+              variant="outline"
+              className="flex flex-col items-center p-3 h-auto flex-1"
+            >
+              <PiImage className="h-6 w-6 mb-1" />
+              <span className="text-xs">Photo</span>
+            </Button>
+            <Button
+              onClick={() => handleFileSelect("video")}
+              variant="outline"
+              className="flex flex-col items-center p-3 h-auto flex-1"
+            >
+              <PiFilmStrip className="h-6 w-6 mb-1" />
+              <span className="text-xs">Video</span>
+            </Button>
+          </div>
+        )}
 
-      {selectedAttachments.length > 0 && (
-        <div className="px-4 py-2 border-t dark:border-[#888] flex items-center gap-2 flex-wrap">
-          {selectedAttachments.map(attachment => (
-            <div key={attachment.id} className="relative border rounded-md p-1 flex items-center gap-2">
-              {attachment.type === "image" && <PiImage className="h-4 w-4" />}
-              {attachment.type === "video" && <PiFilmStrip className="h-4 w-4" />}
-              {attachment.type === "document" && <PiFile className="h-4 w-4" />}
-              <span className="text-sm mr-6 truncate max-w-32">{attachment.name}</span>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="h-4 w-4 p-0 absolute right-1" 
-                onClick={() => removeAttachment(attachment.id)}
+        {selectedAttachments.length > 0 && (
+          <div className="px-4 py-2 border-t dark:border-[#888] flex items-center gap-2 flex-wrap">
+            {selectedAttachments.map((attachment) => (
+              <div
+                key={attachment.id}
+                className="relative border rounded-md p-1 flex items-center gap-2"
               >
-                <PiX className="h-3 w-3" />
-              </Button>
-            </div>
-          ))}
-        </div>
-      )}
+                {attachment.type === "image" && <PiImage className="h-4 w-4" />}
+                {attachment.type === "video" && (
+                  <PiFilmStrip className="h-4 w-4" />
+                )}
+                {attachment.type === "document" && (
+                  <PiFile className="h-4 w-4" />
+                )}
+                <span className="text-sm mr-6 truncate max-w-32">
+                  {attachment.name}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-4 w-4 p-0 absolute right-1"
+                  onClick={() => removeAttachment(attachment.id)}
+                >
+                  <PiX className="h-3 w-3" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
 
-      <div className="p-2 mx-4 md:mx-0 mb-4 rounded-xl border dark:border-[#888]">
-        <form onSubmit={handleSubmit} className="flex items-center gap-2">
-          <Button 
-            size={"icon"} 
-            variant={"ghost"} 
-            type="button" 
-            onClick={toggleMediaSelector}
-          >
-            <PiPlus />
-          </Button>
-          <input
-            ref={inputRef}
-            value={input}
-            onChange={handleInputChange}
-            placeholder="Type your message..."
-            className="flex-grow p-2 outline-none rounded-md text-[16px]"
-          />
-          <Button 
-            type="submit" 
-            size={"icon"} 
-            disabled={inputLength === 0 && selectedAttachments.length === 0}
-          >
-            <PiPaperPlaneRight />
-          </Button>
-        </form>
+        <div className="p-2 mx-4 md:mx-0 mb-4 rounded-xl border dark:border-[#888]">
+          <form onSubmit={handleSubmit} className="flex items-center gap-2">
+            <Button
+              size={"icon"}
+              variant={"ghost"}
+              type="button"
+              onClick={toggleMediaSelector}
+            >
+              <PiPlus />
+            </Button>
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={handleInputChange}
+              placeholder="Type your message..."
+              className="flex-grow p-2 outline-none rounded-md text-[16px]"
+            />
+            <Button
+              type="submit"
+              size={"icon"}
+              disabled={inputLength === 0 && selectedAttachments.length === 0}
+            >
+              <PiPaperPlaneRight />
+            </Button>
+          </form>
+        </div>
       </div>
     </div>
   );

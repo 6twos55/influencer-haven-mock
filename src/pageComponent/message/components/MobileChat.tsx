@@ -19,8 +19,8 @@ const MobileChat: React.FC<MobileChatProps> = ({
 }) => {
   if (selectedChat) {
     return (
-      <div className="h-screen flex flex-col">
-        <div className="p-4 border-b dark:border-[#888] flex items-center justify-between">
+      <div className="h-screen flex flex-col overflow-hidden">
+        <div className="p-4 border-b dark:border-[#888] flex items-center justify-between bg-background z-10">
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
@@ -46,7 +46,7 @@ const MobileChat: React.FC<MobileChatProps> = ({
           </Button>
         </div>
 
-        <div className="flex-1">
+        <div className="flex-1 overflow-hidden">
           <ChatWindow selectedChat={selectedChat} />
         </div>
       </div>
