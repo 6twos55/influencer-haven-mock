@@ -137,7 +137,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
         <div className="flex items-center gap-2 ">
           <Avatar className="h-8 w-8">
             <AvatarImage
-            className="object-cover"
+              className="object-cover"
               src={
                 "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
               }
@@ -174,6 +174,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
                 {showAvatarAndTime && (
                   <Avatar className="h-5 w-5 md:h-6 md:w-6 mx-2">
                     <AvatarImage
+                      className="object-cover"
                       src={`https://api.dicebear.com/6.x/initials/svg?seed=${
                         m.sender === "me" ? "You" : "Other"
                       }`}
