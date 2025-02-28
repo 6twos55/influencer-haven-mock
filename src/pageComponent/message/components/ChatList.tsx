@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Skeleton } from "@/components/ui/skeleton";
 import apiRequest from "../../../../utils/apiRequest";
 import { MessageChatList } from "../../../../utils/type";
 import { IoPersonSharp } from "react-icons/io5";
@@ -12,6 +11,7 @@ import {
   PiVideoCamera,
   PiFileText,
 } from "react-icons/pi";
+import { ChatListSkeleton } from "@/modules/Loading";
 
 interface ChatListProps {
   onSelectChat: (
@@ -77,29 +77,6 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
     });
   };
 
-  const ChatSkeleton = () => (
-    <>
-      {[1, 2, 3, 4, 5].map((index) => (
-        <div
-          key={index}
-          className="flex mb-4 items-start justify-between p-2 rounded-lg"
-        >
-          <div className="flex items-center">
-            <Skeleton className="h-12 w-12 rounded-full mr-4" />
-            <div>
-              <Skeleton className="h-4 w-32 mb-2" />
-              <Skeleton className="h-3 w-40" />
-            </div>
-          </div>
-          <div className="flex flex-col gap-1 items-end">
-            <Skeleton className="h-3 w-12" />
-            {index % 2 === 0 && <Skeleton className="h-5 w-5 rounded-full" />}
-          </div>
-        </div>
-      ))}
-    </>
-  );
-
   return (
     <div className="h-full px-4 md:px-0 flex flex-col">
       <div className="flex-shrink-0">
@@ -116,7 +93,7 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
 
       <div className="flex-1 overflow-y-auto">
         {loading ? (
-          <ChatSkeleton />
+          <ChatListSkeleton />
         ) : (
           chatList.map((chat, index) => (
             <div

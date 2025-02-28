@@ -115,51 +115,29 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
       setSendingMessage(true);
 
       try {
-        const fileUploads = [];
-        for (const attachment of selectedAttachments) {
-          if (!attachment.base64Data) {
-            attachment.base64Data = await convertFileToBase64(attachment.file);
-          }
+        const fileUploads = await Promise.all(
+          selectedAttachments.map(async (attachment) => {
+            if (!attachment.base64Data) {
+              attachment.base64Data = await convertFileToBase64(attachment.file);
+            }
 
-          const fileUploadResponse = await apiRequest("POST", "/upload/any", {
-            [attachment.type]: attachment.base64Data,
-          });
+            const fileUploadResponse = await apiRequest("POST", "/upload/any", {
+              file: attachment.base64Data,
+            });
 
-          if (!fileUploadResponse.success) {
-            throw new Error(`Failed to upload ${attachment.type}`);
-          }
+            console.log(fileUploadResponse);
 
-          fileUploads.push({
-            type: attachment.type,
-            url: fileUploadResponse.data,
-            name: attachment.name,
-          });
-        }
+            if (!fileUploadResponse.success) {
+              throw new Error(`Failed to upload ${attachment.type}`);
+            }
 
-        const messagePayload = {
-          message: input.trim(),
-          // file: fileUploads.length > 0 ? fileUploads : undefined,
-        };
-
-        const sendResponse = await apiRequest(
-          "POST",
-          `/message/send-message/${chatId}`,
-          messagePayload
+            return {
+              type: attachment.type,
+              url: fileUploadResponse.data,
+              name: attachment.name,
+            };
+          })
         );
-
-        if (!sendResponse.success) {
-          throw new Error("Failed to send message");
-        }
-
-        const currentDate = new Date();
-        const newMessage: MessageChat = {
-          messageId: sendResponse.data?.messageId || Date.now().toString(),
-          role: "user",
-          unread: true,
-          content: input.trim(),
-          date: currentDate.toDateString(),
-          time: currentDate.toLocaleTimeString(),
-        };
 
         const imageSrcs = fileUploads
           .filter((file) => file.type === "image")
@@ -172,6 +150,48 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         const documentSrcs = fileUploads
           .filter((file) => file.type === "document")
           .map((file) => file.url);
+
+        const messagePayload: {
+          message?: string;
+          image?: string[];
+          video?: string[];
+        } = {};
+
+        if (input.trim()) {
+          messagePayload.message = input.trim();
+        }
+
+        if (imageSrcs.length > 0) {
+          messagePayload.image = imageSrcs;
+        }
+
+        if (videoSrcs.length > 0) {
+          messagePayload.video = videoSrcs;
+        }
+
+        const sendResponse = await apiRequest(
+          "POST",
+          `/message/send-message/${chatId}`,
+          messagePayload
+        );
+
+        if (!sendResponse.success) {
+          toast({
+            title: "Error",
+            description: `Failed to send message: ${error}`,
+            variant: "destructive",
+          });
+        }
+
+        const currentDate = new Date();
+        const newMessage: MessageChat = {
+          messageId: sendResponse.data?.messageId || Date.now().toString(),
+          role: "user",
+          unread: true,
+          content: input.trim(),
+          date: currentDate.toDateString(),
+          time: currentDate.toLocaleTimeString(),
+        };
 
         if (imageSrcs.length > 0) {
           newMessage.imageSrc = imageSrcs;
@@ -189,13 +209,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
         setInput("");
         setSelectedAttachments([]);
-
-        console.error("Error sending message:", error);
-        toast({
-          title: "Error",
-          description: `Failed to send message: ${error}`,
-          variant: "destructive",
-        });
       } finally {
         setSendingMessage(false);
       }
@@ -336,14 +349,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     );
   }
 
-  if (!chatId || !recipientId) {
-    return (
-      <div className="h-full flex items-center justify-center text-gray-500">
-        Select a chat to start messaging
-      </div>
-    );
-  }
-
   const messageGroups = groupMessagesByDate();
 
   return (
@@ -394,7 +399,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         </Button>
       </div>
 
-      <div className="flex-1 overflow-y-auto py-4 px-2">
+      <div className="flex-1 overflow-y-auto py-4 px-2 min-h-0">
         {messages.length === 0 ? (
           <div className="h-full flex items-center justify-center text-gray-500">
             No messages yet. Start a conversation!
