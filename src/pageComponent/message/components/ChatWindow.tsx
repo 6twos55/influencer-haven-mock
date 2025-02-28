@@ -66,7 +66,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
   const fetchMessageConversationData = useCallback(async () => {
     if (!chatId) {
-      console.log("No chatId provided");
       setIsLoading(false);
       return;
     }
@@ -75,7 +74,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     setError(null);
 
     try {
-      console.log(`Fetching messages for chat ID: ${chatId}`);
       const response = await apiRequest(
         "GET",
         `/message/get-message/${chatId}`
@@ -83,7 +81,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
       if (response?.data && Array.isArray(response.data)) {
         setMessages(response.data);
-        console.log(response.data);
       } else {
         setError("Invalid data format received from server");
       }
@@ -149,8 +146,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
           `/message/send-message/${chatId}`,
           messagePayload
         );
-
-        console.log(sendResponse);
 
         if (!sendResponse.success) {
           throw new Error("Failed to send message");
@@ -347,10 +342,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         Select a chat to start messaging
       </div>
     );
-  }
-
-  if (messages.length === 0) {
-    console.log("No messages to display");
   }
 
   const messageGroups = groupMessagesByDate();

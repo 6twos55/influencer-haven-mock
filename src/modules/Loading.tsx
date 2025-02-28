@@ -56,7 +56,7 @@ export const ChatSkeletonLoader = () => {
         </div>
       </div>
 
-      <div className="flex items-start gap--4 flex-row-reverse">
+      <div className="flex items-start gap-4 flex-row-reverse">
         <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
         <div className="flex flex-col gap-2 w-full max-w-md">
           <Skeleton className="h-4 w-20 ml-auto" />
@@ -65,7 +65,7 @@ export const ChatSkeletonLoader = () => {
         </div>
       </div>
 
-      <div className="flex items-start gap--4">
+      <div className="flex items-start gap-4">
         <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
         <div className="flex flex-col gap-2 w-full max-w-md">
           <Skeleton className="h-4 w-28" />

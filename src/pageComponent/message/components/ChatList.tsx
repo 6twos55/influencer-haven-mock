@@ -30,7 +30,6 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
   const fetchChatList = async () => {
     try {
       const response = await apiRequest("GET", "/message/get-message");
-      console.log(response?.data.results);
       setChatList(response?.data.results);
     } catch (err) {
       // setError("Failed to fetch chat list");
