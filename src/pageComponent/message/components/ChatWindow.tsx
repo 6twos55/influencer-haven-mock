@@ -18,6 +18,7 @@ import {
 import { useChatContext } from "@/components/provider/ChatContext";
 import apiRequest from "../../../../utils/apiRequest";
 import { MessageChat } from "../../../../utils/type";
+import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
@@ -28,6 +29,7 @@ interface Attachment {
   name: string;
   file: File;
   previewUrl?: string;
+  base64Data?: string;
 }
 
 interface ChatWindowProps {
@@ -36,6 +38,7 @@ interface ChatWindowProps {
 }
 
 const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
+  const { toast } = useToast();
   const { selectedChatData } = useChatContext();
   const [messages, setMessages] = useState<MessageChat[]>([]);
   const [input, setInput] = useState("");
@@ -45,6 +48,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [sendingMessage, setSendingMessage] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -78,6 +82,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
       if (response?.data && Array.isArray(response.data)) {
         setMessages(response.data);
+        console.log(response.data);
       } else {
         setError("Invalid data format received from server");
       }
@@ -97,28 +102,80 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     setInput(e.target.value);
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const convertFileToBase64 = async (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (input.trim() || selectedAttachments.length > 0) {
-      // Create a new message object that matches the expected format
-      const newMessage: MessageChat = {
-        messageId: Date.now().toString(),
-        role: "user",
-        unread: false,
-        content: input.trim(),
-        date: new Date().toDateString(),
-        time: new Date().toLocaleTimeString(),
-      };
+    if ((input.trim() || selectedAttachments.length > 0) && !sendingMessage) {
+      setSendingMessage(true);
 
-      // Add image/video sources if attachments exist
-      if (selectedAttachments.length > 0) {
-        const imageSrcs = selectedAttachments
-          .filter((a) => a.type === "image")
-          .map((a) => a.previewUrl || "");
+      try {
+        const fileUploads = [];
+        for (const attachment of selectedAttachments) {
+          if (!attachment.base64Data) {
+            attachment.base64Data = await convertFileToBase64(attachment.file);
+          }
 
-        const videoSrcs = selectedAttachments
-          .filter((a) => a.type === "video")
-          .map((a) => a.previewUrl || "");
+          const fileUploadResponse = await apiRequest("POST", "/upload/any", {
+            [attachment.type]: attachment.base64Data,
+          });
+
+          if (!fileUploadResponse.success) {
+            throw new Error(`Failed to upload ${attachment.type}`);
+          }
+
+          fileUploads.push({
+            type: attachment.type,
+            url: fileUploadResponse.data,
+            name: attachment.name,
+          });
+        }
+
+        const messagePayload = {
+          message: input.trim(),
+          file: fileUploads.length > 0 ? fileUploads : undefined,
+        };
+
+        const sendResponse = await apiRequest(
+          "POST",
+          `/message/send-message/${chatId}`,
+          messagePayload
+        );
+
+        console.log(sendResponse);
+
+        if (!sendResponse.success) {
+          throw new Error("Failed to send message");
+        }
+
+        const currentDate = new Date();
+        const newMessage: MessageChat = {
+          messageId: sendResponse.data?.messageId || Date.now().toString(),
+          role: "user",
+          unread: false,
+          content: input.trim(),
+          date: currentDate.toDateString(),
+          time: currentDate.toLocaleTimeString(),
+        };
+
+        const imageSrcs = fileUploads
+          .filter((file) => file.type === "image")
+          .map((file) => file.url);
+
+        const videoSrcs = fileUploads
+          .filter((file) => file.type === "video")
+          .map((file) => file.url);
+
+        const documentSrcs = fileUploads
+          .filter((file) => file.type === "document")
+          .map((file) => file.url);
 
         if (imageSrcs.length > 0) {
           newMessage.imageSrc = imageSrcs;
@@ -127,22 +184,25 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         if (videoSrcs.length > 0) {
           newMessage.videoSrc = videoSrcs;
         }
+
+        // if (documentSrcs.length > 0) {
+        //   newMessage.documentSrc = documentSrcs;
+        // }
+
+        setMessages((prevMessages) => [...prevMessages, newMessage]);
+
+        setInput("");
+        setSelectedAttachments([]);
+
+        console.error("Error sending message:", error);
+        toast({
+          title: "Error",
+          description: `Failed to send message: ${error}`,
+          variant: "destructive",
+        });
+      } finally {
+        setSendingMessage(false);
       }
-
-      setMessages((prevMessages) => {
-        const updatedMessages = [...prevMessages, newMessage];
-        console.log("Updated messages after adding new one:", updatedMessages);
-        return updatedMessages;
-      });
-
-      setInput("");
-      setSelectedAttachments([]);
-
-      // Here you would send the message to your API
-      console.log(
-        `Sending message to ${recipientId} in chat ${chatId}:`,
-        newMessage
-      );
     }
   };
 
@@ -171,7 +231,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     setShowMediaSelector(false);
   };
 
-  const handleFileChange = (
+  const handleFileChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
     type: "image" | "video" | "document"
   ) => {
@@ -179,25 +239,37 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     if (!files || files.length === 0) return;
 
     // Process each selected file
-    Array.from(files).forEach((file) => {
-      // Create preview URL for images
-      let previewUrl;
-      if (type === "image" || type === "video") {
-        previewUrl = URL.createObjectURL(file);
+    for (const file of Array.from(files)) {
+      try {
+        // Create preview URL for images and videos
+        let previewUrl;
+        if (type === "image" || type === "video") {
+          previewUrl = URL.createObjectURL(file);
+        }
+
+        // Convert to base64 (but don't upload yet)
+        const base64Data = await convertFileToBase64(file);
+
+        const newAttachment: Attachment = {
+          id:
+            Date.now().toString() + Math.random().toString(36).substring(2, 9),
+          type,
+          name: file.name,
+          file: file,
+          previewUrl,
+          base64Data,
+        };
+
+        setSelectedAttachments((prev) => [...prev, newAttachment]);
+      } catch (error) {
+        toast({
+          title: "Error",
+          description: `Failed to process file: ${error}`,
+          variant: "destructive",
+        });
       }
+    }
 
-      const newAttachment: Attachment = {
-        id: Date.now().toString() + Math.random().toString(36).substring(2, 9),
-        type,
-        name: file.name,
-        file: file,
-        previewUrl,
-      };
-
-      setSelectedAttachments((prev) => [...prev, newAttachment]);
-    });
-
-    // Reset the input value so the same file can be selected again
     e.target.value = "";
   };
 
@@ -211,7 +283,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     });
   };
 
-  // Function to format date for display
   const formatDateForDisplay = (dateStr: string) => {
     const date = new Date(dateStr);
     const today = new Date();
@@ -220,14 +291,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     const month = date.toLocaleString("default", { month: "short" });
     const year = date.getFullYear();
 
-    // Only show year if it's different from current year
     const shouldShowYear = year !== today.getFullYear();
 
     return `${month} ${day}${shouldShowYear ? `, ${year}` : ""}`;
   };
 
   const formatTime = (timeString: string) => {
-    const date = new Date(`2000-01-01 ${timeString}`); // Adding a fake date to parse
+    const date = new Date(`2000-01-01 ${timeString}`);
     return date.toLocaleTimeString("en-US", {
       hour: "numeric",
       minute: "numeric",
@@ -235,7 +305,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     });
   };
 
-  // Group messages by date
   const groupMessagesByDate = () => {
     const groups: { date: string; messages: MessageChat[] }[] = [];
     let currentDate = "";
@@ -255,7 +324,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     return groups;
   };
 
-  // Show loading state
   if (isLoading) {
     return (
       <div className="h-full flex items-center justify-center text-gray-500">
@@ -264,7 +332,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     );
   }
 
-  // Show error state
   if (error) {
     return (
       <div className="h-full flex flex-col items-center justify-center text-red-500 p-4">
@@ -284,7 +351,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     );
   }
 
-  // Debug message if messages array is empty
   if (messages.length === 0) {
     console.log("No messages to display");
   }
@@ -347,14 +413,12 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         ) : (
           messageGroups.map((group, groupIndex) => (
             <div key={`group-${groupIndex}`}>
-              {/* Date separator */}
               <div className="flex justify-center my-4">
                 <div className="bg-gray-100 dark:bg-gray-700 rounded-full px-4 py-1 text-xs text-gray-500 dark:text-gray-300">
                   {formatDateForDisplay(group.date)}
                 </div>
               </div>
 
-              {/* Messages for this date */}
               {group.messages.map((message) => (
                 <div
                   key={message.messageId}
@@ -420,6 +484,29 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
                           </div>
                         )}
 
+                        {/* {message.documentSrc &&
+                          message.documentSrc.length > 0 && (
+                            <div className="mb-2 flex flex-wrap gap-2">
+                              {message.documentSrc.map((src, idx) => (
+                                <div
+                                  key={idx}
+                                  className="flex items-center gap-2 bg-gray-100 dark:bg-gray-700 p-2 rounded-md w-full"
+                                >
+                                  <PiFile className="h-5 w-5" />
+                                  <a
+                                    href={src}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-500 hover:underline text-sm truncate"
+                                  >
+                                    {src.split("/").pop() ||
+                                      `Document ${idx + 1}`}
+                                  </a>
+                                </div>
+                              ))}
+                            </div>
+                          )} */}
+
                         {message.content}
                       </div>
                       <div className="flex items-center mt-1 text-xs text-gray-500">
@@ -446,34 +533,30 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Fixed bottom section for media selector, attachments and input */}
       <div className="mt-auto">
         {showMediaSelector && (
           <div className="px-4 py-3 md:w-[50%] flex items-center gap-4">
-            <Button
-              onClick={() => handleFileSelect("document")}
-              variant="outline"
-              className="flex flex-col items-center p-3 h-auto flex-1"
+            <div
+              // onClick={() => handleFileSelect("document")}
+              className="flex rounded-full items-center cursor-pointer hover:bg-primary/15 p-2 px-4 border border-[#888] h-auto flex-1 gap-2"
             >
-              <PiFile className="h-6 w-6 mb-1" />
+              <PiFile className="h-4 w-4" />
               <span className="text-xs">File</span>
-            </Button>
-            <Button
+            </div>
+            <div
               onClick={() => handleFileSelect("image")}
-              variant="outline"
-              className="flex flex-col items-center p-3 h-auto flex-1"
+              className="flex rounded-full items-center cursor-pointer hover:bg-primary/15 p-2 px-4 border border-[#888] h-auto flex-1 gap-2"
             >
-              <PiImage className="h-6 w-6 mb-1" />
+              <PiImage className="h-4 w-4" />
               <span className="text-xs">Photo</span>
-            </Button>
-            <Button
+            </div>
+            <div
               onClick={() => handleFileSelect("video")}
-              variant="outline"
-              className="flex flex-col items-center p-3 h-auto flex-1"
+              className="flex rounded-full items-center cursor-pointer hover:bg-primary/15 p-2 px-4 border border-[#888] h-auto flex-1 gap-2"
             >
-              <PiFilmStrip className="h-6 w-6 mb-1" />
+              <PiFilmStrip className="h-4 w-4" />
               <span className="text-xs">Video</span>
-            </Button>
+            </div>
           </div>
         )}
 
@@ -514,8 +597,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
               variant={"ghost"}
               type="button"
               onClick={toggleMediaSelector}
+              disabled={sendingMessage}
             >
-              <PiPlus />
+              {showMediaSelector ? <PiX /> : <PiPlus />}
             </Button>
             <input
               ref={inputRef}
@@ -523,13 +607,21 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
               onChange={handleInputChange}
               placeholder="Type your message..."
               className="flex-grow p-2 outline-none rounded-md text-[16px]"
+              disabled={sendingMessage}
             />
             <Button
               type="submit"
               size={"icon"}
-              disabled={inputLength === 0 && selectedAttachments.length === 0}
+              disabled={
+                (inputLength === 0 && selectedAttachments.length === 0) ||
+                sendingMessage
+              }
             >
-              <PiPaperPlaneRight />
+              {sendingMessage ? (
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              ) : (
+                <PiPaperPlaneRight />
+              )}
             </Button>
           </form>
         </div>

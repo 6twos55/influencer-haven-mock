@@ -301,7 +301,7 @@ const SignUp = () => {
         reader.readAsDataURL(file);
       });
 
-      const uploadResponse = await apiRequest("POST", "/upload/image", {
+      const uploadResponse = await apiRequest("POST", "/upload/any", {
         image: base64String,
       });
 
