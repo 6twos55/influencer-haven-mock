@@ -135,8 +135,6 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
         display: packageUpload,
       };
 
-      console.log(payload);
-
       setLoading(true);
       const response = await apiRequest("POST", "/package", payload);
 

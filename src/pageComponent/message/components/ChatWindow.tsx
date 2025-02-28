@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { IoPersonSharp } from "react-icons/io5";
 import {
   PiDotsThreeBold,
   PiPaperPlaneRight,
@@ -12,14 +13,9 @@ import {
   PiImage,
   PiFilmStrip,
 } from "react-icons/pi";
-
-interface Message {
-  id: string;
-  content: string;
-  sender: "me" | "other";
-  timestamp: Date;
-  attachments?: Attachment[];
-}
+import { useChatContext } from "@/components/provider/ChatContext";
+import apiRequest from "../../../../utils/apiRequest";
+import { MessageChat } from "../../../../utils/type";
 
 interface Attachment {
   id: string;
@@ -30,41 +26,21 @@ interface Attachment {
 }
 
 interface ChatWindowProps {
-  selectedChat: string | null;
+  chatId: string;
+  recipientId: string;
 }
 
-const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      content: "Hey, how are you?",
-      sender: "other",
-      timestamp: new Date(2023, 5, 1, 14, 30),
-    },
-    {
-      id: "2",
-      content: "I'm good, thanks! How about you?",
-      sender: "me",
-      timestamp: new Date(2023, 5, 1, 14, 32),
-    },
-    {
-      id: "3",
-      content: "Doing well. Did you finish the project?",
-      sender: "other",
-      timestamp: new Date(2023, 5, 1, 14, 35),
-    },
-    {
-      id: "4",
-      content: "Yes, I just submitted it. How about yours?",
-      sender: "me",
-      timestamp: new Date(2023, 5, 1, 14, 37),
-    },
-  ]);
+const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
+  const { selectedChatData } = useChatContext();
+  const [messages, setMessages] = useState<MessageChat[]>([]);
   const [input, setInput] = useState("");
   const [showMediaSelector, setShowMediaSelector] = useState(false);
   const [selectedAttachments, setSelectedAttachments] = useState<Attachment[]>(
     []
   );
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
   const inputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
@@ -73,10 +49,43 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
 
   const inputLength = input.trim().length;
 
-  // Auto-scroll to bottom when messages change
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  const fetchMessageConversationData = useCallback(async () => {
+    if (!chatId) {
+      console.log("No chatId provided");
+      setIsLoading(false);
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      console.log(`Fetching messages for chat ID: ${chatId}`);
+      const response = await apiRequest(
+        "GET",
+        `/message/get-message/${chatId}`
+      );
+
+      if (response?.data && Array.isArray(response.data)) {
+        setMessages(response.data);
+      } else {
+        setError("Invalid data format received from server");
+      }
+    } catch (err) {
+      console.error("Error fetching messages:", err);
+      setError(`Failed to fetch messages: ${err}`);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [chatId]);
+
+  useEffect(() => {
+    fetchMessageConversationData();
+  }, [fetchMessageConversationData]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
@@ -85,17 +94,49 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (input.trim() || selectedAttachments.length > 0) {
-      const newMessage: Message = {
-        id: Date.now().toString(),
+      // Create a new message object that matches the expected format
+      const newMessage: MessageChat = {
+        messageId: Date.now().toString(),
+        role: "user",
+        unread: false,
         content: input.trim(),
-        sender: "me",
-        timestamp: new Date(),
-        attachments:
-          selectedAttachments.length > 0 ? [...selectedAttachments] : undefined,
+        date: new Date().toDateString(),
+        time: new Date().toLocaleTimeString(),
       };
-      setMessages([...messages, newMessage]);
+
+      // Add image/video sources if attachments exist
+      if (selectedAttachments.length > 0) {
+        const imageSrcs = selectedAttachments
+          .filter((a) => a.type === "image")
+          .map((a) => a.previewUrl || "");
+
+        const videoSrcs = selectedAttachments
+          .filter((a) => a.type === "video")
+          .map((a) => a.previewUrl || "");
+
+        if (imageSrcs.length > 0) {
+          newMessage.imageSrc = imageSrcs;
+        }
+
+        if (videoSrcs.length > 0) {
+          newMessage.videoSrc = videoSrcs;
+        }
+      }
+
+      setMessages((prevMessages) => {
+        const updatedMessages = [...prevMessages, newMessage];
+        console.log("Updated messages after adding new one:", updatedMessages);
+        return updatedMessages;
+      });
+
       setInput("");
       setSelectedAttachments([]);
+
+      // Here you would send the message to your API
+      console.log(
+        `Sending message to ${recipientId} in chat ${chatId}:`,
+        newMessage
+      );
     }
   };
 
@@ -135,7 +176,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
     Array.from(files).forEach((file) => {
       // Create preview URL for images
       let previewUrl;
-      if (type === "image") {
+      if (type === "image" || type === "video") {
         previewUrl = URL.createObjectURL(file);
       }
 
@@ -164,12 +205,38 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
     });
   };
 
-  if (!selectedChat) {
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className="h-full flex items-center justify-center text-gray-500">
+        Loading messages...
+      </div>
+    );
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center text-red-500 p-4">
+        <p className="mb-2">{error}</p>
+        <Button onClick={fetchMessageConversationData} variant="outline">
+          Retry
+        </Button>
+      </div>
+    );
+  }
+
+  if (!chatId || !recipientId) {
     return (
       <div className="h-full flex items-center justify-center text-gray-500">
         Select a chat to start messaging
       </div>
     );
+  }
+
+  // Debug message if messages array is empty
+  if (messages.length === 0) {
+    console.log("No messages to display");
   }
 
   return (
@@ -198,19 +265,21 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
         multiple
       />
 
-      {/* Desktop header - hidden on mobile since we have a header in MobileChat */}
       <div className="md:flex hidden items-center justify-between p-4 border-b dark:border-[#888]">
         <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8">
             <AvatarImage
               className="object-cover"
-              src={
-                "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-              }
+              src={selectedChatData?.avatar || ""}
             />
-            <AvatarFallback>Y</AvatarFallback>
+            <AvatarFallback>
+              <IoPersonSharp className="text-lg text-gray-400" />
+            </AvatarFallback>
           </Avatar>
-          <h2 className="text-xl font-bold">Adam Bitcoin</h2>
+          <h2 className="text-xl font-bold">
+            {selectedChatData?.firstName || "Unknown"}{" "}
+            {selectedChatData?.lastName || ""}
+          </h2>
         </div>
 
         <Button variant="ghost" size="icon">
@@ -218,86 +287,86 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ selectedChat }) => {
         </Button>
       </div>
 
-      {/* This is the scrollable messages area */}
       <div className="flex-1 overflow-y-auto py-4 px-2">
-        {messages.map((m) => {
-          return (
+        {messages.length === 0 ? (
+          <div className="h-full flex items-center justify-center text-gray-500">
+            No messages yet. Start a conversation!
+          </div>
+        ) : (
+          messages.map((message) => (
             <div
-              key={m.id}
+              key={message.messageId}
               className={`flex mb-2 ${
-                m.sender === "me" ? "justify-end" : "justify-start"
+                message.role === "user" ? "justify-end" : "justify-start"
               }`}
             >
               <div
                 className={`flex items-end max-w-[70%] ${
-                  m.sender === "me" ? "flex-row-reverse" : "flex-row"
+                  message.role === "user" ? "flex-row-reverse" : "flex-row"
                 }`}
               >
                 <Avatar className="h-5 w-5 md:h-6 md:w-6 mx-2">
                   <AvatarImage
                     className="object-cover"
-                    src={`https://api.dicebear.com/6.x/initials/svg?seed=${
-                      m.sender === "me" ? "You" : "Other"
-                    }`}
+                    src={
+                      message.role === "user"
+                        ? ""
+                        : selectedChatData?.avatar || ""
+                    }
                   />
-                  <AvatarFallback>
-                    {m.sender === "me" ? "Y" : "O"}
+                  <AvatarFallback className="bg-gray-200">
+                    <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
                   </AvatarFallback>
                 </Avatar>
                 <div
                   className={`flex flex-col ${
-                    m.sender === "me" ? "items-end" : "items-start"
+                    message.role === "user" ? "items-end" : "items-start"
                   }`}
                 >
                   <div
                     className={`p-2 px-4 ${
-                      m.sender === "me"
+                      message.role === "user"
                         ? "bg-primary text-white rounded-tl-lg rounded-bl-lg rounded-tr-lg"
                         : "bg-gray-200 dark:text-[#000] dark:bg-[#cbcbcb] rounded-tr-lg rounded-br-lg rounded-tl-lg"
                     }`}
                   >
-                    {m.attachments && m.attachments.length > 0 && (
+                    {message.imageSrc && message.imageSrc.length > 0 && (
                       <div className="mb-2 flex flex-wrap gap-2">
-                        {m.attachments.map((attachment) => (
-                          <div key={attachment.id} className="relative">
-                            {attachment.type === "image" && (
-                              <img
-                                src={
-                                  attachment.previewUrl ||
-                                  "/api/placeholder/80/80"
-                                }
-                                alt="Image"
-                                className="max-w-[40%] min-w-full h-[15rem] object-cover rounded-md"
-                              />
-                            )}
-                            {attachment.type === "video" && (
-                              <div className="max-w-[40%] min-w-full h-[15rem] bg-gray-700 rounded-md flex items-center justify-center">
-                                <PiFilmStrip className="text-white h-full w-full" />
-                              </div>
-                            )}
-                            {attachment.type === "document" && (
-                              <div className="max-w-[40%] min-w-full h-[15rem] bg-gray-200 rounded-md flex items-center justify-center">
-                                <PiFile className="text-gray-700 h-full w-full" />
-                              </div>
-                            )}
-                          </div>
+                        {message.imageSrc.map((src, idx) => (
+                          <img
+                            key={idx}
+                            src={src || "/api/placeholder/80/80"}
+                            alt="Image"
+                            className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
+                          />
                         ))}
                       </div>
                     )}
-                    {m.content}
+
+                    {message.videoSrc && message.videoSrc.length > 0 && (
+                      <div className="mb-2 flex flex-wrap gap-2">
+                        {message.videoSrc.map((src, idx) => (
+                          <video
+                            key={idx}
+                            src={src}
+                            controls
+                            className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {message.content}
                   </div>
                   <span className="text-xs text-gray-500 mt-1">
-                    {m.timestamp.toLocaleTimeString([], {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
+                    {message.time}
                   </span>
                 </div>
               </div>
             </div>
-          );
-        })}
-        <div ref={messagesEndRef} /> {/* Reference for auto-scrolling */}
+          ))
+        )}
+        <div ref={messagesEndRef} />
       </div>
 
       {/* Fixed bottom section for media selector, attachments and input */}

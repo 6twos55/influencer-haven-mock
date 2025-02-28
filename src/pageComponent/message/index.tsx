@@ -8,7 +8,7 @@ import ChatWindow from "./components/ChatWindow";
 import { useChatContext } from "@/components/provider/ChatContext";
 
 const MessagingUI: React.FC = () => {
-  const { selectedChat, setSelectedChat, setIsChatOpen } = useChatContext();
+  const { selectedChat, selectedChatData, setIsChatOpen } = useChatContext();
   const isMobile = useMediaQuery({ maxWidth: 767 });
 
   React.useEffect(() => {
@@ -18,21 +18,29 @@ const MessagingUI: React.FC = () => {
 
   if (isMobile) {
     return (
-      <MobileChat
-        selectedChat={selectedChat}
-        setSelectedChat={setSelectedChat}
-      />
+      <div className="h-full">
+        <MobileChat />
+      </div>
     );
   }
 
   return (
-    <div className="flex md:gap-6 h-[89dvh] px-4 lg:px-8 xl:px-16">
+    <div className="flex h-[89dvh] md:gap-6 px-4 lg:px-8xl:px-16 ">
       <div className="w-[30%]">
-        <ChatList onSelectChat={setSelectedChat} />
+        <ChatList onSelectChat={useChatContext().setSelectedChat} />
       </div>
       <div className="border-r dark:border-[#888]"></div>
       <div className="w-[70%]">
-        <ChatWindow selectedChat={selectedChat} />
+        {selectedChat ? (
+          <ChatWindow
+            chatId={selectedChat}
+            recipientId={selectedChatData?.id || ""}
+          />
+        ) : (
+          <div className="flex items-center justify-center h-full text-gray-500">
+            Select a conversation to start messaging
+          </div>
+        )}
       </div>
     </div>
   );

@@ -161,3 +161,38 @@ export interface Referrals {
   referredBy: string;
   totalReferred: number;
 }
+
+export interface Participant {
+  _id: string;
+  avatar: string;
+  profile: Profile;
+}
+
+export interface LastMessage {
+  lastSender: boolean;
+  includeImage: boolean;
+  includeAudio: boolean;
+  includeVideo: boolean;
+  includeFile: boolean;
+  unread: boolean;
+  unreadCount: number;
+  message?: string;
+}
+
+export interface MessageChatList {
+  conversationId: string;
+  lastMessage: LastMessage;
+  updatedAt: string;
+  participants: Participant[];
+}
+
+export interface MessageChat {
+  role: "agent" | "user";
+  messageId: string;
+  unread: boolean;
+  content: string;
+  date: string;
+  time: string;
+  imageSrc?: string[];
+  videoSrc?: string[];
+}

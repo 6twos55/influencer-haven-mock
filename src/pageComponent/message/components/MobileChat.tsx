@@ -7,47 +7,46 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PiDotsThreeBold } from "react-icons/pi";
+import { IoPersonSharp } from "react-icons/io5";
+import { useChatContext } from "@/components/provider/ChatContext";
 
-interface MobileChatProps {
-  selectedChat: string | null;
-  setSelectedChat: (chatId: string | null) => void;
-}
+const MobileChat: React.FC = () => {
+  const { selectedChat, selectedChatData, setSelectedChat } = useChatContext();
 
-const MobileChat: React.FC<MobileChatProps> = ({
-  selectedChat,
-  setSelectedChat,
-}) => {
-  if (selectedChat) {
+  if (selectedChat && selectedChatData) {
     return (
-      <div className="h-screen flex flex-col overflow-hidden">
-        <div className="p-4 border-b dark:border-[#888] flex items-center justify-between bg-background z-10">
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSelectedChat(null)}
-              className="md:hidden"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-
-            <Avatar className="h-8 w-8">
+      <div className="flex flex-col h-full">
+        <div className="flex items-center p-3 border-b dark:border-gray-700">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setSelectedChat(null, null, null, null, null)}
+            className="md:hidden"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
+          <div className="flex items-center flex-1 ml-2">
+            <Avatar className="h-9 w-9 mr-2">
               <AvatarImage
                 className="object-cover"
-                src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                src={selectedChatData.avatar || ""}
               />
-              <AvatarFallback>Y</AvatarFallback>
+              <AvatarFallback className="bg-gray-200">
+                <IoPersonSharp className="text-lg text-gray-400" />
+              </AvatarFallback>
             </Avatar>
-            <h2 className="text-lg font-semibold">Adam Bitcoin</h2>
+            <div>
+              <h3 className="font-semibold">
+                {selectedChatData.firstName} {selectedChatData.lastName}
+              </h3>
+            </div>
           </div>
-
           <Button variant="ghost" size="icon">
-            <PiDotsThreeBold className="h-6 w-6" />
+            <PiDotsThreeBold className="h-5 w-5" />
           </Button>
         </div>
-
         <div className="flex-1 overflow-hidden">
-          <ChatWindow selectedChat={selectedChat} />
+          <ChatWindow chatId={selectedChat} recipientId={selectedChatData.id} />
         </div>
       </div>
     );
