@@ -140,7 +140,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
         const messagePayload = {
           message: input.trim(),
-          file: fileUploads.length > 0 ? fileUploads : undefined,
+          // file: fileUploads.length > 0 ? fileUploads : undefined,
         };
 
         const sendResponse = await apiRequest(
@@ -159,7 +159,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         const newMessage: MessageChat = {
           messageId: sendResponse.data?.messageId || Date.now().toString(),
           role: "user",
-          unread: false,
+          unread: true,
           content: input.trim(),
           date: currentDate.toDateString(),
           time: currentDate.toLocaleTimeString(),
@@ -207,7 +207,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   };
 
   const toggleMediaSelector = () => {
-    // Unfocus the keyboard by blurring the input field
     if (inputRef.current) {
       inputRef.current.blur();
     }
@@ -238,16 +237,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
-    // Process each selected file
     for (const file of Array.from(files)) {
       try {
-        // Create preview URL for images and videos
         let previewUrl;
         if (type === "image" || type === "video") {
           previewUrl = URL.createObjectURL(file);
         }
 
-        // Convert to base64 (but don't upload yet)
         const base64Data = await convertFileToBase64(file);
 
         const newAttachment: Attachment = {
@@ -512,13 +508,12 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
                       <div className="flex items-center mt-1 text-xs text-gray-500">
                         <span>{formatTime(message.time)}</span>
 
-                        {/* Read receipt icons - only show for user messages */}
                         {message.role === "user" && (
                           <span className="ml-1">
                             {message.unread ? (
-                              <PiChecksBold className="h-3 w-3 text-gray-400" />
-                            ) : (
                               <PiCheck className="h-3 w-3 text-gray-400" />
+                            ) : (
+                              <PiChecksBold className="h-3 w-3 text-gray-400" />
                             )}
                           </span>
                         )}
@@ -541,7 +536,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
               className="flex rounded-full items-center cursor-pointer hover:bg-primary/15 p-2 px-4 border border-[#888] h-auto flex-1 gap-2"
             >
               <PiFile className="h-4 w-4" />
-              <span className="text-xs">File</span>
+              <span className="text-xs">Document</span>
             </div>
             <div
               onClick={() => handleFileSelect("image")}

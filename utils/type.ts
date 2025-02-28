@@ -165,6 +165,7 @@ export interface Referrals {
 export interface Participant {
   _id: string;
   avatar: string;
+  isActive: boolean;
   profile: Profile;
 }
 

@@ -4,6 +4,7 @@ import apiRequest from "../../../../utils/apiRequest";
 import { MessageChatList } from "../../../../utils/type";
 import { IoPersonSharp } from "react-icons/io5";
 import { Image, Video, FileAudio, FileText } from "lucide-react";
+import { PiCheck, PiChecksBold } from "react-icons/pi";
 
 interface ChatListProps {
   onSelectChat: (
@@ -112,10 +113,17 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                   {chat.participants[0]?.profile.firstname}{" "}
                   {chat.participants[0]?.profile.lastname}
                 </h3>
-                <p className="text-[13px] line-clamp-1">
-                  {chat.lastMessage.message}
-                </p>
                 <div className="flex items-center gap-1 text-[13px] text-gray-600 dark:text-gray-300">
+                  {chat.lastMessage.lastSender && (
+                    <>
+                      {chat.lastMessage.unread ? (
+                        <PiChecksBold className="h-3 w-3 text-gray-400" />
+                      ) : (
+                        <PiCheck className="h-3 w-3 text-gray-400" />
+                      )}
+                    </>
+                  )}
+
                   {chat.lastMessage.includeImage && (
                     <Image className="w-3.5 h-3.5" />
                   )}
@@ -139,7 +147,7 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                 {formatTime(chat.updatedAt)}
               </span>
               {chat.lastMessage.unreadCount > 0 && (
-                <p className="text-[12px] text-white h-4 w-fit px-1.5 flex items-center justify-center rounded-full bg-primary">
+                <p className="text-[12px] text-white h-5 w-fit px-1.5 rounded-full bg-primary">
                   {chat.lastMessage.unreadCount}
                 </p>
               )}
