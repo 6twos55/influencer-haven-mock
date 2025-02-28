@@ -6,6 +6,7 @@ import MobileChat from "./components/MobileChat";
 import ChatList from "./components/ChatList";
 import ChatWindow from "./components/ChatWindow";
 import { useChatContext } from "@/components/provider/ChatContext";
+import { PiChatsFill } from "react-icons/pi";
 
 const MessagingUI: React.FC = () => {
   const { selectedChat, selectedChatData, setIsChatOpen } = useChatContext();
@@ -37,8 +38,11 @@ const MessagingUI: React.FC = () => {
             recipientId={selectedChatData?.id || ""}
           />
         ) : (
-          <div className="flex items-center justify-center h-full text-gray-500">
-            Select a conversation to start messaging
+          <div className="flex flex-col items-center justify-center h-full ">
+            <PiChatsFill size={30} />
+            <p className="text-gray-500">
+              Select a conversation to start messaging
+            </p>
           </div>
         )}
       </div>

@@ -12,10 +12,15 @@ import {
   PiFile,
   PiImage,
   PiFilmStrip,
+  PiCheck,
+  PiChecksBold,
 } from "react-icons/pi";
 import { useChatContext } from "@/components/provider/ChatContext";
 import apiRequest from "../../../../utils/apiRequest";
 import { MessageChat } from "../../../../utils/type";
+import Image from "next/image";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
 
 interface Attachment {
   id: string;
@@ -46,6 +51,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const userData = useSelector((state: RootState) => state.auth);
 
   const inputLength = input.trim().length;
 
@@ -205,6 +211,50 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     });
   };
 
+  // Function to format date for display
+  const formatDateForDisplay = (dateStr: string) => {
+    const date = new Date(dateStr);
+    const today = new Date();
+
+    const day = date.getDate();
+    const month = date.toLocaleString("default", { month: "short" });
+    const year = date.getFullYear();
+
+    // Only show year if it's different from current year
+    const shouldShowYear = year !== today.getFullYear();
+
+    return `${month} ${day}${shouldShowYear ? `, ${year}` : ""}`;
+  };
+
+  const formatTime = (timeString: string) => {
+    const date = new Date(`2000-01-01 ${timeString}`); // Adding a fake date to parse
+    return date.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "numeric",
+      hour12: true,
+    });
+  };
+
+  // Group messages by date
+  const groupMessagesByDate = () => {
+    const groups: { date: string; messages: MessageChat[] }[] = [];
+    let currentDate = "";
+
+    messages.forEach((message) => {
+      if (message.date !== currentDate) {
+        currentDate = message.date;
+        groups.push({
+          date: currentDate,
+          messages: [message],
+        });
+      } else {
+        groups[groups.length - 1].messages.push(message);
+      }
+    });
+
+    return groups;
+  };
+
   // Show loading state
   if (isLoading) {
     return (
@@ -238,6 +288,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   if (messages.length === 0) {
     console.log("No messages to display");
   }
+
+  const messageGroups = groupMessagesByDate();
 
   return (
     <div className="h-full flex flex-col">
@@ -293,76 +345,101 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
             No messages yet. Start a conversation!
           </div>
         ) : (
-          messages.map((message) => (
-            <div
-              key={message.messageId}
-              className={`flex mb-2 ${
-                message.role === "user" ? "justify-end" : "justify-start"
-              }`}
-            >
-              <div
-                className={`flex items-end max-w-[70%] ${
-                  message.role === "user" ? "flex-row-reverse" : "flex-row"
-                }`}
-              >
-                <Avatar className="h-5 w-5 md:h-6 md:w-6 mx-2">
-                  <AvatarImage
-                    className="object-cover"
-                    src={
-                      message.role === "user"
-                        ? ""
-                        : selectedChatData?.avatar || ""
-                    }
-                  />
-                  <AvatarFallback className="bg-gray-200">
-                    <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
-                  </AvatarFallback>
-                </Avatar>
+          messageGroups.map((group, groupIndex) => (
+            <div key={`group-${groupIndex}`}>
+              {/* Date separator */}
+              <div className="flex justify-center my-4">
+                <div className="bg-gray-100 dark:bg-gray-700 rounded-full px-4 py-1 text-xs text-gray-500 dark:text-gray-300">
+                  {formatDateForDisplay(group.date)}
+                </div>
+              </div>
+
+              {/* Messages for this date */}
+              {group.messages.map((message) => (
                 <div
-                  className={`flex flex-col ${
-                    message.role === "user" ? "items-end" : "items-start"
+                  key={message.messageId}
+                  className={`flex mb-2 ${
+                    message.role === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
                   <div
-                    className={`p-2 px-4 ${
-                      message.role === "user"
-                        ? "bg-primary text-white rounded-tl-lg rounded-bl-lg rounded-tr-lg"
-                        : "bg-gray-200 dark:text-[#000] dark:bg-[#cbcbcb] rounded-tr-lg rounded-br-lg rounded-tl-lg"
+                    className={`flex items-end max-w-[70%] ${
+                      message.role === "user" ? "flex-row-reverse" : "flex-row"
                     }`}
                   >
-                    {message.imageSrc && message.imageSrc.length > 0 && (
-                      <div className="mb-2 flex flex-wrap gap-2">
-                        {message.imageSrc.map((src, idx) => (
-                          <img
-                            key={idx}
-                            src={src || "/api/placeholder/80/80"}
-                            alt="Image"
-                            className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
-                          />
-                        ))}
-                      </div>
-                    )}
+                    <Avatar className="h-5 w-5 md:h-6 md:w-6 mx-2">
+                      <AvatarImage
+                        className="object-cover"
+                        src={
+                          message.role === "user"
+                            ? userData.avatar
+                            : selectedChatData?.avatar || ""
+                        }
+                      />
+                      <AvatarFallback className="bg-gray-200">
+                        <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
+                      </AvatarFallback>
+                    </Avatar>
+                    <div
+                      className={`flex flex-col ${
+                        message.role === "user" ? "items-end" : "items-start"
+                      }`}
+                    >
+                      <div
+                        className={`p-2 px-4 ${
+                          message.role === "user"
+                            ? "bg-primary text-white rounded-tl-lg rounded-bl-lg rounded-tr-lg"
+                            : "bg-gray-200 dark:text-[#000] dark:bg-[#cbcbcb] rounded-tr-lg rounded-br-lg rounded-tl-lg"
+                        }`}
+                      >
+                        {message.imageSrc && message.imageSrc.length > 0 && (
+                          <div className="mb-2 flex flex-wrap gap-2">
+                            {message.imageSrc.map((src, idx) => (
+                              <Image
+                                key={idx}
+                                src={src || "/api/placeholder/80/80"}
+                                alt="Image"
+                                height={100}
+                                width={100}
+                                className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
+                              />
+                            ))}
+                          </div>
+                        )}
 
-                    {message.videoSrc && message.videoSrc.length > 0 && (
-                      <div className="mb-2 flex flex-wrap gap-2">
-                        {message.videoSrc.map((src, idx) => (
-                          <video
-                            key={idx}
-                            src={src}
-                            controls
-                            className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
-                          />
-                        ))}
-                      </div>
-                    )}
+                        {message.videoSrc && message.videoSrc.length > 0 && (
+                          <div className="mb-2 flex flex-wrap gap-2">
+                            {message.videoSrc.map((src, idx) => (
+                              <video
+                                key={idx}
+                                src={src}
+                                controls
+                                className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
+                              />
+                            ))}
+                          </div>
+                        )}
 
-                    {message.content}
+                        {message.content}
+                      </div>
+                      <div className="flex items-center mt-1 text-xs text-gray-500">
+                        <span>{formatTime(message.time)}</span>
+
+                        {/* Read receipt icons - only show for user messages */}
+                        {message.role === "user" && (
+                          <span className="ml-1">
+                            {message.unread ? (
+                              <PiChecksBold className="h-3 w-3 text-gray-400" />
+                            ) : (
+                              <PiCheck className="h-3 w-3 text-gray-400" />
+                            )}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                  <span className="text-xs text-gray-500 mt-1">
-                    {message.time}
-                  </span>
                 </div>
-              </div>
+              ))}
             </div>
           ))
         )}

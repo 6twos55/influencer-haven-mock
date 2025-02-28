@@ -49,21 +49,15 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
       return lastMessage.message;
     }
 
-    if (lastMessage.includeImage) {
-      return "Sent an image";
+    if (
+      lastMessage.includeVideo ||
+      lastMessage.includeAudio ||
+      lastMessage.includeFile ||
+      lastMessage.includeImage
+    ) {
+      return "Sent an attachment";
     }
 
-    if (lastMessage.includeVideo) {
-      return "Sent a video";
-    }
-
-    if (lastMessage.includeAudio) {
-      return "Sent an audio";
-    }
-
-    if (lastMessage.includeFile) {
-      return "Sent a file";
-    }
     return "New message";
   };
 

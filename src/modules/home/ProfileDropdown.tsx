@@ -39,7 +39,6 @@ export default function ProfileDropdown() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const userData = useSelector((state: RootState) => state.auth);
-  const userToken = useSelector((state: RootState) => state.userToken);
 
   useEffect(() => {
     setMounted(true);
