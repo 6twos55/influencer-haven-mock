@@ -186,10 +186,6 @@ const EditProfile = ({
       } else {
         setBackdrop(uploadResponse.data);
       }
-
-      toast({
-        description: "Uploaded ✅",
-      });
     } catch (error) {
       toast({
         title: "Error",

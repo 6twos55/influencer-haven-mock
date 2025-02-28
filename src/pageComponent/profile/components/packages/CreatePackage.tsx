@@ -88,10 +88,6 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
 
       setPackageImage(base64String);
       setPackageUpload(uploadResponse.data);
-
-      toast({
-        description: "Uploaded ✅",
-      });
     } catch (error) {
       toast({
         title: "Error",
