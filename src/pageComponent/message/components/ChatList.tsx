@@ -3,8 +3,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import apiRequest from "../../../../utils/apiRequest";
 import { MessageChatList } from "../../../../utils/type";
 import { IoPersonSharp } from "react-icons/io5";
-import { Image, Video, FileAudio, FileText } from "lucide-react";
-import { PiCheck, PiChecksBold } from "react-icons/pi";
+import {
+  PiCheck,
+  PiChecksBold,
+  PiImage,
+  PiMicrophone,
+  PiVideoCamera,
+  PiFileText,
+} from "react-icons/pi";
 
 interface ChatListProps {
   onSelectChat: (
@@ -125,16 +131,16 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                   )}
 
                   {chat.lastMessage.includeImage && (
-                    <Image className="w-3.5 h-3.5" />
+                    <PiImage className="w-3.5 h-3.5" />
                   )}
                   {chat.lastMessage.includeVideo && (
-                    <Video className="w-4 h-4" />
+                    <PiVideoCamera className="w-4 h-4" />
                   )}
                   {chat.lastMessage.includeAudio && (
-                    <FileAudio className="w-3.5 h-3.5" />
+                    <PiMicrophone className="w-3.5 h-3.5" />
                   )}
                   {chat.lastMessage.includeFile && (
-                    <FileText className="w-3.5 h-3.5" />
+                    <PiFileText className="w-3.5 h-3.5" />
                   )}
                   <p className="text-[13px] line-clamp-1">
                     {getMessagePreview(chat.lastMessage)}
