@@ -22,6 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
+import { ChatSkeletonLoader } from "@/modules/Loading";
 
 interface Attachment {
   id: string;
@@ -322,8 +323,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
   if (isLoading) {
     return (
-      <div className="h-full flex items-center justify-center text-gray-500">
+      <div className="h-full w-full flex items-center justify-center flex-col text-gray-500">
         Loading messages...
+        <ChatSkeletonLoader />
       </div>
     );
   }

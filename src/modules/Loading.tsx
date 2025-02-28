@@ -43,3 +43,36 @@ export const PackageLoading = ({ open }: { open?: boolean }) => {
     </>
   );
 };
+
+export const ChatSkeletonLoader = () => {
+  return (
+    <div className=" gap-6 w-full">
+      <div className="flex items-start gap-4">
+        <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
+        <div className="flex flex-col gap-2 w-full max-w-md">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-16 w-full rounded-md" />
+          <Skeleton className="h-3 w-16" />
+        </div>
+      </div>
+
+      <div className="flex items-start gap--4 flex-row-reverse">
+        <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
+        <div className="flex flex-col gap-2 w-full max-w-md">
+          <Skeleton className="h-4 w-20 ml-auto" />
+          <Skeleton className="h-12 w-full rounded-md" />
+          <Skeleton className="h-3 w-16 ml-auto" />
+        </div>
+      </div>
+
+      <div className="flex items-start gap--4">
+        <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
+        <div className="flex flex-col gap-2 w-full max-w-md">
+          <Skeleton className="h-4 w-28" />
+          <Skeleton className="h-20 w-full rounded-md" />
+          <Skeleton className="h-3 w-16" />
+        </div>
+      </div>
+    </div>
+  );
+};
