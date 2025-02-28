@@ -32,6 +32,7 @@ import PaginationComp from "@/modules/PaginationComp";
 import EmptyState from "@/modules/EmptyState";
 import { PiPackage } from "react-icons/pi";
 import { PiChatCircleText } from "react-icons/pi";
+import apiRequest from "../../../utils/apiRequest";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -49,6 +50,7 @@ const UserProfileComponent = ({
   pageChange,
   loading,
   error,
+  messageStarter
 }: profilePropsComponent) => {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedFaqId, setSelectedFaqId] = useState<string | null>(null);
@@ -92,6 +94,7 @@ const UserProfileComponent = ({
   if (error) {
     return <div>Error: {error}</div>;
   }
+
 
   const SocialMediaIcons = () => (
     <div className="flex gap-2 bg-[#ebebeb] p-0.5  items-center rounded-lg dark:bg-[#2f3149]">
@@ -184,7 +187,7 @@ const UserProfileComponent = ({
         <div className="rounded-lg md:p-5 p-2 w-[95%] relative z-[3] shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
           <div className=" md:top-7 top-3 md:right-7 right-3 absolute">
             {userData && !owned && (
-              <Button className="flex items-center gap-2 bg-[#000] hover:bg-black dark:hover:bg-white py-2 px-4 font-semibold dark:bg-[#fff] text-white dark:text-black">
+              <Button onClick={messageStarter} className="flex items-center gap-2 bg-[#000] hover:bg-black dark:hover:bg-white py-2 px-4 font-semibold dark:bg-[#fff] text-white dark:text-black">
                 <PiChatCircleText />
                 Message
               </Button>

@@ -149,6 +149,7 @@ export type profilePropsComponent = {
   fetchFaqs?: () => void;
   fetchUser?: () => void;
   pageChange: (value: number) => void;
+  messageStarter?: () => void;
 };
 
 export interface IsProfileComplete {

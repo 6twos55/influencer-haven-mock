@@ -8,10 +8,11 @@ import {
   UserProfileDataProps,
 } from "../../../utils/type";
 import apiRequest from "../../../utils/apiRequest";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 
 const ViewUser = () => {
   const { toast } = useToast();
+  const router = useRouter();
   const params = useParams();
   const id = params.id;
 
@@ -110,6 +111,15 @@ const ViewUser = () => {
     return <div>Invalid or missing user ID</div>;
   }
 
+  const conversationStarter = () => {
+    apiRequest("POST", `/message/${id}`).then((res) => {
+      if (res.success) {
+        router.push("/message")
+      }
+    })
+  }
+
+
   return (
     <UserProfileComponent
       loading={loading}
@@ -126,6 +136,7 @@ const ViewUser = () => {
       closeFunc={() => {
         fetchUserData();
       }}
+      messageStarter={conversationStarter}
     />
   );
 };
