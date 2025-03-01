@@ -85,7 +85,11 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         setError("Invalid data format received from server");
       }
     } catch (err) {
-      console.error("Error fetching messages:", err);
+      toast({
+        title: "Error",
+        description: `Error fetching messages: ${err}`,
+        variant: "destructive",
+      });
       setError(`Failed to fetch messages: ${err}`);
     } finally {
       setIsLoading(false);
@@ -117,27 +121,36 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
       try {
         const fileUploads = await Promise.all(
           selectedAttachments.map(async (attachment) => {
-            if (!attachment.base64Data) {
-              attachment.base64Data = await convertFileToBase64(
-                attachment.file
+            try {
+              if (!attachment.base64Data) {
+                attachment.base64Data = await convertFileToBase64(
+                  attachment.file
+                );
+              }
+
+              const fileUploadResponse = await apiRequest(
+                "POST",
+                "/upload/any",
+                {
+                  file: attachment.base64Data,
+                }
               );
+
+              console.log(fileUploadResponse);
+
+              return {
+                type: attachment.type,
+                url: fileUploadResponse.data,
+                name: attachment.name,
+              };
+            } catch (error) {
+              toast({
+                title: "Error",
+                description: `Error uploading ${attachment.type}: ${error}`,
+                variant: "destructive",
+              });
+              throw error;
             }
-
-            const fileUploadResponse = await apiRequest("POST", "/upload/any", {
-              file: attachment.base64Data,
-            });
-
-            console.log(fileUploadResponse);
-
-            if (!fileUploadResponse.success) {
-              throw new Error(`Failed to upload ${attachment.type}`);
-            }
-
-            return {
-              type: attachment.type,
-              url: fileUploadResponse.data,
-              name: attachment.name,
-            };
           })
         );
 
@@ -250,6 +263,18 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
     for (const file of Array.from(files)) {
       try {
+        const maxSize = type === "video" ? 50 * 1024 * 1024 : 10 * 1024 * 1024; // 50MB for video, 10MB for others
+        if (file.size > maxSize) {
+          const sizeInMB = Math.round(file.size / 1024 / 1024);
+          const maxSizeInMB = Math.round(maxSize / 1024 / 1024);
+          toast({
+            title: "File too large",
+            description: `${file.name} (${sizeInMB}MB) exceeds the maximum size of ${maxSizeInMB}MB`,
+            variant: "destructive",
+          });
+          continue;
+        }
+
         let previewUrl;
         if (type === "image" || type === "video") {
           previewUrl = URL.createObjectURL(file);

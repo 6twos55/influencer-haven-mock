@@ -63,10 +63,12 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
       lastMessage.includeFile ||
       lastMessage.includeImage
     ) {
-      return "Sent an attachment";
+      return lastMessage.lastSender
+        ? ": You sent an attachment"
+        : "Sent an attachment";
     }
 
-    return "New message";
+    return "Start a message";
   };
 
   const formatTime = (isoString: string) => {
@@ -154,12 +156,12 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                 </div>
               </div>
               <div className="flex flex-col gap-1 items-end">
-                <span className="text-[#888] text-[13px]">
+                <span className="text-[#888] inline text-[13px]">
                   {formatTime(chat.updatedAt)}
                 </span>
                 {chat.lastMessage.unreadCount > 0 && (
                   <p className="text-[12px] text-white h-5 w-fit px-1.5 rounded-full bg-primary">
-                    {chat.lastMessage.unreadCount}
+                    {chat.lastMessage.unreadCount}1
                   </p>
                 )}
               </div>
