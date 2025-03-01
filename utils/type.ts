@@ -136,7 +136,6 @@ export type NewFaqData = {
 
 export type profilePropsComponent = {
   loading: boolean;
-  messageLoading: boolean;
   error: string | null;
   owned: boolean;
   edit?: boolean;
@@ -151,6 +150,7 @@ export type profilePropsComponent = {
   fetchUser?: () => void;
   pageChange: (value: number) => void;
   messageStarter?: () => void;
+  messageLoading?: boolean;
 };
 
 export interface IsProfileComplete {
