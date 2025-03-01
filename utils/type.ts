@@ -136,6 +136,7 @@ export type NewFaqData = {
 
 export type profilePropsComponent = {
   loading: boolean;
+  messageLoading: boolean;
   error: string | null;
   owned: boolean;
   edit?: boolean;

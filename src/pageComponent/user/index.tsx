@@ -18,6 +18,7 @@ const ViewUser = () => {
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [messageLoading, setMessageLoading] = useState<boolean>(true);
 
   const [newUserprofileData, setNewUserProfileData] =
     useState<UserProfileDataProps>({});
@@ -111,18 +112,24 @@ const ViewUser = () => {
     return <div>Invalid or missing user ID</div>;
   }
 
-  const conversationStarter = () => {
-    apiRequest("POST", `/message/${id}`).then((res) => {
+  const conversationStarter = async () => {
+    if (messageLoading) return;
+    setMessageLoading(true);
+    try {
+      const res = await apiRequest("POST", `/message/${id}`);
       if (res.success) {
-        router.push("/message")
+        router.push("/message");
       }
-    })
-  }
-
+    } catch (error) {
+      console.error("Error:", error);
+    }
+    setMessageLoading(false);
+  };
 
   return (
     <UserProfileComponent
       loading={loading}
+      messageLoading={messageLoading}
       error={error}
       owned={false}
       canEdit={false}

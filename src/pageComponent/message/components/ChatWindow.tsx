@@ -587,14 +587,19 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         <div className="p-2 mx-4 md:mx-0 mb-4 rounded-xl border dark:border-[#888]">
           <form onSubmit={handleSubmit} className="flex items-center gap-2">
             <Button
-              size={"icon"}
-              variant={"ghost"}
+              size="icon"
+              variant="ghost"
               type="button"
               onClick={toggleMediaSelector}
               disabled={sendingMessage}
             >
-              {showMediaSelector ? <PiX /> : <PiPlus />}
+              <PiPlus
+                className={`transform transition-transform duration-200 ${
+                  showMediaSelector ? "rotate-45" : "rotate-0"
+                }`}
+              />
             </Button>
+
             <input
               ref={inputRef}
               value={input}

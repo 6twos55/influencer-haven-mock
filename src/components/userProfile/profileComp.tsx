@@ -49,8 +49,9 @@ const UserProfileComponent = ({
   packagePaginationData,
   pageChange,
   loading,
+  messageLoading,
   error,
-  messageStarter
+  messageStarter,
 }: profilePropsComponent) => {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedFaqId, setSelectedFaqId] = useState<string | null>(null);
@@ -94,7 +95,6 @@ const UserProfileComponent = ({
   if (error) {
     return <div>Error: {error}</div>;
   }
-
 
   const SocialMediaIcons = () => (
     <div className="flex gap-2 bg-[#ebebeb] p-0.5  items-center rounded-lg dark:bg-[#2f3149]">
@@ -144,26 +144,26 @@ const UserProfileComponent = ({
   return (
     <div className="">
       <div className="flex gap-5 p-2 md:pr-[2rem] justify-end items-end w-full ">
-          <div className="flex items-center gap-2">
-            <div className="flex text-[14px] px-2 py-1 text-black bg-[#ffffffa4] rounded-full cursor-pointer gap-2 items-center">
-              <PiShare />
-              Share
-            </div>
-            {owned && userData && (
-              <EditProfile
-                initial_username={userData.profile?.username}
-                initial_firstName={userData.profile?.firstname}
-                initial_lastName={userData.profile?.lastname}
-                initial_description={userData.description}
-                initial_avatar={userData.avatar}
-                initial_backdrop={userData?.backdrop}
-                onClose={() => {
-                  closeFunc?.();
-                }}
-              />
-            )}
+        <div className="flex items-center gap-2">
+          <div className="flex text-[14px] px-2 py-1 text-black bg-[#ffffffa4] rounded-full cursor-pointer gap-2 items-center">
+            <PiShare />
+            Share
           </div>
+          {owned && userData && (
+            <EditProfile
+              initial_username={userData.profile?.username}
+              initial_firstName={userData.profile?.firstname}
+              initial_lastName={userData.profile?.lastname}
+              initial_description={userData.description}
+              initial_avatar={userData.avatar}
+              initial_backdrop={userData?.backdrop}
+              onClose={() => {
+                closeFunc?.();
+              }}
+            />
+          )}
         </div>
+      </div>
       <div className="md:h-[40vh] h-[30vh] w-full relative overflow-hidden">
         <div
           className="absolute inset-0"
@@ -187,9 +187,18 @@ const UserProfileComponent = ({
         <div className="rounded-lg md:p-5 p-2 w-[95%] relative z-[3] shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
           <div className=" md:top-7 top-3 md:right-7 right-3 absolute">
             {userData && !owned && (
-              <Button onClick={messageStarter} className="flex items-center gap-2 bg-[#000] hover:bg-black dark:hover:bg-white py-2 px-4 font-semibold dark:bg-[#fff] text-white dark:text-black">
-                <PiChatCircleText />
-                Message
+              <Button
+                className="flex items-center gap-2 bg-[#000] hover:bg-black dark:hover:bg-white py-2 px-4 font-semibold dark:bg-[#fff] text-white dark:text-black"
+                onClick={messageStarter}
+                disabled={messageLoading}
+              >
+                {messageLoading ? (
+                  "Starting..."
+                ) : (
+                  <>
+                    <PiChatCircleText /> Message
+                  </>
+                )}
               </Button>
             )}
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
 import {
@@ -23,6 +24,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { IoPersonSharp } from "react-icons/io5";
 
 export default function Hamburger() {
+  const [open, setOpen] = useState(false);
+
   const authentication = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
 
@@ -35,32 +38,19 @@ export default function Hamburger() {
       label: "Notifications",
       show: showNavLink,
     },
-    {
-      href: "/services",
-      icon: PiGlobe,
-      label: "Services",
-    },
-    {
-      href: "/discover",
-      icon: PiMagnifyingGlass,
-      label: "Discover",
-    },
-    {
-      href: "/how-it-works",
-      icon: PiInfo,
-      label: "How it Works",
-    },
-    {
-      href: "/job-board",
-      icon: PiBriefcase,
-      label: "Job Board",
-    },
+    { href: "/services", icon: PiGlobe, label: "Services" },
+    { href: "/discover", icon: PiMagnifyingGlass, label: "Discover" },
+    { href: "/how-it-works", icon: PiInfo, label: "How it Works" },
+    { href: "/job-board", icon: PiBriefcase, label: "Job Board" },
   ].filter((item) => item.show !== false);
 
   return (
-    <Sheet>
-      <SheetTrigger className="cursor-pointer" asChild>
-        <div className="p-2 rounded-full bg-[#d1aeffad]">
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <div
+          className="p-2 rounded-full bg-[#d1aeffad] cursor-pointer"
+          onClick={() => setOpen(true)}
+        >
           <FiMenu className="w-[1rem] h-[1rem]" />
         </div>
       </SheetTrigger>
@@ -73,6 +63,7 @@ export default function Hamburger() {
                 key={index}
                 href={href}
                 className="text-[15px] capitalize sm:text-base flex gap-3 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-2 transition-all duration-300"
+                onClick={() => setOpen(false)} // Close the sheet when a nav item is clicked
               >
                 <Icon className="text-lg" />
                 <p>{label}</p>
@@ -82,13 +73,13 @@ export default function Hamburger() {
         </SheetHeader>
 
         <SheetFooter className="mb-5">
-          {authentication.isAuthenticated === true ? (
+          {authentication.isAuthenticated ? (
             <>
               <hr />
-
               <Link
                 href={"/profile"}
                 className="flex pt-[1rem] items-start gap-3"
+                onClick={() => setOpen(false)}
               >
                 <Avatar className="h-12 w-12">
                   <AvatarImage src={userData.avatar} className="object-cover" />
@@ -96,7 +87,6 @@ export default function Hamburger() {
                     <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
                   </AvatarFallback>
                 </Avatar>
-
                 <div className="flex flex-col w-full items-start">
                   <span className="font-medium w-full text-left line-clamp-1">
                     {userData.profile.firstname} {userData.profile.lastname}
@@ -109,10 +99,10 @@ export default function Hamburger() {
             </>
           ) : (
             <div className="flex gap-3 flex-col">
-              <Button asChild>
+              <Button asChild onClick={() => setOpen(false)}>
                 <Link href="/signup">Create an account</Link>
               </Button>
-              <Button asChild variant="outline">
+              <Button asChild variant="outline" onClick={() => setOpen(false)}>
                 <Link href="/signin">Login</Link>
               </Button>
             </div>
