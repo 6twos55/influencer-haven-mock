@@ -45,57 +45,56 @@ export const PackageLoading = ({ open }: { open?: boolean }) => {
 };
 
 export const ChatSkeletonLoader = () => {
+  const skeletons = [
+    { alignRight: false, textWidth: "w-24", messageHeight: "h-16" },
+    { alignRight: true, textWidth: "w-20", messageHeight: "h-12" },
+    { alignRight: false, textWidth: "w-28", messageHeight: "h-20" },
+    { alignRight: true, textWidth: "w-20", messageHeight: "h-12" },
+    { alignRight: false, textWidth: "w-28", messageHeight: "h-20" },
+  ];
+
   return (
-    <div className=" gap-6 w-full">
-      <div className="flex items-start gap-4">
-        <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
-        <div className="flex flex-col gap-2 w-full max-w-md">
-          <Skeleton className="h-4 w-24" />
-          <Skeleton className="h-16 w-full rounded-md" />
-          <Skeleton className="h-3 w-16" />
+    <div className="px-4 md:px-0 gap-6 w-full">
+      {skeletons.map(({ alignRight, textWidth, messageHeight }, index) => (
+        <div
+          key={index}
+          className={`flex items-start gap-4 ${
+            alignRight ? "flex-row-reverse" : ""
+          }`}
+        >
+          <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
+          <div className="flex flex-col gap-2 w-full max-w-md">
+            <Skeleton
+              className={`h-4 ${textWidth} ${alignRight ? "ml-auto" : ""}`}
+            />
+            <Skeleton className={`${messageHeight} w-full rounded-md`} />
+            <Skeleton className={`h-3 w-16 ${alignRight ? "ml-auto" : ""}`} />
+          </div>
         </div>
-      </div>
-
-      <div className="flex items-start gap-4 flex-row-reverse">
-        <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
-        <div className="flex flex-col gap-2 w-full max-w-md">
-          <Skeleton className="h-4 w-20 ml-auto" />
-          <Skeleton className="h-12 w-full rounded-md" />
-          <Skeleton className="h-3 w-16 ml-auto" />
-        </div>
-      </div>
-
-      <div className="flex items-start gap-4">
-        <Skeleton className="h-10 w-10 rounded-full flex-shrink-0" />
-        <div className="flex flex-col gap-2 w-full max-w-md">
-          <Skeleton className="h-4 w-28" />
-          <Skeleton className="h-20 w-full rounded-md" />
-          <Skeleton className="h-3 w-16" />
-        </div>
-      </div>
+      ))}
     </div>
   );
 };
 
 export const ChatListSkeleton = () => (
-    <>
-      {[1, 2, 3, 4, 5].map((index) => (
-        <div
-          key={index}
-          className="flex mb-4 items-start justify-between p-2 rounded-lg"
-        >
-          <div className="flex items-center">
-            <Skeleton className="h-12 w-12 rounded-full mr-4" />
-            <div>
-              <Skeleton className="h-4 w-32 mb-2" />
-              <Skeleton className="h-3 w-40" />
-            </div>
-          </div>
-          <div className="flex flex-col gap-1 items-end">
-            <Skeleton className="h-3 w-12" />
-            {index % 2 === 0 && <Skeleton className="h-5 w-5 rounded-full" />}
+  <>
+    {[1, 2, 3, 4, 5].map((index) => (
+      <div
+        key={index}
+        className="flex mb-4 items-start justify-between p-2 rounded-lg"
+      >
+        <div className="flex items-center">
+          <Skeleton className="h-12 w-12 rounded-full mr-4" />
+          <div>
+            <Skeleton className="h-4 w-32 mb-2" />
+            <Skeleton className="h-3 w-40" />
           </div>
         </div>
-      ))}
-    </>
-  );
+        <div className="flex flex-col gap-1 items-end">
+          <Skeleton className="h-3 w-12" />
+          {index % 2 === 0 && <Skeleton className="h-5 w-5 rounded-full" />}
+        </div>
+      </div>
+    ))}
+  </>
+);

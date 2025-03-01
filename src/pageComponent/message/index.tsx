@@ -20,26 +20,28 @@ const MessagingUI: React.FC = () => {
 
   if (isMobile) {
     return (
-      <div className="h-full">
+      <div className="h-screen flex flex-col">
         <MobileChat />
       </div>
     );
   }
 
   return (
-    <div className="flex h-[89dvh] md:gap-6 px-4 lg:px-8xl:px-16 ">
-      <div className="w-[30%]">
+    <div className="flex h-[89dvh] md:gap-6 px-4 lg:px-8 xl:px-16">
+      <div className="w-[30%] overflow-hidden">
         <ChatList onSelectChat={setSelectedChat} />
       </div>
       <div className="border-r dark:border-[#888]"></div>
-      <div className="w-[70%]">
+      <div className="w-[70%] flex flex-col overflow-hidden">
         {selectedChat ? (
-          <ChatWindow
-            chatId={selectedChat}
-            recipientId={selectedChatData?.id || ""}
-          />
+          <div className="h-full flex flex-col">
+            <ChatWindow
+              chatId={selectedChat}
+              recipientId={selectedChatData?.id || ""}
+            />
+          </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-full ">
+          <div className="flex flex-col items-center justify-center h-full">
             <PiChatsFill size={30} />
             <p className="text-gray-500">
               Select a conversation to start messaging

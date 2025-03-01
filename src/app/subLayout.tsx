@@ -21,10 +21,10 @@ export default function SubLayout({ children }: { children: React.ReactNode }) {
 
       const currentPermission = Notification.permission;
       if (currentPermission === "granted") {
-        toast({
-          title: "Notifications enabled",
-          description: "You will now receive notifications for new messages.",
-        });
+        // toast({
+        //   title: "Notifications enabled",
+        //   description: "You will now receive notifications for new messages.",
+        // });
       } else if (currentPermission === "denied") {
         toast({
           title: "Notifications blocked",

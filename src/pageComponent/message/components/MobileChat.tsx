@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import ChatList from "./ChatList";
 import ChatWindow from "./ChatWindow";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ const MobileChat: React.FC = () => {
   if (selectedChat && selectedChatData) {
     return (
       <div className="flex flex-col h-full">
-        <div className="flex items-center p-3 border-b dark:border-gray-700">
+        <div className="flex items-center p-3 border-b dark:border-gray-700 bg-white dark:bg-gray-900 z-10">
           <Button
             variant="ghost"
             size="icon"
@@ -45,7 +45,8 @@ const MobileChat: React.FC = () => {
             <PiDotsThreeBold className="h-5 w-5" />
           </Button>
         </div>
-        <div className="flex-1 overflow-hidden">
+
+        <div className="flex-1 flex flex-col h-[calc(100vh-116px)] overflow-hidden">
           <ChatWindow chatId={selectedChat} recipientId={selectedChatData.id} />
         </div>
       </div>

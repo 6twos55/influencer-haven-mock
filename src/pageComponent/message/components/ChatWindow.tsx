@@ -118,7 +118,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         const fileUploads = await Promise.all(
           selectedAttachments.map(async (attachment) => {
             if (!attachment.base64Data) {
-              attachment.base64Data = await convertFileToBase64(attachment.file);
+              attachment.base64Data = await convertFileToBase64(
+                attachment.file
+              );
             }
 
             const fileUploadResponse = await apiRequest("POST", "/upload/any", {
@@ -332,7 +334,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   if (isLoading) {
     return (
       <div className="h-full w-full flex items-center justify-center flex-col text-gray-500">
-        Loading messages...
         <ChatSkeletonLoader />
       </div>
     );
@@ -399,7 +400,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         </Button>
       </div>
 
-      <div className="flex-1 overflow-y-auto py-4 px-2 min-h-0">
+      <div className="flex-1 overflow-y-auto py-4 px-2 h-full">
         {messages.length === 0 ? (
           <div className="h-full flex items-center justify-center text-gray-500">
             No messages yet. Start a conversation!
@@ -526,7 +527,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="mt-auto">
+      <div className="mt-auto sticky bottom-0">
         {showMediaSelector && (
           <div className="px-4 py-3 md:w-[50%] flex items-center gap-4">
             <div
