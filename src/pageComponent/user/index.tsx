@@ -18,7 +18,7 @@ const ViewUser = () => {
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [messageLoading, setMessageLoading] = useState<boolean>(true);
+  const [messageLoading, setMessageLoading] = useState<boolean>(false);
 
   const [newUserprofileData, setNewUserProfileData] =
     useState<UserProfileDataProps>({});
