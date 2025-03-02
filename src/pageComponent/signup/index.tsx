@@ -304,6 +304,7 @@ const SignUp = () => {
       const uploadResponse = await apiRequest("POST", "/upload/image", {
         image: base64String,
       });
+      
 
       if (!uploadResponse.success) {
         throw new Error(uploadResponse.message || "Failed to upload image");
