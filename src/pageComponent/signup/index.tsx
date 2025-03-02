@@ -302,7 +302,7 @@ const SignUp = () => {
       });
 
       const uploadResponse = await apiRequest("POST", "/upload/any", {
-        image: base64String,
+        file: base64String,
       });
 
       if (!uploadResponse.success) {
