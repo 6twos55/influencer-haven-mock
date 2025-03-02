@@ -161,7 +161,7 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                 </span>
                 {chat.lastMessage.unreadCount > 0 && (
                   <p className="text-[12px] text-white h-5 w-fit px-1.5 rounded-full bg-primary">
-                    {chat.lastMessage.unreadCount}1
+                    {chat.lastMessage.unreadCount}
                   </p>
                 )}
               </div>
