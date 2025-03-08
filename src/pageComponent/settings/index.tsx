@@ -13,7 +13,7 @@ import {
 } from "react-icons/hi2";
 import { PiAt } from "react-icons/pi";
 import { TbMessage2Cog } from "react-icons/tb";
-import { GiHamburgerMenu } from "react-icons/gi";
+import { FiMenu } from "react-icons/fi";
 
 const SettingsPage = () => {
   const pages = [1, 2, 3, 4, 5, 6, 7];
@@ -28,7 +28,7 @@ const SettingsPage = () => {
   };
 
   return (
-    <main className="flex flex-col md:flex-row gap-5 lg:gap-6 xl:gap-8 p-0 sm:p-4 md:p-5 lg:p-6 xl:p-9 dark:bg-[#1a1a1a]">
+    <main className="relative flex flex-col md:flex-row gap-5 lg:gap-6 xl:gap-8 p-0 sm:p-4 md:p-5 lg:p-6 xl:p-9 h-[91vh] lg:h-[87.6vh] dark:bg-[#1a1a1a]">
 
       <div className="md:hidden flex items-center gap-3 mt-6 sm:mt-4 ml-4 sm:ml-0">
         <Button
@@ -36,7 +36,7 @@ const SettingsPage = () => {
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="h-8 px-3"
         >
-          <GiHamburgerMenu className="w-3 h-3 sm:w-5 sm:h-5" />
+          <FiMenu className="w-3 h-3 sm:w-5 sm:h-5" />
         </Button>
 
         <h2 className="text-[17px] sm:text-lg font-bold">Settings</h2>
@@ -44,7 +44,7 @@ const SettingsPage = () => {
 
 
       {sidebarOpen && (
-        <div className="md:hidden fixed inset-0 z-50 flex">
+        <div className="md:hidden absolute inset-0 z-50 flex">
           <div
             className="fixed inset-0 bg-black opacity-20"
             onClick={() => setSidebarOpen(false)}
@@ -58,7 +58,7 @@ const SettingsPage = () => {
               <span
                 onClick={() => handlePageChange(1)}
                 className={`flex items-center gap-2.5 py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer ${
-                  currentPage === 1 && "bg-primary"
+                  currentPage === 1 && "bg-primary  text-white"
                 }`}
               >
                 <GoPerson />
@@ -67,7 +67,7 @@ const SettingsPage = () => {
               <span
                 onClick={() => handlePageChange(2)}
                 className={`flex items-center gap-2.5 py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer ${
-                  currentPage === 2 && "bg-primary"
+                  currentPage === 2 && "bg-primary  text-white"
                 }`}
               >
                 <PiAt />
@@ -76,7 +76,7 @@ const SettingsPage = () => {
               <span
                 onClick={() => handlePageChange(3)}
                 className={`flex items-center gap-2.5 py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer ${
-                  currentPage === 3 && "bg-primary"
+                  currentPage === 3 && "bg-primary  text-white"
                 }`}
               >
                 <HiOutlineQuestionMarkCircle />
@@ -85,7 +85,7 @@ const SettingsPage = () => {
               <span
                 onClick={() => handlePageChange(4)}
                 className={`flex items-center gap-2.5 py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer ${
-                  currentPage === 4 && "bg-primary"
+                  currentPage === 4 && "bg-primary  text-white"
                 }`}
               >
                 <TbMessage2Cog />
@@ -94,7 +94,7 @@ const SettingsPage = () => {
               <span
                 onClick={() => handlePageChange(5)}
                 className={`flex items-center gap-2.5 py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer ${
-                  currentPage === 5 && "bg-primary"
+                  currentPage === 5 && "bg-primary  text-white"
                 }`}
               >
                 <GoShieldLock />
@@ -103,7 +103,7 @@ const SettingsPage = () => {
               <span
                 onClick={() => handlePageChange(6)}
                 className={`flex items-center gap-2.5 py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer ${
-                  currentPage === 6 && "bg-primary"
+                  currentPage === 6 && "bg-primary  text-white"
                 }`}
               >
                 <HiOutlineWrenchScrewdriver />
@@ -112,7 +112,7 @@ const SettingsPage = () => {
               <span
                 onClick={() => handlePageChange(7)}
                 className={`flex items-center gap-2.5 py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer ${
-                  currentPage === 7 && "bg-primary"
+                  currentPage === 7 && "bg-primary  text-white"
                 }`}
               >
                 <GoTrash />
@@ -123,7 +123,7 @@ const SettingsPage = () => {
         </div>
       )}
 
-      <aside className="hidden md:flex w-[35%] lg:w-[30%] h-[90vh] flex-col gap-8 py-8 rounded-xl bg-[#EDEDED] dark:bg-[#121212]">
+      <aside className="hidden md:flex w-[35%] lg:w-[30%] h-full flex-col gap-8 py-8 rounded-xl bg-[#EDEDED] dark:bg-[#121212]">
         <h2 className="text-[15px] xs:text-[17px] sm:text-lg md:text-xl pl-6 lg:pl-8 font-bold !leading-none">
           Settings
         </h2>
@@ -132,7 +132,7 @@ const SettingsPage = () => {
           <span
             onClick={() => handlePageChange(1)}
             className={`flex items-center gap-2.5 py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200 ${
-              currentPage === 1 && "bg-primary"
+              currentPage === 1 && "bg-primary text-white"
             }`}
           >
             <GoPerson />
@@ -141,7 +141,7 @@ const SettingsPage = () => {
           <span
             onClick={() => handlePageChange(2)}
             className={`flex items-center gap-2.5 py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200 ${
-              currentPage === 2 && "bg-primary"
+              currentPage === 2 && "bg-primary text-white"
             }`}
           >
             <PiAt />
@@ -150,7 +150,7 @@ const SettingsPage = () => {
           <span
             onClick={() => handlePageChange(3)}
             className={`flex items-center gap-2.5 py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200 ${
-              currentPage === 3 && "bg-primary"
+              currentPage === 3 && "bg-primary text-white"
             }`}
           >
             <HiOutlineQuestionMarkCircle />
@@ -159,7 +159,7 @@ const SettingsPage = () => {
           <span
             onClick={() => handlePageChange(4)}
             className={`flex items-center gap-2.5 py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200 ${
-              currentPage === 4 && "bg-primary"
+              currentPage === 4 && "bg-primary text-white"
             }`}
           >
             <TbMessage2Cog />
@@ -168,7 +168,7 @@ const SettingsPage = () => {
           <span
             onClick={() => handlePageChange(5)}
             className={`flex items-center gap-2.5 py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200 ${
-              currentPage === 5 && "bg-primary"
+              currentPage === 5 && "bg-primary text-white"
             }`}
           >
             <GoShieldLock />
@@ -177,7 +177,7 @@ const SettingsPage = () => {
           <span
             onClick={() => handlePageChange(6)}
             className={`flex items-center gap-2.5 py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200 ${
-              currentPage === 6 && "bg-primary"
+              currentPage === 6 && "bg-primary text-white"
             }`}
           >
             <HiOutlineWrenchScrewdriver />
@@ -186,7 +186,7 @@ const SettingsPage = () => {
           <span
             onClick={() => handlePageChange(7)}
             className={`flex items-center gap-2.5 py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200 ${
-              currentPage === 7 && "bg-primary"
+              currentPage === 7 && "bg-primary text-white"
             }`}
           >
             <GoTrash />
@@ -195,7 +195,7 @@ const SettingsPage = () => {
         </div>
       </aside>
 
-      <section className="w-full md:w-[70%] xl:w-full h-fit flex flex-col py-8 px-5 sm:px-6  lg:p-8 sm:rounded-xl bg-[#EDEDED] dark:bg-[#121212]">
+      <section className="w-full md:w-[70%] xl:w-full h-fit max-h-full overflow-y-auto scrollable flex flex-col py-8 px-5 sm:px-6  lg:p-8 sm:rounded-xl bg-[#EDEDED] dark:bg-[#121212]">
         <header className="lg:w-[70%] flex flex-col gap-1 lg:gap-2 pb-5 border-b border-b-[#BCBCBC]">
           <h2 className="text-base sm:text-lg md:text-xl font-bold !leading-none">
             {currentPage === 1

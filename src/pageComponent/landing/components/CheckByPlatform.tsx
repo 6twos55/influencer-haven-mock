@@ -12,8 +12,8 @@ const CheckByPlatform = ({ platforms }: Platforms) => {
     <section className="relative overflow-x-clip">
       <div className="absolute left-0 top-2 transform -translate-x-1/2 -translate-y-1/2 w-[250px] h-[350px] sm:w-[350px] sm:h-[400px] md:w-[400px] md:h-[500px] lg:w-[450px] lg:h-[550px] bg-purple-500 rounded-full opacity-[0.4]  blur-[256px] z-0"></div>
 
-      <div className="my-28 mx-3 sm:mx-6 md:mx-12 lg:mx-16 xl:mx-[52px] z-10">
-        <header className="mb-8 sm:mb-[75px] text-center">
+      <div className="my-20 md:my-28 mx-3 sm:mx-6 md:mx-12 lg:mx-16 xl:mx-[52px] z-10">
+        <header className="mb-8 sm:mb-[60px] md:mb-[75px] text-center">
           <h2 className="text-[19px] sm:text-2xl md:text-[28px] lg:text-[32px] text-primary font-bold mb-[5px] md:mb-[10px]">
             Check by Platform
           </h2>
@@ -30,7 +30,7 @@ const CheckByPlatform = ({ platforms }: Platforms) => {
               style={{ backgroundImage: `url(${platforms[0].coverImg})` }}
             >
               <span className="absolute text-white font-semibold bottom-3 left-[42%] sm:left-3 text-base">
-                Twitter
+                Twitter (X)
               </span>
             </Link>
 

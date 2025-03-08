@@ -9,9 +9,13 @@ import { PiMagnifyingGlass, PiMoneyWavy } from "react-icons/pi";
 import { BsArrowRight } from "react-icons/bs";
 import InputsAndSearch from "@/modules/home/InputsAndSearch";
 import bannerImage from "../../../../public/banner.png";
-import { PiCheckCircle, PiInfo } from "react-icons/pi";
+import { Filters } from "../../../../utils/type";
 
-export default function TopBanner() {
+interface TopBannerProps {
+  setFilters: React.Dispatch<React.SetStateAction<Filters>>;
+}
+
+export default function TopBanner({ setFilters }: TopBannerProps) {
   const authorization = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
 
@@ -139,7 +143,7 @@ export default function TopBanner() {
             </p>
           </div>
 
-          <InputsAndSearch />
+          <InputsAndSearch setFilters={setFilters} />
         </div>
       )}
     </section>

@@ -151,33 +151,33 @@ export const platformOptions = [
 export const faqs = [
   {
     faqId: "faqId-1",
-    question: "What is Influencer Marketing?",
+    question: "What is Influencer Haven?",
     answer:
-      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+      "Influencer Haven is a marketing agency that connects influencers with brands, making collaborations seamless and effective.",
   },
   {
     faqId: "faqId-2",
-    question: "What is Influencer Haven?",
+    question: "What is influencer marketing?",
     answer:
-      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+      "Influencer marketing is a strategy that leverages the reach and credibility of influencers to promote businesses and products.",
   },
   {
     faqId: "faqId-3",
-    question: " Are there any cost to join as an influencer?",
+    question: "How can I find the right influencer for my brand?",
     answer:
-      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+      "Influencer Haven provides various filters and categories to help you find the perfect influencer to represent your brand.",
   },
   {
     faqId: "faqId-4",
-    question: "How Can I Find the Right Influencers for My Brand?",
+    question: "How can I sign up as an influencer?",
     answer:
-      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+      "To join, influencers must have a minimum of 1,000 followers and pay a non-refundable $100 fee to ensure the quality and security of our platform.",
   },
   {
     faqId: "faqId-5",
-    question: "How do I get matched with brands?",
+    question: "How can I earn as a marketing agency?",
     answer:
-      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online following (influencers) to promote their products, services, or brand message. These influencers can be social media personalities, bloggers, vloggers, or industry experts who have built trust and credibility with their audience.",
+      "All accounts receive a unique referral code, allowing you to earn 50% of the sign-up fee and 2% of all influencer job earnings.",
   },
 ];
 
@@ -223,23 +223,23 @@ export const feedbacks = [
 export const features = [
   {
     icon: wallet.src,
-    title: "No upfront Cost",
-    body: "Search for influencer for free, No subscription, contracts or fees",
+    title: "No Upfront Cost",
+    body: "Search for influencer for free, no subscription, contracts or fees",
   },
   {
     icon: verified.src,
     title: "Verified Creators",
-    body: "Every creator is verified by us. Always receive high quality content.",
+    body: "Every creator is verified by us. Always receive high quality content",
   },
   {
     icon: chat.src,
     title: "Live chat",
-    body: "Reach out to influencers and stay in touch throughtout the whole transaction",
+    body: "Reach out to influencers and stay in touch throughout the process",
   },
   {
     icon: padlock.src,
     title: "Safe Checkout",
-    body: "Your money is held with us untill you approve the creator’s work.",
+    body: "Your money is not released until you approve the creator's work",
   },
 ];
 
