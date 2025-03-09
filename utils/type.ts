@@ -92,6 +92,13 @@ export type packageCardProps = {
   createdBy?: CreatedBy;
 };
 
+export type Filters = {
+  priceRange: string;
+  duration: string;
+  platform: string;
+  category: string;
+};
+
 export type GetMyFaq = {
   _id: string;
   answer: string;
@@ -181,6 +188,7 @@ export interface LastMessage {
   unreadCount: number;
   message?: string;
 }
+
 
 export interface MessageChatList {
   conversationId: string;

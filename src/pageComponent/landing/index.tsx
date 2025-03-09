@@ -2,7 +2,7 @@
 
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
-import React from "react";
+import React, { useState } from "react";
 import TopBanner from "./components/TopBanner";
 import Influencers from "./components/Influencers";
 import GetStarted from "./components/GetStarted";
@@ -94,18 +94,27 @@ export const HomePage = () => {
   const authentication = useSelector((state: RootState) => state.userToken);
 
   const platforms = [
-    { social: "Twitter", coverImg: twitterBanner.src },
+    { social: "Twitter(X)", coverImg: twitterBanner.src },
     { social: "Youtube", coverImg: youtubeBanner.src },
     { social: "Instagram", coverImg: instagramBanner.src },
     { social: "Tiktok", coverImg: tiktokBanner.src },
   ];
 
+  // pasted the defaultFilters obj and filters state to prevent errors with <InputsAndSearch /> (till filter implementation is done for the home/landing page) - Original location is in discover page
+  const defaultFilters = {
+    priceRange: "",
+    duration: "",
+    platform: "",
+    category: "",
+  };
+  const [filters, setFilters] = useState(defaultFilters);
+
   return (
     <main>
-      <TopBanner />
+      <TopBanner setFilters={setFilters} />
 
       {authentication.isAuthenticated === true ? (
-        <span className="h-[265px] mt-6 sm:h-56 md:h-52 sm:px-12 px-3 flex flex-col gap-6 md:gap-10 items-center">
+        <span className="flex flex-col my-6 sm:my-8 sm:h-40 md:h-48 px-3 sm:px-4 md:px-10 lg:px-14 gap-6 md:gap-10 items-center">
           <h1
             className="text-[24px] sm:text-[35px] md:text-[40px] lg:text-5xl font-bold text-center text-transparent bg-clip-text !leading-[1.2]"
             style={{
@@ -116,7 +125,7 @@ export const HomePage = () => {
             Shaping Influence by Design
           </h1>
 
-          <InputsAndSearch />
+          <InputsAndSearch setFilters={setFilters} />
         </span>
       ) : (
         <section className="relative overflow-hidden">
@@ -127,7 +136,7 @@ export const HomePage = () => {
 
             <span>
               <p className="text-[14px] sm:text-sm md:text-base lg:text-[18.5px] leading-none text-[#374A68] dark:text-[#b8b8bc]">
-                Reach out to all kinds of influencers across all platforms
+                Discover and collaborate with influencers across all platforms
               </p>
               <hr className="h-[0.5px] bg-[#A7A7A7] dark:bg-[#aeaeb2] border-none w-[28%] m-auto mt-4 sm:mt-6 md:mt-7 lg:mt-7" />
             </span>
@@ -146,7 +155,7 @@ export const HomePage = () => {
       {authentication.isAuthenticated === false && (
         <section
           style={{ backgroundImage: `url(${middlebanner.src})` }}
-          className="relative z-10 mt-[3rem] mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-cover bg-center rounded-none sm:rounded-[30px]"
+          className="relative z-10 mt-[4rem] sm:mt-[8rem] mx-0 sm:mx-8 md:mx-10 lg:mx-14 xl:mx-32 px-4 sm:px-10 md:px-12 xl:px-14 pt-16 md:pt-24 xl:pt-32 pb-16 sm:pb-24 md:pb-36 xl:pb-48 bg-cover bg-center rounded-none sm:rounded-[30px]"
         >
           <div className="absolute inset-0 bg-black bg-opacity-40 h-full rounded-none sm:rounded-[30px]"></div>
 
@@ -165,9 +174,13 @@ export const HomePage = () => {
 
       <CheckByPlatform platforms={platforms} />
 
-      {authentication.isAuthenticated === false && <Features features={features} />}
+      {authentication.isAuthenticated === false && (
+        <Features features={features} />
+      )}
 
-      {authentication.isAuthenticated === false && <Feedback feedbacks={feedbacks} />}
+      {authentication.isAuthenticated === false && (
+        <Feedback feedbacks={feedbacks} />
+      )}
 
       <FAQ faqs={faqs} />
 

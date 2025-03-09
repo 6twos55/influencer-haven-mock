@@ -6,7 +6,11 @@ import { FiX } from "react-icons/fi";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import ProductCard from "@/modules/landing/ProductCard";
 import apiRequest from "../../../../utils/apiRequest";
-import { packageCardProps, PaginationData } from "../../../../utils/type";
+import {
+  Filters,
+  packageCardProps,
+  PaginationData,
+} from "../../../../utils/type";
 import { useToast } from "@/hooks/use-toast";
 import { Loading, PackageLoading } from "@/modules/Loading";
 import {
@@ -24,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import PaginationComp from "@/modules/PaginationComp";
 import EmptyState from "@/modules/EmptyState";
 import { Package2 } from "lucide-react";
+import { categories } from "@/pageComponent/onboarding/components/ListExport";
 
 const priceRanges = [
   { min: 0, max: 50, label: "Up to $50" },
@@ -42,14 +47,18 @@ const durationOptions = [
   { value: "90", label: "90 days" },
 ];
 
-const defaultFilters = {
-  priceRange: "",
-  duration: "",
-};
+interface FiltersAndCardsProps {
+  defaultFilters: Filters;
+  filters: Filters;
+  setFilters: React.Dispatch<React.SetStateAction<Filters>>;
+}
 
-export const FiltersAndCards = () => {
+export const FiltersAndCards = ({
+  defaultFilters,
+  filters,
+  setFilters,
+}: FiltersAndCardsProps) => {
   const { toast } = useToast();
-  const [filters, setFilters] = useState(defaultFilters);
   const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<PaginationData>({
@@ -83,6 +92,14 @@ export const FiltersAndCards = () => {
           queryParams.append("duration", currentFilters.duration);
         }
 
+        if (currentFilters.platform) {
+          queryParams.append("platform", currentFilters.platform);
+        }
+
+        if (currentFilters.category) {
+          queryParams.append("category", currentFilters.category);
+        }
+
         queryParams.append("page", page.toString());
 
         const response = await apiRequest(
@@ -109,6 +126,7 @@ export const FiltersAndCards = () => {
 
   useEffect(() => {
     fetchPackages(filters, paginationData.currentPage);
+    console.log(filters);
   }, [fetchPackages, filters, paginationData.currentPage]);
 
   const handlePageChange = (newPage: number) => {
@@ -187,7 +205,6 @@ export const FiltersAndCards = () => {
   return (
     <section className="">
       <div className="flex items-center md:hidden justify-between">
-        <div className=""></div>
         <Drawer>
           <DrawerOverlay />
           <DrawerTrigger asChild>
