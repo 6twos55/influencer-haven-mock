@@ -189,6 +189,7 @@ export interface LastMessage {
   message?: string;
 }
 
+
 export interface MessageChatList {
   conversationId: string;
   lastMessage: LastMessage;
