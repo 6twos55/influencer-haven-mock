@@ -73,7 +73,7 @@ export default function ViewPackageDetails({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[75%] max-h-[100dvh] md:max-h-[80vh] p-0">
-        <DialogHeader className="p-6 flex-row items-center gap-4 border-b">
+        <DialogHeader className="p-6 flex-row items-center gap-4 border-b dark:border-[#888]">
           <DialogTitle>Package Details</DialogTitle>
         </DialogHeader>
 
@@ -96,19 +96,22 @@ export default function ViewPackageDetails({
                     <span className="text-sm">Platform</span>
                     <span className="font-medium">{socials}</span>
                   </div>
-                  <hr />
+                  <div className="border-b dark:border-[#888] w-full"></div>
+
                   <div className="flex justify-between items-center">
                     <span className="text-sm">Category</span>
                     <span className="font-medium">{market}</span>
                   </div>
-                  <hr />
+                  <div className="border-b dark:border-[#888] w-full"></div>
+
                   <div className="flex justify-between items-center">
                     <span className="text-sm">Price</span>
                     <span className="font-medium">
                       ${(price ?? 0).toLocaleString()}
                     </span>
                   </div>
-                  <hr />
+                  <div className="border-b dark:border-[#888] w-full"></div>
+
                   <div className="space-y-2 flex flex-col">
                     <h3 className="font-semibold">Description</h3>
                     <p className="text-[14px] text-[#888]">{description}</p>
@@ -126,7 +129,7 @@ export default function ViewPackageDetails({
 
           {!canViewUserPackage && (
             <>
-              <hr />
+              <div className="border-b dark:border-[#888] w-full"></div>
 
               <div className="flex gap-6 items-start flex-col-reverse md:flex-row">
                 <div className="flex flex-col md:w-[50%] gap-6">
@@ -156,7 +159,7 @@ export default function ViewPackageDetails({
                   </div>
                 </div>
                 <div className="flex flex-col w-full md:w-[50%] gap-6">
-                  <div className="flex-1 flex flex-col gap-2 border rounded-lg p-2">
+                  <div className="flex-1 flex flex-col gap-2 border dark:border-[#888] rounded-lg p-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <AvatarComp
