@@ -23,7 +23,6 @@ interface ProductCardProps {
   price: number;
   market: string;
   description: string;
-  stars: number;
   width?: string;
   isActive?: boolean;
   removeContent?: () => void;
@@ -40,7 +39,6 @@ export default function ProductCard({
   price,
   market,
   description,
-  stars,
   width = "w-[260px] md:w-[350px]",
   isActive,
   removeContent,
@@ -186,7 +184,7 @@ export default function ProductCard({
 
           {socials.length > 0 && (
             <p className="text-gray-500 dark:text-gray-200 text-xs sm:text-[13px] mb-[6px] sm:mb-2">
-              {market}
+              {socials}, {market}
             </p>
           )}
 
@@ -196,7 +194,21 @@ export default function ProductCard({
         </div>
       </div>
 
-      <ViewPackageDetails open={isDialogOpen} onOpenChange={setIsDialogOpen} />
+      <ViewPackageDetails
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        id={id}
+        createdById={createdById}
+        avatar={avatar}
+        name={name}
+        username={username}
+        coverImg={coverImg}
+        socials={socials}
+        price={price}
+        market={market}
+        description={description}
+        isActive={isActive}
+      />
       <UnAuthenticatedDialog
         open={isAuthenticatedDialogOpen}
         onOpenChange={setIsAuthenticatedDialogOpen}

@@ -189,17 +189,22 @@ const UserProfileComponent = ({
           <div className=" md:top-7 top-3 md:right-7 right-3 absolute">
             {userData && !owned && (
               <Button
-                className="flex items-center gap-2 bg-[#000] hover:bg-black dark:hover:bg-white py-2 px-4 font-semibold dark:bg-[#fff] text-white dark:text-black"
-                onClick={messageStarter}
+                asChild
+                className="bg-[#000] hover:bg-black dark:hover:bg-white py-2 px-4 font-semibold dark:bg-[#fff] "
                 disabled={messageLoading}
               >
-                {messageLoading ? (
-                  "Starting..."
-                ) : (
-                  <>
-                    <PiChatCircleText /> Message
-                  </>
-                )}
+                <div
+                  onClick={messageStarter}
+                  className="flex items-center cursor-pointer gap-2 text-white dark:text-black"
+                >
+                  {messageLoading ? (
+                    "Starting..."
+                  ) : (
+                    <>
+                      <PiChatCircleText /> Message
+                    </>
+                  )}
+                </div>
               </Button>
             )}
           </div>
@@ -332,7 +337,7 @@ const UserProfileComponent = ({
                           }
                           title={
                             item.service && item.service.length > 0
-                              ? `${item.service[0].platform}, ${item.service[0].category}, ${item.duration}`
+                              ? item.service[0].category
                               : "No Title"
                           }
                           price={item.price}

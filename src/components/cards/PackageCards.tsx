@@ -115,7 +115,7 @@ const PackageCards = ({
                 />
               )}
             </div>
-            <span className="text-[15px] font-medium">{title}</span>
+            <span className="text-[15px] font-medium">{platform}, {title}</span>
             <span className="text-[#888] line-clamp-2 text-[14px]">
               {description}
             </span>
@@ -127,6 +127,12 @@ const PackageCards = ({
         open={isDialogOpen}
         canViewUserPackage={canViewUserPackage}
         onOpenChange={setIsDialogOpen}
+        id={id}
+        socials={platform}
+        price={price}
+        description={description}
+        coverImg={display}
+        market={title}
       />
     </>
   );
