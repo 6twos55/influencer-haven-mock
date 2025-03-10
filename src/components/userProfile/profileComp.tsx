@@ -33,6 +33,7 @@ import EmptyState from "@/modules/EmptyState";
 import { PiPackage } from "react-icons/pi";
 import { PiChatCircleText } from "react-icons/pi";
 import apiRequest from "../../../utils/apiRequest";
+import AvatarComp from "@/modules/AvatarComp";
 
 const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
 
@@ -205,12 +206,11 @@ const UserProfileComponent = ({
           <div className="flex flex-col md:flex-row w-full gap-4">
             <div className="flex flex-col md:flex-row gap-4 flex-grow">
               <div className="flex-shrink-0">
-                <Image
-                  src={userData?.avatar || "/Profile_avatar_placeholder.png"}
-                  height={1000}
-                  width={1000}
-                  className="h-[6rem] w-[6rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] object-cover rounded-full"
-                  alt={"profile"}
+                <AvatarComp
+                  avatar={userData?.avatar || "/Profile_avatar_placeholder.png"}
+                  isActive={userData?.isActive}
+                  isShowActiveWord={true}
+                  className="h-[6rem] w-[6rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] group-hover:scale-[1.1] transition-transform duration-200"
                 />
               </div>
 
@@ -285,7 +285,11 @@ const UserProfileComponent = ({
               <Header
                 label="Packages"
                 labelButton="How it works?"
-                paragraph="Content packages are listed on your profile and can be purchased by brands."
+                paragraph={
+                  owned
+                    ? "Content packages are listed on your profile and can be purchased by brands."
+                    : "Content packages are listed on this profile."
+                }
                 rightDisplay={
                   <>
                     {owned && (
@@ -433,7 +437,11 @@ const UserProfileComponent = ({
                 )}
               </>
             }
-            paragraph="Frequently asked questions are listed on your profile and make it easy for brands to find answers to common questions."
+            paragraph={
+              owned
+                ? "Frequently asked questions are listed on your profile and make it easy for brands to find answers to common questions."
+                : "Frequently asked questions are listed on this profile."
+            }
           />
           <FaqTiles
             faqs={getFaqs}

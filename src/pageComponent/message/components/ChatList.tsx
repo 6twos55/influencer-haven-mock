@@ -12,6 +12,7 @@ import {
   PiFileText,
 } from "react-icons/pi";
 import { ChatListSkeleton } from "@/modules/Loading";
+import AvatarComp from "@/modules/AvatarComp";
 
 interface ChatListProps {
   onSelectChat: (
@@ -19,7 +20,8 @@ interface ChatListProps {
     id: string,
     avatar: string,
     firstname: string,
-    lastname: string
+    lastname: string,
+    isActive: boolean,
   ) => void;
 }
 
@@ -107,20 +109,18 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                   chat.participants[0]?._id,
                   chat.participants[0]?.avatar || "",
                   chat.participants[0]?.profile.firstname ?? "",
-                  chat.participants[0]?.profile.lastname ?? ""
+                  chat.participants[0]?.profile.lastname ?? "",
+                  chat.participants[0]?.isActive || false,
                 )
               }
             >
-              <div className="flex items-center">
-                <Avatar className="h-12 w-12 mr-4">
-                  <AvatarImage
-                    className="object-cover"
-                    src={chat.participants[0]?.avatar || ""}
-                  />
-                  <AvatarFallback className="bg-gray-200">
-                    <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
-                  </AvatarFallback>
-                </Avatar>
+              <div className="flex flex-[4] gap-4 items-center">
+                <AvatarComp
+                  avatar={chat.participants[0]?.avatar || ""}
+                  isActive={chat.participants[0]?.isActive}
+                  className="h-12 w-12 "
+                />
+
                 <div>
                   <h3 className="font-semibold line-clamp-1">
                     {chat.participants[0]?.profile.firstname}{" "}
@@ -155,7 +155,7 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-1 items-end">
+              <div className="flex flex-[1] flex-col gap-1 items-end">
                 <span className="text-[#888] inline text-[13px]">
                   {formatTime(chat.updatedAt)}
                 </span>

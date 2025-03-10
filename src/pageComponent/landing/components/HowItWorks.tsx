@@ -34,7 +34,7 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
     }
   };
   return (
-    <section className="mt-[5rem] px-4 md:px-6 sm:mx-12 md:mx-18 xl:mx-32 flex flex-col md:flex-row gap-10 lg:gap-14 xl:gap-20">
+    <section id="how-it-works" className="mt-[5rem] px-4 md:px-6 sm:mx-12 md:mx-18 xl:mx-32 flex flex-col md:flex-row gap-10 lg:gap-14 xl:gap-20">
       <div className="flex md:w-[50%] flex-col gap-4 sm:gap-5 md:gap-[30px] w-full">
         <span>
           <h2 className="font-bold text-[19px] sm:text-2xl md:text-[27px] xl:text-[30px] text-primary mb-1">

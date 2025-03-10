@@ -23,6 +23,8 @@ import Image from "next/image";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
 import { ChatSkeletonLoader } from "@/modules/Loading";
+import Link from "next/link";
+import AvatarComp from "@/modules/AvatarComp";
 
 interface Attachment {
   id: string;
@@ -51,7 +53,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   const [error, setError] = useState<string | null>(null);
   const [sendingMessage, setSendingMessage] = useState(false);
 
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -100,7 +102,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
     fetchMessageConversationData();
   }, [fetchMessageConversationData]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setInput(e.target.value);
   };
 
@@ -329,12 +331,12 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   };
 
   const formatTime = (timeString: string) => {
-    const date = new Date(`2000-01-01 ${timeString}`);
-    return date.toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "numeric",
-      hour12: true,
-    });
+    const [time, modifier] = timeString.split(" ");
+    const [hours, minutes, seconds] = time.split(":");
+
+    const formattedTime = `${hours}:${minutes} ${modifier}`;
+
+    return formattedTime;
   };
 
   const groupMessagesByDate = () => {
@@ -405,19 +407,23 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
       <div className="md:flex hidden items-center justify-between p-4 border-b dark:border-[#888]">
         <div className="flex items-center gap-2">
-          <Avatar className="h-8 w-8">
-            <AvatarImage
-              className="object-cover"
-              src={selectedChatData?.avatar || ""}
+          <Link
+            className="flex items-center gap-2 hover:underline"
+            href={`/user/${selectedChatData?.id}`}
+          >
+            <AvatarComp
+              avatar={selectedChatData?.avatar || ""}
+              isActive={selectedChatData?.isActive}
             />
-            <AvatarFallback>
-              <IoPersonSharp className="text-lg text-gray-400" />
-            </AvatarFallback>
-          </Avatar>
-          <h2 className="text-xl font-bold">
-            {selectedChatData?.firstName || "Unknown"}{" "}
-            {selectedChatData?.lastName || ""}
-          </h2>
+            <h2 className="text-xl font-bold">
+              {selectedChatData?.firstName || "Unknown"}{" "}
+              {selectedChatData?.lastName || ""}
+            </h2>
+          </Link>
+
+          {selectedChatData?.isActive && (
+            <div className="text-[#1b7b0c] text-[10px]">Active</div>
+          )}
         </div>
 
         <Button variant="ghost" size="icon">
@@ -625,7 +631,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
               />
             </Button>
 
-            <input
+            <textarea
               ref={inputRef}
               value={input}
               onChange={handleInputChange}

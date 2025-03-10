@@ -1,6 +1,5 @@
 "use client";
 
-import { FaStar } from "react-icons/fa";
 import Image from "next/image";
 import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
 import { useSelector } from "react-redux";
@@ -9,9 +8,8 @@ import dummyPic from "../../../public/dummy_image.jpg";
 import { useState } from "react";
 import ViewPackageDetails from "@/pageComponent/discover/components/ViewPackageDetails";
 import { usePathname } from "next/navigation";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { IoPersonSharp } from "react-icons/io5";
 import Link from "next/link";
+import AvatarComp from "../AvatarComp";
 
 interface ProductCardProps {
   id?: string;
@@ -26,6 +24,7 @@ interface ProductCardProps {
   description: string;
   stars: number;
   width?: string;
+  isActive?: boolean;
   removeContent?: () => void;
 }
 
@@ -42,6 +41,7 @@ export default function ProductCard({
   description,
   stars,
   width = "w-[260px] md:w-[350px]",
+  isActive,
   removeContent,
 }: ProductCardProps) {
   const authentication = useSelector((state: RootState) => state.userToken);
@@ -93,12 +93,11 @@ export default function ProductCard({
                     e.stopPropagation();
                   }}
                 >
-                  <Avatar className="h-8 w-8 border group-hover:scale-[1.1] transition-transform duration-200">
-                    <AvatarImage src={avatar} className="object-cover" />
-                    <AvatarFallback className="bg-gray-200">
-                      <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />
-                    </AvatarFallback>
-                  </Avatar>
+                  <AvatarComp
+                    avatar={avatar}
+                    isActive={isActive}
+                    className="group-hover:scale-[1.1] transition-transform duration-200"
+                  />
 
                   <div>
                     <h6 className="font-[500] text-[12.5px] sm:text-[13.5px] md:text-sm group-hover:underline">
@@ -187,13 +186,6 @@ export default function ProductCard({
           <p className="my-1 text-[11.6px] line-clamp-2  sm:text-[13.5px] text-[#888]">
             {description}
           </p>
-
-          <span className="flex gap-[2px] sm:gap-1 mt-[6px] items-center">
-            <FaStar className="text-[#ffa72c] text-sm sm:text-base" />
-            <p className="text-[11.2px] sm:text-xs font-bold">
-              {stars.toFixed(1)}
-            </p>
-          </span>
         </div>
       </div>
 

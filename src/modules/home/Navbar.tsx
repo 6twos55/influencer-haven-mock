@@ -128,8 +128,8 @@ export default function Navbar() {
         >
           <Link href="/services">Services</Link>
           <Link href="/discover">Discover</Link>
-          <Link href="/how-it-works">How it Works</Link>
-          <Link href="/job-board">Job Board</Link>
+          <Link href="/#how-it-works">How it Works</Link>
+          {/* <Link href="/job-board">Job Board</Link> */}
         </span>
 
         {authentication.isAuthenticated === true ? (

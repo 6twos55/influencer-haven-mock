@@ -5,6 +5,7 @@ import {
   Profile,
   Referrals,
   SocialMedia,
+  wallet,
 } from "../../../utils/type";
 
 interface UserState {
@@ -22,6 +23,7 @@ interface UserState {
   backdrop: string;
   referrals: Referrals;
   isProfileComplete: IsProfileComplete;
+  wallet: wallet;
 }
 
 const initialState: UserState = {
@@ -60,9 +62,12 @@ const initialState: UserState = {
     regularProfile: false,
     influencerSet: false,
   },
+  wallet: {
+    currency: "",
+    walletAddress: "",
+    walletBalance: "",
+  },
 };
-
-
 
 export const authSlice = createSlice({
   name: "auth",
@@ -75,21 +80,24 @@ export const authSlice = createSlice({
       };
     },
 
-    updateUser(state, action: PayloadAction<{
-      username?: string;
-      avatar?: string;
-      backdrop?: string;
-      description?: string;
-    }>) {
+    updateUser(
+      state,
+      action: PayloadAction<{
+        username?: string;
+        avatar?: string;
+        backdrop?: string;
+        description?: string;
+      }>
+    ) {
       return {
-      ...state,
-      profile: {
-        ...state.profile,
-        username: action.payload.username || state.profile.username
-      },
-      avatar: action.payload.avatar || state.avatar,
-      backdrop: action.payload.backdrop || state.backdrop,
-      description: action.payload.description || state.description
+        ...state,
+        profile: {
+          ...state.profile,
+          username: action.payload.username || state.profile.username,
+        },
+        avatar: action.payload.avatar || state.avatar,
+        backdrop: action.payload.backdrop || state.backdrop,
+        description: action.payload.description || state.description,
       };
     },
 
