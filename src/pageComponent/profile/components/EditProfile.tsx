@@ -134,6 +134,7 @@ const EditProfile = ({
           toast({
             title: "Error",
             description: `Failed to update Profile, Try again later, ${response.message}`,
+            variant: "destructive",
           });
         }
       } else {
@@ -146,6 +147,7 @@ const EditProfile = ({
       toast({
         title: "Error",
         description: `An unexpected error occurred while updating Profile. ${error}`,
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -190,6 +192,7 @@ const EditProfile = ({
       toast({
         title: "Error",
         description: `Failed to upload image: ${error}`,
+        variant: "destructive",
       });
     } finally {
       type === "avatar" ? setAvatarLoading(false) : setBackdropLoading(false);

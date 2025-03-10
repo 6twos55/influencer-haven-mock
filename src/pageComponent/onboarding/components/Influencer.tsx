@@ -142,12 +142,14 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         toast({
           title: "Error",
           description: response.message || "Failed to update gender.",
+          variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "Error occurred while updating gender. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -184,6 +186,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
           title: "Error",
           description:
             response.message || "Failed to update social media platforms.",
+          variant: "destructive",
         });
       }
     } catch (error) {
@@ -191,6 +194,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         title: "Error",
         description:
           "Error occurred while updating platforms. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -219,6 +223,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         toast({
           title: "Error",
           description: response.message || "Failed to update category.",
+          variant: "destructive",
         });
         handleNextStep();
       }
@@ -227,6 +232,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         title: "Error",
         description:
           "Error occurred while updating category. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -253,12 +259,14 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         toast({
           title: "Error",
           description: response.message || "Failed to process coin selection.",
+          variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "Error occurred while selecting coin. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);

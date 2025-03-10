@@ -38,6 +38,7 @@ const DeleteFolder = ({ folderId }: { folderId: string  }) => {
         toast({
           title: "Error",
           description: "Failed to delete Folder.",
+          variant: "destructive",
         });
         setOpen(false);
       }
@@ -45,6 +46,7 @@ const DeleteFolder = ({ folderId }: { folderId: string  }) => {
       toast({
         title: "Error",
         description: "An unexpected error occurred while deleting Folder.",
+        variant: "destructive",
       });
     }
   };

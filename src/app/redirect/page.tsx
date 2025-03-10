@@ -79,6 +79,7 @@ export default function RedirectPage() {
                 toast({
                   title: "Error",
                   description: "Failed to fetch user data. Please try again.",
+                  variant: "destructive",
                 });
               }
             }
@@ -92,6 +93,7 @@ export default function RedirectPage() {
         toast({
           title: "Error",
           description: `${err}, Try again.`,
+          variant: "destructive",
         });
         router.push("/signin");
       }

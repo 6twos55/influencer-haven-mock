@@ -56,6 +56,7 @@ const Profile = () => {
       toast({
         title: "Error",
         description: `An unexpected error occurred. Please try again. ${err}`,
+        variant: "destructive",
       });
     } finally {
       setLoading(false);

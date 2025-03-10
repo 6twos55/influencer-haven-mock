@@ -134,12 +134,14 @@ const EditPackage = ({
           title: "Error",
           description:
             response.message || "Package updating failed. Please try again.",
+          variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -161,12 +163,14 @@ const EditPackage = ({
         toast({
           title: "Error",
           description: "Failed to delete package.",
+          variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "An unexpected error occurred while deleting package.",
+        variant: "destructive",
       });
     } finally {
       setDeleteLoading(false);
@@ -260,7 +264,7 @@ const EditPackage = ({
                 </div>
                 <div className="flex flex-1  flex-col gap-2 ">
                   <div className="text-[14px] font-medium">
-                    Delivery Date
+                    Delivery Date{" "}
                     <span className="text-[10px] text-[#888]">
                       (Not editable)
                     </span>

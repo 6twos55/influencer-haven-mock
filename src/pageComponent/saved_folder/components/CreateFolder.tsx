@@ -54,6 +54,7 @@ const CreateFolder = () => {
           toast({
             title: "Error",
             description: `${err}`,
+            variant: "destructive",
           });
         } finally {
           setLoading(false);
@@ -77,12 +78,14 @@ const CreateFolder = () => {
           description:
             response.message ||
             "Saved Folder creation failed. Please try again.",
+            variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: `An unexpected error occurred. Please try again. ${error}`,
+        variant: "destructive",
       });
     } finally {
       setLoading(false);

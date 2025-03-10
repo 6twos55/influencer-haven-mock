@@ -33,6 +33,7 @@ const SavedItem = () => {
       toast({
         title: "Error",
         description: `Failed to fetch Folders. ${err}`,
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -68,6 +69,7 @@ const SavedItem = () => {
       toast({
         title: "Error",
         description: `Failed to remove content. ${err}`,
+        variant: "destructive",
       });
     }
   };

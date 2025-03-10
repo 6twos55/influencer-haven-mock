@@ -10,6 +10,7 @@ import ViewPackageDetails from "@/pageComponent/discover/components/ViewPackageD
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import AvatarComp from "../AvatarComp";
+import UnAuthenticatedDialog from "../UnAuthenticatedDialog";
 
 interface ProductCardProps {
   id?: string;
@@ -47,10 +48,16 @@ export default function ProductCard({
   const authentication = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isAuthenticatedDialogOpen, setIsAuthenticatedDialogOpen] =
+    useState(false);
   const pathname = usePathname();
 
   const handleCardClick = () => {
-    setIsDialogOpen(true);
+    if (authentication.isAuthenticated === true) {
+      setIsDialogOpen(true);
+    } else {
+      setIsAuthenticatedDialogOpen(true);
+    }
   };
 
   const handleRemoveContent = (e: React.MouseEvent) => {
@@ -190,6 +197,10 @@ export default function ProductCard({
       </div>
 
       <ViewPackageDetails open={isDialogOpen} onOpenChange={setIsDialogOpen} />
+      <UnAuthenticatedDialog
+        open={isAuthenticatedDialogOpen}
+        onOpenChange={setIsAuthenticatedDialogOpen}
+      />
     </>
   );
 }

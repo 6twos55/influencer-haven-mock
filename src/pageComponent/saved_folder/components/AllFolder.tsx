@@ -46,6 +46,7 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
       toast({
         title: "Error",
         description: "Please select a folder first",
+        variant: "destructive",
       });
       return;
     }
@@ -71,6 +72,7 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
       toast({
         title: "Error",
         description: `Failed to save content to folder. ${err}`,
+        variant: "destructive",
       });
     } finally {
       setIsSaving(false);
