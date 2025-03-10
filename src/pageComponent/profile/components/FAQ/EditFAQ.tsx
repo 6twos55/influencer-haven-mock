@@ -60,7 +60,6 @@ const EditFAQ = ({
       }
       setError({});
       const payload = {
-        faqId,
         question: question.trim(),
         answer: answer.trim(),
       };
@@ -74,12 +73,14 @@ const EditFAQ = ({
         toast({
           title: "Error",
           description: "Failed to update FAQ.",
+          variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "An unexpected error occurred while updating FAQ.",
+        variant: "destructive",
       });
       setLoading(false);
     } finally {
@@ -102,12 +103,14 @@ const EditFAQ = ({
         toast({
           title: "Error",
           description: "Failed to delete FAQ.",
+          variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "An unexpected error occurred while deleting FAQ.",
+        variant: "destructive",
       });
     } finally {
       setDeleteLoading(false);

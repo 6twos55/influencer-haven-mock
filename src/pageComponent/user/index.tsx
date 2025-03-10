@@ -56,6 +56,7 @@ const ViewUser = () => {
           toast({
             title: "Error",
             description: `An unexpected error occurred. Please try again. ${res.message}`,
+            variant: "destructive",
           });
         }
       })
@@ -63,6 +64,7 @@ const ViewUser = () => {
         toast({
           title: "Error",
           description: `An unexpected error occurred. Please try again. ${err}`,
+          variant: "destructive",
         });
       })
       .finally(() => {

@@ -33,6 +33,7 @@ const SavedItem = () => {
       toast({
         title: "Error",
         description: `Failed to fetch Folders. ${err}`,
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -68,6 +69,7 @@ const SavedItem = () => {
       toast({
         title: "Error",
         description: `Failed to remove content. ${err}`,
+        variant: "destructive",
       });
     }
   };
@@ -125,11 +127,10 @@ const SavedItem = () => {
               price={content.price}
               market={
                 content.service && content.service.length > 0
-                  ? `${content.service[0].platform}, ${content.service[0].category}`
+                  ? content.service[0].category
                   : "No Title"
               }
               description={content.description}
-              stars={5}
               width="w-full"
               removeContent={() => handleRemoveContent(content._id)}
             />

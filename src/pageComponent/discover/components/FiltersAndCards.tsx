@@ -109,12 +109,14 @@ export const FiltersAndCards = ({
 
         if (response.success) {
           setGetPackage(response?.data?.results);
+          // console.log(response?.data?.results);
           setPaginationData(response?.data?.pagination);
         }
       } catch (err) {
         toast({
           title: "Error",
           description: `An unexpected error occurred. Please try again. ${err}`,
+          variant: "destructive",
         });
       } finally {
         setLoading(false);
@@ -326,11 +328,10 @@ export const FiltersAndCards = ({
                       }
                       coverImg={item.display || item.createdBy?.avatar || ""}
                       price={item.price}
-                      stars={5}
                       width="w-full"
                       market={
                         item.service && item.service.length > 0
-                          ? `${item.service[0].platform}, ${item.service[0].category}`
+                          ?  item.service[0].category
                           : "No Title"
                       }
                     />

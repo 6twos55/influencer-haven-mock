@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import ChatList from "./ChatList";
 import ChatWindow from "./ChatWindow";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PiDotsThreeBold } from "react-icons/pi";
-import { IoPersonSharp } from "react-icons/io5";
 import { useChatContext } from "@/components/provider/ChatContext";
 import AvatarComp from "@/modules/AvatarComp";
 import Link from "next/link";

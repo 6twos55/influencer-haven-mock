@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  console.log("is this path protected?", path)
+  console.log("is this path protected?", path);
 
   const publicPaths = [
     "/",
@@ -45,14 +45,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - Public assets (all files and folders inside /public)
-     */
-    // "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|.*\\..*).*)"],
 };

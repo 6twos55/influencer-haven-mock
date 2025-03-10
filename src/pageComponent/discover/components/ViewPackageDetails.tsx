@@ -10,11 +10,24 @@ import {
 import { Button } from "@/components/ui/button";
 import { IoBookmarkOutline } from "react-icons/io5";
 import { RenderStars } from "@/modules/RenderRating";
+import AvatarComp from "@/modules/AvatarComp";
+import Link from "next/link";
 
 interface ViewPackageDetailsProps {
   open: boolean;
   canViewUserPackage?: boolean;
   onOpenChange: (open: boolean) => void;
+  id?: string;
+  createdById?: string;
+  avatar?: string;
+  name?: string;
+  username?: string;
+  coverImg?: string;
+  socials?: string;
+  price?: number;
+  market?: string;
+  description?: string;
+  isActive?: boolean;
 }
 
 interface Review {
@@ -45,6 +58,17 @@ export default function ViewPackageDetails({
   open,
   onOpenChange,
   canViewUserPackage,
+  id,
+  createdById,
+  avatar,
+  name,
+  username,
+  coverImg,
+  socials,
+  price,
+  market,
+  description,
+  isActive,
 }: ViewPackageDetailsProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -57,10 +81,10 @@ export default function ViewPackageDetails({
           <div className="flex flex-col gap-6 md:flex-row">
             <div className="md:w-[60%] space-y-6">
               <Image
-                src="/dummy_image.jpg"
-                alt="Profile picture"
-                width={64}
-                height={64}
+                src={coverImg || "/dummy_image.jpg"}
+                alt="cover_Img"
+                width={1000}
+                height={1000}
                 className="rounded-lg object-cover w-full h-[40vh] md:h-[45vh]"
               />
             </div>
@@ -70,25 +94,24 @@ export default function ViewPackageDetails({
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
                     <span className="text-sm">Platform</span>
-                    <span className="font-medium">Instagram</span>
+                    <span className="font-medium">{socials}</span>
                   </div>
                   <hr />
                   <div className="flex justify-between items-center">
                     <span className="text-sm">Category</span>
-                    <span className="font-medium">Reel</span>
+                    <span className="font-medium">{market}</span>
                   </div>
                   <hr />
                   <div className="flex justify-between items-center">
                     <span className="text-sm">Price</span>
-                    <span className="font-medium">$150</span>
+                    <span className="font-medium">
+                      ${(price ?? 0).toLocaleString()}
+                    </span>
                   </div>
                   <hr />
                   <div className="space-y-2 flex flex-col">
                     <h3 className="font-semibold">Description</h3>
-                    <p className="text-[14px] text-[#888]">
-                      I like to post videos on tiktok that are either about New
-                      Zealand or capturing my life in the moment.
-                    </p>
+                    <p className="text-[14px] text-[#888]">{description}</p>
                   </div>
                 </div>
 
@@ -135,9 +158,16 @@ export default function ViewPackageDetails({
                 <div className="flex flex-col w-full md:w-[50%] gap-6">
                   <div className="flex-1 flex flex-col gap-2 border rounded-lg p-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex gap-2">
-                        <span className="font-medium">Samuel Meshach</span>
-                        <div className="text-sm text-[#888]">@alexbaby</div>
+                      <div className="flex items-center gap-2">
+                        <AvatarComp
+                          avatar={avatar}
+                          isActive={isActive}
+                          className="group-hover:scale-[1.1] transition-transform duration-200"
+                        />
+                        <div className="">
+                          <span className="font-medium">{name}</span>
+                          <div className="text-sm text-[#888]">@{username}</div>
+                        </div>
                       </div>
                       <Button
                         className="rounded-full"
@@ -150,7 +180,7 @@ export default function ViewPackageDetails({
                     <div className="flex items-end justify-between">
                       <div className="flex flex-col">
                         <p className="text-sm text-muted-foreground mt-1">
-                          Crypto, Technology & Web3
+                          {socials}, {market}
                         </p>
                         <div className="flex items-center gap-1 mt-1">
                           <RenderStars rating={4.9} />
@@ -158,8 +188,11 @@ export default function ViewPackageDetails({
                         </div>
                       </div>
 
-                      <Button className="bg-black hover:bg-black/90 dark:bg-white dark:text-black text-white">
-                        View Profile
+                      <Button
+                        asChild
+                        className="bg-black hover:bg-black/90 dark:bg-white dark:text-black text-white"
+                      >
+                        <Link href={`/user/${createdById}`}>View Profile</Link>
                       </Button>
                     </div>
                   </div>

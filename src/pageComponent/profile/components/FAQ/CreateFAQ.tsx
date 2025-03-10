@@ -53,12 +53,14 @@ const CreateFAQ = ({ onClose }: { onClose?: () => void }) => {
           title: "Error",
           description:
             response.message || "FAQ creation failed. Please try again.",
+            variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);

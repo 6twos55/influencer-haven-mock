@@ -84,6 +84,7 @@ const SignIn = () => {
               title: "Error",
               description:
                 response.message || "Sign-in failed. Please try again.",
+              variant: "destructive",
             });
           }
         })
@@ -92,6 +93,7 @@ const SignIn = () => {
           toast({
             title: "Error",
             description: "An unexpected error occurred. Please try again.",
+            variant: "destructive",
           });
         });
     } catch (error) {
@@ -99,6 +101,7 @@ const SignIn = () => {
       toast({
         title: "Error",
         description: "An unexpected error occurred.",
+        variant: "destructive",
       });
     }
   };

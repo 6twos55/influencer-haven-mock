@@ -92,6 +92,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
       toast({
         title: "Error",
         description: `Failed to upload image: ${error}`,
+        variant: "destructive",
       });
       setPackageImage(null);
     } finally {
@@ -154,12 +155,14 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
           title: "Error",
           description:
             response.message || "Package creation failed. Please try again.",
+            variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
         description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);

@@ -13,7 +13,6 @@ interface PopularCard {
     price: number;
     market: string;
     description: string;
-    stars: number;
   }[];
 }
 
@@ -41,7 +40,6 @@ const Influencers = ({ popularCards }: PopularCard) => {
                     price={card.price}
                     market={card.market}
                     description={card.description}
-                    stars={card.stars}
                   />
                 ))}
               </section>
@@ -57,7 +55,6 @@ const Influencers = ({ popularCards }: PopularCard) => {
                     price={card.price}
                     market={card.market}
                     description={card.description}
-                    stars={card.stars}
                   />
                 ))}
               </section>

@@ -27,6 +27,7 @@ const SavedFolder = () => {
       toast({
         title: "Error",
         description: `${err}`,
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
