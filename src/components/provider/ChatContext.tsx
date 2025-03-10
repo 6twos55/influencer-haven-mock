@@ -8,6 +8,7 @@ export interface SelectedChatData {
   avatar: string;
   firstName: string;
   lastName: string;
+  isActive: boolean;
 }
 
 interface ChatContextType {
@@ -20,7 +21,8 @@ interface ChatContextType {
     id: string | null,
     avatar: string | null,
     firstName: string | null,
-    lastName: string | null
+    lastName: string | null,
+    isActive: boolean
   ) => void;
 }
 
@@ -39,7 +41,8 @@ export const ChatProvider: React.FC<{ children: ReactNode }> = ({
     id: string | null,
     avatar: string | null,
     firstName: string | null,
-    lastName: string | null
+    lastName: string | null,
+    isActive: boolean
   ) => {
     setSelectedChatId(chatId);
     if (chatId && id && firstName && lastName) {
@@ -49,6 +52,7 @@ export const ChatProvider: React.FC<{ children: ReactNode }> = ({
         avatar: avatar || "",
         firstName,
         lastName,
+        isActive,
       });
     } else {
       setSelectedChatData(null);

@@ -48,6 +48,7 @@ export interface UserProfileDataProps {
   category?: string[];
   avatar?: string;
   backdrop?: string;
+  isActive?: boolean;
 }
 
 export interface Balance {
@@ -80,6 +81,7 @@ type CreatedBy = {
   _id?: string;
   category?: string[];
   avatar?: string;
+  isActive?: boolean;
 };
 
 export type packageCardProps = {
@@ -165,6 +167,12 @@ export interface IsProfileComplete {
   influencerSet: boolean;
 }
 
+export interface wallet {
+  currency: string;
+  walletAddress: string;
+  walletBalance: string;
+}
+
 export interface Referrals {
   referralId: string;
   referredBy: string;
@@ -188,7 +196,6 @@ export interface LastMessage {
   unreadCount: number;
   message?: string;
 }
-
 
 export interface MessageChatList {
   conversationId: string;

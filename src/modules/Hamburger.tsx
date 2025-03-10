@@ -40,8 +40,8 @@ export default function Hamburger() {
     },
     { href: "/services", icon: PiGlobe, label: "Services" },
     { href: "/discover", icon: PiMagnifyingGlass, label: "Discover" },
-    { href: "/how-it-works", icon: PiInfo, label: "How it Works" },
-    { href: "/job-board", icon: PiBriefcase, label: "Job Board" },
+    { href: "/#how-it-works", icon: PiInfo, label: "How it Works" },
+    // { href: "/job-board", icon: PiBriefcase, label: "Job Board" },
   ].filter((item) => item.show !== false);
 
   return (

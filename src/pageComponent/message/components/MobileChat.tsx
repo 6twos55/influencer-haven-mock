@@ -9,6 +9,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PiDotsThreeBold } from "react-icons/pi";
 import { IoPersonSharp } from "react-icons/io5";
 import { useChatContext } from "@/components/provider/ChatContext";
+import AvatarComp from "@/modules/AvatarComp";
+import Link from "next/link";
 
 const MobileChat: React.FC = () => {
   const { selectedChat, selectedChatData, setSelectedChat } = useChatContext();
@@ -20,26 +22,31 @@ const MobileChat: React.FC = () => {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setSelectedChat(null, null, null, null, null)}
+            onClick={() => setSelectedChat(null, null, null, null, null, false)}
             className="md:hidden"
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
-          <div className="flex items-center flex-1 ml-2">
-            <Avatar className="h-9 w-9 mr-2">
-              <AvatarImage
-                className="object-cover"
-                src={selectedChatData.avatar || ""}
+          <div className="flex items-center flex-1 gap-2">
+            <Link
+              className="flex items-center gap-2 hover:underline"
+              href={`/user/${selectedChatData?.id}`}
+            >
+              <AvatarComp
+                className="h-9 w-9"
+                avatar={selectedChatData?.avatar || ""}
+                isActive={selectedChatData?.isActive}
               />
-              <AvatarFallback className="bg-gray-200">
-                <IoPersonSharp className="text-lg text-gray-400" />
-              </AvatarFallback>
-            </Avatar>
-            <div>
-              <h3 className="font-semibold">
-                {selectedChatData.firstName} {selectedChatData.lastName}
-              </h3>
-            </div>
+              <div>
+                <h3 className="font-semibold">
+                  {selectedChatData.firstName} {selectedChatData.lastName}
+                </h3>
+              </div>
+            </Link>
+
+            {selectedChatData?.isActive && (
+              <div className="text-[#1b7b0c] text-[10px]">Active</div>
+            )}
           </div>
           <Button variant="ghost" size="icon">
             <PiDotsThreeBold className="h-5 w-5" />

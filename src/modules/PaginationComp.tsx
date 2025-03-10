@@ -27,6 +27,9 @@ export default function PaginationComp({
       if (newPage >= 1 && newPage <= totalPages && !isLocked) {
         setIsLocked(true);
         onPageChange(newPage);
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
         setTimeout(() => setIsLocked(false), 1000);
       }
     },
@@ -64,6 +67,7 @@ export default function PaginationComp({
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
+            href="#"
             className="cursor-pointer"
             onClick={handlePreviousClick}
           />
@@ -71,6 +75,7 @@ export default function PaginationComp({
         {pageNumbers.map((page) => (
           <PaginationItem key={page}>
             <PaginationLink
+              href="#"
               className={`cursor-pointer border ${
                 page === currentPage
                   ? "font-bold border cursor-not-allowed border-primary  "
@@ -91,6 +96,7 @@ export default function PaginationComp({
         )}
         <PaginationItem>
           <PaginationNext
+            href="#"
             className="cursor-pointer"
             onClick={handleNextClick}
           />

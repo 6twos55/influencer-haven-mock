@@ -40,11 +40,11 @@ const priceRanges = [
 ];
 
 const durationOptions = [
-  { value: "7", label: "7 days" },
-  { value: "14", label: "14 days" },
-  { value: "30", label: "30 days" },
-  { value: "60", label: "60 days" },
-  { value: "90", label: "90 days" },
+  { value: "1", label: "1 days" },
+  { value: "2", label: "2 days" },
+  { value: "3", label: "3 days" },
+  { value: "4", label: "4 days" },
+  { value: "5", label: "5 days" },
 ];
 
 interface FiltersAndCardsProps {
@@ -126,7 +126,6 @@ export const FiltersAndCards = ({
 
   useEffect(() => {
     fetchPackages(filters, paginationData.currentPage);
-    console.log(filters);
   }, [fetchPackages, filters, paginationData.currentPage]);
 
   const handlePageChange = (newPage: number) => {
@@ -175,7 +174,7 @@ export const FiltersAndCards = ({
 
       <div className="space-y-4">
         <h2 className="text-sm sm:text-base md:text-[17px] xl:text-lg font-bold">
-          Duration
+          Delivery Date
         </h2>
         <RadioGroup
           value={filters.duration}
@@ -313,6 +312,7 @@ export const FiltersAndCards = ({
                       key={index}
                       id={item._id}
                       createdById={item.createdBy?._id}
+                      isActive={item.createdBy?.isActive}
                       avatar={item.createdBy?.avatar || ""}
                       name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
                       username={

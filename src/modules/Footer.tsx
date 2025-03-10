@@ -60,7 +60,9 @@ export default function Footer() {
 
         {/* Column 2 */}
         <div>
-          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Resources</h3>
+          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">
+            Resources
+          </h3>
           <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="#">About Us</Link>
@@ -98,7 +100,9 @@ export default function Footer() {
 
         {/* Column 4 */}
         <div>
-          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Get In Touch</h3>
+          <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">
+            Get In Touch
+          </h3>
           <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
             <Link href="#" className="flex gap-2 items-center">
               <FiSend className="text-[#DA95FF] text-[16px]" />
@@ -125,7 +129,9 @@ export default function Footer() {
       <hr className="bg-gray-500 h-[1px] border-0" />
 
       <sub className="flex flex-col sm:flex-row justify-between items-center mt-4">
-        <p className="text-[11.5px] sm:text-xs md:text-[13px] text-nowrap">Copyright &copy; 2024 Influencer Haven</p>
+        <p className="text-[11.5px] sm:text-xs md:text-[13px] text-nowrap">
+          Copyright &copy; {new Date().getFullYear()} Influencer Haven
+        </p>
 
         <div className="flex gap-4 items-center mt-4 sm:mt-0">
           <Link href="#">
