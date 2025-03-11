@@ -430,7 +430,7 @@ const UserProfileComponent = ({
 
         <div className="flex flex-col gap-[1rem]">
           <Header
-            label="My FAQ"
+            label={owned ? "My FAQ" : `${userData?.profile?.username} FAQ`}
             rightDisplay={
               <>
                 {owned && (

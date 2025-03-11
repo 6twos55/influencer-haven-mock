@@ -8,14 +8,29 @@ import { BsPersonFill } from "react-icons/bs";
 import { PiMagnifyingGlass, PiMoneyWavy } from "react-icons/pi";
 import { BsArrowRight } from "react-icons/bs";
 import InputsAndSearch from "@/modules/home/InputsAndSearch";
-import bannerImage from "../../../../public/banner.png";
+import bannerDark from "../../../../public/dark-banner.jpg";
+import bannerLight from "../../../../public/light-banner.jpg";
 import { Filters } from "../../../../utils/type";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 interface TopBannerProps {
   setFilters: React.Dispatch<React.SetStateAction<Filters>>;
 }
 
 export default function TopBanner({ setFilters }: TopBannerProps) {
+  const [banner, setBanner] = useState(bannerLight);
+
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    if (theme !== "light") {
+      setBanner(bannerDark);
+    } else {
+      setBanner(bannerLight);
+    }
+  }, [setBanner, theme]);
+
   const authorization = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
 
@@ -76,14 +91,14 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
 
   return (
     <section
-      style={{ backgroundImage: `url(${bannerImage.src})` }}
+      style={{ backgroundImage: `url(${banner.src})` }}
       className={` ${
         authorization.isAuthenticated === true
           ? "h-[70vh] lg:h-[78vh] xl:h-[80vh]"
           : " h-[80vh] md:h-[70vh] lg:h-[95vh] xl:h-[80vh]"
-      } w-full bg-cover bg-bottom relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
+      } w-full bg-cover bg-left-bottom md:bg-center bg-no-repeat relative pt-28 sm:pt-36 pb-5 sm:pb-8 md:pb-10 z-10`}
     >
-      <div className="absolute inset-0  bg-black bg-opacity-0 dark:bg-opacity-50 h-full"></div>
+      <div className="absolute inset-0  bg-black bg-opacity-0 dark:bg-opacity-20 h-full"></div>
       {authorization.isAuthenticated === true ? (
         <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between h-full ">
           <div className="w-full z-10 sm:w-[360px] md:w-[420px] lg:w-[500px] pl-3 sm:pl-5 md:pl-7 lg:pl-8 xl:pl-16">
