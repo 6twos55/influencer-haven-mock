@@ -258,6 +258,7 @@ const BillsPaymentPage = () => {
           <PaymentDialog />
         </Dialog>
       </span>
+      
 
       <section className="flex flex-col gap-6 sm:gap-8 mb-4 md:mb-6">
         <span className="flex flex-col gap-3 sm:gap-5">
