@@ -119,8 +119,11 @@ export default function ViewPackageDetails({
                 </div>
 
                 <div className="space-y-3">
-                  <Button className="w-full bg-[#9333EA] hover:bg-[#7928CA]">
-                    Book now
+                  <Button
+                    asChild
+                    className="w-full bg-[#9333EA] hover:bg-[#7928CA]"
+                  >
+                    <Link href={`/package-order/${id}`}>Book now</Link>
                   </Button>
                 </div>
               </div>

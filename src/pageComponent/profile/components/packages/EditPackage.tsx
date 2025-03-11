@@ -226,7 +226,7 @@ const EditPackage = ({
                   />
                 </div>
 
-                <div className="flex flex-1  flex-col gap-2 ">
+                <div className="flex flex-1 flex-col gap-2 ">
                   <div className="text-[14px] font-medium">
                     Category{" "}
                     <span className="text-[10px] text-[#888]">

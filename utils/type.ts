@@ -19,6 +19,16 @@ export interface ValidationErrors {
   folderName?: string;
 }
 
+export interface SinglePackageData {
+  packageId: string;
+  display: string | null;
+  description: string;
+  price: number;
+  duration: number;
+  total_views: number;
+  createdBy?: CreatedBy;
+}
+
 export type CoinOption = {
   value: string;
   labelText: string;

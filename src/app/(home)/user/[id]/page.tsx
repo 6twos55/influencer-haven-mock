@@ -4,11 +4,7 @@ import React from "react";
 import ViewUserPage from "@/pageComponent/user";
 
 const ViewUser = () => {
-  return (
-    <div>
-      <ViewUserPage />
-    </div>
-  );
+  return <ViewUserPage />;
 };
 
 export default ViewUser;

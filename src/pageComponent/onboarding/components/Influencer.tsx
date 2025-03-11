@@ -88,7 +88,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     }
   };
 
-  const handlePrevStep = () => {
+  const handlePrevStep = (): void => {
     if (currentStep > 1) {
       setCurrentStep((prev) => prev - 1);
     }

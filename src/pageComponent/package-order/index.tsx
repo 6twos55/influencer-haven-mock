@@ -3,17 +3,27 @@
 import { useState, useEffect } from "react";
 import { Select } from "antd";
 import { Button } from "@/components/ui/button";
-import Input from "@/modules/Input";
 import apiRequest from "../../../utils/apiRequest";
-import { coinOptions, categories } from "../onboarding/components/ListExport";
+import { coinOptions } from "../onboarding/components/ListExport";
 import { useToast } from "@/hooks/use-toast";
 import { LoaderCircle } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { isValidInput, validateInputs } from "../../../utils/validation";
-import { CoinOption, PaymentData, ValidationErrors } from "../../../utils/type";
-import { PiArrowRight, PiCheck, PiCopy, PiInfo, PiTimer } from "react-icons/pi";
+import { useParams, useRouter } from "next/navigation";
+import {
+  CoinOption,
+  PaymentData,
+  SinglePackageData,
+} from "../../../utils/type";
+import {
+  PiArrowRight,
+  PiCheck,
+  PiCopy,
+  PiInfo,
+  PiArrowLeft,
+} from "react-icons/pi";
 import QRCode from "react-qr-code";
 import Image from "next/image";
+import AvatarComp from "@/modules/AvatarComp";
+import Link from "next/link";
 
 export const PackageOrderPage = () => {
   const localstorageFunction = () => {
@@ -25,10 +35,12 @@ export const PackageOrderPage = () => {
   const [currentStep, setCurrentStep] = useState<number>(
     localstorageFunction()
   );
-  const platform = "Instagram";
-  const category = "Reels";
-  const price = 300;
-  const [description, setDescription] = useState("");
+  const [note, setNote] = useState(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("orderNote") || "";
+    }
+    return "";
+  });
   const [selectedCoin, setSelectedCoin] = useState<CoinOption | null>(
     coinOptions[0]
   );
@@ -40,17 +52,55 @@ export const PackageOrderPage = () => {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [packageData, setPackageData] = useState<SinglePackageData | null>(
+    null
+  );
 
-  const { toast } = useToast();
+  const params = useParams();
   const router = useRouter();
+  const id = params.id;
+  const { toast } = useToast();
+
   const steps = [
     "Package details",
-    "Description",
-    "Offer Preview",
+    "note",
+    "Package Preview",
     "Select Payment Method",
     "Choose Asset",
     "Send Deposit",
   ];
+
+  const fetchSinglePackage = async () => {
+    try {
+      const response = await apiRequest(
+        "GET",
+        `/package/${id}?includeUser=true`
+      );
+      setPackageData(response.data);
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `Failed to fetch package data, ${err}`,
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const initializeData = async () => {
+    await Promise.all([fetchSinglePackage()]);
+  };
+
+  useEffect(() => {
+    let mounted = true;
+    if (mounted) {
+      initializeData();
+    }
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const handleSelectCoin = (value: string) => {
     const selected =
@@ -64,25 +114,48 @@ export const PackageOrderPage = () => {
     }
   };
 
-  const handleDescriptionSubmit = () => {
+  const handlePrevious = () => {
+    if (currentStep > 1) {
+      setCurrentStep((prev) => prev - 1);
+    }
+  };
+
+  const handleClearLocalStore = () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("orderStep");
+      localStorage.removeItem("paymentMethod");
+      localStorage.removeItem("orderNote");
+      setCurrentStep(0);
+    }
+  };
+  const handleCancelOrder = () => {
+    handleClearLocalStore();
+    router.back();
+  };
+
+  const handleCreateOrder = async () => {
     try {
-      // const errors = validateInputs({ description });
-      // const requiredFields = ["description"];
-
-      // if (!isValidInput(errors, requiredFields)) {
-      //   setError(errors);
-      //   return;
-      // }
-
-      // setError({});
+      const payload = {
+        packageId: id,
+        note: note,
+      };
+      console.log(payload);
       setLoading(true);
-
-      toast({
-        title: "Success",
-        description: "Description set successfully!",
-      });
-
-      handleNext();
+      const response = await apiRequest("POST", "/order", payload);
+      if (response.success) {
+        console.log(response.data);
+        handleNext();
+        toast({
+          title: "Success",
+          description: response.message,
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: response.message || response.errorMessage,
+          variant: "destructive",
+        });
+      }
     } catch (error) {
       toast({
         title: "Error",
@@ -93,6 +166,12 @@ export const PackageOrderPage = () => {
       setLoading(false);
     }
   };
+  const today = new Date();
+  const formattedDate = today.toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  });
 
   const handlePaymentMethod = (choice: string) => {
     setPaymentMethod(choice);
@@ -112,9 +191,7 @@ export const PackageOrderPage = () => {
       .writeText(String(text))
       .then(() => {
         toast({
-          description: `${
-            paymentData?.pay_amount ?? price
-          } Copied to clipboard`,
+          description: `${paymentData?.pay_amount ?? ""} Copied to clipboard`,
         });
         setIsAmountCopied(true);
         setTimeout(() => {
@@ -154,16 +231,11 @@ export const PackageOrderPage = () => {
       });
   };
 
-  const handleOrderSubmit = () => {
+  const handlePaymentSubmit = () => {
     try {
       setLoading(true);
 
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("orderStep");
-        localStorage.removeItem("paymentMethod");
-        setCurrentStep(0);
-      }
-
+      handleClearLocalStore();
       setOrderComplete(true);
     } catch (error) {
       toast({
@@ -175,6 +247,12 @@ export const PackageOrderPage = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("orderNote", note);
+    }
+  }, [note]);
 
   useEffect(() => {
     if (currentStep > 0 && currentStep <= steps.length) {
@@ -199,9 +277,9 @@ export const PackageOrderPage = () => {
                 {currentStep}/{steps.length}
               </p>
 
-              <div className="flex w-full h-3 sm:h-4 rounded-xl bg-gray-300 transition-all duration-1000">
+              <div className="flex w-full h-2 sm:h-3 rounded-xl bg-gray-300 transition-all duration-1000">
                 <span
-                  className="h-3 sm:h-4 rounded-xl bg-primary transition-all duration-1000"
+                  className="h-2 sm:h-3 rounded-xl bg-primary transition-all duration-1000"
                   style={{
                     width: `${(100 / steps.length) * currentStep}%`,
                   }}
@@ -212,92 +290,146 @@ export const PackageOrderPage = () => {
 
           {currentStep === 1 && (
             <div className="flex flex-col gap-8 sm:gap-10 w-full">
-              <header className="flex flex-col gap-4 sm:gap-[18px]">
+              <header className="flex flex-col gap-2">
                 <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
-                  Instagram Reel for Alex
+                  Book this package
                 </h1>
-                <p className="text-red-500 text-sm sm:text-base leading-snug">
-                  Make sure that both parties have agreed before sending this
-                  package order
-                </p>
+                <span className="font-medium text-xl">
+                  {/* {packageData.platform} Package from - {name} */}
+                </span>
               </header>
 
               <div className="flex flex-col gap-6">
-                <span className="flex flex-col gap-1">
+                <span className="flex justify-between items-center">
+                  <p className="text-sm sm:text-base">Influencer Info</p>
+
+                  <Link
+                    className="flex items-center gap-2 hover:underline"
+                    href={`/user/${packageData?.createdBy?._id}`}
+                  >
+                    <AvatarComp avatar={packageData?.createdBy?.avatar || ""} />
+                    <span className="font-medium">
+                      @{packageData?.createdBy?.profile.username}
+                    </span>
+                  </Link>
+                </span>
+                <div className="border-b dark:border-[#888] w-full"></div>
+
+                <span className="flex justify-between items-center">
                   <p className="text-sm sm:text-base">Platform</p>
-
-                  <Input placeholder={platform} disabled />
+                  <span className="font-medium">JET pass social to data</span>
                 </span>
+                <div className="border-b dark:border-[#888] w-full"></div>
 
-                <span className="flex flex-col gap-1">
+                <span className="flex justify-between items-center">
                   <p className="text-sm sm:text-base">Category</p>
-
-                  <Input placeholder={category} disabled />
+                  <span className="font-medium">
+                    {packageData?.createdBy?.category || ""}
+                  </span>
                 </span>
+                <div className="border-b dark:border-[#888] w-full"></div>
 
-                <span className="flex flex-col gap-1">
+                <span className="flex justify-between items-center">
                   <p className="text-sm sm:text-base">Price</p>
+                  <span className="font-medium">
+                    ${(packageData?.price ?? 0).toLocaleString()}
+                  </span>
+                </span>
+                <div className="border-b dark:border-[#888] w-full"></div>
 
-                  <Input placeholder={"$" + price} disabled />
+                <span className="flex justify-between items-center">
+                  <p className="text-sm sm:text-base">Delivery Date</p>
+                  <span className="font-medium">
+                    {packageData?.duration}{" "}
+                    {packageData?.duration === 1 ? "Day" : "days"}
+                  </span>
                 </span>
               </div>
 
-              <Button
-                onClick={handleNext}
-                className="py-5 sm:py-[1.5rem] text-sm sm:text-base font-semibold"
-                disabled={loading}
-              >
-                {loading ? (
-                  <LoaderCircle className="animate-spin" />
-                ) : (
-                  "Continue"
-                )}
-              </Button>
+              <div className="flex items-center gap-4 w-full">
+                <Button
+                  onClick={handleCancelOrder}
+                  className="py-5 sm:py-[1.5rem] flex-1 text-sm sm:text-base font-semibold"
+                  variant="destructive"
+                >
+                  Cancel Order
+                </Button>
+                <Button
+                  onClick={handleNext}
+                  className="py-5 sm:py-[1.5rem] flex-1 text-sm sm:text-base font-semibold"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    "Continue"
+                  )}
+                </Button>
+              </div>
             </div>
           )}
 
           {currentStep === 2 && (
             <div className="flex flex-col gap-8 sm:gap-10 w-full">
-              <header className="flex flex-col gap-4 sm:gap-[18px]">
-                <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
-                  Add Description
-                </h1>
-                <p className="text-red-500 text-sm sm:text-base leading-snug">
-                  Make sure that both parties have agreed before sending this
-                  package order
-                </p>
-              </header>
-
-              <div className="flex flex-col gap-6">
-                <span className="flex flex-col gap-2">
-                  <p className="text-sm sm:text-base">Description or Caption</p>
-                  <textarea
-                    placeholder="Can you provide the specifics of this request? How many posts or photos are required? What will the influencer be expected to produce? For example, one Instagram video showcasing our product to your audience."
-                    className="h-60 sm:h-72 rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-sm sm:text-base border border-[#BCBCBC] dark:border-[#888]"
-                    onChange={(e) => setDescription(e.target.value)}
-                  />
-                </span>
-              </div>
-
-              <Button
-                onClick={handleDescriptionSubmit}
-                className="py-5 sm:py-[1.5rem] text-sm sm:text-base font-semibold"
-                disabled={loading}
+              <div
+                onClick={handlePrevious}
+                className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
               >
-                {loading ? (
-                  <LoaderCircle className="animate-spin" />
-                ) : (
-                  "Continue"
-                )}
-              </Button>
+                <PiArrowLeft />
+              </div>
+              <header className="flex flex-col gap-2">
+                <div className="font-bold text-lg sm:text-xl lg:text-2xl">
+                  Add Note{" "}
+                  <span className="text-[14px] text-[#d1831c]">(Optional)</span>
+                </div>
+                <span className="text-[14px] text-[#888] font-medium">
+                  Can you provide the specifics of this request? How many posts
+                  or photos are required? What will the influencer be expected
+                  to produce? For example, one Instagram video showcasing our
+                  product to your audience.
+                </span>
+              </header>
+              <textarea
+                placeholder="Write a note..."
+                className="h-60 sm:h-72 rounded-lg bg-transparent outline-none w-full p-2 md:p-4 text-sm sm:text-base border border-[#BCBCBC] dark:border-[#888]"
+                onChange={(e) => setNote(e.target.value)}
+                value={note}
+              />
+
+              <div className="flex items-center gap-4 w-full">
+                <Button
+                  onClick={handleCancelOrder}
+                  className="py-5 sm:py-[1.5rem] flex-1 text-sm sm:text-base font-semibold"
+                  variant="destructive"
+                >
+                  Cancel Order
+                </Button>
+                <Button
+                  onClick={handleNext}
+                  className="py-5 sm:py-[1.5rem] flex-1 text-sm sm:text-base font-semibold"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    "Continue"
+                  )}
+                </Button>
+              </div>
             </div>
           )}
 
           {currentStep === 3 && (
             <div className="flex flex-col gap-4 w-full mb-8">
+              <div
+                onClick={handlePrevious}
+                className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
+              >
+                <PiArrowLeft />
+              </div>
               <header>
                 <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
-                  Offer Preview
+                  Package Preview
                 </h1>
               </header>
 
@@ -306,10 +438,26 @@ export const PackageOrderPage = () => {
                   <div className="grid grid-cols-2 gap-7 md:gap-10 xl:gap-12">
                     <span className="flex flex-col gap-1">
                       <p className="text-xs md:text-sm text-gray-500">
+                        Influencer Info
+                      </p>
+                      <Link
+                        className="flex items-center gap-2 hover:underline"
+                        href={`/user/${packageData?.createdBy?._id}`}
+                      >
+                        <AvatarComp
+                          avatar={packageData?.createdBy?.avatar || ""}
+                        />
+                        <h3 className="text-[15px] md:text-base font-semibold">
+                          @{packageData?.createdBy?.profile.username}
+                        </h3>
+                      </Link>
+                    </span>
+                    <span className="flex flex-col gap-1">
+                      <p className="text-xs md:text-sm text-gray-500">
                         Platform
                       </p>
                       <h3 className="text-[15px] md:text-base font-semibold">
-                        Instagram
+                        JET pass social to data
                       </h3>
                     </span>
                     <span className="flex flex-col gap-1">
@@ -317,60 +465,62 @@ export const PackageOrderPage = () => {
                         Category
                       </p>
                       <h3 className="text-[15px] md:text-base font-semibold">
-                        Reel
+                        {packageData?.createdBy?.category}
                       </h3>
                     </span>
                     <span className="flex flex-col gap-1">
                       <p className="text-xs md:text-sm text-gray-500">
-                        Duration
+                        Delivery Date
                       </p>
                       <h3 className="text-[15px] md:text-base font-semibold">
-                        2 days
+                        {packageData?.duration}{" "}
+                        {packageData?.duration === 1 ? "Day" : "days"}
                       </h3>
                     </span>
                     <span className="flex flex-col gap-1">
                       <p className="text-xs md:text-sm text-gray-500">Price</p>
                       <h3 className="text-[15px] md:text-base font-semibold">
-                        $300
+                        ${(packageData?.price ?? 0).toLocaleString()}
                       </h3>
                     </span>
                     <span className="flex flex-col gap-1">
-                      <p className="text-xs md:text-sm text-gray-500">
-                        Quantity
-                      </p>
+                      <p className="text-xs md:text-sm text-gray-500">Date</p>
                       <h3 className="text-[15px] md:text-base font-semibold">
-                        1
+                        {formattedDate}
                       </h3>
                     </span>
                   </div>
-
-                  <div className="flex flex-col gap-2">
-                    <p className="text-xs md:text-sm text-gray-500">
-                      Description
-                    </p>
-                    <p className="text-xs md:text-sm font-medium">
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                      sed do eiusmod tempor incididunt ut labore et dolore magna
-                      aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                      ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                      Duis aute irure dolor in reprehenderit in voluptate velit
-                      esse cillum dolore eu fugiat nulla pariatur.
-                    </p>
-                  </div>
+                  {note === "" ? null : (
+                    <div className="flex flex-col gap-2">
+                      <p className="text-xs md:text-sm text-gray-500">
+                        Your Note
+                      </p>
+                      <p className="text-xs md:text-sm font-medium">{note}</p>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              <Button
-                onClick={handleNext}
-                className="py-5 sm:py-[1.5rem] text-sm sm:text-base font-semibold"
-                disabled={loading}
-              >
-                {loading ? (
-                  <LoaderCircle className="animate-spin" />
-                ) : (
-                  "Continue"
-                )}
-              </Button>
+              <div className="flex items-center gap-4 w-full">
+                <Button
+                  onClick={handleCancelOrder}
+                  className="py-5 sm:py-[1.5rem] flex-1 text-sm sm:text-base font-semibold"
+                  variant="destructive"
+                >
+                  Cancel Order
+                </Button>
+                <Button
+                  onClick={handleCreateOrder}
+                  className="py-5 sm:py-[1.5rem] flex-1 text-sm sm:text-base font-semibold"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <LoaderCircle className="animate-spin" />
+                  ) : (
+                    "Create Order"
+                  )}
+                </Button>
+              </div>
             </div>
           )}
 
@@ -420,6 +570,12 @@ export const PackageOrderPage = () => {
 
           {currentStep === 5 && (
             <div className="flex flex-col gap-8 sm:gap-[44px] w-full">
+              <div
+                onClick={handlePrevious}
+                className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
+              >
+                <PiArrowLeft />
+              </div>
               <header>
                 <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
                   Choose Asset
@@ -441,16 +597,24 @@ export const PackageOrderPage = () => {
                   defaultValue={coinOptions[0].value}
                 />
 
-                <span className="flex flex-col gap-4 sm:gap-6">
+                <div className="flex flex-col gap-4 sm:gap-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-sm sm:text-base">
-                      Amount:
+                    <span className="font-medium text-[#888] text-sm">
+                      Amount to pay:
                     </span>
-                    <span className="text-[#5C5C5C] dark:text-white font-medium text-base">
-                      ${price ? price.toFixed(2) : 0}
+                    <span className="dark:text-white font-semibold ">
+                      ${(packageData?.price ?? 0).toLocaleString()}
                     </span>
                   </div>
-                </span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-[#888] text-sm">
+                      To be payed to:
+                    </span>
+                    <span className="dark:text-white font-semibold ">
+                      {packageData?.createdBy?.profile.username}
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <Button
@@ -478,12 +642,7 @@ export const PackageOrderPage = () => {
               <div className="flex flex-col gap-[85px] w-full md:py-6">
                 <div className="flex w-full flex-col items-center md:flex-row gap-14 md:gap-12">
                   <div className="flex justify-center items-center">
-                    <QRCode
-                      value={
-                        paymentData?.pay_address ??
-                        "u361eVy1WbFp9yeYE2wME2dhCmrp3A2b"
-                      }
-                    />
+                    <QRCode value={paymentData?.pay_address ?? ""} />
                   </div>
 
                   <div className="flex-1 flex flex-col gap-2 sm:gap-5 sm:w-[75%] md:w-[50%]">
@@ -493,20 +652,18 @@ export const PackageOrderPage = () => {
                           Amount
                         </span>
                         <span className="font-medium">
-                          - ${paymentData?.price_amount ?? price}
+                          - ${paymentData?.price_amount ?? ""}
                         </span>
                       </div>
 
                       <div className="flex items-center w-full gap-1 justify-between">
                         <span className="font-medium text-lg uppercase">
-                          {paymentData?.pay_amount ?? price / 30}{" "}
+                          {paymentData?.pay_amount ?? ""}
                           {paymentData?.network ?? selectedCoin?.labelText}
                         </span>
                         <div
                           onClick={() =>
-                            handleAmountCopy(
-                              paymentData?.pay_amount ?? price / 30
-                            )
+                            handleAmountCopy(paymentData?.pay_amount ?? "")
                           }
                           className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]"
                         >
@@ -527,15 +684,12 @@ export const PackageOrderPage = () => {
                                 0,
                                 20
                               )}...${paymentData.pay_address.slice(-5)}`
-                            : "u361eVy1WbFp9yeYE2wME2dhCmrpjskjdkljskj3A2b"}
+                            : ""}
                         </span>
 
                         <div
                           onClick={() => {
-                            handleAddressCopy(
-                              paymentData?.pay_address ??
-                                "u361eVy1WbFp9yeYE2wME2dhCmrp3A2b"
-                            );
+                            handleAddressCopy(paymentData?.pay_address ?? "");
                           }}
                           className="cursor-pointer p-2 bg-[#f5f5f5] dark:bg-[#363636ac] rounded-lg hover:bg-[#e5e5e5]"
                         >
@@ -548,7 +702,7 @@ export const PackageOrderPage = () => {
               </div>
 
               <Button
-                onClick={handleOrderSubmit}
+                onClick={handlePaymentSubmit}
                 className="py-5 sm:py-[1.5rem] text-sm sm:text-base font-semibold"
                 disabled={loading}
               >
@@ -580,11 +734,13 @@ export const PackageOrderPage = () => {
                   width={300}
                   height={300}
                   quality={100}
+                  priority
                 />
               </div>
 
               <Button
                 onClick={() => {
+                  setLoading(true);
                   router.replace("/");
                 }}
                 className="py-5 sm:py-[1.5rem] text-sm sm:text-base font-semibold"
