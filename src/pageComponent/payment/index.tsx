@@ -1,0 +1,373 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+import Link from "next/link";
+import React, { useState } from "react";
+import { FaChevronDown, FaChevronUp, FaQuestion } from "react-icons/fa";
+import Image from "next/image";
+import { Dialog } from "@/components/ui/dialog";
+import { DialogTrigger } from "@radix-ui/react-dialog";
+import PaymentDialog from "./components/PaymentDialog";
+
+const weeklyChartData = [
+  { month: "Sunday", income: 650, outgoing: 300 },
+  { month: "Monday", income: 650, outgoing: 300 },
+  { month: "Tuesday", income: 305, outgoing: 810 },
+  { month: "Wednesday", income: 550, outgoing: 20 },
+  { month: "Thursday", income: 73, outgoing: 190 },
+  { month: "Friday", income: 900, outgoing: 130 },
+  { month: "Saturday", income: 214, outgoing: 140 },
+];
+const monthlyChartData = [
+  { month: "January", income: 650, outgoing: 300 },
+  { month: "February", income: 305, outgoing: 810 },
+  { month: "March", income: 550, outgoing: 20 },
+  { month: "April", income: 73, outgoing: 190 },
+  { month: "May", income: 900, outgoing: 130 },
+  { month: "June", income: 214, outgoing: 140 },
+];
+const yearlyChartData = [
+  { month: "2024", income: 650, outgoing: 300 },
+  { month: "2025", income: 860, outgoing: 810 },
+  { month: "2026", income: 550, outgoing: 20 },
+];
+
+const chartConfig = {
+  income: {
+    label: "Income",
+    color: "hsl(var(--chart-1))",
+  },
+  outgoing: {
+    label: "Outgoing",
+    color: "hsl(var(--chart-2))",
+  },
+} satisfies ChartConfig;
+
+const BillsPaymentPage = () => {
+  const [activeChart, setActiveChart] = useState("monthly");
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState("2024");
+
+  const handleChartChange = (chart: string) => {
+    setActiveChart(chart);
+  };
+
+  const dates = ["2024", "2025"];
+  const transactionList = [];
+
+  return (
+    <main className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
+      <div className="text-2xl xs:text-[28px] sm:text-3xl lg:text-4xl mb-8 md:mb-10 font-bold">
+        Bills and Payments
+      </div>
+
+      <section className="flex flex-col lg:flex-row gap-6 md:gap-8 xl:gap-10 mb-10">
+        <span className="flex flex-col sm:flex-row gap-4 md:gap-6 lg:gap-8 xl:gap-10 sm:h-[265px] lg:w-[56%] xl:w-[50%]">
+          <div className="flex flex-col gap-2 w-full">
+            <p className="font-bold">Available funds</p>
+
+            <div className="flex flex-col justify-between gap-5 sm:gap-0 border border-gray-300 rounded-xl px-3 sm:px-3.5 py-3 h-full dark:bg-[#1a1a1a] dark:border-gray-500">
+              <div className="flex flex-col gap-3">
+                <span className="flex items-center gap-2">
+                  <p className="font-bold text-[15px] xl:text-base">
+                    Balance available for use
+                  </p>
+                  <FaQuestion className="w-3.5 h-3.5 p-1 bg-gray-400 text-white rounded-full" />
+                </span>
+
+                <h3 className="text-2xl xs:text-[28px] sm:text-3xl font-bold">
+                  $0.00
+                </h3>
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                <Button className="w-fit text-sm" disabled>
+                  Withdraw balance
+                </Button>
+                <Link href="#" className="underline text-sm">
+                  Add/Manage payout methods
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2 w-full">
+            <span className="flex items-center gap-2">
+              <p className="font-bold">Future payments</p>
+              <FaQuestion className="w-3.5 h-3.5 p-1 bg-gray-400 text-white rounded-full" />
+            </span>
+
+            <div className="flex flex-col justify-between gap-5 sm:gap-0 border border-gray-300 rounded-xl px-3 sm:px-3.5 py-3 h-full dark:bg-[#1a1a1a] dark:border-gray-500">
+              <div className="flex flex-col gap-3">
+                <span className="flex items-center gap-2">
+                  <p className="font-bold text-[15px] xl:text-base">
+                    Payments being cleared
+                  </p>
+                  <FaQuestion className="w-3.5 h-3.5 p-1 bg-gray-400 text-white rounded-full" />
+                </span>
+
+                <h3 className="text-2xl xs:text-[28px] sm:text-3xl font-bold">
+                  $0.00
+                </h3>
+              </div>
+
+              <div className="flex flex-col gap-2 border-t border-gray-300 dark:border-gray-500 pt-3">
+                <span className="flex items-center gap-2">
+                  <p className="font-medium text-sm">
+                    Payments for active orders
+                  </p>
+                  <FaQuestion className="w-3.5 h-3.5 p-1 bg-gray-400 text-white rounded-full" />
+                </span>
+
+                <h3 className="text-3xl font-bold">_</h3>
+
+                <p className="text-[13px]">Coming soon</p>
+              </div>
+            </div>
+          </div>
+        </span>
+
+        <span className="flex flex-col gap-2 lg:w-[44%] xl:w-[50%]">
+          <p className="font-bold">Analytics</p>
+
+          <div className="flex flex-col gap-6 sm:gap-8 border border-gray-300 p-2 sm:p-3.5 rounded-[20px] sm:rounded-[26px] dark:bg-[#1a1a1a] dark:border-gray-500">
+            <span className="flex text-xs xs:text-[13px] xl:text-sm border border-gray-300 p-0.5 rounded-[14px] dark:border-gray-500">
+              <div
+                onClick={() => handleChartChange("weekly")}
+                className={`rounded-xl w-full text-center py-1.5 cursor-pointer ${
+                  activeChart === "weekly" ? "bg-primary text-white" : ""
+                }`}
+              >
+                Weekly
+              </div>
+              <div
+                onClick={() => handleChartChange("monthly")}
+                className={`rounded-xl w-full text-center py-1.5 cursor-pointer ${
+                  activeChart === "monthly" ? "bg-primary text-white" : ""
+                }`}
+              >
+                Monthly
+              </div>
+              <div
+                onClick={() => handleChartChange("yearly")}
+                className={`rounded-xl w-full text-center py-1.5 cursor-pointer ${
+                  activeChart === "yearly" ? "bg-primary text-white" : ""
+                }`}
+              >
+                Yearly
+              </div>
+            </span>
+
+            <ChartContainer config={chartConfig} className="h-64">
+              <LineChart
+                accessibilityLayer
+                data={
+                  activeChart === "weekly"
+                    ? weeklyChartData
+                    : activeChart === "monthly"
+                    ? monthlyChartData
+                    : activeChart === "yearly"
+                    ? yearlyChartData
+                    : monthlyChartData
+                }
+                margin={{
+                  left: 0,
+                  right: 0,
+                }}
+              >
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                  tickFormatter={(value) => activeChart !== "yearly" ? value.slice(0, 3)  : value}
+                />
+                <YAxis
+                  domain={[0, 1000]}
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={10}
+                  ticks={[0, 200, 400, 600, 800, 1000]}
+                  tickFormatter={(value) =>
+                    value === 1000 ? "$1k" : `$${value}`
+                  }
+                  width={50}
+                />
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent />}
+                />
+                <Line
+                  dataKey="income"
+                  type="monotone"
+                  stroke="var(--color-income)"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <Line
+                  dataKey="outgoing"
+                  type="monotone"
+                  stroke="var(--color-outgoing)"
+                  strokeWidth={2}
+                  dot={false}
+                />
+              </LineChart>
+            </ChartContainer>
+          </div>
+        </span>
+      </section>
+
+      <span className="flex gap-2 xs:gap-3 justify-start xs:justify-end mb-10 md:mb-8">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button className="!text-sm sm:text-[15px]">
+              Withdraw balance
+            </Button>
+          </DialogTrigger>
+
+          <PaymentDialog />
+        </Dialog>
+
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button className="!text-sm sm:text-[15px]">Deposit</Button>
+          </DialogTrigger>
+
+          <PaymentDialog />
+        </Dialog>
+      </span>
+
+      <section className="flex flex-col gap-6 sm:gap-8 mb-4 md:mb-6">
+        <span className="flex flex-col gap-3 sm:gap-5">
+          <DropdownMenu
+            modal={false}
+            open={isOpen}
+            onOpenChange={(open) => setIsOpen(open)}
+          >
+            <DropdownMenuTrigger asChild>
+              <div className="w-fit py-2 px-3 flex gap-2 items-center rounded-xl cursor-pointer border border-gray-300 text-sm sm:text-[15px] md:text-base dark:border-gray-500">
+                <p>{selectedDate}</p>
+
+                {isOpen ? (
+                  <FaChevronUp className="text-gray-500 dark:text-white" />
+                ) : (
+                  <FaChevronDown className="text-gray-500 dark:text-white" />
+                )}
+              </div>
+            </DropdownMenuTrigger>
+
+            <DropdownMenuContent
+              className="w-fit text-black bg-white dark:bg-[#101010] dark:text-white dark:border-gray-500 rounded-xl max-h-72 scrollable !p-2"
+              align="start"
+            >
+              {dates.map((date, index) => (
+                <DropdownMenuItem
+                  key={index}
+                  className="cursor-pointer dark:hover:bg-gray-800 py-2"
+                  onClick={() => setSelectedDate(date)}
+                >
+                  {date}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <p className="text-[13px] xs:text-sm">
+            Showing {transactionList.length} results
+          </p>
+        </span>
+
+        <span>
+          <Table className="min-w-[650px] xs:min-w-[700px] sm:min-w-[850px] mb-2">
+            <TableHeader>
+              <TableRow className="text-gray-400 text-[11px] sm:text-[12px] lg:text-[13px]">
+                <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                  TRANSACTION
+                </TableHead>
+                <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                  TYPE
+                </TableHead>
+                <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                  DESCRIPTION
+                </TableHead>
+                <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                  DATE
+                </TableHead>
+                <TableHead className="text-right text-[11px] sm:text-[12px] lg:text-[13px]">
+                  AMOUNT
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+
+            {transactionList.length > 0 && (
+              <TableBody>
+                <TableRow className="cursor-pointer">
+                  <TableCell className="font-semibold py-4 md:py-5 text-[11px] sm:text-[12px] lg:text-[13px]">
+                    Income
+                  </TableCell>
+                  <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold">
+                    Wallet
+                  </TableCell>
+                  <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold">
+                    Doings on doings
+                  </TableCell>
+                  <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                    April 5, 2006
+                  </TableCell>
+                  <TableCell className="text-right text-[11px] sm:text-[12px] lg:text-[13px] font-medium">
+                    30 SOL
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            )}
+          </Table>
+
+          {transactionList.length === 0 && (
+            <div className="flex flex-col items-center">
+              <Image
+                src="shelf.svg"
+                alt="Empty list"
+                width={250}
+                height={100}
+              />
+
+              <span className="flex flex-col gap-1 items-center">
+                <h4 className="font-bold text-center">
+                  Beginnings are so exciting!
+                </h4>
+                <p className="text-[13px] text-gray-500 dark:text-gray-400 text-center">
+                  You'll find all your transactions info here once you complete
+                  your first order.
+                </p>
+              </span>
+            </div>
+          )}
+        </span>
+      </section>
+    </main>
+  );
+};
+
+export default BillsPaymentPage;
