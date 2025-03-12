@@ -30,6 +30,15 @@ import { Dialog } from "@/components/ui/dialog";
 import { DialogTrigger } from "@radix-ui/react-dialog";
 import PaymentDialog from "./components/PaymentDialog";
 
+const dailyChartData = [
+  { month: "12 AM", income: 50, outgoing: 30 },
+  { month: "4 AM", income: 20, outgoing: 10 },
+  { month: "8 AM", income: 150, outgoing: 80 },
+  { month: "12 PM", income: 250, outgoing: 120 },
+  { month: "4 PM", income: 180, outgoing: 90 },
+  { month: "8 PM", income: 300, outgoing: 140 },
+];
+
 const weeklyChartData = [
   { month: "Sunday", income: 650, outgoing: 300 },
   { month: "Monday", income: 650, outgoing: 300 },
@@ -39,6 +48,7 @@ const weeklyChartData = [
   { month: "Friday", income: 900, outgoing: 130 },
   { month: "Saturday", income: 214, outgoing: 140 },
 ];
+
 const monthlyChartData = [
   { month: "January", income: 650, outgoing: 300 },
   { month: "February", income: 305, outgoing: 810 },
@@ -46,11 +56,6 @@ const monthlyChartData = [
   { month: "April", income: 73, outgoing: 190 },
   { month: "May", income: 900, outgoing: 130 },
   { month: "June", income: 214, outgoing: 140 },
-];
-const yearlyChartData = [
-  { month: "2024", income: 650, outgoing: 300 },
-  { month: "2025", income: 860, outgoing: 810 },
-  { month: "2026", income: 550, outgoing: 20 },
 ];
 
 const chartConfig = {
@@ -65,7 +70,7 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const BillsPaymentPage = () => {
-  const [activeChart, setActiveChart] = useState("monthly");
+  const [activeChart, setActiveChart] = useState("daily");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState("2024");
 
@@ -151,8 +156,16 @@ const BillsPaymentPage = () => {
         <span className="flex flex-col gap-2 lg:w-[44%] xl:w-[50%]">
           <p className="font-bold">Analytics</p>
 
-          <div className="flex flex-col gap-6 sm:gap-8 border border-gray-300 p-2 sm:p-3.5 rounded-[20px] sm:rounded-[26px] dark:bg-[#1a1a1a] dark:border-gray-500">
+          <div className="flex flex-col gap-6 sm:gap-8 border border-gray-300 p-2 sm:p-3.5 rounded-[20px] sm:rounded-[26px] dark:bg-[#1a1a1a] dark:border-gray-500  overflow-x-scroll">
             <span className="flex text-xs xs:text-[13px] xl:text-sm border border-gray-300 p-0.5 rounded-[14px] dark:border-gray-500">
+              <div
+                onClick={() => handleChartChange("daily")}
+                className={`rounded-xl w-full text-center py-1.5 cursor-pointer ${
+                  activeChart === "daily" ? "bg-primary text-white" : ""
+                }`}
+              >
+                Daily
+              </div>
               <div
                 onClick={() => handleChartChange("weekly")}
                 className={`rounded-xl w-full text-center py-1.5 cursor-pointer ${
@@ -169,26 +182,16 @@ const BillsPaymentPage = () => {
               >
                 Monthly
               </div>
-              <div
-                onClick={() => handleChartChange("yearly")}
-                className={`rounded-xl w-full text-center py-1.5 cursor-pointer ${
-                  activeChart === "yearly" ? "bg-primary text-white" : ""
-                }`}
-              >
-                Yearly
-              </div>
             </span>
 
             <ChartContainer config={chartConfig} className="h-64">
               <LineChart
                 accessibilityLayer
                 data={
-                  activeChart === "weekly"
+                  activeChart === "daily"
+                    ? dailyChartData
+                    : activeChart === "weekly"
                     ? weeklyChartData
-                    : activeChart === "monthly"
-                    ? monthlyChartData
-                    : activeChart === "yearly"
-                    ? yearlyChartData
                     : monthlyChartData
                 }
                 margin={{
@@ -202,7 +205,13 @@ const BillsPaymentPage = () => {
                   tickLine={false}
                   axisLine={false}
                   tickMargin={8}
-                  tickFormatter={(value) => activeChart !== "yearly" ? value.slice(0, 3)  : value}
+                  tickFormatter={(value) => {
+                    if (activeChart === "daily") {
+                      return value.slice(0, 5);
+                    } else {
+                      return value.length > 3 ? value.slice(0, 3) : value;
+                    }
+                  }}
                 />
                 <YAxis
                   domain={[0, 1000]}
@@ -210,9 +219,14 @@ const BillsPaymentPage = () => {
                   axisLine={false}
                   tickMargin={10}
                   ticks={[0, 200, 400, 600, 800, 1000]}
-                  tickFormatter={(value) =>
-                    value === 1000 ? "$1k" : `$${value}`
-                  }
+                  tickFormatter={(value) => {
+                    if (value >= 1000) {
+                      return value % 1000 === 0
+                        ? `$${value / 1000}k`
+                        : `$${(value / 1000).toFixed(1)}k`;
+                    }
+                    return `$${value}`;
+                  }}
                   width={50}
                 />
                 <ChartTooltip
@@ -258,7 +272,6 @@ const BillsPaymentPage = () => {
           <PaymentDialog />
         </Dialog>
       </span>
-      
 
       <section className="flex flex-col gap-6 sm:gap-8 mb-4 md:mb-6">
         <span className="flex flex-col gap-3 sm:gap-5">
