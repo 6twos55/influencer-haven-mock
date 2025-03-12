@@ -109,7 +109,6 @@ export const FiltersAndCards = ({
 
         if (response.success) {
           setGetPackage(response?.data?.results);
-          // console.log(response?.data?.results);
           setPaginationData(response?.data?.pagination);
         }
       } catch (err) {

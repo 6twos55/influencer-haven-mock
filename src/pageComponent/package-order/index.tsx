@@ -139,11 +139,9 @@ export const PackageOrderPage = () => {
         packageId: id,
         note: note,
       };
-      console.log(payload);
       setLoading(true);
       const response = await apiRequest("POST", "/order", payload);
       if (response.success) {
-        console.log(response.data);
         handleNext();
         toast({
           title: "Success",

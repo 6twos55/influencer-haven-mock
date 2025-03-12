@@ -122,10 +122,9 @@ const ViewUser = () => {
       if (res.success) {
         router.push("/message");
       }
-    } catch (error) {
-      console.error("Error:", error);
+    } finally {
+      setMessageLoading(false);
     }
-    setMessageLoading(false);
   };
 
   return (

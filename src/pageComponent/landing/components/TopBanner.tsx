@@ -142,19 +142,20 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
         </div>
       ) : (
         <div className="px-4 lg:px-8 xl:px-16 relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between sm:justify-end h-full">
-          <div className="w-[83%] md:w-[50%] flex flex-col gap-2">
-            <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[40px] md:text-[50px] lg:text-[70px] font-semibold py-2 leading-none">
-              Shaping{" "}
-              <span className="dark:text-white text-primary">Influence</span> By
-              Design
+          <div className="w-[100%] md:w-[70%] flex flex-col gap-2">
+            <h1 className="text-white text-[40px] md:text-[50px] lg:text-[70px] font-semibold py-2 leading-none">
+              Building Influencial{" "}
+              <span className="dark:text-primary text-black">
+                Partnerships.
+              </span>
             </h1>
 
             <p
-              className="text-[#374A68] dark:text-[#E5E5FF] md:text-[18px] lg:text-[20px] font-[500] leading-6"
+              className="text-white md:text-[18px] lg:text-[20px] md:w-[70%] font-[500] leading-6"
               style={{ letterSpacing: "0.2px" }}
             >
-              Connect with social media influencers to elevate your brand with
-              compelling content.
+              A Safe Platform where collaboration, promotion and growth begins
+              between Influencers and Brand Owners.
             </p>
           </div>
 
