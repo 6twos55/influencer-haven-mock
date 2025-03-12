@@ -246,7 +246,7 @@ export const features = [
 export const howItWorksItems = [
   {
     key: "1",
-    title: "Search Influencers",
+    title: "Find An Influencer",
     content:
       "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online.",
     image: "/handonlaptop.png",
