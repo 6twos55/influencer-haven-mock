@@ -102,9 +102,9 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
       {authorization.isAuthenticated === true ? (
         <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-between h-full ">
           <div className="w-full z-10 sm:w-[360px] md:w-[420px] lg:w-[500px] pl-3 sm:pl-5 md:pl-7 lg:pl-8 xl:pl-16">
-            <h1 className="text-[#374A68] dark:text-[#E5E5FF] text-[34px] sm:text-[35px] md:text-[40px] lg:text-[44px] xl:text-5xl font-semibold py-2 leading-none">
+            <h1 className="text-white text-[34px] sm:text-[35px] md:text-[40px] lg:text-[44px] xl:text-5xl font-semibold py-2 leading-none">
               Welcome back, <br />
-              <span className="text-black dark:text-white">
+              <span className="text-black dark:text-primary">
                 {userData.profile.firstname}
               </span>
             </h1>
