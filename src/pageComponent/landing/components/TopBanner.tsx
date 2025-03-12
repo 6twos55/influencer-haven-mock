@@ -154,7 +154,7 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
               className="text-white md:text-[18px] lg:text-[20px] md:w-[70%] font-[500] leading-6"
               style={{ letterSpacing: "0.2px" }}
             >
-              A Safe Platform where collaboration, promotion and growth begins
+              A Safe Place where collaboration, promotion and growth begins
               between Influencers and Brand Owners.
             </p>
           </div>

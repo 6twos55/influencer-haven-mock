@@ -224,7 +224,7 @@ export const features = [
   {
     icon: wallet.src,
     title: "No Upfront Cost",
-    body: "Search for influencer(s) for free, no subscription, contracts or fees",
+    body: "Search for influencers for free, no subscription, contracts or fees",
   },
   {
     icon: verified.src,
@@ -255,7 +255,7 @@ export const howItWorksItems = [
     key: "2",
     title: "Purchase Securely",
     content:
-      "Safely purchase through iHaven We hold your payment until the work is completed.",
+      "Safely purchase through iHaven we hold your payment until the work is completed.",
     image: "/blonderedshirt.png",
   },
   {

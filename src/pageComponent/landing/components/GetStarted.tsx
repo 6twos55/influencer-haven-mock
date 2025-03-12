@@ -5,7 +5,7 @@ import React from "react";
 const GetStarted = () => {
   const getStartedList = [
     {
-      main: "Influencer",
+      main: "Influencers",
       description:
         "Connect with top influencers in your niche who engage with your content, building trust and targeted campaigns for your brand.",
     },

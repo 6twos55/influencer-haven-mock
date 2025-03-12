@@ -15,10 +15,10 @@ const CheckByPlatform = ({ platforms }: Platforms) => {
       <div className="my-20 md:my-28 mx-3 sm:mx-6 md:mx-12 lg:mx-16 xl:mx-[52px] z-10">
         <header className="mb-8 sm:mb-[60px] md:mb-[75px] text-center">
           <h2 className="text-[19px] sm:text-2xl md:text-[28px] lg:text-[32px] text-primary font-bold mb-[5px] md:mb-[10px]">
-            Check by Platform
+           Search by Platform
           </h2>
-          <p className="text-gray-500 dark:text-[#A7A7A7] text-[13.5px] leading-tight sm:text-base lg:text-xl">
-            Sort our popular influencers by social media platform
+          <p className="text-[#888] text-[13.5px] leading-tight sm:text-base lg:text-xl">
+            Influencers can be sorted to reach your target audience
           </p>
         </header>
 
