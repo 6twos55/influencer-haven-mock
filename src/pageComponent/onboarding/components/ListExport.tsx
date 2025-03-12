@@ -224,7 +224,7 @@ export const features = [
   {
     icon: wallet.src,
     title: "No Upfront Cost",
-    body: "Search for influencer for free, no subscription, contracts or fees",
+    body: "Search for influencer(s) for free, no subscription, contracts or fees",
   },
   {
     icon: verified.src,
@@ -234,7 +234,7 @@ export const features = [
   {
     icon: chat.src,
     title: "Live chat",
-    body: "Reach out to influencers and stay in touch throughout the process",
+    body: "Reach out to influencers and stay in contact throughout the process",
   },
   {
     icon: padlock.src,
