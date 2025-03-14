@@ -26,6 +26,8 @@ import { ValidationErrors } from "../../../../../utils/type";
 import apiRequest from "../../../../../utils/apiRequest";
 import { isValidInput, validateInputs } from "../../../../../utils/validation";
 import Textarea from "@/modules/Textarea";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
   const [priceValue, setPriceValue] = useState("");
@@ -155,7 +157,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
           title: "Error",
           description:
             response.message || "Package creation failed. Please try again.",
-            variant: "destructive",
+          variant: "destructive",
         });
       }
     } catch (error) {
@@ -168,6 +170,25 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
       setLoading(false);
     }
   };
+
+  const userData = useSelector((state: RootState) => state.auth);
+  const socialMedia = userData.socialMedia;
+
+  const keyToValueMapping: { [K in keyof typeof socialMedia]: string } = {
+    instagram: "Instagram",
+    tiktok: "Tiktok",
+    twitter: "X",
+    youtube: "Youtube",
+  };
+
+  const availablePlatforms = platformOptions.filter((option) => {
+    const reduxKey = Object.keys(keyToValueMapping).find(
+      (key) =>
+        keyToValueMapping[key as keyof typeof socialMedia] === option.value
+    ) as keyof typeof socialMedia;
+
+    return reduxKey && socialMedia[reduxKey] === true;
+  });
 
   return (
     <>
@@ -252,7 +273,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
                     </div>
                   </div>
                   <DynamicDropdown
-                    options={platformOptions}
+                    options={availablePlatforms}
                     placeholder="Choose an option"
                     onChange={(value) => setSelectedPlatform(value)}
                     error={error.selectedPlatform}

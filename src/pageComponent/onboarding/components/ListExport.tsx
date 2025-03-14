@@ -248,21 +248,21 @@ export const howItWorksItems = [
     key: "1",
     title: "Find An Influencer",
     content:
-      "Influencer marketing is a strategy where brands collaborate with individuals who have a significant online.",
+      "Visit the Discover page to find the perfect influencer to create content for your brand.",
     image: "/handonlaptop.png",
   },
   {
     key: "2",
     title: "Purchase Securely",
     content:
-      "Safely purchase through iHaven we hold your payment until the work is completed.",
+      "Make your payment safely through Influencer Haven. We securely hold your funds until the work is completed.",
     image: "/blonderedshirt.png",
   },
   {
     key: "3",
     title: "Receive Quality Content",
     content:
-      "Receive your high-quality content from influencers directly through the platform.",
+      "Get high-quality content delivered directly from influencers through our platform.",
     image: "/handonlaptop.png",
   },
 ];
