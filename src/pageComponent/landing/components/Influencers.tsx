@@ -64,7 +64,10 @@ const Influencers = ({ popularCards }: PopularCard) => {
           <></>
         )}
 
-        <div className="mr-2 sm:mr-0 mt-14 sm:mt-20 md:mt-24 flex justify-center">
+        <div
+          id="how-it-works"
+          className="mr-2 sm:mr-0 mt-14 sm:mt-20 md:mt-24 flex justify-center"
+        >
           <Button variant="outline" asChild>
             <Link
               href={"/discover"}
