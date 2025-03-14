@@ -183,8 +183,8 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
 
   const availablePlatforms = platformOptions.filter((option) => {
     const reduxKey = Object.keys(keyToValueMapping).find(
-      (key) =>
-        keyToValueMapping[key as keyof typeof socialMedia] === option.value
+      (key: string) =>
+        keyToValueMapping[key as keyof typeof keyToValueMapping] === option.value
     ) as keyof typeof socialMedia;
 
     return reduxKey && socialMedia[reduxKey] === true;
