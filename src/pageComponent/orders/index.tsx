@@ -308,7 +308,7 @@ const OrdersPage = () => {
                     {user === "customer" && "INFLUENCER"}
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    DATE
+                    DATE & TIME
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
                     PAYMENT STATS
