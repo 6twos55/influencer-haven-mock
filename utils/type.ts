@@ -191,10 +191,10 @@ export interface Referrals {
 }
 
 export interface Participant {
-  _id?: string;
-  profile?: Profile;
-  avatar?: string;
-  isActive?: boolean;
+  _id: string;
+  profile: Profile;
+  avatar: string;
+  isActive: boolean;
 }
 
 export interface LastMessage {
