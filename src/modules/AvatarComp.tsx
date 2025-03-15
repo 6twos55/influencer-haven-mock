@@ -11,7 +11,7 @@ interface AvatarCompProps {
 
 const AvatarComp = ({
   avatar,
-  className = "h-8 w-8",
+  className = "h-8 w-8 border",
   isActive = false,
   isShowActiveWord = false,
 }: AvatarCompProps) => {
@@ -26,7 +26,7 @@ const AvatarComp = ({
           {isShowActiveWord && "Active"}
         </div>
       )}
-      <Avatar className={`${className} border`}>
+      <Avatar className={`${className}`}>
         <AvatarImage src={avatar} className="object-cover" />
         <AvatarFallback className="bg-gray-200">
           <IoPersonSharp className="text-lg sm:text-xl text-gray-400" />

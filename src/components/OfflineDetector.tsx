@@ -15,7 +15,6 @@ const OfflineDetector = () => {
       setShowReconnected(true);
       setTimeout(() => {
         setShowReconnected(false);
-        window.location.reload();
       }, 2000);
     };
 

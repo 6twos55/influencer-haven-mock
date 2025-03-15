@@ -315,7 +315,7 @@ export const PackageOrderPage = () => {
 
                 <span className="flex justify-between items-center">
                   <p className="text-sm sm:text-base">Platform</p>
-                  <span className="font-medium">JET pass social to data</span>
+                  <span className="font-medium">{packageData?.platform || ""}</span>
                 </span>
                 <div className="border-b dark:border-[#888] w-full"></div>
 

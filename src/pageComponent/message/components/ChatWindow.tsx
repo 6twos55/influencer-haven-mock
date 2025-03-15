@@ -172,7 +172,10 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
           message?: string;
           image?: string[];
           video?: string[];
+          document?: string[];
         } = {};
+
+        // console.log("messagePayload", messagePayload)
 
         if (input.trim()) {
           messagePayload.message = input.trim();
@@ -184,6 +187,10 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
         if (videoSrcs.length > 0) {
           messagePayload.video = videoSrcs;
+        }
+
+        if (documentSrcs.length > 0) {
+          messagePayload.document = documentSrcs;
         }
 
         const sendResponse = await apiRequest(
@@ -218,9 +225,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
           newMessage.videoSrc = videoSrcs;
         }
 
-        // if (documentSrcs.length > 0) {
-        //   newMessage.documentSrc = documentSrcs;
-        // }
+        if (documentSrcs.length > 0) {
+          newMessage.documentSrc = documentSrcs;
+        }
 
         setMessages((prevMessages) => [...prevMessages, newMessage]);
 
@@ -510,7 +517,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
                           </div>
                         )}
 
-                        {/* {message.documentSrc &&
+                        {message.documentSrc &&
                           message.documentSrc.length > 0 && (
                             <div className="mb-2 flex flex-wrap gap-2">
                               {message.documentSrc.map((src, idx) => (
@@ -531,7 +538,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
                                 </div>
                               ))}
                             </div>
-                          )} */}
+                          )}
 
                         {message.content}
                       </div>
@@ -562,7 +569,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         {showMediaSelector && (
           <div className="px-4 py-3 md:w-[50%] flex items-center gap-4">
             <div
-              // onClick={() => handleFileSelect("document")}
+              onClick={() => handleFileSelect("document")}
               className="flex rounded-full items-center cursor-pointer hover:bg-primary/15 p-2 px-4 border border-[#888] h-auto flex-1 gap-2"
             >
               <PiFile className="h-4 w-4" />

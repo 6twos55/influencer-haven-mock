@@ -23,6 +23,7 @@ export interface SinglePackageData {
   packageId: string;
   display: string | null;
   description: string;
+  platform: string;
   price: number;
   duration: number;
   total_views: number;
@@ -190,10 +191,10 @@ export interface Referrals {
 }
 
 export interface Participant {
-  _id: string;
-  avatar: string;
-  isActive: boolean;
-  profile: Profile;
+  _id?: string;
+  profile?: Profile;
+  avatar?: string;
+  isActive?: boolean;
 }
 
 export interface LastMessage {
@@ -223,4 +224,39 @@ export interface MessageChat {
   time: string;
   imageSrc?: string[];
   videoSrc?: string[];
+  documentSrc?: string[];
+}
+
+export interface AllBookedOrder {
+  executor: {
+    _id: string;
+    avatar: string;
+    isActive: boolean;
+    profile: {
+      firstname: string;
+      lastname: string;
+    };
+  };
+  price: number;
+  status: string;
+  accepted: null | string;
+  completed: null | string;
+  paymentDetails: {
+    paymentStatus: string;
+  };
+  createdAt: string;
+  orderId: string;
+  packageImage: string;
+  canMakePayment: boolean;
+  canAcceptOrder: boolean;
+  canCompleteOrder: boolean;
+  canApprove: boolean;
+  metaData?: {
+    note: string;
+  };
+  package: {
+    display: string;
+    service?: Service[];
+    description: string;
+  };
 }
