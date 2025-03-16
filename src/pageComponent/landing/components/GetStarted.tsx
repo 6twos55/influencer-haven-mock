@@ -39,7 +39,7 @@ const GetStarted = () => {
           </h2>
 
           <p className="text-[13.5px] sm:text-[15px] md:text-base xl:text-[17px] mt-5 lg:mt-7 mb-7 sm:mb-10">
-            Unlock the potential of influencer marketing with InfluencerHaven.
+            Unlock the potential of influencer marketing with Influencer Haven.
             Whether you are a brand looking to make an impact or an influencer
             seeking new opportunities, we are here to make your journey a
             success.
