@@ -73,7 +73,7 @@ const PaymentDialog = () => {
                       0,
                       20
                     )}...${paymentData.pay_address.slice(-5)}`
-                  : "u361eVy1WbFp9yeYE2wME2dhCmrp3A2b"}
+                  : ""}
               </span>
 
               <div

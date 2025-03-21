@@ -23,6 +23,10 @@ interface ReferralCodeChangeEvent {
   };
 }
 
+interface ReferralCodeFormatter {
+  (value: string): string;
+}
+
 const SignUp = () => {
   const searchParams = useSearchParams();
 
@@ -90,10 +94,6 @@ const SignUp = () => {
     }
   };
 
-  interface ReferralCodeFormatter {
-    (value: string): string;
-  }
-
   const formatReferralCode: ReferralCodeFormatter = (value) => {
     const cleaned = value.replace(/[^A-Z0-9]/gi, "");
 
@@ -124,11 +124,18 @@ const SignUp = () => {
       setError({});
       setLoading(true);
 
-      const payload = {
+      const payload: {
+        email: string;
+        password: string;
+        referralCode?: string;
+      } = {
         email: email.trim(),
         password: password.trim(),
-        referralCode: referral.trim(),
       };
+
+      if (referral && referral.trim() !== "") {
+        payload.referralCode = referral.trim();
+      }
 
       const res = await apiRequest("POST", "/auth/sign-up", payload);
 
@@ -304,7 +311,6 @@ const SignUp = () => {
       const uploadResponse = await apiRequest("POST", "/upload/any", {
         file: base64String,
       });
-      
 
       if (!uploadResponse.success) {
         throw new Error(uploadResponse.message || "Failed to upload image");
@@ -429,7 +435,6 @@ const SignUp = () => {
                 placeholder="Referral Code (Optional)"
                 type="text"
                 value={referral}
-                // onChange={(e) => setReferral(e.target.value)}
                 onChange={handleReferralCodeChange}
               />
             </div>

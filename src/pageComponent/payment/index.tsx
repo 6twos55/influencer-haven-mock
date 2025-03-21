@@ -29,6 +29,7 @@ import Image from "next/image";
 import { Dialog } from "@/components/ui/dialog";
 import { DialogTrigger } from "@radix-ui/react-dialog";
 import PaymentDialog from "./components/PaymentDialog";
+import WithdrawDialog from "./components/Withdraw";
 
 const dailyChartData = [
   { month: "12 AM", income: 50, outgoing: 30 },
@@ -261,7 +262,7 @@ const BillsPaymentPage = () => {
             </Button>
           </DialogTrigger>
 
-          <PaymentDialog />
+          <WithdrawDialog />
         </Dialog>
 
         <Dialog>
