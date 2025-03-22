@@ -27,70 +27,6 @@ import tiktokBanner from "../../../public/redshirtlady.png";
 import middlebanner from "../../../public/middlebanner.png";
 
 export const HomePage = () => {
-  const popularCards = [
-    {
-      id: 1,
-      name: "Alex Bumgarner",
-      username: "@alex_bum",
-      coverImg: "/twogirlsselfie.png",
-      socials: "instagram",
-      price: 500,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 5.0,
-    },
-    {
-      id: 2,
-      name: "Felicia Hunter",
-      username: "@feliciahunter",
-      coverImg: "/blonderedshirt.png",
-      socials: "instagram",
-      price: 200,
-      market: "Music & Fashion",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.6,
-    },
-    {
-      id: 3,
-      name: "Jasmine Harry",
-      username: "@jasmine_harry",
-      coverImg: "/blonderedshirt.png",
-      socials: "instagram",
-
-      price: 50,
-      market: "Culture & Lifestyle",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 3.9,
-    },
-    {
-      id: 4,
-      name: "Che Williams",
-      username: "@che_willi",
-      coverImg: "/twogirlsselfie.png",
-      socials: "instagram",
-      price: 450,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 5.0,
-    },
-    {
-      id: 5,
-      name: "Alex Bumgarner",
-      username: "Los Angeles CA, US",
-      coverImg: "/blonderedshirt.png",
-      socials: "instagram",
-      price: 350,
-      market: "Crypto, Art & Technology",
-      description:
-        "I like to post videos on tiktok that are either about new things or the other that I don't care about and neither should you.",
-      stars: 4.5,
-    },
-  ];
-
   const authentication = useSelector((state: RootState) => state.userToken);
 
   const platforms = [
@@ -100,7 +36,6 @@ export const HomePage = () => {
     { social: "Tiktok", coverImg: tiktokBanner.src },
   ];
 
-  // pasted the defaultFilters obj and filters state to prevent errors with <InputsAndSearch /> (till filter implementation is done for the home/landing page) - Original location is in discover page
   const defaultFilters = {
     priceRange: "",
     duration: "",
@@ -146,7 +81,7 @@ export const HomePage = () => {
         </section>
       )}
 
-      <Influencers popularCards={popularCards} />
+      <Influencers defaultFilters={defaultFilters} filters={filters} setFilters={setFilters} />
 
       {authentication.isAuthenticated === false && <GetStarted />}
 
