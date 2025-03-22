@@ -63,8 +63,8 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
         icon: (
           <BsPersonFill className="text-[12px] sm:text-lg lg:text-xl text-white" />
         ),
-        href: "/dashboard",
-        buttonLabel: "Go to Dashboard",
+        href: "/profile",
+        buttonLabel: "Edit profile",
       };
 
   const cards = [

@@ -10,6 +10,7 @@ import Hamburger from "../Hamburger";
 import { useTheme } from "next-themes";
 import logoComboDark from "../../../public/logos/purpleLogo_whiteText.svg";
 import logoCombo from "../../../public/logos/purpleLogo_blackText.svg";
+import logoLightCombo from "../../../public/logos/whiteLogo_blackText.svg";
 import { BiMenuAltLeft } from "react-icons/bi";
 import {
   IoBookmarkOutline,
@@ -31,24 +32,16 @@ export default function Navbar() {
   const [logo, setLogo] = useState(logoComboDark);
   const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+  const [scrolling, setScrolling] = useState(false);
 
   const authentication = useSelector((state: RootState) => state.userToken);
   const { theme, setTheme } = useTheme();
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
 
   let notificationCount = 0,
     messagesCount = 4,
     bookMarkCount = 0;
-
-  useEffect(() => {
-    if (theme !== "dark") {
-      setLogo(logoCombo);
-    } else {
-      setLogo(logoComboDark);
-    }
-  }, [setLogo, theme]);
-
-  const pathname = usePathname();
-  const [scrolling, setScrolling] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -58,6 +51,7 @@ export default function Navbar() {
         setScrolling(false);
       }
     };
+
     window.addEventListener("scroll", handleScroll);
 
     return () => {
@@ -65,7 +59,21 @@ export default function Navbar() {
     };
   }, []);
 
-  const isHomePage = pathname === "/";
+  useEffect(() => {
+    if (theme === "dark") {
+      setLogo(logoComboDark);
+    } else {
+      if (isHomePage) {
+        if (scrolling) {
+          setLogo(logoCombo);
+        } else {
+          setLogo(logoLightCombo);
+        }
+      } else {
+        setLogo(logoCombo);
+      }
+    }
+  }, [theme, scrolling, isHomePage]);
 
   const toggleTheme = () => {
     const newTheme = theme === "dark" ? "light" : "dark";
@@ -75,13 +83,13 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[200] shadow-sm backdrop-blur-2xl box-border ${
+      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[200] backdrop-blur-2xl box-border ${
         isHomePage
           ? scrolling
-            ? "fixed bg-[rgba(229,229,229,0.46)] dark:bg-[rgba(44,44,44,0.4)]"
+            ? "fixed shadow-sm bg-[rgba(229,229,229,0.46)] dark:bg-[rgba(44,44,44,0.4)]"
             : "fixed bg-transparent"
           : scrolling
-          ? "sticky top-0 bg-[rgba(229,229,229,0.75)] dark:bg-[rgba(44,44,44,0.75)]"
+          ? "sticky shadow-sm top-0 bg-[rgba(229,229,229,0.75)] dark:bg-[rgba(44,44,44,0.75)]"
           : "sticky top-0 bg-transparent"
       }`}
     >

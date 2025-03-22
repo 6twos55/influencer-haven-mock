@@ -20,21 +20,10 @@ import {
 } from "../onboarding/components/ListExport";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import twitterBanner from "../../../public/whitehatlady.png";
-import youtubeBanner from "../../../public/headsetman.png";
-import instagramBanner from "../../../public/whitehatlady.png";
-import tiktokBanner from "../../../public/redshirtlady.png";
 import middlebanner from "../../../public/middlebanner.png";
 
 export const HomePage = () => {
   const authentication = useSelector((state: RootState) => state.userToken);
-
-  const platforms = [
-    { social: "Twitter(X)", coverImg: twitterBanner.src },
-    { social: "Youtube", coverImg: youtubeBanner.src },
-    { social: "Instagram", coverImg: instagramBanner.src },
-    { social: "Tiktok", coverImg: tiktokBanner.src },
-  ];
 
   const defaultFilters = {
     priceRange: "",
@@ -81,7 +70,11 @@ export const HomePage = () => {
         </section>
       )}
 
-      <Influencers defaultFilters={defaultFilters} filters={filters} setFilters={setFilters} />
+      <Influencers
+        defaultFilters={defaultFilters}
+        filters={filters}
+        setFilters={setFilters}
+      />
 
       {authentication.isAuthenticated === false && <GetStarted />}
 
@@ -107,7 +100,7 @@ export const HomePage = () => {
         </section>
       )}
 
-      <CheckByPlatform platforms={platforms} />
+      <CheckByPlatform />
 
       {authentication.isAuthenticated === false && (
         <Features features={features} />

@@ -9,7 +9,7 @@ export const ReferPage = () => {
 
   return (
     <main className="">
-      <section className="w-full h-[48vh] xs:h-[35vh] sm:h-[40vh] md:h-[50vh] lg:h-[70vh]  bg-[url('/referbanner.png')] bg-cover bg-top relative">
+      <section className="w-full h-[48vh] xs:h-[35vh] sm:h-[40vh] md:h-[50vh] lg:h-[70vh] bg-[url('/referbanner.png')] bg-cover bg-top relative">
         <div
           style={{
             backgroundImage:
@@ -36,70 +36,56 @@ export const ReferPage = () => {
         </div>
       </section>
 
-      <section className="flex flex-col gap-8 md:gap-14 py-20 px-4 sm:px-10 md:px-24 lg:px-40 xl:px-52">
-        <span className="flex gap-10 sm:gap-0 justify-between items-center lg:px-6">
-          <div className="flex flex-col gap-0 items-center">
-            <h2 className="text-lg md:text-xl lg:text-2xl xl:text-[26px] font-bold">
+      <section className="flex flex-col lg:flex-row items-start lg:justify-between gap-8 md:gap-14 py-10 px-4 sm:px-10 md:px-[6rem]">
+        <div className="lg:w-[50%] w-full flex flex-col gap-3 justify-between lg:px-6">
+          <div className="flex flex-col border border-[#888] p-2 md:p-4 rounded-lg ">
+            <span className="text-lg lg:text-xl xl:text-[26px] font-medium">
               Total Commission
-            </h2>
-            <h1 className="text-[50px] sm:text-[60px] lg:text-[78px] xl:text-[80px] font-bold">
+            </span>
+            <span className="text-[50px] sm:text-[60px] lg:text-[78px] xl:text-[80px] font-bold">
               ${userData.balance.refferalBalance}
-            </h1>
+              <span className="text-[12px] lg:text-[18px]">.00</span>
+            </span>
           </div>
-          <div className="flex flex-col gap-0 items-center">
-            <h2 className="text-lg md:text-xl lg:text-2xl xl:text-[26px] font-bold">
+          <div className="flex flex-col border border-[#888] p-2 md:p-4 rounded-lg ">
+            <span className="text-lg lg:text-[20px] xl:text-[26px] font-medium">
               Total Referrals
-            </h2>
-            <h1 className="text-[50px] sm:text-[60px] lg:text-[78px] xl:text-[80px] font-bold">
-              {userData.referrals.totalReferred}
-            </h1>
+            </span>
+            <span className="text-[30px] sm:text-[50px] lg:text-[68px] xl:text-[70px] font-semibold">
+              {userData.referrals.totalReferred}{" "}
+              <span className="text-[16px] lg:text-[18px] font-normal text-[#888]">
+                {userData.referrals.totalReferred <= 1
+                  ? "Referral"
+                  : "Referrals"}
+              </span>
+            </span>
           </div>
-        </span>
+        </div>
 
-        <span className="flex flex-col items-center bg-gray-100 dark:bg-[#111827] rounded-2xl shadow-md dark:shadow-none shadow-gray-300 pt-5 md:pt-8 pb-12 md:pb-[70px] px-4 sm:px-12 md:px-16 lg:px-28 xl:px-32">
-          <div className="flex flex-col gap-5 w-full">
+        <div className="lg:w-[50%] flex flex-col items-center bg-gray-100 dark:bg-[#111827] rounded-xl shadow-md dark:shadow-none shadow-gray-300 ">
+          <div className="flex flex-col gap-5 w-full lg:p-[2rem] md:p-[1.5rem] p-[1rem]">
             <div className="flex flex-col gap-2">
               <p className="text-gray-700 dark:text-white text-sm md:text-base font-medium">
-                Invite friends through email
+                Personal Referral Code
               </p>
 
               <span className="flex w-full">
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  className="w-[90%] sm:flex-1 p-3 rounded-l-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm md:text-base"
-                />
-                <button className="p-3 px-4 sm:px-5 bg-primary text-white rounded-r-xl text-sm md:text-base font-semibold">
-                  Send
-                </button>
-              </span>
-            </div>
-
-            <div className="relative my-5 border-t w-full flex items-center justify-center">
-              <div className="w-full border-t border-[#888]"></div>
-              <span className="absolute bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-white px-4">
-                OR
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <p className="text-gray-700 dark:text-white text-sm md:text-base font-medium">
-                share your personal referral link
-              </p>
-
-              <span className="flex w-full">
-                <input
-                  type="text"
-                  placeholder="https://www.ihaven.vip/pe/qBR2zV"
-                  className="w-[90%] sm:flex-1 p-3 rounded-l-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm md:text-base"
-                />
-                <button className="p-3 px-4 sm:px-5 bg-primary text-white rounded-r-xl text-sm md:text-base font-semibold">
+                <div className="w-[90%] sm:flex-1 p-3 rounded-l-xl border border-gray-300 dark:border-[#888] font-semibold text-sm md:text-base">
+                  {userData.referrals.referralId}
+                </div>
+                <button className="p-3 px-4 sm:px-5 bg-primary text-white rounded-r-xl text-sm md:text-base font-medium">
                   Copy
                 </button>
               </span>
             </div>
+
+            <p>
+              Share your referral code with friends, and if an influencer signs
+              up successfully using your code, {`you'll`} earn{" "}
+              <b>2% of every sale they make!</b>
+            </p>
           </div>
-        </span>
+        </div>
       </section>
 
       <section className="mt-10 mb-20 px-2 md:px-10 lg:px-20">
@@ -122,8 +108,8 @@ export const ReferPage = () => {
               </span>
 
               <p className="text-sm md:text-base text-gray-600 dark:text-gray-400">
-                Invite your friends to join Influencer Haven via email, share
-                your unique referral link, or simply get the word out on social
+                Invite your friends to join Influencer Haven, share
+                your unique referral code, or simply get the word out on social
                 media platforms.
               </p>
             </div>
