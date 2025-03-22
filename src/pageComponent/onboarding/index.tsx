@@ -88,6 +88,8 @@ const Onboarding = () => {
     }
   };
 
+
+
   const handleGoBack = () => {
     setSelectedComponent(null);
     if (typeof window !== "undefined") {

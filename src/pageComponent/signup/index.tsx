@@ -56,6 +56,7 @@ const SignUp = () => {
   const dispatch = useAppDispatch();
 
   const verify = searchParams.get("verify");
+  const isRegularProfile = searchParams.get("isRegularProfile");
 
   useEffect(() => {
     const type = searchParams.get("type");
@@ -66,7 +67,10 @@ const SignUp = () => {
     if (verify === "verifyEmail") {
       setCurrentStep(2);
     }
-  }, [searchParams, verify]);
+    if (isRegularProfile === "regularProfile") {
+      setCurrentStep(3);
+    }
+  }, [searchParams, verify, isRegularProfile]);
 
   const { toast } = useToast();
   const router = useRouter();

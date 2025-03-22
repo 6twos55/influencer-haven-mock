@@ -48,6 +48,8 @@ const SignIn = () => {
               response.token.access
             }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
 
+            console.log(response);
+
             const expirationInSeconds =
               Math.floor(Date.now() / 1000) + response.token.expiresIn;
             document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
@@ -77,6 +79,16 @@ const SignIn = () => {
               } else {
                 router.push("/signup?verify=verifyEmail");
               }
+              if (userData.data.regularProfile === true) {
+                router.push("/");
+              } else {
+                router.push("/signup?isRegularProfile=regularProfile");
+              }
+              // if (userData.data.influencerSet === true) {
+              //   router.push("/");
+              // } else {
+              //   router.push("/signup?isInfluencerSet=influencerSet");
+              // }
             }
           } else {
             setLoading(false);
