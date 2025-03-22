@@ -33,7 +33,7 @@ import WithdrawDialog from "./components/Withdraw";
 
 const dailyChartData = [
   { month: "12 AM", income: 50, outgoing: 30 },
-  { month: "4 AM", income: 20, outgoing: 10 },
+  { month: "4 AM", income: 20, outgoing: 300 },
   { month: "8 AM", income: 150, outgoing: 80 },
   { month: "12 PM", income: 250, outgoing: 120 },
   { month: "4 PM", income: 180, outgoing: 90 },
@@ -57,6 +57,12 @@ const monthlyChartData = [
   { month: "April", income: 73, outgoing: 190 },
   { month: "May", income: 900, outgoing: 130 },
   { month: "June", income: 214, outgoing: 140 },
+  { month: "July", income: 214, outgoing: 500 },
+  { month: "August", income: 214, outgoing: 140 },
+  { month: "September", income: 214, outgoing: 140 },
+  { month: "October", income: 10, outgoing: 200 },
+  { month: "November", income: 340, outgoing: 6 },
+  { month: "December", income: 200, outgoing: 300 },
 ];
 
 const chartConfig = {
@@ -157,7 +163,7 @@ const BillsPaymentPage = () => {
         <span className="flex flex-col gap-2 lg:w-[44%] xl:w-[50%]">
           <p className="font-bold">Analytics</p>
 
-          <div className="flex flex-col gap-6 sm:gap-8 border border-gray-300 p-2 sm:p-3.5 rounded-[20px] sm:rounded-[26px] dark:bg-[#1a1a1a] dark:border-gray-500  overflow-x-scroll">
+          <div className="flex flex-col gap-6 sm:gap-8 border border-gray-300 p-2 sm:p-3.5 rounded-[20px] sm:rounded-[26px] dark:bg-[#1a1a1a] dark:border-gray-500">
             <span className="flex text-xs xs:text-[13px] xl:text-sm border border-gray-300 p-0.5 rounded-[14px] dark:border-gray-500">
               <div
                 onClick={() => handleChartChange("daily")}
@@ -185,71 +191,82 @@ const BillsPaymentPage = () => {
               </div>
             </span>
 
-            <ChartContainer config={chartConfig} className="h-64">
-              <LineChart
-                accessibilityLayer
-                data={
+            <span className="max-w-auto overflow-auto scrollable">
+              <ChartContainer
+                config={chartConfig}
+                className={`h-64 mb-1.5 sm:mb-2 ${
                   activeChart === "daily"
-                    ? dailyChartData
+                    ? "w-[450px] xs:w-[500px] sm:w-full"
                     : activeChart === "weekly"
-                    ? weeklyChartData
-                    : monthlyChartData
-                }
-                margin={{
-                  left: 0,
-                  right: 0,
-                }}
+                    ? "w-[450px] xs:w-[550px] sm:w-full"
+                    : "w-[690px] sm:w-[1000px]"
+                }`}
               >
-                <CartesianGrid vertical={false} />
-                <XAxis
-                  dataKey="month"
-                  tickLine={false}
-                  axisLine={false}
-                  tickMargin={8}
-                  tickFormatter={(value) => {
-                    if (activeChart === "daily") {
-                      return value.slice(0, 5);
-                    } else {
-                      return value.length > 3 ? value.slice(0, 3) : value;
-                    }
+                <LineChart
+                  accessibilityLayer
+                  data={
+                    activeChart === "daily"
+                      ? dailyChartData
+                      : activeChart === "weekly"
+                      ? weeklyChartData
+                      : monthlyChartData
+                  }
+                  margin={{
+                    left: 0,
+                    right: 0,
                   }}
-                />
-                <YAxis
-                  domain={[0, 1000]}
-                  tickLine={false}
-                  axisLine={false}
-                  tickMargin={10}
-                  ticks={[0, 200, 400, 600, 800, 1000]}
-                  tickFormatter={(value) => {
-                    if (value >= 1000) {
-                      return value % 1000 === 0
-                        ? `$${value / 1000}k`
-                        : `$${(value / 1000).toFixed(1)}k`;
-                    }
-                    return `$${value}`;
-                  }}
-                  width={50}
-                />
-                <ChartTooltip
-                  cursor={false}
-                  content={<ChartTooltipContent />}
-                />
-                <Line
-                  dataKey="income"
-                  type="monotone"
-                  stroke="var(--color-income)"
-                  strokeWidth={2}
-                  dot={false}
-                />
-                <Line
-                  dataKey="outgoing"
-                  type="monotone"
-                  stroke="var(--color-outgoing)"
-                  strokeWidth={2}
-                  dot={false}
-                />
-              </LineChart>
-            </ChartContainer>
+                >
+                  <CartesianGrid vertical={false} />
+                  <XAxis
+                    dataKey="month"
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    tickFormatter={(value) => {
+                      if (activeChart === "daily") {
+                        return value.slice(0, 5);
+                      } else {
+                        return value.length > 3 ? value.slice(0, 3) : value;
+                      }
+                    }}
+                  />
+                  <YAxis
+                    domain={[0, 1000]}
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={10}
+                    ticks={[0, 200, 400, 600, 800, 1000]}
+                    tickFormatter={(value) => {
+                      if (value >= 1000) {
+                        return value % 1000 === 0
+                          ? `$${value / 1000}k`
+                          : `$${(value / 1000).toFixed(1)}k`;
+                      }
+                      return `$${value}`;
+                    }}
+                    width={50}
+                  />
+                  <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent />}
+                  />
+                  <Line
+                    dataKey="income"
+                    type="monotone"
+                    stroke="var(--color-income)"
+                    strokeWidth={2}
+                    dot={false}
+                  />
+                  <Line
+                    dataKey="outgoing"
+                    type="monotone"
+                    stroke="var(--color-outgoing)"
+                    strokeWidth={2}
+                    dot={false}
+                  />
+                </LineChart>
+              </ChartContainer>
+            </span>
           </div>
         </span>
       </section>

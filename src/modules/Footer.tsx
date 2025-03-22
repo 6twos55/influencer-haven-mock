@@ -65,16 +65,16 @@ export default function Footer() {
           </h3>
           <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
-              <Link href="#">About Us</Link>
+              <Link href="/about">About Us</Link>
             </p>
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
-              <Link href="#">Asked Questions</Link>
+              <Link href="/#faq">Asked Questions</Link>
             </p>
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
-              <Link href="#">Our Influencers</Link>
+              <Link href="/influencers">Our Influencers</Link>
             </p>
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
-              <Link href="#">Careers</Link>
+              <Link href="/careers">Careers</Link>
             </p>
           </div>
         </div>
@@ -87,13 +87,13 @@ export default function Footer() {
               <Link href="#">Contact Us</Link>
             </p>
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
-              <Link href="#">How it Works</Link>
+              <Link href="/#how-it-works">How it Works</Link>
             </p>
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
-              <Link href="#">Our Services</Link>
+              <Link href="/services">Our Services</Link>
             </p>
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
-              <Link href="#">Terms & Conditions</Link>
+              <Link href="/terms-and-conditions">Terms & Conditions</Link>
             </p>
           </div>
         </div>
