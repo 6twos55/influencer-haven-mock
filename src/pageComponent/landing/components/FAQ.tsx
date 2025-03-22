@@ -12,10 +12,10 @@ interface FAQ {
 
 const FAQ = ({ faqs }: FAQ) => {
   return (
-    <section className="relative overflow-x-clip">
+    <section className="relative overflow-x-clip" id="faq">
       <div className="absolute right-0 -top-7 transform translate-x-1/3 -translate-y-1/2 w-[250px] h-[250px] sm:w-[300px] sm:h-[350px] md:w-[400px] md:h-[400px] lg:w-[450px] lg:h-[450px] bg-purple-500 rounded-full opacity-[0.4]  blur-[256px]"></div>
 
-      <div className="mt-28 sm:mt-32 md:mt-48 mb-20 sm:mb-24 md:mb-32 sm:px-6 md:px-10 lg:px-24 w-full flex flex-col">
+      <div className="pt-18 sm:pt-12 md:pt-18 mt-18 sm:mt-22 md:mt-38 mb-20 sm:mb-24 md:mb-32 sm:px-6 md:px-10 lg:px-24 w-full flex flex-col">
         <span className="mb-10 sm:mb-16 flex gap-0 sm:gap-3 lg:gap-4 items-end justify-center">
           <Image
             src={questionmarks}

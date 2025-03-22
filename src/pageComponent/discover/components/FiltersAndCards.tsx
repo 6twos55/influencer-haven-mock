@@ -203,7 +203,7 @@ export const FiltersAndCards = ({
   if (loading) return <Loading />;
 
   return (
-    <section className="">
+    <section>
       <div className="flex items-center md:hidden justify-between">
         <Drawer>
           <DrawerOverlay />

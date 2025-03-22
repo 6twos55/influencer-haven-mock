@@ -55,7 +55,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         ? localStorage.getItem("influencerStep")
         : null;
     return savedStep ? Number(savedStep) : 1;
-  };
+  }; 
 
   const [currentStep, setCurrentStep] = useState<number>(
     localstorageFunction()

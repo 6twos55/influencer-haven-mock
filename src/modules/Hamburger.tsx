@@ -8,6 +8,7 @@ import {
   SheetContent,
   SheetFooter,
   SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import Link from "next/link";
@@ -55,8 +56,10 @@ export default function Hamburger() {
         </div>
       </SheetTrigger>
 
-      <SheetContent className="bg-white dark:bg-[#121212] border-none px-3 sm:px-4 z-[120] flex flex-col justify-between w-[240px] sm:w-[300px]">
+      <SheetContent className="bg-white dark:bg-[#121212] border-none px-3 sm:px-4 z-[210] flex flex-col justify-between w-[240px] sm:w-[300px]">
         <SheetHeader>
+          <SheetTitle />
+          
           <div className="flex flex-col py-8 sm:py-10 gap-2">
             {navItems.map(({ href, icon: Icon, label }, index) => (
               <Link
