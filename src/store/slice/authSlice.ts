@@ -65,7 +65,7 @@ const initialState: UserState = {
   wallet: {
     currency: "",
     walletAddress: "",
-    walletBalance: "",
+    usdcBalance: 0,
   },
 };
 

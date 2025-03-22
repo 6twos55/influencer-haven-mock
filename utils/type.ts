@@ -181,7 +181,7 @@ export interface IsProfileComplete {
 export interface wallet {
   currency: string;
   walletAddress: string;
-  walletBalance: string;
+  usdcBalance: number;
 }
 
 export interface Referrals {
