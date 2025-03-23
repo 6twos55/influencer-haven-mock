@@ -1,7 +1,6 @@
 "use client";
 
 import { FaStar, FaStarHalfAlt } from "react-icons/fa";
-import Image, { StaticImageData } from "next/image";
 import { Button } from "@/components/ui/button";
 import React from "react";
 import { Star } from "lucide-react";

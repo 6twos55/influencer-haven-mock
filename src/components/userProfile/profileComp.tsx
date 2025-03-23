@@ -207,30 +207,27 @@ const UserProfileComponent = ({
                   onClick={messageStarter}
                   className="flex items-center cursor-pointer gap-2 text-white dark:text-black"
                 >
-                  {messageLoading ? (
-                    "Starting..."
-                  ) : (
-                    <>
-                      <PiChatCircleText /> Message
-                    </>
-                  )}
+                  <PiChatCircleText />
+                  <span className="hidden md:flex">
+                    {messageLoading ? "Starting..." : "Message"}
+                  </span>
                 </div>
               </Button>
             )}
           </div>
           <div className="flex flex-col md:flex-row w-full gap-4">
-            <div className="flex flex-col md:flex-row gap-4 flex-grow">
+            <div className="flex flex-col items-center justify-center md:items-start md:justify-normal md:flex-row gap-4 flex-grow">
               <div className="flex-shrink-0">
                 <AvatarComp
                   avatar={userData?.avatar || "/Profile_avatar_placeholder.png"}
                   isActive={userData?.isActive}
                   isShowActiveWord={true}
-                  className="h-[6rem] w-[6rem] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] group-hover:scale-[1.1] transition-transform duration-200"
+                  className="h-[6rem] w-[6rem] border border-[#888] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] group-hover:scale-[1.1] transition-transform duration-200"
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-col md:flex-row md:gap-2 md:items-center">
+              <div className="flex flex-col gap-2 items-center justify-center md:items-start md:justify-normal">
+                <div className="flex flex-col md:flex-row md:gap-2 md:items-center text-center md:text-start ">
                   {userData && userData.profile && (
                     <span className="font-medium line-clamp-1 text-[16px] font-raleway">
                       {userData.profile.firstname} {userData.profile.lastname}
@@ -252,9 +249,17 @@ const UserProfileComponent = ({
 
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2">
-                    <PiStarFill />
-                    <span className="font-medium text-[16px]">4.5</span>
-                    <span className="text-[#888] text-[14px] ">(40)</span>
+                    <PiStarFill color="#ffa72c" />
+                    {getInfluencerRateInfo && (
+                      <>
+                        <span className="font-medium text-[16px]">
+                          {getInfluencerRateInfo.averageRating}.0
+                        </span>
+                        <span className="text-[#888] text-[14px] ">
+                          ({getInfluencerRateInfo.totalReviews})
+                        </span>
+                      </>
+                    )}
                   </div>
                   <div className=" border border-r h-5"></div>
 
