@@ -15,6 +15,7 @@ export interface ValidationErrors {
   selectedCategory?: string;
   selectedDuration?: string;
   description?: string;
+  rating?: string;
 
   folderName?: string;
 }
@@ -44,6 +45,7 @@ export interface PaymentData {
 
 export interface UserProfileDataProps {
   email?: string;
+  id?: string;
   profile?: {
     username?: string;
     firstname?: string;
@@ -105,6 +107,25 @@ export type packageCardProps = {
   createdBy?: CreatedBy;
 };
 
+export type InfluencerRateInfo = {
+  averageRating?: number;
+  totalReviews?: number;
+  ratingDistribution?: {
+    1: number;
+    2: number;
+    3: number;
+    4: number;
+    5: number;
+  };
+};
+
+export type InfluencerReviewsProps = {
+  createdBy: CreatedBy;
+  rating: number;
+  message: string;
+  createdAt: string;
+};
+
 export type Filters = {
   priceRange: string;
   duration: string;
@@ -163,12 +184,19 @@ export type profilePropsComponent = {
   userData: UserProfileDataProps;
   packages: packageCardProps[];
   getFaqs: NewFaqData[];
+  getInfluencerRateInfo: InfluencerRateInfo;
   packagePaginationData: PaginationData;
+  paginationReviewsData: PaginationData;
+  getInfluencerReviews: InfluencerReviewsProps[];
+
   closeFunc?: () => void;
   fetchPackages?: () => void;
+  fetchInfluencerRateInfo?: () => void;
+  fetchInfluencerReviews?: () => void;
   fetchFaqs?: () => void;
   fetchUser?: () => void;
   pageChange: (value: number) => void;
+  pageChangeReviews: (value: number) => void;
   messageStarter?: () => void;
   messageLoading?: boolean;
 };

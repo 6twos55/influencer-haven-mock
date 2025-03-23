@@ -34,8 +34,8 @@ import { PiPackage } from "react-icons/pi";
 import { PiChatCircleText } from "react-icons/pi";
 import apiRequest from "../../../utils/apiRequest";
 import AvatarComp from "@/modules/AvatarComp";
-
-const counts: string[] = ["2.5k", "1.8k", "1.2k", "600", "300"];
+import CreateReview from "@/pageComponent/profile/components/CreateReview";
+import { Star } from "lucide-react";
 
 const UserProfileComponent = ({
   owned,
@@ -53,6 +53,12 @@ const UserProfileComponent = ({
   messageLoading,
   error,
   messageStarter,
+  getInfluencerRateInfo,
+  fetchInfluencerRateInfo,
+  paginationReviewsData,
+  getInfluencerReviews,
+  pageChangeReviews,
+  fetchInfluencerReviews,
 }: profilePropsComponent) => {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedFaqId, setSelectedFaqId] = useState<string | null>(null);
@@ -88,6 +94,10 @@ const UserProfileComponent = ({
     setSelectedFaqId(null);
     fetchFaqs?.();
   }, [fetchFaqs]);
+
+  const ratingCounts = Object.values(
+    getInfluencerRateInfo.ratingDistribution || {}
+  ).reverse();
 
   if (loading) {
     return <Loading />;
@@ -472,16 +482,46 @@ const UserProfileComponent = ({
         {userData && userData.accountType === "influencing" && (
           <>
             <div className="flex flex-col gap-[1rem]">
-              <Header label="Ratings and Reviews" />
+              <Header
+                label="Ratings and Reviews"
+                rightDisplay={
+                  <>
+                    {!owned && userData && getInfluencerRateInfo && (
+                      <CreateReview
+                        onClose={() => {
+                          fetchInfluencerRateInfo?.();
+                          fetchInfluencerReviews?.();
+                        }}
+                        influencer_avatar={
+                          userData.avatar || "/Profile_avatar_placeholder.png"
+                        }
+                        influencer_lastname={userData.profile?.lastname || ""}
+                        influencer_firstName={userData.profile?.firstname || ""}
+                        influencer_id={userData.id || ""}
+                        influencer_isActive={userData.isActive || false}
+                        influencer_averageRating={
+                          getInfluencerRateInfo.averageRating || 0
+                        }
+                      />
+                    )}
+                  </>
+                }
+                paragraph={
+                  owned
+                    ? "Your ratings and reviews are based on the quality of service provided by you."
+                    : "Ratings and reviews are based on the quality of service provided by the influencer."
+                }
+              />
               <div className="flex md:gap-[3rem] gap-[1rem] flex-col md:flex-row pb-[1rem] ">
                 <div className="md:pb-0 pb-[1.5rem] flex flex-col justify-center flex-[1] md:border-[#888888b2] md:border-r md:border-b-0 border-r-0 border-b">
                   <span className="font-medium">Total Reviews</span>
 
                   <div className="flex gap-2 mt-2 md:mt-3 items-center">
-                    <span className="font-semibold text-[2rem]">10.0k</span>
-                    <div className="px-1.5 rounded-full flex gap-1.5 items-center text-[12px] bg-[#c2ffc3b8]">
-                      21% <PiChartLineUp size={12} />
-                    </div>
+                    {getInfluencerRateInfo && (
+                      <span className="font-semibold text-[2rem]">
+                        {getInfluencerRateInfo.totalReviews || 0}.0
+                      </span>
+                    )}
                   </div>
                   <span className="text-[14px] text-[#888] ">
                     Growth in reviews over the years
@@ -493,8 +533,14 @@ const UserProfileComponent = ({
                     <span className="font-medium">Average Rating</span>
 
                     <div className="flex flex-col md:flex-row md:gap-2 mt-2 md:mt-3 md:items-center">
-                      <span className="font-semibold text-[2rem]">4.0k</span>
-                      <RenderStars rating={4} />
+                      {getInfluencerRateInfo && (
+                        <span className="font-semibold text-[2rem]">
+                          {getInfluencerRateInfo.averageRating || 0}.0
+                        </span>
+                      )}
+                      <RenderStars
+                        rating={getInfluencerRateInfo.averageRating || 0}
+                      />
                     </div>
                     <span className="text-[14px] text-[#888]">
                       Average rating over the years
@@ -502,50 +548,53 @@ const UserProfileComponent = ({
                   </div>
 
                   <div className="flex flex-1 md:gap-2 flex-col">
-                    {counts.map((count, index) => (
-                      <RatingRow key={index} rating={5 - index} count={count} />
-                    ))}
+                    {ratingCounts.map((count, index) => (
+                      <RatingRow
+                        key={index}
+                        rating={5 - index}
+                        count={count.toString()}
+                      />
+                    )) || []}
                   </div>
                 </div>
               </div>
 
               <div className="flex w-full overflow-x-scroll snap-x snap-mandatory gap-4 border-t-0 md:border-t border-[#888888b2] pt-[3rem]">
-                <ReviewCard
-                  userName="Edward James"
-                  userImage={btc}
-                  date="02-11-2024"
-                  rating={3.5}
-                  comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
-                  buttonLabel="Reply"
-                  onButtonClick={() => {}}
-                />
-                <ReviewCard
-                  userName="Edward James"
-                  userImage={btc}
-                  date="02-11-2024"
-                  rating={3.5}
-                  comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
-                  buttonLabel="Reply"
-                  onButtonClick={() => {}}
-                />
-                <ReviewCard
-                  userName="Austin Jones"
-                  userImage={btc}
-                  date="05-12-2024"
-                  rating={5}
-                  buttonLabel="Edit"
-                  onButtonClick={() => {}}
-                />
-                <ReviewCard
-                  userName="Austin Jones"
-                  userImage={btc}
-                  date="05-12-2024"
-                  rating={5}
-                  comment="Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt, quisquam labore doloremque totam quis modi explicabo perferendis eum suscipit itaque ex quod nam accusantium corrupti similique aliquam, corporis quia? Excepturi?"
-                  buttonLabel="Edit"
-                  onButtonClick={() => {}}
-                />
+                {getInfluencerReviews && getInfluencerReviews.length > 0 ? (
+                  <>
+                    {getInfluencerReviews.map((review, index) => (
+                      <ReviewCard
+                        key={index}
+                        userName={`${review.createdBy.profile.firstname} ${review.createdBy.profile.lastname}`}
+                        userImage={
+                          review.createdBy.avatar ||
+                          "/Profile_avatar_placeholder.png"
+                        }
+                        date={review.createdAt}
+                        rating={review.rating}
+                        comment={review.message}
+                        isActive={review.createdBy.isActive || false}
+                      />
+                    ))}
+                  </>
+                ) : (
+                  <EmptyState
+                    icon={<Star size={32} fill="#888" stroke="none" />}
+                    header="No Reviews Found"
+                    paragraph="No reviews available."
+                    height="fit"
+                  />
+                )}
               </div>
+              {getInfluencerReviews && getInfluencerReviews.length > 0 && (
+                <div className="mt-8 flex justify-center">
+                  <PaginationComp
+                    currentPage={paginationReviewsData.currentPage}
+                    totalPages={paginationReviewsData.totalPages}
+                    onPageChange={pageChangeReviews}
+                  />
+                </div>
+              )}
             </div>
           </>
         )}

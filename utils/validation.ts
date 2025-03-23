@@ -12,9 +12,10 @@ export const validateInputs = (data: {
   priceValue?: string;
   selectedPlatform?: string;
   selectedCategory?: string;
-  selectedDuration?: number;
+  selectedDuration?: string;
   description?: string;
   folderName?: string;
+  rating?: string;
 }): ValidationErrors => {
   const errors: ValidationErrors = {};
 
@@ -111,6 +112,11 @@ export const validateInputs = (data: {
   if ("folderName" in data) {
     if (!data.folderName) {
       errors.folderName = "Folder Name cannot be left blank";
+    }
+  }
+  if ("rating" in data) {
+    if (!data.rating) {
+      errors.rating = "Rating cannot be left empty";
     }
   }
 

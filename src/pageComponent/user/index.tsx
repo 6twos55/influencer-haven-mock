@@ -3,6 +3,8 @@ import { useToast } from "@/hooks/use-toast";
 import React, { useEffect, useState } from "react";
 import {
   GetMyFaq,
+  InfluencerRateInfo,
+  InfluencerReviewsProps,
   packageCardProps,
   PaginationData,
   UserProfileDataProps,
@@ -22,6 +24,11 @@ const ViewUser = () => {
 
   const [newUserprofileData, setNewUserProfileData] =
     useState<UserProfileDataProps>({});
+  const [getInfluencerRateInfo, setGetInfluencerRateInfo] =
+    useState<InfluencerRateInfo>({});
+  const [getInfluencerReviews, setGetInfluencerReviews] = useState<
+    InfluencerReviewsProps[]
+  >([]);
 
   const [getFaq, setGetFaq] = useState<GetMyFaq[]>([]);
 
@@ -32,6 +39,13 @@ const ViewUser = () => {
     totalPages: 1,
     pageSize: 10,
   });
+  const [paginationReviewsData, setPaginationReviewsData] =
+    useState<PaginationData>({
+      totalItems: 0,
+      currentPage: 1,
+      totalPages: 1,
+      pageSize: 10,
+    });
 
   const fetchUserData = async () => {
     try {
@@ -42,6 +56,46 @@ const ViewUser = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const fetchInfluencerRateInfoData = async () => {
+    try {
+      const response = await apiRequest("GET", `/rate/${id}`);
+      setGetInfluencerRateInfo(response.data);
+    } catch (err) {
+      setError("Failed to fetch reviews data");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchInfluencerReviewsData = (page: number = 1) => {
+    apiRequest("GET", `/rate/reviews/${id}page=${page}`)
+      .then((res) => {
+        if (res.success === true) {
+          setGetInfluencerReviews(res.data.results);
+          console.log(res);
+          setPaginationReviewsData(res.data.pagination);
+        }
+
+        if (res.success === false) {
+          toast({
+            title: "Error",
+            description: `An unexpected error occurred. Please try again. ${res.message}`,
+            variant: "destructive",
+          });
+        }
+      })
+      .catch((err) => {
+        toast({
+          title: "Error",
+          description: `An unexpected error occurred. Please try again. ${err}`,
+          variant: "destructive",
+        });
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const fetchPackageData = (page: number = 1) => {
@@ -84,7 +138,13 @@ const ViewUser = () => {
   };
 
   const initializeData = async () => {
-    await Promise.all([fetchUserData(), fetchFAQData(), fetchPackageData(1)]);
+    await Promise.all([
+      fetchUserData(),
+      fetchFAQData(),
+      fetchPackageData(1),
+      fetchInfluencerRateInfoData(),
+      fetchInfluencerReviewsData(1),
+    ]);
   };
 
   useEffect(() => {
@@ -100,6 +160,11 @@ const ViewUser = () => {
   const handlePageChange = (newPage: number) => {
     if (newPage >= 1 && newPage <= paginationData.totalPages) {
       setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
+    }
+  };
+  const handleReviewsPageChange = (newPage: number) => {
+    if (newPage >= 1 && newPage <= paginationReviewsData.totalPages) {
+      setPaginationReviewsData((prev) => ({ ...prev, currentPage: newPage }));
     }
   };
 
@@ -145,6 +210,12 @@ const ViewUser = () => {
         fetchUserData();
       }}
       messageStarter={conversationStarter}
+      getInfluencerRateInfo={getInfluencerRateInfo}
+      fetchInfluencerRateInfo={fetchInfluencerRateInfoData}
+      paginationReviewsData={paginationReviewsData}
+      fetchInfluencerReviews={fetchInfluencerReviewsData}
+      getInfluencerReviews={getInfluencerReviews}
+      pageChangeReviews={handleReviewsPageChange}
     />
   );
 };

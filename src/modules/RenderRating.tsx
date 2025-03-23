@@ -3,6 +3,37 @@
 import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import Image, { StaticImageData } from "next/image";
 import { Button } from "@/components/ui/button";
+import React from "react";
+import { Star } from "lucide-react";
+import AvatarComp from "./AvatarComp";
+
+interface StarRatingProps {
+  rating: number;
+  onRatingChange: (rating: number) => void;
+}
+
+const StarRating: React.FC<StarRatingProps> = ({ rating, onRatingChange }) => {
+  return (
+    <div className="flex items-center gap-1">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <button
+          key={star}
+          type="button"
+          onClick={() => onRatingChange(star)}
+          className="focus:outline-none"
+        >
+          <Star
+            size={24}
+            fill={star <= rating ? "#ffa72c" : "gray"}
+            stroke="none"
+          />
+        </button>
+      ))}
+    </div>
+  );
+};
+
+export default StarRating;
 
 export function RenderStars({ rating }: { rating: number }) {
   const fullStars = Math.floor(rating);
@@ -56,19 +87,20 @@ export function RatingRow({ rating, count }: RatingRowProps) {
           flex: flexValue,
         }}
       ></div>{" "}
-      <span className="text-[13px]">{count}</span>
+      <span className="text-[13px]">{count || "0"}</span>
     </div>
   );
 }
 
 interface ReviewCardProps {
   userName: string;
-  userImage: StaticImageData;
+  userImage: string;
   date: string;
   rating: number;
   comment?: string;
-  buttonLabel: string;
-  onButtonClick: () => void;
+  isActive?: boolean;
+  buttonLabel?: string;
+  onButtonClick?: () => void;
 }
 export function ReviewCard({
   userName,
@@ -76,6 +108,7 @@ export function ReviewCard({
   date,
   rating,
   comment,
+  isActive,
   buttonLabel,
   onButtonClick,
 }: ReviewCardProps) {
@@ -90,15 +123,20 @@ export function ReviewCard({
             className="h-[4.5rem] w-[4.5rem] object-cover rounded-lg"
             alt=""
           />
+          <AvatarComp
+            avatar={userImage}
+            isActive={isActive}
+            className="h-[4.5rem] w-[4.5rem]"
+          />
           <div className="flex flex-col gap-1">
             <span className="font-medium">{userName}</span>
             <RenderStars rating={rating} />
             <span className="text-[13px] text-[#888]">{date}</span>
           </div>
         </div>
-        <Button onClick={onButtonClick} variant="ghost">
+        {/* <Button onClick={onButtonClick} variant="ghost">
           {buttonLabel}
-        </Button>
+        </Button> */}
       </div>
       <span className="text-[13px]">{comment}</span>
     </div>
