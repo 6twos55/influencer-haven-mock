@@ -108,7 +108,7 @@ const CreatePackage = ({ onClose }: { onClose?: () => void }) => {
         priceValue,
         selectedPlatform,
         selectedCategory,
-        selectedDuration,
+        selectedDuration: selectedDuration.toString(),
         description,
       });
       const requiredFields = [
