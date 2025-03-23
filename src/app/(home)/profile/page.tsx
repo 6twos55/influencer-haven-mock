@@ -71,11 +71,10 @@ const Profile = () => {
   };
 
   const fetchInfluencerReviewsData = (page: number = 1) => {
-    apiRequest("GET", `/rate/reviews/${newUserprofileData.id}page=${page}`)
+    apiRequest("GET", `/rate/reviews/${newUserprofileData.id}?page=${page}`)
       .then((res) => {
         if (res.success === true) {
           setGetInfluencerReviews(res.data.results);
-          console.log(res);
           setPaginationReviewsData(res.data.pagination);
         }
 

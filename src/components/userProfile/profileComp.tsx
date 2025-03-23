@@ -570,6 +570,7 @@ const UserProfileComponent = ({
                           review.createdBy.avatar ||
                           "/Profile_avatar_placeholder.png"
                         }
+                        id={review.createdBy._id}
                         date={review.createdAt}
                         rating={review.rating}
                         comment={review.message}

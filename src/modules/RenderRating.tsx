@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import React from "react";
 import { Star } from "lucide-react";
 import AvatarComp from "./AvatarComp";
+import Link from "next/link";
 
 interface StarRatingProps {
   rating: number;
@@ -66,11 +67,11 @@ type RatingRowProps = {
 
 export function RatingRow({ rating, count }: RatingRowProps) {
   const progressBarColors = [
-    "#fcb3b3",
-    "#d0fff6",
-    "#f6d0ff",
-    "#d0e5ff",
-    "#cfffd0",
+    "#ff6b6b",
+    "#ffd166",
+    "#073b4c",
+    "#118ab2",
+    "#06d6a0",
   ];
   const progressBarColor = progressBarColors[rating - 1];
 
@@ -100,6 +101,7 @@ interface ReviewCardProps {
   comment?: string;
   isActive?: boolean;
   buttonLabel?: string;
+  id?: string;
   onButtonClick?: () => void;
 }
 export function ReviewCard({
@@ -109,29 +111,32 @@ export function ReviewCard({
   rating,
   comment,
   isActive,
+  id,
   buttonLabel,
   onButtonClick,
 }: ReviewCardProps) {
+  const formattedDate = new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
   return (
     <div className="snap-center flex-shrink-0 w-full sm:w-1/2 lg:w-1/4 flex flex-col gap-2">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2">
-          <Image
-            src={userImage}
-            height={1000}
-            width={1000}
-            className="h-[4.5rem] w-[4.5rem] object-cover rounded-lg"
-            alt=""
-          />
           <AvatarComp
             avatar={userImage}
             isActive={isActive}
             className="h-[4.5rem] w-[4.5rem]"
           />
           <div className="flex flex-col gap-1">
-            <span className="font-medium">{userName}</span>
+            <Link className="hover:underline" href={`/user/${id}`}>
+              <span className="font-medium">{userName}</span>
+            </Link>
+
             <RenderStars rating={rating} />
-            <span className="text-[13px] text-[#888]">{date}</span>
+            <span className="text-[13px] text-[#888]">{formattedDate}</span>
           </div>
         </div>
         {/* <Button onClick={onButtonClick} variant="ghost">
