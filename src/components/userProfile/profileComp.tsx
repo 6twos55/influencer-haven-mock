@@ -253,10 +253,10 @@ const UserProfileComponent = ({
                     {getInfluencerRateInfo && (
                       <>
                         <span className="font-medium text-[16px]">
-                          {getInfluencerRateInfo.averageRating}.0
+                          {getInfluencerRateInfo.averageRating || 0}
                         </span>
-                        <span className="text-[#888] text-[14px] ">
-                          ({getInfluencerRateInfo.totalReviews})
+                        <span className="text-[#888] text-[14px]">
+                          ({getInfluencerRateInfo.totalReviews || 0})
                         </span>
                       </>
                     )}
@@ -540,7 +540,7 @@ const UserProfileComponent = ({
                     <div className="flex flex-col md:flex-row md:gap-2 mt-2 md:mt-3 md:items-center">
                       {getInfluencerRateInfo && (
                         <span className="font-semibold text-[2rem]">
-                          {getInfluencerRateInfo.averageRating || 0}.0
+                          {getInfluencerRateInfo.averageRating || 0.0}
                         </span>
                       )}
                       <RenderStars
