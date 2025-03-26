@@ -30,6 +30,8 @@ import { Dialog } from "@/components/ui/dialog";
 import { DialogTrigger } from "@radix-ui/react-dialog";
 import PaymentDialog from "./components/PaymentDialog";
 import WithdrawDialog from "./components/Withdraw";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 const dailyChartData = [
   { month: "12 AM", income: 50, outgoing: 30 },
@@ -77,6 +79,7 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const BillsPaymentPage = () => {
+  const authentication = useSelector((state: RootState) => state.auth);
   const [activeChart, setActiveChart] = useState("daily");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState("2024");
@@ -109,7 +112,7 @@ const BillsPaymentPage = () => {
                 </span>
 
                 <h3 className="text-2xl xs:text-[28px] sm:text-3xl font-bold">
-                  $0.00
+                  ${authentication.wallet.usdcBalance.toLocaleString()}
                 </h3>
               </div>
 
@@ -287,7 +290,7 @@ const BillsPaymentPage = () => {
             <Button className="!text-sm sm:text-[15px]">Deposit</Button>
           </DialogTrigger>
 
-          <PaymentDialog />
+          <PaymentDialog address={authentication.wallet.walletAddress} />
         </Dialog>
       </span>
 

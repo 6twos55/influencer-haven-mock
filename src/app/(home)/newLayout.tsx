@@ -2,33 +2,14 @@
 import { useEffect } from "react";
 import { RootState } from "@/store";
 import { useSelector } from "react-redux";
-import apiRequest from "../../../utils/apiRequest";
-import { useAppDispatch } from "@/store/hooks";
-import { setFolders } from "@/store/slice/folderSlice";
-import { setUser } from "@/store/slice/authSlice";
+import { useGlobalState } from "@/modules/GlobalState";
 
 export default function NewLayout({ children }: { children: React.ReactNode }) {
   const authentication = useSelector((state: RootState) => state.userToken);
-  const dispatch = useAppDispatch();
 
-  const fetchUserData = async () => {
-    try {
-      const response = await apiRequest("GET", "/user");
-      dispatch(setUser({ ...response.data, isAuthenticated: true }));
-    } catch (err) {
-    } finally {
-    }
-  };
+  const {fetchSaveFolder, fetchUserData} = useGlobalState();
 
-  const fetchSaveFolder = () => {
-    apiRequest("GET", "/save/folder").then((res) => {
-      if (res.success) {
-        dispatch(setFolders(res.data.results));
-      }
-    });
-  };
-
-  const initializeData = async () => {
+  const initializeData: () => Promise<void> = async () => {
     await Promise.all([fetchUserData(), fetchSaveFolder()]);
   };
 
@@ -36,7 +17,7 @@ export default function NewLayout({ children }: { children: React.ReactNode }) {
     if (authentication.isAuthenticated === true) {
       let mounted = true;
       if (mounted) {
-        // initializeData();
+        initializeData();
       }
       return () => {
         mounted = false;

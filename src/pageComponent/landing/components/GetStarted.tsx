@@ -7,7 +7,7 @@ const GetStarted = () => {
     {
       main: "Influencers",
       description:
-        "Connect with top influencers in your niche who engage with your content, building trust and targeted campaigns for your brand.",
+        "Partner with top influencers to create engaging content, building trust and delivering targeted campaigns for your brand.",
     },
     {
       main: "Services",
