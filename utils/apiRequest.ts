@@ -18,7 +18,7 @@ export default async function apiRequest(
       "Content-Type": "application/json",
       ...(cookie?.value && { Authorization: `Bearer ${cookie.value}` }),
     };
-
+ 
     const response = await axios({
       method,
       url,
