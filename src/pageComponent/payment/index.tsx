@@ -82,6 +82,7 @@ const BillsPaymentPage = () => {
   const authentication = useSelector((state: RootState) => state.auth);
   const [activeChart, setActiveChart] = useState("daily");
   const [isOpen, setIsOpen] = useState(false);
+  const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState("2024");
 
   const handleChartChange = (chart: string) => {
@@ -93,9 +94,16 @@ const BillsPaymentPage = () => {
 
   return (
     <main className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
-      <div className="text-2xl xs:text-[28px] sm:text-3xl lg:text-4xl mb-8 md:mb-10 font-bold">
-        Bills and Payments
-      </div>
+      <span className="flex flex-col gap-1.5 sm:gap-2.5 mb-8 sm:mb-12 md:mb-14">
+        <div className="text-2xl xs:text-[28px] sm:text-3xl lg:text-4xl font-bold">
+          Bills and Payments
+        </div>
+
+        <p className="text-[13px] sm:text-[15px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
+          You'll find all your transactions info here once you recieve
+          your first payment.
+        </p>
+      </span>
 
       <section className="flex flex-col lg:flex-row gap-6 md:gap-8 xl:gap-10 mb-10">
         <span className="flex flex-col sm:flex-row gap-4 md:gap-6 lg:gap-8 xl:gap-10 sm:h-[265px] lg:w-[56%] xl:w-[50%]">
@@ -275,14 +283,14 @@ const BillsPaymentPage = () => {
       </section>
 
       <span className="flex gap-2 xs:gap-3 justify-start xs:justify-end mb-10 md:mb-8">
-        <Dialog>
+        <Dialog open={isWithdrawOpen} onOpenChange={setIsWithdrawOpen}>
           <DialogTrigger asChild>
             <Button className="!text-sm sm:text-[15px]">
               Withdraw balance
             </Button>
           </DialogTrigger>
 
-          <WithdrawDialog />
+          <WithdrawDialog isWithdrawOpen={isWithdrawOpen} />
         </Dialog>
 
         <Dialog>
