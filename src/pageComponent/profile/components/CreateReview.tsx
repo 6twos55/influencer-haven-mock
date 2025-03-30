@@ -125,7 +125,7 @@ const CreateReview = ({
               <div className="flex items-center gap-2">
                 <Star size={16} fill="#ffa72c" stroke="none" />
                 <span className="text-[14px] font-medium">
-                  {influencer_averageRating}.0
+                  {influencer_averageRating}
                 </span>
               </div>
             </div>

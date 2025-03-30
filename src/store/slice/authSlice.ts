@@ -35,6 +35,7 @@ const initialState: UserState = {
     lastname: "",
     mobileNumber: "",
     gender: "",
+    averageRating: 0,
   },
   balance: {
     refferalBalance: 0,

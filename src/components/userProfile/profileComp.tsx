@@ -36,6 +36,8 @@ import apiRequest from "../../../utils/apiRequest";
 import AvatarComp from "@/modules/AvatarComp";
 import CreateReview from "@/pageComponent/profile/components/CreateReview";
 import { Star } from "lucide-react";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 const UserProfileComponent = ({
   owned,
@@ -70,6 +72,7 @@ const UserProfileComponent = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const descriptionRef = useRef<HTMLDivElement>(null);
+  const storeUserData = useSelector((state: RootState) => state.auth);
 
   useEffect(() => {
     if (descriptionRef.current) {
@@ -250,15 +253,13 @@ const UserProfileComponent = ({
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2">
                     <PiStarFill color="#ffa72c" />
+                    <span className="font-medium text-[16px]">
+                      {storeUserData.profile?.averageRating || 0}
+                    </span>
                     {getInfluencerRateInfo && (
-                      <>
-                        <span className="font-medium text-[16px]">
-                          {getInfluencerRateInfo.averageRating || 0}
-                        </span>
-                        <span className="text-[#888] text-[14px]">
-                          ({getInfluencerRateInfo.totalReviews || 0})
-                        </span>
-                      </>
+                      <span className="text-[#888] text-[14px]">
+                        ({getInfluencerRateInfo.totalReviews || 0})
+                      </span>
                     )}
                   </div>
                   <div className=" border border-r h-5"></div>
@@ -540,7 +541,8 @@ const UserProfileComponent = ({
                     <div className="flex flex-col md:flex-row md:gap-2 mt-2 md:mt-3 md:items-center">
                       {getInfluencerRateInfo && (
                         <span className="font-semibold text-[2rem]">
-                          {getInfluencerRateInfo.averageRating || 0.0}
+                          {getInfluencerRateInfo.averageRating?.toFixed(2) ||
+                            0.0}
                         </span>
                       )}
                       <RenderStars

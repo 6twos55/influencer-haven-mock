@@ -13,9 +13,10 @@ export default async function apiRequest(
     const cookie = (await cookies()).get("Access");
     const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}${path}`;
 
-
     const headers = {
       "Content-Type": "application/json",
+      Origin: "https://staging.ihaven.vip",
+
       ...(cookie?.value && { Authorization: `Bearer ${cookie.value}` }),
     };
 
@@ -32,7 +33,6 @@ export default async function apiRequest(
       ...response.data,
     };
   } catch (error: unknown) {
-
     if (axios.isAxiosError(error)) {
       if (error.response?.status !== 500) {
         return {
