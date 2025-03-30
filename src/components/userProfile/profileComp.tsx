@@ -254,7 +254,7 @@ const UserProfileComponent = ({
                   <div className="flex items-center gap-2">
                     <PiStarFill color="#ffa72c" />
                     <span className="font-medium text-[16px]">
-                      {storeUserData.profile.averageRating || 0}
+                      {storeUserData.profile?.averageRating || 0}
                     </span>
                     {getInfluencerRateInfo && (
                       <span className="text-[#888] text-[14px]">
@@ -541,7 +541,8 @@ const UserProfileComponent = ({
                     <div className="flex flex-col md:flex-row md:gap-2 mt-2 md:mt-3 md:items-center">
                       {getInfluencerRateInfo && (
                         <span className="font-semibold text-[2rem]">
-                          {getInfluencerRateInfo.averageRating || 0.0}
+                          {getInfluencerRateInfo.averageRating?.toFixed(2) ||
+                            0.0}
                         </span>
                       )}
                       <RenderStars

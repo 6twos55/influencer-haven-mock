@@ -92,6 +92,8 @@ export function RatingRow({ rating, count }: RatingRowProps) {
   );
 }
 
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/index";
 interface ReviewCardProps {
   userName: string;
   userImage: string;
@@ -114,6 +116,8 @@ export function ReviewCard({
   buttonLabel,
   onButtonClick,
 }: ReviewCardProps) {
+  const userData = useSelector((state: RootState) => state.auth);
+
   const formattedDate = new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -130,9 +134,16 @@ export function ReviewCard({
             className="h-[4.5rem] w-[4.5rem]"
           />
           <div className="flex flex-col gap-1">
-            <Link className="hover:underline" href={`/user/${id}`}>
+            {/* <Link
+              className="hover:underline"
+              href={
+                userData.id === id
+                  ? { pathname: "/profile" }
+                  : { pathname: `/user/${id}` }
+              }
+            > */}
               <span className="font-medium">{userName}</span>
-            </Link>
+            {/* </Link> */}
 
             <RenderStars rating={rating} />
             <span className="text-[13px] text-[#888]">{formattedDate}</span>
