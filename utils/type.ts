@@ -87,6 +87,7 @@ export interface Profile {
   lastname?: string;
   mobileNumber?: string;
   gender?: string;
+  averageRating?: number;
 }
 
 type CreatedBy = {

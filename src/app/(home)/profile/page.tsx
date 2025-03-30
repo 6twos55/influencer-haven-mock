@@ -12,6 +12,8 @@ import {
 } from "../../../../utils/type";
 import apiRequest from "../../../../utils/apiRequest";
 import { useToast } from "@/hooks/use-toast";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 const Profile = () => {
   const { toast } = useToast();
@@ -44,6 +46,9 @@ const Profile = () => {
     pageSize: 10,
   });
 
+  const userData = useSelector((state: RootState) => state.auth);
+  const profileId = userData.id;
+
   const fetchUserData = async () => {
     try {
       const response = await apiRequest("GET", "/user");
@@ -59,10 +64,10 @@ const Profile = () => {
     try {
       const response = await apiRequest(
         "GET",
-        `/rate/${newUserprofileData.id}`
+        `/rate/${profileId}`
       );
-      setGetInfluencerRateInfo(response);
-      console.log(response);
+      setGetInfluencerRateInfo(response.data);
+      console.log(response.data);
     } catch (err) {
       setError("Failed to fetch reviews data");
     } finally {
@@ -71,7 +76,7 @@ const Profile = () => {
   };
 
   const fetchInfluencerReviewsData = (page: number = 1) => {
-    apiRequest("GET", `/rate/reviews/${newUserprofileData.id}?page=${page}`)
+    apiRequest("GET", `/rate/reviews/${profileId}?page=${page}`)
       .then((res) => {
         if (res.success === true) {
           setGetInfluencerReviews(res.data.results);
