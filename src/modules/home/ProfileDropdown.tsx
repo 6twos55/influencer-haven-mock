@@ -93,8 +93,8 @@ export default function ProfileDropdown() {
           </h6>
           <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
             {userData.accountType === "influencing"
-              ? "influencer Account"
-              : "Seeker Account"}
+              ? "influencer"
+              : "Seeker"}
           </p>
         </span>
       </DropdownMenuLabel>
