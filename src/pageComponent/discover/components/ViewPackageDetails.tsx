@@ -12,6 +12,8 @@ import { IoBookmarkOutline } from "react-icons/io5";
 import { RenderStars } from "@/modules/RenderRating";
 import AvatarComp from "@/modules/AvatarComp";
 import Link from "next/link";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 interface ViewPackageDetailsProps {
   open: boolean;
@@ -70,6 +72,8 @@ export default function ViewPackageDetails({
   description,
   isActive,
 }: ViewPackageDetailsProps) {
+  const userData = useSelector((state: RootState) => state.auth);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[75%] max-h-[100dvh] md:max-h-[80vh] p-0">
@@ -118,14 +122,16 @@ export default function ViewPackageDetails({
                   </div>
                 </div>
 
-                <div className="space-y-3">
-                  <Button
-                    asChild
-                    className="w-full bg-[#9333EA] hover:bg-[#7928CA]"
-                  >
-                    <Link href={`/package-order/${id}`}>Book now</Link>
-                  </Button>
-                </div>
+                {userData.id === createdById ? null : (
+                  <div className="space-y-3">
+                    <Button
+                      asChild
+                      className="w-full bg-[#9333EA] hover:bg-[#7928CA]"
+                    >
+                      <Link href={`/package-order/${id}`}>Book now</Link>
+                    </Button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
