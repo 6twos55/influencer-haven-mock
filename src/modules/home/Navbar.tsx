@@ -40,7 +40,7 @@ export default function Navbar() {
   const isHomePage = pathname === "/";
 
   let notificationCount = 0,
-    messagesCount = 4,
+    messagesCount = 0,
     bookMarkCount = 0;
 
   useEffect(() => {
@@ -134,9 +134,10 @@ export default function Navbar() {
           className="flex space-x-7 lg:space-x-12 md:text-[13px] lg:text-[14.5px]"
           style={{ letterSpacing: "0.3px" }}
         >
-          <Link href="/services">Services</Link>
           <Link href="/discover">Discover</Link>
           <Link href="/#how-it-works">How it Works</Link>
+          <Link href="/#faq">FAQ</Link>
+
           {/* <Link href="/job-board">Job Board</Link> */}
         </span>
 
