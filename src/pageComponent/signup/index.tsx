@@ -56,7 +56,6 @@ const SignUp = () => {
   const dispatch = useAppDispatch();
 
   const verify = searchParams.get("verify");
-  const isRegularProfile = searchParams.get("isRegularProfile");
 
   useEffect(() => {
     const type = searchParams.get("type");
@@ -67,10 +66,7 @@ const SignUp = () => {
     if (verify === "verifyEmail") {
       setCurrentStep(2);
     }
-    if (isRegularProfile === "regularProfile") {
-      setCurrentStep(3);
-    }
-  }, [searchParams, verify, isRegularProfile]);
+  }, [searchParams, verify]);
 
   const { toast } = useToast();
   const router = useRouter();
@@ -147,6 +143,10 @@ const SignUp = () => {
         document.cookie = `Access=${
           res.data.token.access
         }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
+
+        const expirationInSeconds =
+          Math.floor(Date.now() / 1000) + res.data.token.expiresIn;
+        document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${res.data.token.expiresIn}; samesite=strict`;
 
         dispatch(
           setUser({
@@ -322,22 +322,6 @@ const SignUp = () => {
 
       setAvatar(base64String);
       setAvatarUpload(uploadResponse.data);
-
-      const newAvatarPayload = { avatar: avatarUpload };
-      const response = await apiRequest("PATCH", "/user", newAvatarPayload);
-
-      if (response.success) {
-        dispatch(
-          setUser({
-            avatar: response.avatar,
-          })
-        );
-
-        toast({
-          title: "Success",
-          description: "Profile picture updated successfully",
-        });
-      }
     } catch (error: any) {
       toast({
         title: "Upload Failed",
@@ -369,10 +353,13 @@ const SignUp = () => {
       setLoading(true);
 
       const payload = {
+        avatar: avatarUpload,
         firstname: firstname.trim(),
         lastname: lastname.trim(),
         username: username.trim(),
       };
+
+      console.log(payload);
 
       const res = await apiRequest("PATCH", "/user", payload);
 

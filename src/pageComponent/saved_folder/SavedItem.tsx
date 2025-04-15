@@ -86,7 +86,7 @@ const SavedItem = () => {
     <div className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
       <div className="flex justify-between items-center">
         <div className="lg:text-[3rem] md:text-[2rem] text-[1rem] font-medium">
-          {folderData.folderName}{" "}
+          {folderData.folderName || ""}{" "}
           <span className="text-[#888] lg:text-[2rem] md:text-[2rem] text-[1rem]">
             ({folderData.savedContent?.length || 0})
           </span>
