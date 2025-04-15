@@ -16,6 +16,7 @@ import { getUrl } from "../../../utils/geturl";
 import { useAppDispatch } from "@/store/hooks";
 import { setUser } from "@/store/slice/authSlice";
 import google_logo from "../../../public/google_icon.svg";
+import { setToken } from "@/store/slice/userTokenSlice";
 
 interface ReferralCodeChangeEvent {
   target: {
@@ -359,8 +360,6 @@ const SignUp = () => {
         username: username.trim(),
       };
 
-      console.log(payload);
-
       const res = await apiRequest("PATCH", "/user", payload);
 
       if (res.success) {
@@ -368,6 +367,10 @@ const SignUp = () => {
           title: "Profile Complete",
           description: "Your profile has been set up successfully!",
         });
+        if (res.success) {
+          dispatch(setUser({ ...res.data, isAuthenticated: true }));
+          dispatch(setToken({ ...res.data, isAuthenticated: true }));
+        }
         if (typeof window !== "undefined") {
           localStorage.removeItem("signupStep");
         }

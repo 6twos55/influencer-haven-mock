@@ -25,6 +25,7 @@ import { CoinOption, PaymentData } from "../../../../utils/type";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/store/hooks";
 import { setUser } from "@/store/slice/authSlice";
+import { setToken } from "@/store/slice/userTokenSlice";
 
 interface InfluencerProps {
   goBack: () => void;
@@ -430,6 +431,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
     if (userData.success) {
       dispatch(setUser({ ...userData.data, isAuthenticated: true }));
+      dispatch(setToken({ ...userData.data, isAuthenticated: true }));
     }
   };
 

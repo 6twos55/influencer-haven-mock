@@ -730,7 +730,6 @@ export const PackageOrderPage = () => {
                   src={"/processing.svg"}
                   alt="Payment processing img"
                   width={300}
-                  height={300}
                   quality={100}
                   priority
                 />
