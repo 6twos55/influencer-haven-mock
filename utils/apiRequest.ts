@@ -12,11 +12,9 @@ export default async function apiRequest(
   try {
     const cookie = (await cookies()).get("Access");
     const url = `${process.env.NEXT_PUBLIC_API_BASE_URL}${path}`;
-
     const headers = {
       "Content-Type": "application/json",
       Origin: "https://staging.ihaven.vip",
-
       ...(cookie?.value && { Authorization: `Bearer ${cookie.value}` }),
     };
 
@@ -25,6 +23,7 @@ export default async function apiRequest(
       url,
       headers,
       data: data ?? undefined,
+      timeout: 30000,
     });
 
     return {
@@ -34,7 +33,14 @@ export default async function apiRequest(
     };
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
-      if (error.response?.status !== 500) {
+      if (error.code === "ECONNABORTED") {
+        return {
+          success: false,
+          status: 408,
+          message: "Request timed out after 30 seconds",
+          isTimeout: true,
+        };
+      } else if (error.response?.status !== 500) {
         return {
           success: false,
           status: error.response?.status,
@@ -54,7 +60,6 @@ export default async function apiRequest(
         };
       }
     }
-
     return {
       success: false,
       status: 500,

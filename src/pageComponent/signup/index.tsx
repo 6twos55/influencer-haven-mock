@@ -17,6 +17,8 @@ import { useAppDispatch } from "@/store/hooks";
 import { setUser } from "@/store/slice/authSlice";
 import google_logo from "../../../public/google_icon.svg";
 import { setToken } from "@/store/slice/userTokenSlice";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 interface ReferralCodeChangeEvent {
   target: {
@@ -56,12 +58,14 @@ const SignUp = () => {
   const [avatarUpload, setAvatarUpload] = useState("");
   const dispatch = useAppDispatch();
 
+  const userToken = useSelector((state: RootState) => state.userToken);
+
   const verify = searchParams.get("verify");
 
   useEffect(() => {
-    const type = searchParams.get("type");
+    const type = searchParams.get("isRegularProfile");
 
-    if (type === "setName") {
+    if (type === "regularProfile") {
       setCurrentStep(3);
     }
     if (verify === "verifyEmail") {
@@ -145,14 +149,16 @@ const SignUp = () => {
           res.data.token.access
         }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
 
-        const expirationInSeconds =
-          Math.floor(Date.now() / 1000) + res.data.token.expiresIn;
-        document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${res.data.token.expiresIn}; samesite=strict`;
-
         dispatch(
           setUser({
             id: res.data.id,
             email: res.data.email,
+          })
+        );
+        dispatch(
+          setToken({
+            token: res.data.token?.access,
+            expiresIn: res.data.token?.expiresIn,
           })
         );
 
@@ -262,14 +268,26 @@ const SignUp = () => {
     }
   };
 
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+
+    if (timer > 0) {
+      interval = setInterval(() => {
+        setTimer((prevTimer) => prevTimer - 1);
+      }, 1000);
+    }
+
+    return () => clearInterval(interval);
+  }, [timer]);
+
   const handleResendOtp = async () => {
     try {
       setIsResending(true);
-      setTimer(20);
 
       const res = await apiRequest("POST", "/otp/resend");
 
       if (res.success === true) {
+        setTimer(20);
         toast({
           title: "OTP Sent",
           description: "A new verification code has been sent to your email",
@@ -374,6 +392,10 @@ const SignUp = () => {
         if (typeof window !== "undefined") {
           localStorage.removeItem("signupStep");
         }
+
+        const expirationInSeconds =
+          Math.floor(Date.now() / 1000) + `${userToken.expiresIn}`;
+        document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${userToken.expiresIn}; samesite=strict`;
 
         router.replace("/onboarding");
       } else {
@@ -518,14 +540,14 @@ const SignUp = () => {
             >
               {loading ? <LoaderCircle className="animate-spin" /> : "Continue"}
             </Button>
-            <span className="text-[#5C5C5C] cursor-pointer hover:underline">
+            <span className="text-[#5C5C5C]">
               {timer > 0 ? (
                 <p>Resend OTP in {timer} seconds</p>
               ) : (
                 <Button
                   onClick={handleResendOtp}
                   disabled={isResending}
-                  variant="ghost"
+                  variant="link"
                 >
                   {isResending ? "Resending..." : "Resend OTP"}
                 </Button>

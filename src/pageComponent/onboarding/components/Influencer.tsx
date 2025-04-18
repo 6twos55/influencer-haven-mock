@@ -3,17 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Radio, Select } from "antd";
 import { Button } from "@/components/ui/button";
-import {
-  PiArrowLeft,
-  PiCheck,
-  PiCopy,
-  PiInfo,
-  PiInstagramLogoFill,
-  PiLock,
-  PiTiktokLogoFill,
-  PiXLogoFill,
-  PiYoutubeLogoFill,
-} from "react-icons/pi";
+import { PiArrowLeft, PiCheck, PiCopy, PiInfo, PiLock } from "react-icons/pi";
 import QRCode from "react-qr-code";
 import Verify from "../../../../public/verify.svg";
 import Image from "next/image";
@@ -26,6 +16,12 @@ import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/store/hooks";
 import { setUser } from "@/store/slice/authSlice";
 import { setToken } from "@/store/slice/userTokenSlice";
+import { useSearchParams } from "next/navigation";
+
+import instagramIcon from "../../../../public/icons-instagram.svg";
+import tiktokIcon from "../../../../public/icons-tiktok.svg";
+import twitterIcon from "../../../../public/icons-twitterx.svg";
+import youtubeIcon from "../../../../public/icons-youtube.svg";
 
 interface InfluencerProps {
   goBack: () => void;
@@ -33,10 +29,10 @@ interface InfluencerProps {
 }
 
 const platforms = [
-  { name: "Youtube", icon: <PiYoutubeLogoFill /> },
-  { name: "Instagram", icon: <PiInstagramLogoFill /> },
-  { name: "X (Twitter)", icon: <PiXLogoFill /> },
-  { name: "Tiktok", icon: <PiTiktokLogoFill /> },
+  { name: "Youtube", icon: youtubeIcon },
+  { name: "Instagram", icon: instagramIcon },
+  { name: "X (Twitter)", icon: twitterIcon },
+  { name: "Tiktok", icon: tiktokIcon },
 ];
 
 const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
@@ -69,6 +65,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
   const { toast } = useToast();
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
 
   const steps = [
     "Gender",
@@ -86,6 +83,14 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
       }
     }
   }, [currentStep, steps.length]);
+
+  useEffect(() => {
+    const setSocialSelected = searchParams.get("isSocialSelected");
+
+    if (setSocialSelected === "socialSelected") {
+      handleStepNavigation(2);
+    }
+  }, [searchParams]);
 
   const handleStepNavigation = (action: number | "next" | "prev"): void => {
     if (typeof action === "number") {
@@ -480,9 +485,14 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
       {currentStep === 2 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
-          <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway md:mt-0 mt-[2rem]">
-            What social media influencer are you?
-          </span>
+          <div className="flex flex-col">
+            <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway md:mt-0 mt-[2rem]">
+              What social media influencer are you?
+            </span>
+            <span className="text-[#5C5C5C]">
+              You can select more than one.
+            </span>
+          </div>
           <div className="grid md:grid-cols-2 grid-cols-1 gap-3 w-full">
             {platforms.map((platform, index) => (
               <div
@@ -496,7 +506,18 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               >
                 <div className="font-bold w-[80%] md:text-xl text-center flex items-center justify-center flex-1 flex-col gap-2">
                   {platform.name}
-                  {platform.icon}
+                  <Image
+                    className={`w-8 h-8 object-cover border p-1 rounded-full 
+                  ${
+                    selectedPlatforms.includes(platform.name)
+                      ? "border-primary"
+                      : "border-[#888]"
+                  }`}
+                    src={platform.icon}
+                    height={1000}
+                    width={1000}
+                    alt={platform.name}
+                  />
                 </div>
 
                 <div
@@ -782,7 +803,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
             />
           )}
           <span className="font-bold text-xl md:text-3xl text-center lg:text-4xl font-raleway">
-            {isConfirmPaymentImg ? "Payment Confirmed!" : "Payment Processing"}
+            {isConfirmPaymentImg ? "Payment Confirmed!" : "Payment Processing..."}
             <br />
             Welcome to Influencer Haven.
           </span>

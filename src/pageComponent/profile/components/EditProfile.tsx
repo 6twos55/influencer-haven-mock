@@ -119,7 +119,11 @@ const EditProfile = ({
             avatar: string;
             description: string;
             backdrop: string;
+            // firstname: string;
+            // lastname: string;
           }> = {};
+          // if (payload.firstname) userUpdatePayload.firstname = payload.firstname;
+          // if (payload.lastname) userUpdatePayload.lastname = payload.lastname;
           if (payload.username) userUpdatePayload.username = payload.username;
           if (payload.avatar) userUpdatePayload.avatar = payload.avatar;
           if (payload.description)
@@ -283,7 +287,6 @@ const EditProfile = ({
               </div>
             </div>
 
-            {/* Form Fields */}
             <div className="flex flex-1 flex-col gap-2">
               <div className="text-[14px] font-medium">Username</div>
               <Input

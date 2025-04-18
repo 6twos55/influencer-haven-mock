@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  // console.log("is this path protected?", path);
+  console.log("is this path protected?", path);
 
   const publicPaths = [
     "/",
