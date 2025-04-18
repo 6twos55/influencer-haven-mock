@@ -17,6 +17,7 @@ export function middleware(request: NextRequest) {
     "/terms-and-condition",
   ];
 
+
   const isPublicPath = publicPaths.includes(path);
 
   const token = request.cookies.get("Access")?.value;

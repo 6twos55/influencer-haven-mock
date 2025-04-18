@@ -32,6 +32,7 @@ import PaymentDialog from "./components/PaymentDialog";
 import WithdrawDialog from "./components/Withdraw";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
+import TransactionDialog from "./components/TransactionDialog";
 
 const dailyChartData = [
   { month: "12 AM", income: 50, outgoing: 30 },
@@ -85,12 +86,15 @@ const BillsPaymentPage = () => {
   const [isWithdrawOpen, setIsWithdrawOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState("2024");
 
+  // continue here
+  const [transactionsLoading, setTransactionsLoading] = useState(false);
+
   const handleChartChange = (chart: string) => {
     setActiveChart(chart);
   };
 
   const dates = ["2024", "2025"];
-  const transactionList = [];
+  const transactionList = [4];
 
   return (
     <main className="px-4 py-4 font-raleway lg:px-8 lg:py-6 xl:px-16 xl:py-6">
@@ -347,42 +351,65 @@ const BillsPaymentPage = () => {
             <TableHeader>
               <TableRow className="text-gray-400 text-[11px] sm:text-[12px] lg:text-[13px]">
                 <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                  TRANSACTION
+                  DATE AND TIME
                 </TableHead>
                 <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                  TYPE
+                  CONFIRMATION STATUS
                 </TableHead>
                 <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                  DESCRIPTION
+                  SIGNATURE
                 </TableHead>
                 <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                  DATE
-                </TableHead>
-                <TableHead className="text-right text-[11px] sm:text-[12px] lg:text-[13px]">
-                  AMOUNT
+                  SLOT
                 </TableHead>
               </TableRow>
             </TableHeader>
 
             {transactionList.length > 0 && (
               <TableBody>
-                <TableRow className="cursor-pointer">
-                  <TableCell className="font-semibold py-4 md:py-5 text-[11px] sm:text-[12px] lg:text-[13px]">
-                    Income
-                  </TableCell>
-                  <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold">
-                    Wallet
-                  </TableCell>
-                  <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold">
-                    Doings on doings
-                  </TableCell>
-                  <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    April 5, 2006
-                  </TableCell>
-                  <TableCell className="text-right text-[11px] sm:text-[12px] lg:text-[13px] font-medium">
-                    30 SOL
-                  </TableCell>
-                </TableRow>
+                {transactionsLoading ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="text-center py-8">
+                      <div className="flex justify-center items-center">
+                        <div className="animate-spin h-6 w-6 border-2 border-primary border-t-transparent rounded-full"></div>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ) : transactionList.length > 0 ? (
+                  transactionList.map((item, index) => (
+                    <Dialog key={index}>
+                      <DialogTrigger asChild>
+                        <TableRow className="cursor-pointer">
+                          <TableCell className="font-semibold py-4 md:py-5 text-[11px] sm:text-[12px] lg:text-[13px]">
+                            Mar 29, 2025 12:43:45 PM
+                          </TableCell>
+                          <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                            <span className="px-3 py-1.5 rounded-2xl font-medium text-green-600 bg-green-100 dark:bg-green-300">
+                              Finalized
+                            </span>
+                          </TableCell>
+                          <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px] font-semibold">
+                            5kjfldfjldifihjfdl79fkdffdd
+                          </TableCell>
+                          <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
+                            3706379087364
+                          </TableCell>
+                        </TableRow>
+                      </DialogTrigger>
+
+                      <TransactionDialog />
+                    </Dialog>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell
+                      colSpan={6}
+                      className="text-[11px] sm:text-[12px] lg:text-[13px] font-medium sm:text-center py-4 md:py-5"
+                    >
+                      No available orders
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             )}
           </Table>
