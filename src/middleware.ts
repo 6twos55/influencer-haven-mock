@@ -11,7 +11,7 @@ export function middleware(request: NextRequest) {
     "/signup",
     "/discover",
     "/forgot_password",
-    "/reset_password",
+    "/reset-password",
     "/redirect",
     "/privacy",
     "/terms-and-condition",

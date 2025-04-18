@@ -1,7 +1,13 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import React from "react";
+import { RootState } from "@/store/index";
+import { useSelector } from "react-redux";
 
 const AccountInfo = () => {
+
+  const userData = useSelector((state: RootState) => state.auth);
+
   return (
     <div>
       <div className="flex flex-col gap-14">
@@ -9,19 +15,19 @@ const AccountInfo = () => {
           <span className="flex flex-col gap-2">
             <p className="font-medium">Username</p>
             <p className="text-[#5F5F5F] dark:text-gray-400 text-[13px]">
-              @alex_berber124
+              @{userData.profile.username}
             </p>
           </span>
           <span className="flex flex-col gap-2">
             <p className="font-medium">Full Name</p>
             <p className="text-[#5F5F5F] dark:text-gray-400 text-[13px]">
-              Alex Berbery
+             {userData.profile.firstname} {userData.profile.lastname}
             </p>
           </span>
           <span className="flex flex-col gap-2">
             <p className="font-medium">E-mail Address</p>
             <p className="text-[#5F5F5F] dark:text-gray-400 text-[13px]">
-              alexberberry124@whatever.com
+             {userData.email}
             </p>
           </span>
           <span className="flex flex-col xs:flex-row gap-3 xs:gap-5 justify-between">

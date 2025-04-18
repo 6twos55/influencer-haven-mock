@@ -4,6 +4,7 @@ import {
   IsProfileComplete,
   Profile,
   Referrals,
+  Settings,
   SocialMedia,
   wallet,
 } from "../../../utils/type";
@@ -24,6 +25,7 @@ interface UserState {
   referrals: Referrals;
   isProfileComplete: IsProfileComplete;
   wallet: wallet;
+  settings: Settings;
 }
 
 const initialState: UserState = {
@@ -67,6 +69,18 @@ const initialState: UserState = {
     currency: "",
     walletAddress: "",
     usdcBalance: 0,
+  },
+  settings: {
+    isTwoFactorAuth: {
+      is2FAEnabled: false,
+    },
+    notification: {
+      emailNotification: false,
+      loginNotification: false,
+      accountNotification: false,
+      activityNotification: false,
+    },
+    vacationMode: false,
   },
 };
 

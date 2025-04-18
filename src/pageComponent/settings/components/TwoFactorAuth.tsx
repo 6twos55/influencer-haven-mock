@@ -15,6 +15,9 @@ import {
 } from "@/components/ui/dialog";
 import { LoaderCircle } from "lucide-react";
 import apiRequest from "../../../../utils/apiRequest";
+import { useToast } from "@/hooks/use-toast";
+import { RootState } from "@/store/index";
+import { useSelector } from "react-redux";
 
 const TwoFactorAuth = () => {
   const [open, setOpen] = useState(false);
@@ -23,7 +26,10 @@ const TwoFactorAuth = () => {
   const [code, setCode] = useState("");
   const [getCodeUrl, setGetCodeUrl] = useState("");
   const [isQrCodeLoading, setIsQrCodeLoading] = useState(true);
-  const [is2faEnabled, setIs2faEnabled] = useState(false);
+  const [is2FASet, setIs2FASet] = useState(false);
+  const { toast } = useToast();
+
+  const userData = useSelector((state: RootState) => state.auth);
 
   const fetchTwoFactorAuth = async () => {
     setLoading(true);
@@ -31,14 +37,14 @@ const TwoFactorAuth = () => {
     try {
       const response = await apiRequest("GET", "/two-factor/set");
       setIsQrCodeLoading(false);
-      // setGetCodeUrl(response?.data?.code);
+      if (response?.message === "2FA already set") {
+        setIs2FASet(true);
+        return;
+      }
       if (response?.data?.code) {
         setGetCodeUrl(response?.data?.code);
-      } else {
-        setError("Failed to fetch QR code");
-        setOpen(true);
       }
-      console.log(response);
+      console.log(response, "1");
     } catch (err) {
       setError("Failed to fetch 2FA data");
     } finally {
@@ -66,18 +72,14 @@ const TwoFactorAuth = () => {
       const response = await apiRequest("POST", "/two-factor/verify", {
         code: code.trim(),
       });
-      console.log(response);
+      console.log(response, "2");
       if (response.success) {
         setLoading(false);
         setCode("");
         setError("");
         setOpen(false);
-        setIs2faEnabled(true);
       } else {
         setError(response.message);
-        setLoading(false);
-        setCode("");
-        setOpen(true);
       }
     } catch (err) {
       setError("Failed to verify code");
@@ -89,10 +91,24 @@ const TwoFactorAuth = () => {
     }
   };
 
+  const handleSwitchClick = (e: React.MouseEvent) => {
+    if (is2FASet) {
+      e.preventDefault();
+      toast({
+        title: "2FA Already Set",
+        description:
+          "Two-factor authentication is already enabled for your account.",
+      });
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <Switch  />
+      <DialogTrigger onClick={handleSwitchClick}>
+        <Switch
+          checked={userData.settings.isTwoFactorAuth.is2FAEnabled || is2FASet}
+          disabled={is2FASet}
+        />
       </DialogTrigger>
       <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[80%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[90vh]">
         <DialogHeader>

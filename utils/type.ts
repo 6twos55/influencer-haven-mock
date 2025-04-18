@@ -70,6 +70,18 @@ export interface Balance {
   refferalBalance?: number;
   mainBalance?: number;
 }
+export interface Settings {
+  isTwoFactorAuth: {
+    is2FAEnabled: boolean;
+  };
+  notification: {
+    emailNotification: boolean;
+    loginNotification: boolean;
+    accountNotification: boolean;
+    activityNotification: boolean;
+  };
+  vacationMode: boolean;
+}
 
 export interface SocialMedia {
   twitter?: boolean;

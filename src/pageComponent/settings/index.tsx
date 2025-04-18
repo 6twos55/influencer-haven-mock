@@ -156,8 +156,8 @@ const SettingsPage = () => {
         </h2>
 
         <div className="font-medium text-sm">
-          {tabs.map((tab) => (
-            <TabItem key={tab.id} tab={tab} />
+          {tabs.map((tab, index) => (
+            <TabItem key={index} tab={tab} />
           ))}
         </div>
       </aside>
