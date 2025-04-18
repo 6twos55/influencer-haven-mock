@@ -26,7 +26,7 @@ const UnAuthenticatedDialog = ({
           <div className="flex flex-col gap-2 text-center">
             <h3 className="text-xl font-semibold">You are not authenticated</h3>
             <p className="text-[#888]">
-              You need to login or signin to access this feature
+              You need to login or create an account to access this feature
             </p>
           </div>
           <div className="flex gap-3 flex-col w-full">
