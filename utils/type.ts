@@ -1,6 +1,8 @@
 export interface ValidationErrors {
   email?: string;
   password?: string;
+  confirmPassword?: string;
+  newPassword?: string;
   firstname?: string;
   lastname?: string;
   username?: string;

@@ -20,20 +20,7 @@ const CheckEmailDialog = ({
   setOpen,
   userEmail,
 }: CheckEmailDialogProps) => {
-  
-  const handleOpenEmail = () => {
-    const domain = userEmail.split("@")[1].toLowerCase();
-
-    if (domain.includes("gmail")) {
-      window.open("https://mail.google.com", "_blank");
-    } else if (domain.includes("outlook") || domain.includes("hotmail")) {
-      window.open("https://outlook.live.com", "_blank");
-    } else if (domain.includes("yahoo")) {
-      window.open("https://mail.yahoo.com", "_blank");
-    } else {
-      setOpen(false);
-    }
-
+  const handleContinue = () => {
     setOpen(false);
   };
 
@@ -59,8 +46,8 @@ const CheckEmailDialog = ({
           <span className="text-[#888] text-center ">
             {`We've sent a password reset link to ${userEmail}. Please check your inbox and follow the instructions to reset your password.`}
           </span>
-          <Button variant="default" onClick={handleOpenEmail} className="">
-            Open Email App
+          <Button variant="default" onClick={handleContinue} className="">
+            Continue
           </Button>
         </div>
       </DialogContent>

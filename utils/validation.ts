@@ -3,6 +3,8 @@ import { ValidationErrors } from "./type";
 export const validateInputs = (data: {
   email?: string;
   password?: string;
+  confirmPassword?: string;
+  newPassword?: string;
   firstname?: string;
   lastname?: string;
   username?: string;
@@ -37,6 +39,33 @@ export const validateInputs = (data: {
     ) {
       errors.password =
         "Password must include uppercase, lowercase, number, and special character";
+    }
+  }
+  if ("newPassword" in data) {
+    if (!data.newPassword) {
+      errors.newPassword = "New password cannot be left blank";
+    } else if (data.newPassword.length < 8) {
+      errors.newPassword = "New password must be at least 8 characters long";
+    } else if (
+      !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])/.test(data.newPassword)
+    ) {
+      errors.newPassword =
+        "New password must include uppercase, lowercase, number, and special character";
+    }
+  }
+  if ("confirmPassword" in data) {
+    if (!data.confirmPassword) {
+      errors.confirmPassword = "Confirm password cannot be left blank";
+    } else if (data.confirmPassword.length < 8) {
+      errors.confirmPassword =
+        "Confirm password must be at least 8 characters long";
+    } else if (
+      !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])/.test(
+        data.confirmPassword
+      )
+    ) {
+      errors.confirmPassword =
+        "Confirm password must include uppercase, lowercase, number, and special character";
     }
   }
 
