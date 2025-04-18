@@ -104,7 +104,7 @@ const BillsPaymentPage = () => {
         </div>
 
         <p className="text-[13px] sm:text-[15px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
-          You'll find all your transactions info here once you recieve your
+          You'll find all your transactions info here once you receive your
           first payment.
         </p>
       </span>

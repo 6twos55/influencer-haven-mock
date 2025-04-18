@@ -38,8 +38,8 @@ const CheckByPlatform = () => {
                 <Image
                   className="w-5 h-5 object-cover rounded-full"
                   src={twitterIcon}
-                  height={100}
-                  width={100}
+                  height={1000}
+                  width={1000}
                   alt=""
                 />
                 X (twitter)

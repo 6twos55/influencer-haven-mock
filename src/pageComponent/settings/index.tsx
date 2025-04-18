@@ -14,11 +14,14 @@ import {
 import { PiAt } from "react-icons/pi";
 import { TbMessage2Cog } from "react-icons/tb";
 import { FiMenu } from "react-icons/fi";
+import { useRouter, useSearchParams } from "next/navigation";
+import TwoFactorAuth from "./components/TwoFactorAuth";
 
 const SettingsPage = () => {
   const pages = [1, 2, 3, 4, 5, 6, 7];
   const [currentPage, setCurrentPage] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const router = useRouter();
 
   const handlePageChange = (page: number) => {
     if (page <= pages.length) {
@@ -29,7 +32,6 @@ const SettingsPage = () => {
 
   return (
     <main className="relative flex flex-col md:flex-row gap-5 lg:gap-6 xl:gap-8 p-0 sm:p-4 md:p-5 lg:p-6 xl:p-9 h-[91vh] lg:h-[87.6vh] dark:bg-[#1a1a1a]">
-
       <div className="md:hidden flex items-center gap-3 mt-6 sm:mt-4 ml-4 sm:ml-0">
         <Button
           variant="outline"
@@ -41,7 +43,6 @@ const SettingsPage = () => {
 
         <h2 className="text-[17px] sm:text-lg font-bold">Settings</h2>
       </div>
-
 
       {sidebarOpen && (
         <div className="md:hidden absolute inset-0 z-50 flex">
@@ -263,7 +264,9 @@ const SettingsPage = () => {
                     </p>
                   </div>
 
-                  <Button className="text-[13px] xl:text-sm w-fit">Change Password</Button>
+                  <Button className="text-[13px] xl:text-sm w-fit">
+                    Change Password
+                  </Button>
                 </span>
               </div>
 
@@ -387,7 +390,9 @@ const SettingsPage = () => {
                   </p>
                 </span>
 
-                <Switch />
+               
+
+                <TwoFactorAuth />
               </span>
             </div>
           )}
@@ -469,7 +474,7 @@ const SettingsPage = () => {
                     </p>
                   </div>
 
-                  <Button  className="text-[13px] xl:text-sm">Remove</Button>
+                  <Button className="text-[13px] xl:text-sm">Remove</Button>
                 </span>
 
                 <span className="flex justify-between">
@@ -480,7 +485,7 @@ const SettingsPage = () => {
                     </p>
                   </div>
 
-                  <Button  className="text-[13px] xl:text-sm">Remove</Button>
+                  <Button className="text-[13px] xl:text-sm">Remove</Button>
                 </span>
 
                 <span className="flex justify-between">
@@ -491,7 +496,7 @@ const SettingsPage = () => {
                     </p>
                   </div>
 
-                  <Button  className="text-[13px] xl:text-sm">Remove</Button>
+                  <Button className="text-[13px] xl:text-sm">Remove</Button>
                 </span>
               </div>
 

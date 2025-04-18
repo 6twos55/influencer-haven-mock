@@ -1,19 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Radio, Select } from "antd";
 import { Button } from "@/components/ui/button";
-import {
-  PiArrowLeft,
-  PiCheck,
-  PiCopy,
-  PiInfo,
-  PiInstagramLogoFill,
-  PiLock,
-  PiTiktokLogoFill,
-  PiXLogoFill,
-  PiYoutubeLogoFill,
-} from "react-icons/pi";
+import { PiArrowLeft, PiCheck, PiCopy, PiInfo, PiLock } from "react-icons/pi";
 import QRCode from "react-qr-code";
 import Verify from "../../../../public/verify.svg";
 import Image from "next/image";
@@ -25,6 +15,13 @@ import { CoinOption, PaymentData } from "../../../../utils/type";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/store/hooks";
 import { setUser } from "@/store/slice/authSlice";
+import { setToken } from "@/store/slice/userTokenSlice";
+import { useSearchParams } from "next/navigation";
+
+import instagramIcon from "../../../../public/icons-instagram.svg";
+import tiktokIcon from "../../../../public/icons-tiktok.svg";
+import twitterIcon from "../../../../public/icons-twitterx.svg";
+import youtubeIcon from "../../../../public/icons-youtube.svg";
 
 interface InfluencerProps {
   goBack: () => void;
@@ -32,10 +29,10 @@ interface InfluencerProps {
 }
 
 const platforms = [
-  { name: "Youtube", icon: <PiYoutubeLogoFill /> },
-  { name: "Instagram", icon: <PiInstagramLogoFill /> },
-  { name: "X (Twitter)", icon: <PiXLogoFill /> },
-  { name: "Tiktok", icon: <PiTiktokLogoFill /> },
+  { name: "Youtube", icon: youtubeIcon },
+  { name: "Instagram", icon: instagramIcon },
+  { name: "X (Twitter)", icon: twitterIcon },
+  { name: "Tiktok", icon: tiktokIcon },
 ];
 
 const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
@@ -55,15 +52,20 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         ? localStorage.getItem("influencerStep")
         : null;
     return savedStep ? Number(savedStep) : 1;
-  }; 
+  };
 
   const [currentStep, setCurrentStep] = useState<number>(
     localstorageFunction()
   );
+  const [timeLeft, setTimeLeft] = useState(15 * 60);
+  const [isTimeActive, setIsTimeActive] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [isConfirmPaymentImg, setIsConfirmPaymentImg] = useState(false);
 
   const { toast } = useToast();
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
 
   const steps = [
     "Gender",
@@ -82,15 +84,27 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     }
   }, [currentStep, steps.length]);
 
-  const handleNextStep = () => {
-    if (currentStep < steps.length) {
-      setCurrentStep((prev) => prev + 1);
-    }
-  };
+  useEffect(() => {
+    const setSocialSelected = searchParams.get("isSocialSelected");
 
-  const handlePrevStep = (): void => {
-    if (currentStep > 1) {
-      setCurrentStep((prev) => prev - 1);
+    if (setSocialSelected === "socialSelected") {
+      handleStepNavigation(2);
+    }
+  }, [searchParams]);
+
+  const handleStepNavigation = (action: number | "next" | "prev"): void => {
+    if (typeof action === "number") {
+      if (action >= 1 && action <= steps.length) {
+        setCurrentStep(action);
+      }
+    } else if (action === "next") {
+      if (currentStep < steps.length) {
+        setCurrentStep((prev) => prev + 1);
+      }
+    } else if (action === "prev") {
+      if (currentStep > 1) {
+        setCurrentStep((prev) => prev - 1);
+      }
     }
   };
 
@@ -137,7 +151,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
           title: "Success",
           description: "Gender updated successfully!",
         });
-        handleNextStep();
+        handleStepNavigation("next");
       } else {
         toast({
           title: "Error",
@@ -180,7 +194,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
           title: "Success",
           description: "Social media platforms updated successfully!",
         });
-        handleNextStep();
+        handleStepNavigation("next");
       } else {
         toast({
           title: "Error",
@@ -218,14 +232,14 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
           title: "Success",
           description: "Category updated successfully!",
         });
-        handleNextStep();
+        handleStepNavigation("next");
       } else {
         toast({
           title: "Error",
           description: response.message || "Failed to update category.",
           variant: "destructive",
         });
-        handleNextStep();
+        handleStepNavigation("next");
       }
     } catch (error) {
       toast({
@@ -239,13 +253,54 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     }
   };
 
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, "0")}:${secs
+      .toString()
+      .padStart(2, "0")}`;
+  };
+
+  const startCountdown = () => {
+    setIsTimeActive(true);
+    setTimeLeft(15 * 60);
+  };
+
+  useEffect(() => {
+    if (!setIsTimeActive) return;
+
+    intervalRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(intervalRef.current as NodeJS.Timeout);
+          setIsTimeActive(false);
+          toast({
+            title: "Error",
+            description: "Payment address expired. Please try again.",
+            variant: "destructive",
+          });
+          handleStepNavigation(4);
+
+          return 0;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [setIsTimeActive]);
+
   const handleCoinSubmit = async () => {
     if (!selectedCoin) {
       toast({ description: "Please select a coin." });
       return;
     }
 
-    const payload = { currency: selectedCoin.labelText };
+    const payload = { currency: selectedCoin.labelText, method: "crypto" };
 
     setLoading(true);
     try {
@@ -253,7 +308,9 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
       if (response.success) {
         toast({ title: "Success", description: "Coin selected successfully!" });
-        handleNextStep();
+        startCountdown();
+        handleStepNavigation("next");
+
         setPaymentData(response.data);
       } else {
         toast({
@@ -266,6 +323,45 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
       toast({
         title: "Error",
         description: "Error occurred while selecting coin. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConfirmPayment = async () => {
+    setLoading(true);
+    try {
+      const response = await apiRequest("GET", "/payment/subscribe/confirm");
+      handleStepNavigation("next");
+
+      if (response.success) {
+        toast({
+          title: "Success",
+          description: "Payment confirmed successfully!",
+        });
+        setIsConfirmPaymentImg(true);
+      } else if (response.status === 422) {
+        handleStepNavigation(4);
+
+        toast({
+          title: "Error",
+          description: response.message || "Payment expired.",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: response.message || "Failed to confirm payment.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description:
+          "Error occurred while confirming payment. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -340,6 +436,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
     if (userData.success) {
       dispatch(setUser({ ...userData.data, isAuthenticated: true }));
+      dispatch(setToken({ ...userData.data, isAuthenticated: true }));
     }
   };
 
@@ -358,7 +455,6 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               {`What's your gender?`}
             </span>
           </div>
-
           <div
             className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
               selectedGender === "female" ? "border-primary" : ""
@@ -377,18 +473,6 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
             <Radio checked={selectedGender === "male"} />
             <span>Male</span>
           </div>
-          <div className="w-full flex flex-col gap-2">
-            <div
-              className={`border flex gap-2 w-full p-4 rounded-lg cursor-pointer ${
-                selectedGender === "ratherNotSay" ? "border-primary" : ""
-              }`}
-              onClick={() => handleGenderChange("ratherNotSay")}
-            >
-              <Radio checked={selectedGender === "ratherNotSay"} />
-              <span>Rather not say</span>
-            </div>
-          </div>
-
           <Button
             className="w-full py-[1.5rem]"
             onClick={handleGenderSubmit}
@@ -401,9 +485,14 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
       {currentStep === 2 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
-          <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway md:mt-0 mt-[2rem]">
-            What social media influencer are you?
-          </span>
+          <div className="flex flex-col">
+            <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway md:mt-0 mt-[2rem]">
+              What social media influencer are you?
+            </span>
+            <span className="text-[#5C5C5C]">
+              You can select more than one.
+            </span>
+          </div>
           <div className="grid md:grid-cols-2 grid-cols-1 gap-3 w-full">
             {platforms.map((platform, index) => (
               <div
@@ -417,7 +506,18 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
               >
                 <div className="font-bold w-[80%] md:text-xl text-center flex items-center justify-center flex-1 flex-col gap-2">
                   {platform.name}
-                  {platform.icon}
+                  <Image
+                    className={`w-8 h-8 object-cover border p-1 rounded-full 
+                  ${
+                    selectedPlatforms.includes(platform.name)
+                      ? "border-primary"
+                      : "border-[#888]"
+                  }`}
+                    src={platform.icon}
+                    height={1000}
+                    width={1000}
+                    alt={platform.name}
+                  />
                 </div>
 
                 <div
@@ -446,7 +546,9 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="flex-col gap-3 flex w-full">
             <div
-              onClick={handlePrevStep}
+              onClick={() => {
+                handleStepNavigation("prev");
+              }}
               className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
             >
               <PiArrowLeft />
@@ -528,7 +630,9 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
           <div className="flex-col gap-3 flex w-full">
             <div
-              onClick={handlePrevStep}
+              onClick={() => {
+                handleStepNavigation("prev");
+              }}
               className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
             >
               <PiArrowLeft />
@@ -590,7 +694,9 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
           <div className="w-full flex items-center md:gap-[1.5rem] gap-[0.5rem] mb-[2rem]">
             <div className="flex gap-2 items-center">
               <div
-                onClick={handlePrevStep}
+                onClick={() => {
+                  handleStepNavigation("prev");
+                }}
                 className="p-1.5 flex dark:text-white items-center gap-2 px-[0.8rem] text-sm md:p-2 md:px-4 bg-[#f5f5f5] dark:bg-[#363636ac] border-[#C5C5C5] rounded-full w-fit text-[#5C5C5C] "
               >
                 <PiArrowLeft /> 1
@@ -655,9 +761,21 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
                   </div>
                 </div>
               </div>
+
+              <div className="flex flex-col mt-4">
+                <span className="font-medium text-[#5C5C5C]">
+                  Payment address will expire in
+                </span>
+
+                {isTimeActive && (
+                  <span className="font-semibold w-[90%]">
+                    00:{formatTime(timeLeft)}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
-          <Button className="w-full py-[1.5rem]" onClick={handleNextStep}>
+          <Button className="w-full py-[1.5rem]" onClick={handleConfirmPayment}>
             I have made payment
           </Button>
         </div>
@@ -665,16 +783,31 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
 
       {currentStep === 6 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
-          <Image
-            src={Verify}
-            alt="verify"
-            width={1000}
-            height={1000}
-            className="w-[10rem] h-[10rem] object-cover"
-          />
+          {isConfirmPaymentImg ? (
+            <Image
+              src={Verify}
+              alt="verify"
+              width={1000}
+              height={1000}
+              priority
+              className="w-[10rem] h-[10rem] object-cover"
+            />
+          ) : (
+            <Image
+              src={"/processing.svg"}
+              alt="Payment processing img"
+              width={1000}
+              height={1000}
+              className="w-[10rem] h-[10rem] object-cover"
+              priority
+            />
+          )}
           <span className="font-bold text-xl md:text-3xl text-center lg:text-4xl font-raleway">
-            Your payment has been verified! Welcome to Influencer Haven.
+            {isConfirmPaymentImg ? "Payment Confirmed!" : "Payment Processing..."}
+            <br />
+            Welcome to Influencer Haven.
           </span>
+
           <Button className="w-full py-[1.5rem]" onClick={GoToHome}>
             Continue to Home page
           </Button>

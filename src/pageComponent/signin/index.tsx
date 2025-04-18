@@ -15,6 +15,7 @@ import { getUrl } from "../../../utils/geturl";
 import Image from "next/image";
 import google_logo from "../../../public/google_icon.svg";
 import { setToken } from "@/store/slice/userTokenSlice";
+import Link from "next/link";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
@@ -31,7 +32,6 @@ const SignIn = () => {
     try {
       const errors = validateInputs({ email, password });
       const requiredFields = ["email", "password"];
-
       if (!isValidInput(errors, requiredFields)) {
         setError(errors);
         return;
@@ -39,8 +39,8 @@ const SignIn = () => {
 
       setError({});
       const payload = { email: email.trim(), password: password.trim() };
-
       setLoading(true);
+
       apiRequest("POST", "/auth/sign-in", payload)
         .then(async (response) => {
           if (response.success) {
@@ -48,47 +48,83 @@ const SignIn = () => {
               response.token.access
             }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
 
-            console.log(response);
-
-            const expirationInSeconds =
-              Math.floor(Date.now() / 1000) + response.token.expiresIn;
-            document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
-
-            dispatch(
-              setToken({
-                token: response.token?.access,
-                expiresIn: response.token?.expiresIn,
-                isAuthenticated: true,
-              })
-            );
-
             const userData = await apiRequest("GET", "/user");
 
             if (userData.success) {
-              dispatch(setUser({ ...userData.data }));
-
-              toast({
-                title: "Success",
-                description: "Sign-in successful! Redirecting...",
-              });
-
-              setLoading(true);
-
-              if (userData.data.verified === true) {
-                router.push("/");
-              } else {
+              if (!userData.data.verified) {
+                setLoading(false);
+                toast({
+                  title: "Verify Email",
+                  description: "Please verify your email to continue.",
+                  variant: "destructive",
+                });
                 router.push("/signup?verify=verifyEmail");
-              }
-              if (userData.data.regularProfile === true) {
-                router.push("/");
-              } else {
+              } else if (!userData.data.isProfileComplete.regularProfile) {
+                setLoading(false);
                 router.push("/signup?isRegularProfile=regularProfile");
+                toast({
+                  title: "Setup your profile",
+                  description: "Please setup your profile to continue.",
+                  variant: "destructive",
+                });
+              } else if (userData.data.accountType === "") {
+                setLoading(false);
+                const expirationInSeconds =
+                  Math.floor(Date.now() / 1000) + response.token.expiresIn;
+                document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
+
+                router.push("/onboarding?isAccountType=accountType");
+                toast({
+                  title: "Setup your account type",
+                  description: "Please setup your account type to continue.",
+                  variant: "destructive",
+                });
+              } else if (
+                userData.data.accountType === "influencing" &&
+                !userData.data.isProfileComplete.influencerSet &&
+                userData.data.socialMedia.twitter === false &&
+                userData.data.socialMedia.instagram === false &&
+                userData.data.socialMedia.youtube === false &&
+                userData.data.socialMedia.tiktok === false
+              ) {
+                setLoading(false);
+                const expirationInSeconds =
+                  Math.floor(Date.now() / 1000) + response.token.expiresIn;
+                document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
+
+                router.push("/onboarding?isSocialSelected=socialSelected");
+                toast({
+                  title: "Select social media",
+                  description: "Please select at least one social media.",
+                  variant: "destructive",
+                });
+              } else {
+                dispatch(setUser({ ...userData.data, isAuthenticated: true }));
+                dispatch(
+                  setToken({
+                    token: response.token?.access,
+                    expiresIn: response.token?.expiresIn,
+                    isAuthenticated: true,
+                  })
+                );
+                const expirationInSeconds =
+                  Math.floor(Date.now() / 1000) + response.token.expiresIn;
+                document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
+
+                toast({
+                  title: "Success",
+                  description: "Sign-in successful! Redirecting...",
+                });
+                setLoading(false);
+                router.push("/");
               }
-              // if (userData.data.influencerSet === true) {
-              //   router.push("/");
-              // } else {
-              //   router.push("/signup?isInfluencerSet=influencerSet");
-              // }
+            } else {
+              setLoading(false);
+              toast({
+                title: "Error",
+                description: "Failed to load user data.",
+                variant: "destructive",
+              });
             }
           } else {
             setLoading(false);
@@ -169,7 +205,9 @@ const SignIn = () => {
             )}
           </Button>
           <div className="flex items-end w-full justify-end">
-            <Button variant="link">Forgot Password?</Button>
+            <Button asChild variant="link">
+              <Link href="/forgot_password">Forgot Password?</Link>
+            </Button>
           </div>
 
           <div className="relative w-full flex items-center justify-center py-4">

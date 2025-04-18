@@ -49,7 +49,8 @@ const CreateFolder = () => {
 
       if (response.success) {
         try {
-          await apiRequest("GET", "/save/folder");
+          setLoading(true);
+          // onclose();
         } catch (err) {
           toast({
             title: "Error",
@@ -64,11 +65,6 @@ const CreateFolder = () => {
           description: "Saved Folder created successfully!",
         });
 
-        apiRequest("GET", "/save/folder").then((res) => {
-          if (res.success) {
-            dispatch(setFolders(res.data.results));
-          }
-        });
         setOpen(false);
         setFolderName("");
       } else {
@@ -78,7 +74,7 @@ const CreateFolder = () => {
           description:
             response.message ||
             "Saved Folder creation failed. Please try again.",
-            variant: "destructive",
+          variant: "destructive",
         });
       }
     } catch (error) {

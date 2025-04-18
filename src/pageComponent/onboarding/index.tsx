@@ -8,8 +8,11 @@ import FindInfluencer from "./components/FindInfluencer";
 import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../utils/apiRequest";
 import { LoaderCircle } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 
 const Onboarding = () => {
+  const searchParams = useSearchParams();
+
   const [selectedComponent, setSelectedComponent] = useState<
     "influencing" | "searching" | null
   >(() => {
@@ -20,6 +23,25 @@ const Onboarding = () => {
     return null;
   });
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const setAccountType = searchParams.get("isAccountType");
+
+    if (setAccountType === "accountType") {
+      handleOnboardingComplete();
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    const setSocialSelected = searchParams.get("isSocialSelected");
+
+    if (setSocialSelected === "socialSelected") {
+      setSelectedComponent("influencing");
+      if (typeof window !== "undefined") {
+        localStorage.setItem("selectedComponent", "influencing");
+      }
+    }
+  }, [searchParams]);
 
   const handleSelect = async (component: "influencing" | "searching") => {
     setSelectedComponent(component);
@@ -88,10 +110,12 @@ const Onboarding = () => {
     }
   };
 
-
-
-  const handleGoBack = () => {
+  const handleGoBack = async () => {
     setSelectedComponent(null);
+    await apiRequest("PATCH", "/setup", { useCase: "" });
+    toast({
+      description: "Use case removed",
+    });
     if (typeof window !== "undefined") {
       localStorage.removeItem("selectedComponent");
     }

@@ -3,14 +3,15 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  // console.log("is this path protected?", path);
+  console.log("is this path protected?", path);
 
   const publicPaths = [
     "/",
     "/signin",
     "/signup",
     "/discover",
-    "/forgot-password",
+    "/forgot_password",
+    "/reset_password",
     "/redirect",
     "/privacy",
     "/terms-and-condition",
@@ -26,8 +27,8 @@ export function middleware(request: NextRequest) {
     : null;
 
   const isTokenValid = token && expirationInMs && Date.now() < expirationInMs;
-  // console.log("IS user authenticated");
-  // console.log(isTokenValid);
+  console.log("IS user authenticated");
+  console.log(isTokenValid);
 
   if (!isPublicPath && !isTokenValid) {
     return NextResponse.redirect(new URL("/signin", request.url));

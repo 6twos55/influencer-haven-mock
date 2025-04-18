@@ -93,8 +93,8 @@ export default function ProfileDropdown() {
           </h6>
           <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
             {userData.accountType === "influencing"
-              ? "influencer Account"
-              : "Seeker Account"}
+              ? "influencer"
+              : "Seeker"}
           </p>
         </span>
       </DropdownMenuLabel>
@@ -118,7 +118,7 @@ export default function ProfileDropdown() {
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoPeopleOutline className="w-4 h-4 sm:w-5 sm:h-5" />
-            <p className="text-sm sm:text-[15px]">Refer a Friend</p>
+            <p className="text-sm sm:text-[15px]">Refer And Earn</p>
           </Link>
         </DropdownMenuItem>
 

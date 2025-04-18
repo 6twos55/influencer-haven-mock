@@ -16,11 +16,11 @@ import { Button } from "@/components/ui/button";
 import { FiMenu } from "react-icons/fi";
 import {
   PiBell,
-  PiGlobe,
   PiMagnifyingGlass,
   PiInfo,
   PiBriefcase,
 } from "react-icons/pi";
+import { RiQuestionLine } from "react-icons/ri";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { IoPersonSharp } from "react-icons/io5";
 
@@ -39,9 +39,9 @@ export default function Hamburger() {
       label: "Notifications",
       show: showNavLink,
     },
-    { href: "/services", icon: PiGlobe, label: "Services" },
     { href: "/discover", icon: PiMagnifyingGlass, label: "Discover" },
     { href: "/#how-it-works", icon: PiInfo, label: "How it Works" },
+    { href: "/#faq", icon: RiQuestionLine, label: "FAQ" },
     // { href: "/job-board", icon: PiBriefcase, label: "Job Board" },
   ].filter((item) => item.show !== false);
 
@@ -66,7 +66,7 @@ export default function Hamburger() {
                 key={index}
                 href={href}
                 className="text-[15px] capitalize sm:text-base flex gap-3 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-2 transition-all duration-300"
-                onClick={() => setOpen(false)} // Close the sheet when a nav item is clicked
+                onClick={() => setOpen(false)}
               >
                 <Icon className="text-lg" />
                 <p>{label}</p>
