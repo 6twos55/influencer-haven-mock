@@ -56,10 +56,7 @@ const ResetPasswordPage = () => {
         newPassword: newPassword.trim(),
       };
 
-      console.log(payload);
-
       const res = await apiRequest("PATCH", "/password/reset", payload);
-      console.log(res);
 
       if (res.success) {
         setSuccess(true);
@@ -69,7 +66,7 @@ const ResetPasswordPage = () => {
         });
         setTimeout(() => {
           router.push("/signin");
-        }, 3000);
+        }, 5000);
       } else {
         toast({
           title: "Error",
