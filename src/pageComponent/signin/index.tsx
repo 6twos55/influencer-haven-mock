@@ -15,6 +15,7 @@ import { getUrl } from "../../../utils/geturl";
 import Image from "next/image";
 import google_logo from "../../../public/google_icon.svg";
 import { setToken } from "@/store/slice/userTokenSlice";
+import Link from "next/link";
 
 const SignIn = () => {
   const [email, setEmail] = useState("");
@@ -204,7 +205,9 @@ const SignIn = () => {
             )}
           </Button>
           <div className="flex items-end w-full justify-end">
-            <Button variant="link">Forgot Password?</Button>
+            <Button asChild variant="link">
+              <Link href="/forgot_password">Forgot Password?</Link>
+            </Button>
           </div>
 
           <div className="relative w-full flex items-center justify-center py-4">

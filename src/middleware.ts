@@ -10,7 +10,7 @@ export function middleware(request: NextRequest) {
     "/signin",
     "/signup",
     "/discover",
-    "/forgot-password",
+    "/forgot_password",
     "/redirect",
     "/privacy",
     "/terms-and-condition",
