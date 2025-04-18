@@ -58,7 +58,7 @@ const ResetPasswordPage = () => {
 
       console.log(payload);
 
-      const res = await apiRequest("POST", "/password/reset", payload);
+      const res = await apiRequest("PATCH", "/password/reset", payload);
       console.log(res);
 
       if (res.success) {
