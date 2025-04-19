@@ -3,7 +3,6 @@ export interface ValidationErrors {
   password?: string;
   confirmPassword?: string;
   newPassword?: string;
-  newPassword?: string;
   oldPassword?: string;
   firstname?: string;
   lastname?: string;
