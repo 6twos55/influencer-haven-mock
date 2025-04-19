@@ -2,7 +2,7 @@
 import { cookies } from "next/headers";
 import axios from "axios";
 
-type HttpMethod = "GET" | "POST" | "PATCH" | "DELETE";
+type HttpMethod = "GET" | "POST" | "PATCH" | "DELETE" | "PUT";
 
 export default async function apiRequest(
   method: HttpMethod,

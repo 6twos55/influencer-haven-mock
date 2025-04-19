@@ -5,6 +5,8 @@ export const validateInputs = (data: {
   password?: string;
   confirmPassword?: string;
   newPassword?: string;
+  newPassword?: string;
+  oldPassword?: string;
   firstname?: string;
   lastname?: string;
   username?: string;
@@ -66,6 +68,30 @@ export const validateInputs = (data: {
     ) {
       errors.confirmPassword =
         "Confirm password must include uppercase, lowercase, number, and special character";
+    }
+  }
+  if ("newPassword" in data) {
+    if (!data.newPassword) {
+      errors.newPassword = "New password cannot be left blank";
+    } else if (data.newPassword.length < 8) {
+      errors.newPassword = "New password must be at least 8 characters long";
+    } else if (
+      !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])/.test(data.newPassword)
+    ) {
+      errors.newPassword =
+        "New password must include uppercase, lowercase, number, and special character";
+    }
+  }
+  if ("oldPassword" in data) {
+    if (!data.oldPassword) {
+      errors.oldPassword = "Old password cannot be left blank";
+    } else if (data.oldPassword.length < 8) {
+      errors.oldPassword = "Old password must be at least 8 characters long";
+    } else if (
+      !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])/.test(data.oldPassword)
+    ) {
+      errors.oldPassword =
+        "Old password must include uppercase, lowercase, number, and special character";
     }
   }
 

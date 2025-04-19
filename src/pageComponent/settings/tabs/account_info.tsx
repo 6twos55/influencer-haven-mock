@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 import React from "react";
 import { RootState } from "@/store/index";
 import { useSelector } from "react-redux";
+import ChangePasswordDialog from "../components/change_password_dialog";
 
 const AccountInfo = () => {
-
   const userData = useSelector((state: RootState) => state.auth);
 
   return (
@@ -21,13 +21,13 @@ const AccountInfo = () => {
           <span className="flex flex-col gap-2">
             <p className="font-medium">Full Name</p>
             <p className="text-[#5F5F5F] dark:text-gray-400 text-[13px]">
-             {userData.profile.firstname} {userData.profile.lastname}
+              {userData.profile.firstname} {userData.profile.lastname}
             </p>
           </span>
           <span className="flex flex-col gap-2">
             <p className="font-medium">E-mail Address</p>
             <p className="text-[#5F5F5F] dark:text-gray-400 text-[13px]">
-             {userData.email}
+              {userData.email}
             </p>
           </span>
           <span className="flex flex-col xs:flex-row gap-3 xs:gap-5 justify-between">
@@ -38,9 +38,7 @@ const AccountInfo = () => {
               </p>
             </div>
 
-            <Button className="text-[13px] xl:text-sm w-fit">
-              Change Password
-            </Button>
+            <ChangePasswordDialog />
           </span>
         </div>
 

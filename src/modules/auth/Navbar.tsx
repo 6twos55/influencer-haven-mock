@@ -40,16 +40,26 @@ const Navbar = () => {
         />
       </Link>
 
-      {pathname === "/signup" ? (
-        <Button asChild variant="outline" onClick={handleLoginClick}>
-          <Link href="/signin">Login</Link>
-        </Button>
+      {pathname === "/forgot_password" || pathname === "/reset-password" ? (
+        <>
+          <Button asChild variant="outline" onClick={handleLoginClick}>
+            <Link href="/signin">Login</Link>
+          </Button>
+        </>
       ) : (
         <>
-          {pathname != "/onboarding" && (
-            <Button asChild variant="outline">
-              <Link href="/signup">Signup</Link>
+          {pathname === "/signup" ? (
+            <Button asChild variant="outline" onClick={handleLoginClick}>
+              <Link href="/signin">Login</Link>
             </Button>
+          ) : (
+            <>
+              {pathname != "/onboarding" && (
+                <Button asChild variant="outline">
+                  <Link href="/signup">Signup</Link>
+                </Button>
+              )}
+            </>
           )}
         </>
       )}
