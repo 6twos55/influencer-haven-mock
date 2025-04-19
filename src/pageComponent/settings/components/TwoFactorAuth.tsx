@@ -204,7 +204,7 @@ const TwoFactorAuth = () => {
           {secretKey && (
             <div className="flex flex-col mt-4">
               <span className="font-medium text-[#5C5C5C] dark:text-gray-300">
-                Secret Key
+                Setup Key
               </span>
               <div className="flex items-center w-full gap-1 justify-between">
                 <span className="font-semibold w-[90%] break-all">
