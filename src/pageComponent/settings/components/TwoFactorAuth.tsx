@@ -223,7 +223,7 @@ const TwoFactorAuth = () => {
                 <PiInfo size={20} />
                 <p className="text-xs   text-[#736E6E] dark:text-gray-400">
                   {`If you can't scan the QR code, you can manually enter this
-                  secret key in your authenticator app.`}
+                  setup key in your authenticator app.`}
                 </p>
               </div>
             </div>
