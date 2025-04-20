@@ -1,8 +1,13 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import React from "react";
+import React, { useState } from "react";
+import DeleteAccountDialog from "../components/DeleteAccount";
 
 const DeleteAccount = () => {
+  const [isChecked, setIsChecked] = useState(false);
+
   return (
     <>
       <p className="font-semibold text-[15px] mb-8">Activity Log</p>
@@ -50,7 +55,12 @@ const DeleteAccount = () => {
         </p>
 
         <span className="flex items-start gap-2 mb-6">
-          <Checkbox id="confirm_delete" className="w-3 h-3" />
+          <Checkbox
+            id="confirm_delete"
+            className="w-3 h-3"
+            checked={isChecked}
+            onCheckedChange={(checked) => setIsChecked(checked as boolean)}
+          />
           <label
             htmlFor="confirm_delete"
             className="text-[#5F5F5F] dark:text-gray-400 text-[13px] leading-tight"
@@ -59,14 +69,7 @@ const DeleteAccount = () => {
           </label>
         </span>
 
-        <span className="flex gap-4">
-          <Button variant="outline" className="text-[13px] text-primary">
-            Learn more
-          </Button>
-          <Button className="bg-red-500 hover:bg-red-600 text-[13px]">
-            Delete
-          </Button>
-        </span>
+        <DeleteAccountDialog disabled={!isChecked} />
       </div>
     </>
   );

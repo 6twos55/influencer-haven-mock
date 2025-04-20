@@ -49,7 +49,6 @@ const TwoFactorAuthDialog = ({
       setLoading(true);
 
       const payload = { code: verificationCode.trim(), token: token };
-      console.log("2FA Payload:", payload);
 
       const response = await apiRequest(
         "POST",
@@ -57,7 +56,6 @@ const TwoFactorAuthDialog = ({
         payload
       );
 
-      console.log("2FA Response:", response);
 
       if (response && response.success) {
         let accessToken = null;
@@ -76,18 +74,13 @@ const TwoFactorAuthDialog = ({
         }
 
         if (!accessToken) {
-          console.log("No new token provided, using original token");
           accessToken = token;
         }
 
         const expirationInSeconds =
           Math.floor(Date.now() / 1000) + parseInt(expiresIn);
 
-        console.log(
-          "Setting cookies with token:",
-          accessToken.substring(0, 15) + "..."
-        );
-        console.log("Expiration in seconds:", expirationInSeconds);
+        
 
         document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${expiresIn}; samesite=strict`;
         document.cookie = `Access=${accessToken}; path=/; secure; max-age=${
@@ -117,7 +110,6 @@ const TwoFactorAuthDialog = ({
         } else {
           try {
             const userDataResponse = await apiRequest("GET", "/user");
-            console.log("User Data Response:", userDataResponse);
 
             if (userDataResponse && userDataResponse.success) {
               userData = userDataResponse.data;
@@ -138,7 +130,6 @@ const TwoFactorAuthDialog = ({
               );
             }
           } catch (error) {
-            console.error("Error fetching user data:", error);
             toast({
               title: "Warning",
               description:
@@ -181,7 +172,6 @@ const TwoFactorAuthDialog = ({
         });
       }
     } catch (error) {
-      console.error("2FA verification error:", error);
       toast({
         title: "Error",
         description: "An unexpected error occurred. Please try again.",
