@@ -19,6 +19,7 @@ import {
   PiCopy,
   PiInfo,
   PiArrowLeft,
+  PiX,
 } from "react-icons/pi";
 import QRCode from "react-qr-code";
 import Image from "next/image";
@@ -52,6 +53,7 @@ export const PackageOrderPage = () => {
   const [isAddressCopied, setIsAddressCopied] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [orderId, setOrderId] = useState("");
   const [packageData, setPackageData] = useState<SinglePackageData | null>(
     null
   );
@@ -125,7 +127,7 @@ export const PackageOrderPage = () => {
       localStorage.removeItem("orderStep");
       localStorage.removeItem("paymentMethod");
       localStorage.removeItem("orderNote");
-      setCurrentStep(0);
+      setCurrentStep(1);
     }
   };
   const handleCancelOrder = () => {
@@ -141,12 +143,14 @@ export const PackageOrderPage = () => {
       };
       setLoading(true);
       const response = await apiRequest("POST", "/order", payload);
+      console.log(response);
       if (response.success) {
         handleNext();
         toast({
           title: "Success",
           description: response.message,
         });
+        setOrderId(response.data.orderId);
       } else {
         toast({
           title: "Error",
@@ -229,12 +233,81 @@ export const PackageOrderPage = () => {
       });
   };
 
-  const handlePaymentSubmit = () => {
+  const handlePaymentOrder = async () => {
+    if (!selectedCoin) {
+      toast({ description: "Please select a coin." });
+      return;
+    }
+    const payload = { currency: selectedCoin.labelText, method: "crypto" };
+    if (!id) {
+      toast({
+        title: "Error",
+        description: "Invalid package ID.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     try {
       setLoading(true);
+      const response = await apiRequest(
+        "POST",
+        `/order/pay/${orderId}`,
+        payload
+      );
+      console.log(response, orderId);
 
-      handleClearLocalStore();
-      setOrderComplete(true);
+      if (response.success) {
+        setPaymentData(response.data);
+        handleNext();
+        toast({
+          title: "Success",
+          description: response.message,
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: response.message,
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePaymentSubmit = async () => {
+    try {
+      setLoading(true);
+      const payload = { method: "solana" };
+      const response = await apiRequest(
+        "GET",
+        `/order/confirm/${orderId}`,
+        payload
+      );
+      console.log(response, orderId);
+
+      if (response.success) {
+        toast({
+          title: "Success",
+          description: response.message,
+        });
+        setOrderComplete(true);
+        handleNext();
+      } else {
+        toast({
+          title: "Error",
+          description: response.message,
+          variant: "destructive",
+        });
+        setOrderComplete(false);
+      }
     } catch (error) {
       toast({
         title: "Error",
@@ -283,6 +356,12 @@ export const PackageOrderPage = () => {
                   }}
                 ></span>
               </div>
+              <div
+                onClick={handleClearLocalStore}
+                className="bg-[#D9D9D9] inline-block text-[12px] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-2 py-1"
+              >
+                Clear
+              </div>
             </section>
           )}
 
@@ -290,11 +369,8 @@ export const PackageOrderPage = () => {
             <div className="flex flex-col gap-8 sm:gap-10 w-full">
               <header className="flex flex-col gap-2">
                 <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
-                  Book this package
+                  Place order on this package
                 </h1>
-                <span className="font-medium text-xl">
-                  {/* {packageData.platform} Package from - {name} */}
-                </span>
               </header>
 
               <div className="flex flex-col gap-6">
@@ -315,7 +391,9 @@ export const PackageOrderPage = () => {
 
                 <span className="flex justify-between items-center">
                   <p className="text-sm sm:text-base">Platform</p>
-                  <span className="font-medium">{packageData?.platform || ""}</span>
+                  <span className="font-medium">
+                    {packageData?.platform || ""}
+                  </span>
                 </span>
                 <div className="border-b dark:border-[#888] w-full"></div>
 
@@ -455,7 +533,7 @@ export const PackageOrderPage = () => {
                         Platform
                       </p>
                       <h3 className="text-[15px] md:text-base font-semibold">
-                        JET pass social to data
+                        {packageData?.platform}
                       </h3>
                     </span>
                     <span className="flex flex-col gap-1">
@@ -568,17 +646,19 @@ export const PackageOrderPage = () => {
 
           {currentStep === 5 && (
             <div className="flex flex-col gap-8 sm:gap-[44px] w-full">
-              <div
-                onClick={handlePrevious}
-                className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
-              >
-                <PiArrowLeft />
+              <div className="flex items-center gap-2">
+                <div
+                  onClick={handlePrevious}
+                  className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
+                >
+                  <PiArrowLeft />
+                </div>
+                <header>
+                  <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
+                    Choose Asset
+                  </h1>
+                </header>
               </div>
-              <header>
-                <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
-                  Choose Asset
-                </h1>
-              </header>
 
               <div className="flex flex-col gap-[85px] w-full">
                 <Select
@@ -616,7 +696,7 @@ export const PackageOrderPage = () => {
               </div>
 
               <Button
-                onClick={handleNext}
+                onClick={handlePaymentOrder}
                 className="py-5 sm:py-[1.5rem] text-sm sm:text-base font-semibold"
                 disabled={loading}
               >
@@ -631,13 +711,21 @@ export const PackageOrderPage = () => {
 
           {currentStep === 6 && (
             <div className="flex flex-col gap-8 sm:gap-[44px] w-full">
-              <header>
-                <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
-                  Send Deposit
-                </h1>
-              </header>
+              <div className="flex items-center gap-2">
+                <div
+                  onClick={handlePrevious}
+                  className="bg-[#D9D9D9] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-4 py-2"
+                >
+                  <PiArrowLeft />
+                </div>
+                <header>
+                  <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
+                    Send Deposit
+                  </h1>
+                </header>
+              </div>
 
-              <div className="flex flex-col gap-[85px] w-full md:py-6">
+              <div className="flex flex-col gap-[85px] w-full md:pb-6 ">
                 <div className="flex w-full flex-col items-center md:flex-row gap-14 md:gap-12">
                   <div className="flex justify-center items-center">
                     <QRCode value={paymentData?.pay_address ?? ""} />
@@ -650,14 +738,14 @@ export const PackageOrderPage = () => {
                           Amount
                         </span>
                         <span className="font-medium">
-                          - ${paymentData?.price_amount ?? ""}
+                          - ${(packageData?.price ?? 0).toLocaleString()}
                         </span>
                       </div>
 
                       <div className="flex items-center w-full gap-1 justify-between">
                         <span className="font-medium text-lg uppercase">
                           {paymentData?.pay_amount ?? ""}
-                          {paymentData?.network ?? selectedCoin?.labelText}
+                          {paymentData?.currency ?? selectedCoin?.labelText}
                         </span>
                         <div
                           onClick={() =>
@@ -713,41 +801,49 @@ export const PackageOrderPage = () => {
             </div>
           )}
 
-          {orderComplete && (
+          {currentStep === 7 && (
             <div className="flex flex-col gap-8 sm:gap-[44px] w-full mt-2">
+              <div className="flex justify-center my-12">
+                {orderComplete ? (
+                  <Image
+                    src={"/verify.svg"}
+                    alt="verify"
+                    width={1000}
+                    height={1000}
+                    priority
+                    className="w-[10rem] h-[10rem] object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={"/processing.svg"}
+                    alt="Payment processing img"
+                    width={1000}
+                    height={1000}
+                    className="w-[10rem] h-[10rem] object-cover"
+                    priority
+                  />
+                )}
+              </div>
               <header className="flex flex-col gap-3 sm:gap-5 text-center">
                 <h1 className="font-bold text-lg sm:text-xl lg:text-2xl">
-                  Processing Payment
+                  {orderComplete ? "Order Complete" : "Payment Processing"}
                 </h1>
                 <p className="text-gray-400 text-sm sm:text-base">
-                  Your payment is currently pending. This will take a few
-                  minutes to complete
+                  {orderComplete
+                    ? "Your order has been successfully completed."
+                    : "Please wait while we process your payment."}
                 </p>
               </header>
-
-              <div className="flex justify-center my-12">
-                <Image
-                  src={"/processing.svg"}
-                  alt="Payment processing img"
-                  width={300}
-                  quality={100}
-                  priority
-                />
-              </div>
 
               <Button
                 onClick={() => {
                   setLoading(true);
-                  router.replace("/");
+                  handleCancelOrder();
                 }}
                 className="py-5 sm:py-[1.5rem] text-sm sm:text-base font-semibold"
                 disabled={loading}
               >
-                {loading ? (
-                  <LoaderCircle className="animate-spin" />
-                ) : (
-                  "Go back to home"
-                )}
+                {loading ? <LoaderCircle className="animate-spin" /> : "OK"}
               </Button>
             </div>
           )}

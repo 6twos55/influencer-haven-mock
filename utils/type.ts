@@ -40,10 +40,11 @@ export type CoinOption = {
   label: React.JSX.Element;
 };
 export interface PaymentData {
-  price_amount: number;
+  price_amount?: number;
   pay_address: string;
   pay_amount: number;
-  network: string;
+  network?: string;
+  currency?: string;
 }
 
 export interface UserProfileDataProps {
