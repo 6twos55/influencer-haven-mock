@@ -18,10 +18,10 @@ import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../../utils/apiRequest";
 import { isValidInput, validateInputs } from "../../../../utils/validation";
 import { ValidationErrors } from "../../../../utils/type";
-import { setFolders } from "@/store/slice/folderSlice";
+import { addFolder } from "@/store/slice/folderSlice";
 import { useAppDispatch } from "@/store/hooks";
 
-const CreateFolder = () => {
+const CreateFolder = ({ onclose }: { onclose: () => void }) => {
   const dispatch = useAppDispatch();
 
   const [folderName, setFolderName] = useState("");
@@ -48,18 +48,11 @@ const CreateFolder = () => {
       const response = await apiRequest("POST", "/save/folder", payload);
 
       if (response.success) {
-        try {
-          setLoading(true);
-          // onclose();
-        } catch (err) {
-          toast({
-            title: "Error",
-            description: `${err}`,
-            variant: "destructive",
-          });
-        } finally {
-          setLoading(false);
+        if (response.data) {
+          dispatch(addFolder(response.data));
         }
+        setLoading(false);
+        onclose();
         toast({
           title: "Success",
           description: "Saved Folder created successfully!",

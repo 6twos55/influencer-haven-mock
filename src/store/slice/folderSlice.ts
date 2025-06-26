@@ -14,7 +14,7 @@ const folderSlice = createSlice({
   initialState,
   reducers: {
     setFolders: (state, action: PayloadAction<GetSavedFolder[]>) => {
-      state.folders = action.payload; 
+      state.folders = action.payload;
     },
     addFolder: (state, action: PayloadAction<GetSavedFolder>) => {
       state.folders.push(action.payload);
@@ -24,9 +24,29 @@ const folderSlice = createSlice({
         (folder) => folder._id !== action.payload
       );
     },
+    removeContentFromFolder: (
+      state,
+      action: PayloadAction<{ folderId: string; contentId: string }>
+    ) => {
+      const folder = state.folders.find(
+        (folder) => folder._id === action.payload.folderId
+      );
+      if (folder && folder.savedContent) {
+        folder.savedContent = folder.savedContent.filter(
+          (content) => content._id !== action.payload.contentId
+        );
+      }
+    },
     clearFolders: () => initialState,
   },
 });
 
-export const { setFolders, addFolder, removeFolder, clearFolders } = folderSlice.actions;
+export const {
+  setFolders,
+  addFolder,
+  removeFolder,
+  removeContentFromFolder,
+  clearFolders,
+} = folderSlice.actions;
+
 export default folderSlice.reducer;

@@ -48,7 +48,6 @@ const EditProfile = ({
   const [backdropLoading, setBackdropLoading] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
   const [open, setOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("Crypto");
 
   const { toast } = useToast();
   const dispatch = useAppDispatch();
@@ -200,12 +199,6 @@ const EditProfile = ({
       });
     } finally {
       type === "avatar" ? setAvatarLoading(false) : setBackdropLoading(false);
-    }
-  };
-
-  const toggleCategory = (categoryName: string) => {
-    if (categoryName === "Crypto") {
-      setSelectedCategory(categoryName);
     }
   };
 

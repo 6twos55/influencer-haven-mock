@@ -79,6 +79,23 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
     }
   };
 
+ const fetchSavedFolderData = useCallback(async () => {
+     try {
+       const response = await apiRequest("GET", "/save/folder");
+       if (response?.data?.results) {
+         console.log(response.data.results);
+       }
+     } catch (err) {
+       toast({
+         title: "Error",
+         description: `${err}`,
+         variant: "destructive",
+       });
+     } finally {
+       setLoading(false);
+     }
+   }, [toast]);
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger>
@@ -92,7 +109,7 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
         <DialogHeader>
           <div className="flex items-center justify-between mt-8">
             <DialogTitle>Saved Folder</DialogTitle>
-            <CreateFolder />
+            <CreateFolder onclose={fetchSavedFolderData}  />
           </div>
         </DialogHeader>
         <div className="overflow-y-auto space-y-4">

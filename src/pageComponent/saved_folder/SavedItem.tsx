@@ -13,10 +13,13 @@ import { PiFolderPlus } from "react-icons/pi";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/modules/EmptyState";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
+import { removeContentFromFolder } from "@/store/slice/folderSlice";
 
 const SavedItem = () => {
   const params = useParams();
   const folderId = params.id;
+  const dispatch = useDispatch();
 
   const [loading, setLoading] = useState<boolean>(true);
   const [folderData, setFolderData] = useState<GetSavedFolderContent>(
@@ -48,23 +51,39 @@ const SavedItem = () => {
     const payload = { contentPackageId: contentId };
 
     try {
-      await apiRequest(
+      const response = await apiRequest(
         "DELETE",
         `/save/folder/delete-content/${folderId}`,
         payload
       );
 
-      setFolderData((prev) => ({
-        ...prev,
-        savedContent:
-          prev.savedContent?.filter((content) => content._id !== contentId) ||
-          [],
-      }));
+      if (response.success) {
+        setFolderData((prev) => ({
+          ...prev,
+          savedContent:
+            prev.savedContent?.filter((content) => content._id !== contentId) ||
+            [],
+        }));
 
-      toast({
-        title: "Success",
-        description: "Content removed successfully!",
-      });
+        if (typeof folderId === "string") {
+          dispatch(
+            removeContentFromFolder({
+              folderId,
+              contentId,
+            })
+          );
+        }
+
+        toast({
+          title: "Success",
+          description: response.message,
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: response.message,
+        });
+      }
     } catch (err) {
       toast({
         title: "Error",
@@ -115,6 +134,8 @@ const SavedItem = () => {
           {folderData.savedContent?.map((content, index) => (
             <ProductCard
               key={index}
+              id={content._id}
+              createdById={content.createdBy?._id || ""}
               avatar={content.createdBy?.avatar || ""}
               name={`${content.createdBy?.profile?.firstname} ${content.createdBy?.profile?.lastname}`}
               username={content.createdBy?.profile?.username || "Anonymous"}

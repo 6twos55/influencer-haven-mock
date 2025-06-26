@@ -7,6 +7,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 import React from "react";
+import Link from "next/link";
 interface UnAuthenticatedDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -31,10 +32,10 @@ const UnAuthenticatedDialog = ({
           </div>
           <div className="flex gap-3 flex-col w-full">
             <Button asChild>
-              <a href="/signup">Create an account</a>
+              <Link href="/signup">Create an account</Link>
             </Button>
             <Button asChild variant="outline">
-              <a href="/signin">Login</a>
+              <Link href="/signin">Login</Link>
             </Button>
           </div>
         </div>

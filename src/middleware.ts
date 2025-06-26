@@ -3,7 +3,17 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  console.log("is this path protected?", path);
+
+  if (
+    path.startsWith("/_next/") ||
+    path.startsWith("/api/") ||
+    path.startsWith("/favicon") ||
+    path.includes(".") ||
+    path.startsWith("/static/") ||
+    path.startsWith("/public/")
+  ) {
+    return NextResponse.next();
+  }
 
   const publicPaths = [
     "/",
@@ -17,29 +27,30 @@ export function middleware(request: NextRequest) {
     "/terms-and-condition",
   ];
 
-
   const isPublicPath = publicPaths.includes(path);
 
   const token = request.cookies.get("Access")?.value;
   const expirationDate = request.cookies.get("expiresIn")?.value;
 
-  const expirationInMs = expirationDate
-    ? parseInt(expirationDate) * 1000
-    : null;
+  const hasCookies = token && expirationDate;
 
-  const isTokenValid = token && expirationInMs && Date.now() < expirationInMs;
-  console.log("IS user authenticated");
-  console.log(isTokenValid);
+  if (!hasCookies) {
+    if (!isPublicPath) {
+      return NextResponse.redirect(new URL("/signin", request.url));
+    }
+    return NextResponse.next();
+  }
+
+  const expirationInMs = parseInt(expirationDate) * 1000;
+  const currentTime = Date.now();
+
+  const isTokenValid = currentTime < expirationInMs;
 
   if (!isPublicPath && !isTokenValid) {
     return NextResponse.redirect(new URL("/signin", request.url));
   }
 
-  if (path === "/signin" && isTokenValid) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
-
-  if (path === "/signup" && isTokenValid) {
+  if ((path === "/signin" || path === "/signup") && isTokenValid) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
@@ -47,5 +58,14 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|.*\\..*).*)"],
+  matcher: [
+    /*
+     * Match all request paths except:
+     * - api (API routes)
+     * - _next (Next.js internals)
+     * - favicon.ico
+     * - Files with extensions (images, css, js, etc.)
+     */
+    "/((?!api|_next|favicon.ico)(?!.*\\.).*)",
+  ],
 };

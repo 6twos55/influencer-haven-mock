@@ -125,7 +125,8 @@ export default function ProductCard({
               )}
               {authentication.isAuthenticated &&
                 id &&
-                createdById !== userData.id && (
+                createdById !== userData.id &&
+                !pathname.startsWith("/saved_folder/") && (
                   <div
                     onClick={(e) => e.stopPropagation()}
                     className="rounded-full hover:scale-[1.1] p-[5px] flex items-center bg-white cursor-pointer"

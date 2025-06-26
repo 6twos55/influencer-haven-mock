@@ -49,16 +49,16 @@ const SavedFolder = () => {
             ({getSavedFolder.length || 0})
           </span>
         </div>
-        <CreateFolder />
+        <CreateFolder onclose={fetchSavedFolderData} />
       </div>
 
       {getSavedFolder.length === 0 ? (
-        <>
+        <> 
           <EmptyState
             icon={<PiFolderPlus size={30} />}
             header="No Folder Found"
             paragraph="Create a folder and add content"
-            button={<CreateFolder />}
+            button={<CreateFolder onclose={fetchSavedFolderData} />}
           />
         </>
       ) : (
