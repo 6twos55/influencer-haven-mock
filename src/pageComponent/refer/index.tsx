@@ -3,9 +3,25 @@
 import { RootState } from "@/store";
 import { IoSearch, IoWalletOutline } from "react-icons/io5";
 import { useSelector } from "react-redux";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 export const ReferPage = () => {
   const userData = useSelector((state: RootState) => state.auth);
+  const [copied, setCopied] = useState(false);
+  const { toast } = useToast();
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(userData.referrals.referralId);
+    setCopied(true);
+    toast({
+      title: "Copied!",
+      description: "Referral ID copied to clipboard.",
+    });
+    setTimeout(() => {
+      setCopied(false);
+    }, 2000);
+  };
 
   return (
     <main className="">
@@ -73,7 +89,7 @@ export const ReferPage = () => {
                 <div className="w-[90%] sm:flex-1 p-3 rounded-l-xl border border-gray-300 dark:border-[#888] font-semibold text-sm md:text-base">
                   {userData.referrals.referralId}
                 </div>
-                <button className="p-3 px-4 sm:px-5 bg-primary text-white rounded-r-xl text-sm md:text-base font-medium">
+                <button onClick={handleCopy} className="p-3 px-4 sm:px-5 bg-primary text-white rounded-r-xl text-sm md:text-base font-medium">
                   Copy
                 </button>
               </span>

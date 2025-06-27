@@ -15,6 +15,14 @@ import {
   PiCheck,
   PiChecksBold,
 } from "react-icons/pi";
+import { RiDeleteBin6Line } from "react-icons/ri";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import ConfirmPopUp from "@/modules/ConfirmPopUp";
 import { useChatContext } from "@/components/provider/ChatContext";
 import apiRequest from "../../../../utils/apiRequest";
 import { MessageChat } from "../../../../utils/type";
@@ -25,6 +33,8 @@ import { RootState } from "@/store/index";
 import { ChatSkeletonLoader } from "@/modules/Loading";
 import Link from "next/link";
 import AvatarComp from "@/modules/AvatarComp";
+
+import FullScreenImage from "@/modules/FullScreenImage";
 
 interface Attachment {
   id: string;
@@ -38,9 +48,10 @@ interface Attachment {
 interface ChatWindowProps {
   chatId: string;
   recipientId: string;
+  onClearChatSuccess?: () => void;
 }
 
-const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
+const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearChatSuccess }) => {
   const { toast } = useToast();
   const { selectedChatData } = useChatContext();
   const [messages, setMessages] = useState<MessageChat[]>([]);
@@ -52,6 +63,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [sendingMessage, setSendingMessage] = useState(false);
+  const [isClearingChat, setIsClearingChat] = useState(false);
+  const [fullScreenImage, setFullScreenImage] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -65,6 +78,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.style.height = "auto";
+      inputRef.current.style.height = inputRef.current.scrollHeight + "px";
+    }
+  }, [input]);
 
   const fetchMessageConversationData = useCallback(async () => {
     if (!chatId) {
@@ -97,6 +117,39 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
       setIsLoading(false);
     }
   }, [chatId]);
+
+  const handleClearChat = async () => {
+    setIsClearingChat(true);
+    try {
+      const response = await apiRequest(
+        "DELETE",
+        `/message/delete-message/${chatId}`
+      );
+
+      if (response.success) {
+        setMessages([]);
+        toast({
+          title: "Success",
+          description: "Chat cleared successfully",
+        });
+        onClearChatSuccess?.();
+      } else {
+        toast({
+          title: "Error",
+          description: response.message || "Failed to clear chat",
+          variant: "destructive",
+        });
+      }
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `Failed to clear chat: ${err}`,
+        variant: "destructive",
+      });
+    } finally {
+      setIsClearingChat(false);
+    }
+  };
 
   useEffect(() => {
     fetchMessageConversationData();
@@ -138,7 +191,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
                 }
               );
 
-              console.log(fileUploadResponse);
+              // console.log(fileUploadResponse);
+              console.log(`Upload response:`, {
+                fileName: attachment.name,
+                response: fileUploadResponse,
+                hasData: !!fileUploadResponse.data,
+                dataValue: fileUploadResponse.data,
+              });
 
               return {
                 type: attachment.type,
@@ -291,6 +350,14 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
 
         const base64Data = await convertFileToBase64(file);
 
+        console.log(`Video processing result:`, {
+          fileName: file.name,
+          fileSize: file.size,
+          fileType: file.type,
+          base64Length: base64Data?.length,
+          base64Start: base64Data?.substring(0, 50),
+        });
+
         const newAttachment: Attachment = {
           id:
             Date.now().toString() + Math.random().toString(36).substring(2, 9),
@@ -433,9 +500,32 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
           )}
         </div>
 
-        <Button variant="ghost" size="icon">
-          <PiDotsThreeBold className="h-6 w-6" />
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <PiDotsThreeBold className="h-6 w-6" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="end"
+            className="bg-[#f1f1f1] dark:bg-[#121212]"
+          >
+            <DropdownMenuItem asChild>
+              <ConfirmPopUp
+                triggerText={
+                  <div className="flex items-center gap-2 cursor-pointer">
+                    <RiDeleteBin6Line />
+                    <span>Clear chat</span>
+                  </div>
+                }
+                title="Clear Chat"
+                description="Are you sure you want to clear this chat? This action cannot be undone."
+                handleConfirm={handleClearChat}
+                loading={isClearingChat}
+              />
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       <div className="flex-1 overflow-y-auto py-4 px-2 h-full">
@@ -483,7 +573,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
                       }`}
                     >
                       <div
-                        className={`p-2 px-4 ${
+                        className={`p-2 ${
                           message.role === "user"
                             ? "bg-primary text-white rounded-tl-lg rounded-bl-lg rounded-tr-lg"
                             : "bg-gray-200 dark:text-[#000] dark:bg-[#cbcbcb] rounded-tr-lg rounded-br-lg rounded-tl-lg"
@@ -492,14 +582,19 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
                         {message.imageSrc && message.imageSrc.length > 0 && (
                           <div className="mb-2 flex flex-wrap gap-2">
                             {message.imageSrc.map((src, idx) => (
-                              <Image
+                              <div
                                 key={idx}
-                                src={src || "/api/placeholder/80/80"}
-                                alt="Image"
-                                height={100}
-                                width={100}
-                                className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
-                              />
+                                className="cursor-pointer"
+                                onClick={() => setFullScreenImage(src)}
+                              >
+                                <Image
+                                  src={src || "/api/placeholder/80/80"}
+                                  alt="Image"
+                                  height={150}
+                                  width={180}
+                                  className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
+                                />
+                              </div>
                             ))}
                           </div>
                         )}
@@ -564,6 +659,14 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
         )}
         <div ref={messagesEndRef} />
       </div>
+
+      {fullScreenImage && (
+        <FullScreenImage
+          src={fullScreenImage}
+          isOpen={!!fullScreenImage}
+          onClose={() => setFullScreenImage(null)}
+        />
+      )}
 
       <div className="mt-auto sticky bottom-0">
         {showMediaSelector && (
@@ -643,8 +746,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId }) => {
               value={input}
               onChange={handleInputChange}
               placeholder="Type your message..."
-              className="flex-grow p-2 outline-none rounded-md text-[16px]"
+              className="flex-grow p-2 outline-none rounded-md text-[16px] resize-none overflow-hidden"
               disabled={sendingMessage}
+              rows={1}
             />
             <Button
               type="submit"

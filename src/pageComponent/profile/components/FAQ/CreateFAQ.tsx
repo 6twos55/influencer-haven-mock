@@ -69,7 +69,7 @@ const CreateFAQ = ({ onClose }: { onClose?: () => void }) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      <DialogTrigger asChild>
         <Button variant={"outline"}>Create FAQ</Button>
       </DialogTrigger>
       <DialogContent className="md:h-[60vh] h-[100dvh] md:max-w-[80%] lg:max-w-[60%] max-h-[100dvh] md:max-h-[80vh]">
