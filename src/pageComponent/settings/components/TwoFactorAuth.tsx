@@ -18,7 +18,8 @@ import { PiCopy, PiCheck, PiInfo } from "react-icons/pi";
 import apiRequest from "../../../../utils/apiRequest";
 import { useToast } from "@/hooks/use-toast";
 import { RootState } from "@/store/index";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { setUser } from "@/store/slice/authSlice";
 
 const TwoFactorAuth = () => {
   const [open, setOpen] = useState(false);
@@ -33,6 +34,7 @@ const TwoFactorAuth = () => {
   const { toast } = useToast();
 
   const userData = useSelector((state: RootState) => state.auth);
+  const dispatch = useDispatch();
 
   const fetchTwoFactorAuth = async () => {
     setLoading(true);
@@ -83,6 +85,18 @@ const TwoFactorAuth = () => {
       });
       console.log(response, "2");
       if (response.success) {
+        // Update Redux store with new 2FA state
+        dispatch(
+          setUser({
+            settings: {
+              ...userData.settings,
+              isTwoFactorAuth: {
+                is2FAEnabled: true,
+              },
+            },
+          })
+        );
+        
         toast({
           title: "Success",
           description:

@@ -14,6 +14,12 @@ import AvatarComp from "@/modules/AvatarComp";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
+import { useEffect, useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { InfluencerReviewsProps } from "../../../../utils/type";
+import apiRequest from "../../../../utils/apiRequest";
+import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
+import { usePathname } from "next/navigation";
 
 interface ViewPackageDetailsProps {
   open: boolean;
@@ -32,30 +38,6 @@ interface ViewPackageDetailsProps {
   isActive?: boolean;
 }
 
-interface Review {
-  author: string;
-  rating: number;
-  date: string;
-  content: string;
-}
-
-const reviews: Review[] = [
-  {
-    author: "Albert Roland",
-    rating: 5,
-    date: "Nov 23, 2024",
-    content:
-      "Sandy made me a great design. I'm glad I hired her, because I would have never been able to do something like this. I will use her again for future projects",
-  },
-  {
-    author: "Anita Henry",
-    rating: 5,
-    date: "Nov 23, 2024",
-    content:
-      "Sandy made me a great design. I'm glad I hired her, because I would have never been able to do something like this. I will use her again for future projects",
-  },
-];
-
 export default function ViewPackageDetails({
   open,
   onOpenChange,
@@ -73,6 +55,38 @@ export default function ViewPackageDetails({
   isActive,
 }: ViewPackageDetailsProps) {
   const userData = useSelector((state: RootState) => state.auth);
+  const authentication = useSelector((state: RootState) => state.userToken);
+
+  const { toast } = useToast();
+  const [reviews, setReviews] = useState<InfluencerReviewsProps[]>([]);
+  const [loadingReviews, setLoadingReviews] = useState(false);
+
+  const pathname = usePathname();
+
+  const fetchReviews = async (createdById: string | undefined) => {
+    if (!createdById) return;
+    setLoadingReviews(true);
+    try {
+      const response = await apiRequest("GET", `/rate/reviews/${createdById}`);
+      setReviews(response.data.results);
+      console.log(response.data.results);
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `Failed to fetch reviews, ${err}`,
+        variant: "destructive",
+      });
+    } finally {
+      setLoadingReviews(false);
+    }
+  };
+
+  useEffect(() => {
+    if (open && createdById) {
+      fetchReviews(createdById);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, createdById]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -80,10 +94,9 @@ export default function ViewPackageDetails({
         <DialogHeader className="p-6 flex-row items-center gap-4 border-b dark:border-[#888]">
           <DialogTitle>Package Details</DialogTitle>
         </DialogHeader>
-
         <div className="overflow-y-auto flex flex-col gap-6 p-6">
           <div className="flex flex-col gap-6 md:flex-row">
-            <div className="md:w-[60%] space-y-6">
+            <div className="md:w-[60%] relative space-y-6">
               <Image
                 src={coverImg || "/dummy_image.jpg"}
                 alt="cover_Img"
@@ -91,6 +104,19 @@ export default function ViewPackageDetails({
                 height={1000}
                 className="rounded-lg object-cover w-full h-[40vh] md:h-[45vh]"
               />
+              <div className="absolute top-1 right-4">
+                {authentication.isAuthenticated &&
+                  id &&
+                  createdById !== userData.id &&
+                  !pathname.startsWith("/saved_folder/") && (
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className="rounded-full hover:scale-[1.1] p-[5px] flex items-center bg-white cursor-pointer"
+                    >
+                      <AllFolder packageId={id} />
+                    </div>
+                  )}
+              </div>
             </div>
 
             <div className="flex flex-col md:w-[40%] gap-6">
@@ -135,39 +161,72 @@ export default function ViewPackageDetails({
               </div>
             </div>
           </div>
-
           {!canViewUserPackage && (
             <>
               <div className="border-b dark:border-[#888] w-full"></div>
-
               <div className="flex gap-6 items-start flex-col-reverse md:flex-row">
-                <div className="flex flex-col md:w-[50%] gap-6">
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-semibold">Reviews</h3>
-                    <RenderStars rating={4.9} />
-                    <span className="font-medium">4.9</span>
-                    <span className="text-sm text-[#888]">(159)</span>
+                <div className="flex flex-col w-full md:w-[50%] gap-6">
+                  <div className="flex w-full items-center gap-2">
+                    <div className="flex items-center w-full justify-between ">
+                      <h3 className="text-lg font-semibold">Reviews</h3>
+                      {reviews.length >= 1 && (
+                        <Button size={"sm"} asChild variant="link">
+                          <Link href={`/user/${createdById}#reviews`}>
+                            View All
+                          </Link>
+                        </Button>
+                      )}
+                    </div>
+                    {loadingReviews && (
+                      <span className="text-sm text-[#888]">Loading...</span>
+                    )}
                   </div>
                   <div className="space-y-4">
+                    {reviews.length === 0 && !loadingReviews && (
+                      <div className="text-sm text-muted-foreground">
+                        No reviews yet.
+                      </div>
+                    )}
                     {reviews.slice(0, 1).map((review, i) => (
                       <div key={i} className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <h4 className="font-medium">{review.author}</h4>
-                          <span className="text-sm text-[#888] text-muted-foreground">
-                            {review.date}
-                          </span>
+                        <div
+                          className="flex gap-2 items-center group hover:scale-[1.02] transition-transform duration-100 cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                          }}
+                        >
+                          <AvatarComp
+                            avatar={review.createdBy.avatar}
+                            isActive={review.createdBy.isActive}
+                            className="group-hover:scale-[1.1] transition-transform duration-200"
+                          />
+
+                          <div>
+                            <h6 className="font-[500] text-[12.5px] sm:text-[13.5px] md:text-sm group-hover:underline">
+                              {review.createdBy.profile.firstname}{" "}
+                              {review.createdBy.profile.lastname}
+                            </h6>
+                            <p className="text-[10px] sm:text-[11px] leading-none md:leading-snug tracking-widest group-hover:underline">
+                              @{review.createdBy.profile.username}
+                            </p>
+                          </div>
                         </div>
                         <div className="flex">
                           <RenderStars rating={review.rating} />
                         </div>
                         <p className="text-sm text-muted-foreground">
-                          {review.content}
+                          {review.message}
                         </p>
+                        <span className="text-[12px] text-[#888] text-muted-foreground">
+                          {new Date(review.createdAt).toLocaleDateString()}
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
                 <div className="flex flex-col w-full md:w-[50%] gap-6">
+                  <h3 className="text-lg font-semibold">Creator</h3>
+
                   <div className="flex-1 flex flex-col gap-2 border dark:border-[#888] rounded-lg p-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -177,31 +236,15 @@ export default function ViewPackageDetails({
                           className="group-hover:scale-[1.1] transition-transform duration-200"
                         />
                         <div className="">
-                          <span className="font-medium">{name}</span>
-                          <div className="text-sm text-[#888]">@{username}</div>
+                          <span className="font-medium line-clamp-1">
+                            {name}
+                          </span>
+                          <div className="text-sm line-clamp-1 text-[#888]">@{username}</div>
                         </div>
                       </div>
-                      <Button
-                        className="rounded-full"
-                        variant="ghost"
-                        size="icon"
-                      >
-                        <IoBookmarkOutline className="text-[18px]" />
-                      </Button>
-                    </div>
-                    <div className="flex items-end justify-between">
-                      <div className="flex flex-col">
-                        <p className="text-sm text-muted-foreground mt-1">
-                          {socials}, {market}
-                        </p>
-                        <div className="flex items-center gap-1 mt-1">
-                          <RenderStars rating={4.9} />
-                          <span className="text-sm font-medium ml-1">4.9</span>
-                        </div>
-                      </div>
-
                       <Button
                         asChild
+                        size={"sm"}
                         className="bg-black hover:bg-black/90 dark:bg-white dark:text-black text-white"
                       >
                         <Link href={`/user/${createdById}`}>View Profile</Link>

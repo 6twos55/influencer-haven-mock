@@ -487,7 +487,7 @@ const UserProfileComponent = ({
 
         {userData && userData.accountType === "influencing" && (
           <>
-            <div className="flex flex-col gap-[1rem]">
+            <div id="reviews" className="flex flex-col gap-[1rem]">
               <Header
                 label="Ratings and Reviews"
                 rightDisplay={
@@ -541,7 +541,7 @@ const UserProfileComponent = ({
                     <div className="flex flex-col md:flex-row md:gap-2 mt-2 md:mt-3 md:items-center">
                       {getInfluencerRateInfo && (
                         <span className="font-semibold text-[2rem]">
-                          {getInfluencerRateInfo.averageRating?.toFixed(2) ||
+                          {getInfluencerRateInfo.averageRating?.toFixed(1) ||
                             0.0}
                         </span>
                       )}
