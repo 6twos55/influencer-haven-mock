@@ -72,7 +72,7 @@ const ChangePasswordDialog = ({ onClose }: { onClose?: () => void }) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      <DialogTrigger asChild>
         <Button>Change Password</Button>
       </DialogTrigger>
       <DialogContent className="md:h-[60vh] h-[100dvh] md:max-w-[50%] lg:max-w-[40%] max-h-[100dvh] md:max-h-[80vh]">

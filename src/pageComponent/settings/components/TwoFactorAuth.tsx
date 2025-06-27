@@ -161,7 +161,7 @@ const TwoFactorAuth = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger onClick={handleSwitchClick}>
+      <DialogTrigger asChild onClick={handleSwitchClick}>
         <Switch
           checked={userData.settings.isTwoFactorAuth.is2FAEnabled || is2FASet}
           disabled={is2FASet}

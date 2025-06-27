@@ -70,16 +70,14 @@ const DeleteAccountDialog = ({ disabled }: { disabled: boolean }) => {
 
       <DialogContent className="max-w-[70%] md:max-w-[30%]">
         <DialogHeader>
-          <DialogTitle className="text-[#db1a1a]">Delete All</DialogTitle>
+          <DialogTitle className="text-[#db1a1a]">Delete Account</DialogTitle>
         </DialogHeader>
-        <DialogDescription>
-          <div className="flex items-center gap-2">
-            <FiTrash className="text-[#db1a1a] text-lg" />
-            <span className="text-[#5F5F5F] dark:text-gray-400 text-[13px]">
-              Are you sure you want to delete your account? This action cannot
-              be undone.
-            </span>
-          </div>
+        <DialogDescription className="flex items-center gap-2">
+          <FiTrash className="text-[#db1a1a] text-lg" />
+          <span className="text-[#5F5F5F] dark:text-gray-400 text-[13px]">
+            Are you sure you want to delete your account? This action cannot
+            be undone.
+          </span>
         </DialogDescription>
         <DialogFooter className="md:flex md:items-end md:justify-end">
           <DialogClose asChild>

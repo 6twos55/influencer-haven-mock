@@ -1,5 +1,5 @@
 "use client";
-import React, { ReactNode, useState } from "react";
+import React, { ReactNode, useState, useRef, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -35,6 +35,15 @@ const ConfirmPopUp = ({
   onCancel,
 }: ConfirmPopUpProps) => {
   const [open, setOpen] = useState(false);
+  const dialogContentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => {
+        dialogContentRef.current?.focus();
+      }, 100);
+    }
+  }, [open]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -48,7 +57,10 @@ const ConfirmPopUp = ({
         </div>
       </DialogTrigger>
 
-      <DialogContent className="max-w-[70%] md:max-w-[30%]">
+      <DialogContent
+        ref={dialogContentRef}
+        className="max-w-[70%] md:max-w-[30%]"
+      >
         <DialogHeader>
           <DialogTitle className="text-[#db1a1a]">{title}</DialogTitle>
         </DialogHeader>

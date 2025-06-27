@@ -128,7 +128,11 @@ export default function ProfileDropdown() {
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
           >
             <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
-            <p className="text-sm sm:text-[15px]">Switch to Influencer</p>
+            <p className="text-sm sm:text-[15px]">
+              {userData.accountType === "influencing"
+                ? "Switch to Customer"
+                : "Switch to Influencer"}
+            </p>
           </Link>
         </DropdownMenuItem>
 

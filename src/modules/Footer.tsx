@@ -95,6 +95,9 @@ export default function Footer() {
             <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
               <Link href="/terms-and-conditions">Terms & Conditions</Link>
             </p>
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+              <Link href="/privacy-policy">Privacy Policy</Link>
+            </p>
           </div>
         </div>
 

@@ -138,7 +138,7 @@ const UserProfileComponent = ({
               height={1000}
               width={1000}
               className="h-[25px] w-[25px] object-cover"
-              alt="tiktoc"
+              alt="tiktok"
             />
           )}
           {userData.socialMedia.twitter && (
@@ -198,7 +198,7 @@ const UserProfileComponent = ({
       </div>
 
       <div className="flex items-start justify-center">
-        <div className="rounded-lg md:p-5 p-2 w-[95%] relative z-[3] shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
+        <div className="rounded-lg md:p-5 p-2 w-[95%] relative z-[20] shadow-lg -mt-10 dark:bg-[#13141E] dark:border dark:border-[#383838] bg-[#F9F9F9]">
           <div className=" md:top-7 top-3 md:right-7 right-3 absolute">
             {userData && !owned && (
               <Button

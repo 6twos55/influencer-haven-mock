@@ -1,17 +1,72 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import ChatList from "./ChatList";
 import ChatWindow from "./ChatWindow";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { PiDotsThreeBold } from "react-icons/pi";
+import {
+  PiDotsThreeBold,
+  PiPaperPlaneRight,
+  PiPlus,
+  PiX,
+  PiFile,
+  PiImage,
+  PiFilmStrip,
+  PiCheck,
+  PiChecksBold,
+} from "react-icons/pi";
+import { RiDeleteBin6Line } from "react-icons/ri";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import ConfirmPopUp from "@/modules/ConfirmPopUp";
 import { useChatContext } from "@/components/provider/ChatContext";
 import AvatarComp from "@/modules/AvatarComp";
 import Link from "next/link";
+import apiRequest from "../../../../utils/apiRequest";
+import { useToast } from "@/hooks/use-toast";
 
 const MobileChat: React.FC = () => {
   const { selectedChat, selectedChatData, setSelectedChat } = useChatContext();
+  const [isClearingChat, setIsClearingChat] = useState(false);
+  const { toast } = useToast();
+
+  const handleClearChat = async () => {
+    if (!selectedChat) return;
+    setIsClearingChat(true);
+    try {
+      const response = await apiRequest(
+        "DELETE",
+        `/message/delete-message/${selectedChat}`
+      );
+
+      if (response.success) {
+        setSelectedChat(null, null, null, null, null, false);
+        toast({
+          title: "Success",
+          description: "Chat cleared successfully",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: response.message || "Failed to clear chat",
+          variant: "destructive",
+        });
+      }
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `Failed to clear chat: ${err}`,
+        variant: "destructive",
+      });
+    } finally {
+      setIsClearingChat(false);
+    }
+  };
 
   if (selectedChat && selectedChatData) {
     return (
@@ -46,13 +101,39 @@ const MobileChat: React.FC = () => {
               <div className="text-[#1b7b0c] text-[10px]">Active</div>
             )}
           </div>
-          <Button variant="ghost" size="icon">
-            <PiDotsThreeBold className="h-5 w-5" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <PiDotsThreeBold className="h-5 w-5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="bg-[#f1f1f1] dark:bg-[#121212]">
+              <DropdownMenuItem asChild>
+                <ConfirmPopUp
+                  triggerText={
+                    <div className="flex items-center gap-2 cursor-pointer">
+                      <RiDeleteBin6Line />
+                      <span>Clear chat</span>
+                    </div>
+                  }
+                  title="Clear Chat"
+                  description="Are you sure you want to clear this chat? This action cannot be undone."
+                  handleConfirm={handleClearChat}
+                  loading={isClearingChat}
+                />
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
         <div className="flex-1 flex flex-col h-[calc(100vh-116px)] overflow-hidden">
-          <ChatWindow chatId={selectedChat} recipientId={selectedChatData.id} />
+          <ChatWindow
+            chatId={selectedChat}
+            recipientId={selectedChatData.id}
+            onClearChatSuccess={() =>
+              setSelectedChat(null, null, null, null, null, false)
+            }
+          />
         </div>
       </div>
     );
