@@ -181,7 +181,7 @@ const SignIn = () => {
           <div className="absolute border left-[-10%] top-1/2 w-[25vw] h-[35vh] rounded-[100%] bg-primary/50 blur-3xl"></div>
         </div>
 
-        <div className="flex w-full items-center justify-center h-[90dvh] overflow-scroll ">
+        <div className="flex w-full items-center justify-center min-h-[90dvh]">
           <div className="flex w-full gap-4 md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
             <span className="font-bold text-xl md:text-3xl lg:text-4xl font-raleway">
               Welcome, Login to continue

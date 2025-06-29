@@ -1,6 +1,6 @@
 "use client";
 
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "@/store/index";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -27,14 +27,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import ProfileDropdown from "./ProfileDropdown";
 import { Button } from "@/components/ui/button";
+import { toggleProfileMenu } from "@/store/slice/uiSlice";
+import useMediaQuery from "@/hooks/use-media-query";
 
 export default function Navbar() {
   const [logo, setLogo] = useState(logoComboDark);
-  const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
-  const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const [scrolling, setScrolling] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 768px)");
 
+  const dispatch = useDispatch();
   const authentication = useSelector((state: RootState) => state.userToken);
+  const { isProfileMenuOpen } = useSelector((state: RootState) => state.ui);
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const isHomePage = pathname === "/";
@@ -160,7 +163,11 @@ export default function Navbar() {
                   </Badge>
                 )}
               </Link>
-              <Link href={"/message"} className="relative inline-block">
+              <Link
+                href={"/message"}
+                className="relative inline-block"
+                id="onboarding-messages"
+              >
                 <IoMailOpenOutline className="w-5 h-5 lg:w-6 lg:h-6" />
                 {messagesCount > 0 && (
                   <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
@@ -168,7 +175,11 @@ export default function Navbar() {
                   </Badge>
                 )}
               </Link>
-              <Link href={"/saved_folder"} className="relative inline-block">
+              <Link
+                href={"/saved_folder"}
+                className="relative inline-block"
+                id="onboarding-saved"
+              >
                 <IoBookmarkOutline className="w-5 h-5 lg:w-6 lg:h-6" />
                 {bookMarkCount > 0 && (
                   <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
@@ -180,17 +191,20 @@ export default function Navbar() {
 
             <DropdownMenu
               modal={false}
-              open={isDesktopDropdownOpen}
-              onOpenChange={setIsDesktopDropdownOpen}
+              open={!isMobile && isProfileMenuOpen}
+              onOpenChange={() => dispatch(toggleProfileMenu())}
             >
               <DropdownMenuTrigger asChild>
-                <div className="flex p-1 rounded-3xl border-2 dark:border-gray-300">
+                <div
+                  className="flex p-1 rounded-3xl border-2 dark:border-gray-300"
+                  id="onboarding-menu"
+                >
                   <BiMenuAltLeft className="w-6 h-6 lg:w-8 lg:h-8 dark:text-white" />
                   <IoPersonCircleOutline className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
                 </div>
               </DropdownMenuTrigger>
 
-              <ProfileDropdown />
+              <ProfileDropdown idPrefix="desktop" />
             </DropdownMenu>
           </>
         ) : (
@@ -221,7 +235,11 @@ export default function Navbar() {
 
       {authentication.isAuthenticated === true && (
         <div className="md:hidden flex items-center gap-4">
-          <Link href={"/message"} className="relative inline-block">
+          <Link
+            href={"/message"}
+            className="relative inline-block"
+            id="onboarding-messages-mobile"
+          >
             <IoMailOpenOutline className="text-[1.8rem]" />
             {messagesCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
@@ -231,13 +249,16 @@ export default function Navbar() {
           </Link>
           <DropdownMenu
             modal={false}
-            open={isMobileDropdownOpen}
-            onOpenChange={setIsMobileDropdownOpen}
+            open={isMobile && isProfileMenuOpen}
+            onOpenChange={() => dispatch(toggleProfileMenu())}
           >
             <DropdownMenuTrigger asChild>
-              <IoPersonCircleOutline className="text-[2rem] text-primary dark:text-white " />
+              <IoPersonCircleOutline
+                className="text-[2rem] text-primary dark:text-white "
+                id="onboarding-menu-mobile"
+              />
             </DropdownMenuTrigger>
-            <ProfileDropdown />
+            <ProfileDropdown idPrefix="mobile" />
           </DropdownMenu>
         </div>
       )}

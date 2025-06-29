@@ -110,7 +110,7 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
             </h1>
           </div>
 
-          <div className="flex w-full h-fit overflow-x-scroll lg:flex-row lg:overflow-x-auto gap-4 md:gap-6 xl:gap-8  px-3 sm:px-5 md:px-7 lg:px-8 xl:px-16">
+          <div className="flex w-full h-fit overflow-x-scroll scrollable lg:flex-row lg:overflow-x-auto gap-4 md:gap-6 xl:gap-8  px-3 sm:px-5 md:px-7 lg:px-8 xl:px-16">
             {cards.map((card, index) => (
               <div
                 key={index}

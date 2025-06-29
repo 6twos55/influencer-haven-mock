@@ -27,7 +27,7 @@ const MessagingUI: React.FC = () => {
   }
 
   return (
-    <div className="flex h-[89dvh] md:gap-6 px-4 lg:px-8 xl:px-16">
+    <div className="flex h-[90.4vh] lg:h-[87.4dvh] md:gap-6 px-4 lg:px-8 xl:px-16">
       <div className="w-[30%] overflow-hidden">
         <ChatList onSelectChat={setSelectedChat} />
       </div>
