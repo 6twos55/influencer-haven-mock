@@ -566,7 +566,7 @@ const UserProfileComponent = ({
                 </div>
               </div>
 
-              <div className="flex w-full overflow-x-scroll snap-x snap-mandatory gap-4 border-t-0 md:border-t border-[#888888b2] pt-[3rem]">
+              <div className="flex w-full overflow-x-scroll scrollable snap-x snap-mandatory gap-4 border-t-0 md:border-t border-[#888888b2] pt-[3rem]">
                 {getInfluencerReviews && getInfluencerReviews.length > 0 ? (
                   <>
                     {getInfluencerReviews.map((review, index) => (

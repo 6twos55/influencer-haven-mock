@@ -91,7 +91,7 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
           <h6 className="text-sm sm:text-[15px] font-semibold dark:text-white">
             {userData.profile.firstname} {userData.profile.lastname}
           </h6>
-          <p className="text-gray-500 dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
+          <p className="text-gray-500 bg-gray-300 dark:bg-gray-800 font-light px-1.5 py-0.5 rounded-full w-fit dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
             {userData.accountType === "influencing"
               ? "influencer"
               : "Seeker"}
