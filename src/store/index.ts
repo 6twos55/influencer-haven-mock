@@ -4,6 +4,7 @@ import storage from "redux-persist/lib/storage";
 import authReducer from "./slice/authSlice";
 import folderReducer from "./slice/folderSlice";
 import userTokenReducer from "./slice/userTokenSlice";
+import uiReducer from "./slice/uiSlice";
 
 const persistConfig = {
   key: "root",
@@ -15,6 +16,7 @@ const rootReducer = combineReducers({
   auth: authReducer,
   folder: folderReducer,
   userToken: userTokenReducer,
+  ui: uiReducer,
 });
 
 const rootReducerWithReset = (state: any, action: any) => {

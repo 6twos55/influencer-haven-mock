@@ -89,33 +89,39 @@ const Influencers = ({
           <>
             <div className="relative z-10 flex flex-col gap-9 sm:gap-14 md:gap-16">
               <section className="flex overflow-x-auto scrollbar-hide scroll-smooth">
-                {getPackages.slice(0, 6).map((item, index) => (
-                  <ProductCard
-                    key={index}
-                    id={item._id}
-                    createdById={item.createdBy?._id}
-                    isActive={item.createdBy?.isActive}
-                    avatar={item.createdBy?.avatar || ""}
-                    name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
-                    username={item.createdBy?.profile?.username || "Anonymous"}
-                    description={item.description}
-                    socials={
-                      item.service && item.service.length > 0
-                        ? item.service[0].platform
-                        : "No Platform"
-                    }
-                    coverImg={item.display || item.createdBy?.avatar || ""}
-                    price={item.price}
-                    market={
-                      item.service && item.service.length > 0
-                        ? item.service[0].category
-                        : "No Title"
-                    }
-                  />
+                {getPackages.slice(0, 11).map((item, index) => (
+                  <div
+                    key={item._id}
+                    className={`${index === 0 ? "onboarding-package-card" : ""}`}
+                  >
+                    <ProductCard
+                      id={item._id}
+                      createdById={item.createdBy?._id}
+                      isActive={item.createdBy?.isActive}
+                      avatar={item.createdBy?.avatar || ""}
+                      name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
+                      username={
+                        item.createdBy?.profile?.username || "Anonymous"
+                      }
+                      description={item.description}
+                      socials={
+                        item.service && item.service.length > 0
+                          ? item.service[0].platform
+                          : "No Platform"
+                      }
+                      coverImg={item.display || item.createdBy?.avatar || ""}
+                      price={item.price}
+                      market={
+                        item.service && item.service.length > 0
+                          ? item.service[0].category
+                          : "No Title"
+                      }
+                    />
+                  </div>
                 ))}
               </section>
 
-              <section className="flex overflow-x-auto scrollbar-hide scroll-smooth">
+              {/* <section className="flex overflow-x-auto scrollbar-hide scroll-smooth">
                 {getPackages.slice(6, 11).map((item, index) => (
                   <ProductCard
                     key={index}
@@ -140,7 +146,7 @@ const Influencers = ({
                     }
                   />
                 ))}
-              </section>
+              </section> */}
             </div>
           </>
         ) : (

@@ -33,7 +33,7 @@ import { RootState } from "@/store/index";
 import { clearToken } from "@/store/slice/userTokenSlice";
 import { clearFolders } from "@/store/slice/folderSlice";
 
-export default function ProfileDropdown() {
+export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
@@ -106,6 +106,7 @@ export default function ProfileDropdown() {
           <Link
             href={"/profile"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+            id={`onboarding-profile-${idPrefix}`}
           >
             <IoPersonCircleOutline className="w-4 h-4 sm:w-5 sm:h-5" />
             <p className="text-sm sm:text-[15px]">Your Profile</p>
@@ -140,6 +141,7 @@ export default function ProfileDropdown() {
           <Link
             href={"/orders"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+            id={`onboarding-orders-${idPrefix}`}
           >
             <IoReceiptOutline className="w-4 h-4 sm:w-5 sm:h-5" />
             <p className="text-sm sm:text-[15px]">Orders</p>
@@ -153,6 +155,7 @@ export default function ProfileDropdown() {
           <Link
             href={"/saved_folder"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+            id={`onboarding-saved-${idPrefix}`}
           >
             <IoBookmarkOutline className="w-4 h-4 sm:w-5 sm:h-5" />
             <p className="text-sm sm:text-[15px]">Saved</p>

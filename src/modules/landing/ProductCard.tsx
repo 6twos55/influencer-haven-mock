@@ -69,7 +69,7 @@ export default function ProductCard({
     <>
       <div
         onClick={handleCardClick}
-        className={`${width} cursor-pointer h-auto mr-2 sm:mr-4 p-2 md:p-[10px] flex-shrink-0 border-2 border-[#ccc] hover:border-[#ccc]/50 dark:hover:border-[#999]/30 dark:border-[#999]/50 hover:transition rounded-2xl sm:rounded-[22px]`}
+        className={`${width} cursor-pointer h-full mr-2 sm:mr-4 p-2 md:p-[10px] flex-shrink-0 border-2 border-[#ccc] hover:border-[#ccc]/50 dark:hover:border-[#999]/30 dark:border-[#999]/50 hover:transition rounded-2xl sm:rounded-[22px]`}
       >
         <div
           className="w-full h-52 bg-cover bg-center relative rounded-xl"

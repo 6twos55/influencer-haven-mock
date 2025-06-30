@@ -52,7 +52,10 @@ export default function InputsAndSearch({ setFilters }: InputsAndSearchProps) {
   };
 
   return (
-    <div className="h-fit w-[100%] flex flex-col sm:flex-row gap-0">
+    <div
+      className="h-fit w-[100%] flex flex-col sm:flex-row gap-0"
+      id="onboarding-search"
+    >
       <DropdownMenu
         modal={false}
         open={isCategoryOpen}

@@ -635,7 +635,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
                             </div>
                           )}
 
-                        {message.content}
+                        <div className="whitespace-pre-wrap">
+                          {message.content}
+                        </div>
                       </div>
                       <div className="flex items-center mt-1 text-xs text-gray-500">
                         <span>{formatTime(message.time)}</span>
