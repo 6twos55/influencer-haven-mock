@@ -30,9 +30,9 @@ export const OnboardingProvider = ({ children }: { children: ReactNode }) => {
   const prevStep = () => setStep((prev) => prev - 1);
   const goToStep = (step: number) => setStep(step);
   const closeOnboarding = () => {
-    dispatch(closeProfileMenu()); // Always ensure menu is closed on exit
+    dispatch(closeProfileMenu());
     setIsOnboardingActive(false);
-    setStep(0); // Reset for next time
+    setStep(0);
   };
 
   return (

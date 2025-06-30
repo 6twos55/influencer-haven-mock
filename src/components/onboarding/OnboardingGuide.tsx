@@ -35,7 +35,7 @@ const OnboardingGuide = () => {
     },
     {
       title: "Search Bar",
-      description: "Search for influencers or specific services.",
+      description: "Search for influencer packages by their niches or social media categories.",
       selector: "#onboarding-search",
       position: "top",
     },
@@ -43,7 +43,7 @@ const OnboardingGuide = () => {
       title: "Packages",
       description:
         "This is a package. Click on it to see more details and make an offer.",
-      selector: ".onboarding-package-card", // Use class for the first one
+      selector: ".onboarding-package-card",
     },
     {
       title: "Menu",
