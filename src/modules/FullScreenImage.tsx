@@ -69,11 +69,11 @@ const FullScreenImage: React.FC<FullScreenImageProps> = ({
     };
   }, [isOpen, onClose]);
 
-  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (backdropRef.current === e.target) {
-      onClose();
-    }
-  };
+  // const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  //   if (backdropRef.current === e.target) {
+  //     onClose();
+  //   }
+  // };
 
   const handlePanStart = (clientX: number, clientY: number) => {
     if (zoom > initialZoom) {
