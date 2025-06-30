@@ -55,7 +55,6 @@ const SignIn = () => {
           }
 
           if (response.success) {
-            console.log("this is token", response.token.access);
             document.cookie = `Access=${
               response.token.access
             }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;

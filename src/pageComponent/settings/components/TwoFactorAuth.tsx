@@ -54,7 +54,6 @@ const TwoFactorAuth = () => {
           setSecretKey(secretMatch[1]);
         }
       }
-      console.log(response, "1");
       setError(response.message);
     } catch (err) {
       setError("Failed to fetch 2FA data");
@@ -83,7 +82,6 @@ const TwoFactorAuth = () => {
       const response = await apiRequest("POST", "/two-factor/verify", {
         code: code.trim(),
       });
-      console.log(response, "2");
       if (response.success) {
         // Update Redux store with new 2FA state
         dispatch(

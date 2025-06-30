@@ -19,7 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { InfluencerReviewsProps } from "../../../../utils/type";
 import apiRequest from "../../../../utils/apiRequest";
 import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 interface ViewPackageDetailsProps {
   open: boolean;
@@ -56,10 +56,19 @@ export default function ViewPackageDetails({
 }: ViewPackageDetailsProps) {
   const userData = useSelector((state: RootState) => state.auth);
   const authentication = useSelector((state: RootState) => state.userToken);
+  const localstorageFunction = () => {
+    const savedStep =
+      typeof window !== "undefined" ? localStorage.getItem("orderStep") : null;
+    return savedStep ? Number(savedStep) : 1;
+  };
 
+  const [currentStep, setCurrentStep] = useState<number>(
+    localstorageFunction()
+  );
   const { toast } = useToast();
   const [reviews, setReviews] = useState<InfluencerReviewsProps[]>([]);
   const [loadingReviews, setLoadingReviews] = useState(false);
+  const router = useRouter();
 
   const pathname = usePathname();
 
@@ -69,7 +78,6 @@ export default function ViewPackageDetails({
     try {
       const response = await apiRequest("GET", `/rate/reviews/${createdById}`);
       setReviews(response.data.results);
-      console.log(response.data.results);
     } catch (err) {
       toast({
         title: "Error",
@@ -87,6 +95,19 @@ export default function ViewPackageDetails({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, createdById]);
+
+  const handleClearLocalStore = () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("orderStep");
+      localStorage.removeItem("paymentMethod");
+      localStorage.removeItem("orderNote");
+      setCurrentStep(1);
+    }
+  };
+  const handleCancelStoreAndRoute = () => {
+    handleClearLocalStore();
+    router.push(`/package-order/${id}`);
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -151,10 +172,11 @@ export default function ViewPackageDetails({
                 {userData.id === createdById ? null : (
                   <div className="space-y-3">
                     <Button
-                      asChild
+                      onClick={handleCancelStoreAndRoute}
+                      
                       className="w-full bg-[#9333EA] hover:bg-[#7928CA]"
                     >
-                      <Link href={`/package-order/${id}`}>Book now</Link>
+                      Book now
                     </Button>
                   </div>
                 )}
@@ -239,7 +261,9 @@ export default function ViewPackageDetails({
                           <span className="font-medium line-clamp-1">
                             {name}
                           </span>
-                          <div className="text-sm line-clamp-1 text-[#888]">@{username}</div>
+                          <div className="text-sm line-clamp-1 text-[#888]">
+                            @{username}
+                          </div>
                         </div>
                       </div>
                       <Button

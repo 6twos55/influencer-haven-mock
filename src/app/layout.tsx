@@ -20,7 +20,7 @@ const raleway = Raleway({
 
 export const metadata: Metadata = {
   title: "Influencer Haven",
-  description: "lorem",
+  description: "Where influencers and brands connect, collaborate, and grow.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

@@ -25,6 +25,7 @@ import QRCode from "react-qr-code";
 import Image from "next/image";
 import AvatarComp from "@/modules/AvatarComp";
 import Link from "next/link";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const PackageOrderPage = () => {
   const localstorageFunction = () => {
@@ -143,7 +144,6 @@ export const PackageOrderPage = () => {
       };
       setLoading(true);
       const response = await apiRequest("POST", "/order", payload);
-      console.log(response);
       if (response.success) {
         handleNext();
         toast({
@@ -255,7 +255,6 @@ export const PackageOrderPage = () => {
         `/order/pay/${orderId}`,
         payload
       );
-      console.log(response, orderId);
 
       if (response.success) {
         setPaymentData(response.data);
@@ -291,7 +290,6 @@ export const PackageOrderPage = () => {
         `/order/confirm/${orderId}`,
         payload
       );
-      console.log(response, orderId);
 
       if (response.success) {
         toast({
@@ -360,7 +358,7 @@ export const PackageOrderPage = () => {
                 onClick={handleClearLocalStore}
                 className="bg-[#D9D9D9] inline-block text-[12px] dark:bg-[#363636ac] w-fit rounded-full cursor-pointer px-2 py-1"
               >
-                Clear
+                Restart
               </div>
             </section>
           )}
@@ -373,54 +371,66 @@ export const PackageOrderPage = () => {
                 </h1>
               </header>
 
-              <div className="flex flex-col gap-6">
-                <span className="flex justify-between items-center">
-                  <p className="text-sm sm:text-base">Influencer Info</p>
+              {loading ? (
+                <div className="flex flex-col gap-6">
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                  <Skeleton className="h-10 w-full" />
+                </div>
+              ) : (
+                <div className="flex flex-col gap-6">
+                  <span className="flex justify-between items-center">
+                    <p className="text-sm sm:text-base">Influencer Info</p>
 
-                  <Link
-                    className="flex items-center gap-2 hover:underline"
-                    href={`/user/${packageData?.createdBy?._id}`}
-                  >
-                    <AvatarComp avatar={packageData?.createdBy?.avatar || ""} />
+                    <Link
+                      className="flex items-center gap-2 hover:underline"
+                      href={`/user/${packageData?.createdBy?._id}`}
+                    >
+                      <AvatarComp
+                        avatar={packageData?.createdBy?.avatar || ""}
+                      />
+                      <span className="font-medium">
+                        @{packageData?.createdBy?.profile.username}
+                      </span>
+                    </Link>
+                  </span>
+                  <div className="border-b dark:border-[#888] w-full"></div>
+
+                  <span className="flex justify-between items-center">
+                    <p className="text-sm sm:text-base">Platform</p>
                     <span className="font-medium">
-                      @{packageData?.createdBy?.profile.username}
+                      {packageData?.platform || ""}
                     </span>
-                  </Link>
-                </span>
-                <div className="border-b dark:border-[#888] w-full"></div>
-
-                <span className="flex justify-between items-center">
-                  <p className="text-sm sm:text-base">Platform</p>
-                  <span className="font-medium">
-                    {packageData?.platform || ""}
                   </span>
-                </span>
-                <div className="border-b dark:border-[#888] w-full"></div>
+                  <div className="border-b dark:border-[#888] w-full"></div>
 
-                <span className="flex justify-between items-center">
-                  <p className="text-sm sm:text-base">Category</p>
-                  <span className="font-medium">
-                    {packageData?.createdBy?.category || ""}
+                  <span className="flex justify-between items-center">
+                    <p className="text-sm sm:text-base">Category</p>
+                    <span className="font-medium">
+                      {packageData?.createdBy?.category || ""}
+                    </span>
                   </span>
-                </span>
-                <div className="border-b dark:border-[#888] w-full"></div>
+                  <div className="border-b dark:border-[#888] w-full"></div>
 
-                <span className="flex justify-between items-center">
-                  <p className="text-sm sm:text-base">Price</p>
-                  <span className="font-medium">
-                    ${(packageData?.price ?? 0).toLocaleString()}
+                  <span className="flex justify-between items-center">
+                    <p className="text-sm sm:text-base">Price</p>
+                    <span className="font-medium">
+                      ${(packageData?.price ?? 0).toLocaleString()}
+                    </span>
                   </span>
-                </span>
-                <div className="border-b dark:border-[#888] w-full"></div>
+                  <div className="border-b dark:border-[#888] w-full"></div>
 
-                <span className="flex justify-between items-center">
-                  <p className="text-sm sm:text-base">Delivery Date</p>
-                  <span className="font-medium">
-                    {packageData?.duration}{" "}
-                    {packageData?.duration === 1 ? "Day" : "days"}
+                  <span className="flex justify-between items-center">
+                    <p className="text-sm sm:text-base">Delivery Date</p>
+                    <span className="font-medium">
+                      {packageData?.duration}{" "}
+                      {packageData?.duration === 1 ? "Day" : "days"}
+                    </span>
                   </span>
-                </span>
-              </div>
+                </div>
+              )}
 
               <div className="flex items-center gap-4 w-full">
                 <Button
@@ -509,7 +519,19 @@ export const PackageOrderPage = () => {
                 </h1>
               </header>
 
-              <div className="py-4 mb-1 sm:mb-2 border-t border-[#C6C6C6] dark:border-[#888] flex items-center gap-2 justify-center flex-col">
+              {loading ? (
+                <div className="flex flex-col gap-6 md:gap-10 bg-gray-100 dark:bg-[#1a1a1a] py-4 sm:py-6 lg:py-10 px-6 sm:px-10 lg:px-14 rounded-xl h-full w-full">
+                  <div className="grid grid-cols-2 gap-7 md:gap-10 xl:gap-12">
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                  </div>
+                  {note === "" ? null : <Skeleton className="h-20 w-full" />}
+                </div>
+              ) : (
                 <div className="flex flex-col gap-6 md:gap-10 bg-gray-100 dark:bg-[#1a1a1a] py-4 sm:py-6 lg:py-10 px-6 sm:px-10 lg:px-14 rounded-xl h-full w-full">
                   <div className="grid grid-cols-2 gap-7 md:gap-10 xl:gap-12">
                     <span className="flex flex-col gap-1">
@@ -575,7 +597,7 @@ export const PackageOrderPage = () => {
                     </div>
                   )}
                 </div>
-              </div>
+              )}
 
               <div className="flex items-center gap-4 w-full">
                 <Button

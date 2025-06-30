@@ -67,7 +67,6 @@ const Profile = () => {
         `/rate/${profileId}`
       );
       setGetInfluencerRateInfo(response.data);
-      console.log(response.data);
     } catch (err) {
       setError("Failed to fetch reviews data");
     } finally {
