@@ -220,7 +220,7 @@ const OrdersPage = () => {
           <h3 className="text-[15px] xs:text-[17px] sm:text-lg md:text-[22px] font-semibold">
             Hey, {userData?.profile?.firstname}!
           </h3>
-          <p className="text-[11px] sm:text-[12px] xs:text-xs md:text-[13px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
+          <p className="text-[13px] sm:text-[15px] text-[#5F5F5F] dark:text-gray-300 leading-snug">
             Start your day by checking today&apos;s tasks and updates
           </p>
         </span>
@@ -239,7 +239,7 @@ const OrdersPage = () => {
                   <h6 className="text-[15px] xs:text-[17px] sm:text-lg md:text-[22px] font-semibold dark:text-white tracking-wide dark:tracking-wider">
                     {card.heading}
                   </h6>
-                  <p className="text-[11px] sm:text-xs md:text-[13px] leading-snug text-gray-500 dark:text-gray-400 tracking-wide">
+                  <p className="text-[11px] sm:text-xs md:text-[13px] leading-snug text-gray-500 dark:text-gray-300 tracking-wide">
                     {card.label}
                   </p>
                 </span>
@@ -256,7 +256,7 @@ const OrdersPage = () => {
               <h3 className="text-[15px] xs:text-[17px] sm:text-lg md:text-[22px] font-semibold">
                 Order List
               </h3>
-              <p className="text-[11px] xs:text-xs md:text-[13px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
+              <p className="text-[13px] sm:text-[15px] text-[#5F5F5F] dark:text-gray-300 leading-snug">
                 View and manage all requests and transaction with details on
                 status, payment, and users.
               </p>
@@ -269,11 +269,11 @@ const OrdersPage = () => {
                   <input
                     id="search"
                     type="text"
-                    // value={search}
-                    // onChange={(e) => {
-                    //   setSearch(e.target.value);
-                    // }}
-                    className="w-full focus:outline-none text-xs bg-transparent"
+                    value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                    }}
+                    className="w-full focus:outline-none text-[13px] sm:text-sm bg-transparent"
                     placeholder="Search by name, platform, or category..."
                   />
                   {search && (

@@ -14,7 +14,7 @@ const SocialAccount = () => {
             </div>
             <span className="flex flex-col gap-1">
               <p className="font-medium">Twitter</p>
-              <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+              <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
                 Not connected
               </p>
             </span>
@@ -35,7 +35,7 @@ const SocialAccount = () => {
             </div>
             <span className="flex flex-col gap-1">
               <p className="font-medium">Instagram</p>
-              <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+              <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
                 Connected
               </p>
             </span>
@@ -55,7 +55,7 @@ const SocialAccount = () => {
             </div>
             <span className="flex flex-col gap-1">
               <p className="font-medium">Youtube</p>
-              <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+              <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
                 Not connected
               </p>
             </span>
@@ -75,7 +75,7 @@ const SocialAccount = () => {
             </div>
             <span className="flex flex-col gap-1">
               <p className="font-medium">Tiktok</p>
-              <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+              <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
                 Connected
               </p>
             </span>

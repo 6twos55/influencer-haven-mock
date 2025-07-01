@@ -32,7 +32,7 @@ const Feedback = ({ feedbacks }: Feedbacks) => {
     });
   };
   return (
-    <section className="relative my-24 sm:my-32 md:my-40 mx-0 sm:mx-5 lg:mx-4 xl:mx-8 z-10">
+    <section className="relative mt-24 sm:mt-32 md:mt-40 mb-10 lg:mb-12 mx-0 sm:mx-5 lg:mx-4 xl:mx-8 z-10">
       <header className="text-center mb-7 mx-1 sm:mx-0 sm:mb-10 md:mb-16 font-bold">
         <h2 className="text-[19px] sm:text-[22px] md:text-[25px] lg:text-[26px] text-primary mb-1 sm:mb-0 md:mb-1">
           Testimonials
@@ -43,7 +43,7 @@ const Feedback = ({ feedbacks }: Feedbacks) => {
       </header>
 
       <div
-        className="relative lg:mx-[52px] py-16 sm:py-24 md:py-32 pl-3 sm:px-6 md:px-8 lg:px-8 sm:rounded-3xl"
+        className="relative lg:mx-[52px] py-16 sm:py-24 pl-3 sm:px-6 md:px-8 lg:px-8 sm:rounded-3xl"
         style={{
           backgroundImage:
             "linear-gradient(to bottom, #4f176d 0%, #9746FF 100%)",
@@ -51,7 +51,7 @@ const Feedback = ({ feedbacks }: Feedbacks) => {
       >
         <section
           ref={feedbackRef}
-          className="flex overflow-x-auto scrollbar-hide mr-3 sm:ml-[25px]"
+          className="flex overflow-x-auto scrollbar-hide"
         >
           {feedbacks.map((feedback) => (
             <FeedbackCard
@@ -65,19 +65,21 @@ const Feedback = ({ feedbacks }: Feedbacks) => {
           ))}
         </section>
 
-        <button
-          className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 bg-[#e5e5e53c] backdrop-blur-[20px] w-9 sm:w-10 h-9 sm:h-10 flex items-center justify-center rounded-full border border-[#888] outline-none text-white"
-          onClick={scrollLeft}
-        >
-          <BsChevronLeft />
-        </button>
+        <div className="absolute top-4 sm:top-6 md:top-8 right-3 sm:right-6 md:right-8 flex gap-x-3">
+          <button
+            className="bg-[#e5e5e53c] backdrop-blur-[20px] w-7 sm:w-10 h-7 sm:h-10 flex items-center justify-center rounded-full border border-[#888] outline-none text-white"
+            onClick={scrollLeft}
+          >
+            <BsChevronLeft />
+          </button>
 
-        <button
-          className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 bg-[#e5e5e53c] backdrop-blur-[20px] w-9 sm:w-10 h-9 sm:h-10 flex items-center justify-center rounded-full border border-[#888] outline-none text-white"
-          onClick={scrollRight}
-        >
-          <BsChevronRight />
-        </button>
+          <button
+            className="bg-[#e5e5e53c] backdrop-blur-[20px] w-7 sm:w-10 h-7 sm:h-10 flex items-center justify-center rounded-full border border-[#888] outline-none text-white"
+            onClick={scrollRight}
+          >
+            <BsChevronRight />
+          </button>
+        </div>
       </div>
     </section>
   );

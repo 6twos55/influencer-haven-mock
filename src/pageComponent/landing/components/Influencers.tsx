@@ -172,11 +172,11 @@ const Influencers = ({
           />
         )}
 
-        <div className="mr-2 sm:mr-0 mt-14 sm:mt-20 md:mt-24 flex justify-center">
+        <div className="mr-2 sm:mr-0 mt-10 sm:mt-16 md:mt-20 flex justify-center">
           <Button variant="outline" asChild>
             <Link
               href={"/discover"}
-              className="py-4 sm:py-6 px-4 sm:px-10 md:px-14 border-2 font-semibold !rounded-2xl flex gap-2 hover:gap-3 sm:gap-3 sm:hover:gap-4 hover:transition-all hover:duration-75 items-center"
+              className="py-4 sm:py-6 px-4 sm:px-10 md:px-14 border-2 font-semibold !rounded-2xl flex gap-2 hover:gap-3 sm:gap-3 sm:hover:gap-4 hover:transition-all hover:duration-75 items-center dark:hover:bg-[#121212]"
             >
               <span className="text-[13px] sm:text-[15px] md:text-base">
                 Search all influencers

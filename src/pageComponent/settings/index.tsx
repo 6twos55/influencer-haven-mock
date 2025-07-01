@@ -108,7 +108,7 @@ const SettingsPage = () => {
           isMobile
             ? "py-3 pl-2 sm:pl-4 text-sm rounded-md hover:cursor-pointer"
             : "py-4 pl-6 lg:pl-8 hover:cursor-pointer transition-all duration-200"
-        } ${currentPage === tab.id && "bg-primary text-white"}`}
+        } ${currentPage === tab.id ? "bg-primary text-white" : "dark:text-gray-300"}`}
       >
         <Icon />
         <p>{tab.title}</p>
@@ -167,7 +167,7 @@ const SettingsPage = () => {
           <h2 className="text-base sm:text-lg md:text-xl font-bold !leading-none">
             {currentTab.title}
           </h2>
-          <sub className="text-xs md:text-[13px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
+          <sub className="text-[13px] sm:text-[14px] text-[#5F5F5F] dark:text-gray-300 leading-snug">
             {currentTab.description}
           </sub>
         </header>

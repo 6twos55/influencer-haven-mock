@@ -34,13 +34,13 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
     }
   };
   return (
-    <section id="how-it-works" className="pt-[5rem] sm:pt-[7rem] px-4 md:px-6 sm:mx-12 md:mx-18 xl:mx-32 flex flex-col md:flex-row gap-10 lg:gap-14 xl:gap-20">
+    <section id="how-it-works" className="pt-[5rem] sm:pt-[7rem] xl:pb-[1rem] px-4 md:px-6 sm:mx-12 md:mx-18 xl:mx-32 flex flex-col md:flex-row gap-10 lg:gap-14 xl:gap-20">
       <div className="flex md:w-[50%] flex-col gap-4 sm:gap-5 md:gap-[30px] w-full">
         <span>
           <h2 className="font-bold text-[19px] sm:text-2xl md:text-[27px] xl:text-[30px] text-primary mb-1">
             How it works
           </h2>
-          <p className="text-gray-400 text-[13.5px] md:text-base lg:text-[17px] xl:text-lg">
+          <p className="text-gray-500 dark:text-gray-300 text-[13.5px] md:text-base lg:text-[17px] xl:text-lg">
             Step by step on how to use Influencer Haven
           </p>
         </span>
@@ -60,7 +60,7 @@ export default function HowItWorks({ howItWorksItems }: HowItWorksProps) {
                   className={`rounded-xl ${
                     activeItem === item.key
                       ? "text-white"
-                      : "bg-[#D9D9D9] text-black"
+                      : "bg-[#f4f3f4] dark:bg-transparent dark:border border-gray-400 dark:text-gray-300"
                   }`}
                   key={item.key}
                   style={{

@@ -184,15 +184,15 @@ export default function ProductCard({
           </span>
 
           {socials.length > 0 && (
-            <p className="text-gray-500 dark:text-gray-200 text-xs sm:text-[13px] mb-[6px] sm:mb-2">
+            <p className="text-gray-700 dark:text-gray-200 text-xs sm:text-[13px] mb-[6px] sm:mb-2">
               {socials}, {market}
             </p>
           )}
 
-          <p className="my-1 text-[11.6px] line-clamp-2  sm:text-[13.5px] text-[#888]">
+          <p className="my-1 text-[11.6px] line-clamp-2 sm:text-[13.5px] text-[#303030] dark:text-[#b2b5b8]">
             {description}
           </p>
-        </div>
+        </div>  
       </div>
 
       <ViewPackageDetails

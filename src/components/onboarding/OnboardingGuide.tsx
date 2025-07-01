@@ -69,6 +69,15 @@ const OnboardingGuide = () => {
       requiresMenuOpen: true,
       placement: "left",
     },
+    {
+      title: "Bills and Payment",
+      description: "Track your earnings, manage your funds, and view your transaction history.",
+      selector: isMobile
+        ? "#onboarding-payment-mobile"
+        : "#onboarding-payment-desktop",
+      requiresMenuOpen: true,
+      placement: "left",
+    },
   ];
 
   const currentStep = steps[step];

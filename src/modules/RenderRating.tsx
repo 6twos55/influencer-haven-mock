@@ -146,7 +146,7 @@ export function ReviewCard({
             {/* </Link> */}
 
             <RenderStars rating={rating} />
-            <span className="text-[13px] text-[#888]">{formattedDate}</span>
+            <span className="text-[13px] text-[#888] dark:text-[#b2b5b8]">{formattedDate}</span>
           </div>
         </div>
         {/* <Button onClick={onButtonClick} variant="ghost">

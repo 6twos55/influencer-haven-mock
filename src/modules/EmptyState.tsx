@@ -21,7 +21,7 @@ const EmptyState = ({ button, icon, header, paragraph, height = "70" }: EmptySta
       <div className="p-2 rounded-full dark:bg-[#5555557a] bg-[#b6b6b67a]">{icon}</div>
 
       <h2 className="font-medium">{header}</h2>
-      <p className="text-[#888] font-light">{paragraph}</p>
+      <p className="text-[#888] dark:text-[#b2b5b8] font-light">{paragraph}</p>
 
       {button}
     </div>

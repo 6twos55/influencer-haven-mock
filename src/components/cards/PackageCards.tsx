@@ -115,8 +115,8 @@ const PackageCards = ({
                 />
               )}
             </div>
-            <span className="text-[15px] font-medium">{platform}, {title}</span>
-            <span className="text-[#888] line-clamp-2 text-[14px]">
+            <span className="text-[15px] font-medium text-gray-700 dark:text-gray-200">{platform}, {title}</span>
+            <span className="text-[#303030] dark:text-[#b2b5b8] line-clamp-2 text-[14px]">
               {description}
             </span>
           </div>

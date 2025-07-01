@@ -49,7 +49,7 @@ export default function FaqTiles({
                     className={`rounded-2xl sm:rounded-3xl ${
                       activeItem === faq.faqId
                         ? "text-white"
-                        : "bg-[#D9D9D9] dark:bg-transparent dark:border border-gray-400"
+                        : "bg-[#f4f3f4] dark:bg-transparent dark:border border-gray-400 dark:text-gray-300"
                     }`}
                     key={faq.faqId}
                     style={{

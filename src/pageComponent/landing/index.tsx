@@ -53,20 +53,20 @@ export const HomePage = () => {
         </span>
       ) : (
         <section className="relative overflow-hidden">
-          <div className="text-center px-1 sm:px-0 py-[100px] sm:py-[125px] md:py-[150px] lg:py-[170px]">
-            <h1 className="text-primary font-[700] leading-none text-[22px] sm:text-[32px] md:text-[40px] lg:text-[45px] mb-[10px]">
+          <div className="text-center px-1 sm:px-0 py-[70px] sm:py-[90px] md:py-[120px] lg:py-[150px] xl:py-[160px]">
+            <h1 className="text-primary font-[700] leading-none text-[22px] sm:text-[32px] md:text-[38px] lg:text-[45px] mb-[10px]">
               Find an Influencer for your brand
             </h1>
 
             <span>
-              <p className="text-[14px] sm:text-sm md:text-base lg:text-[18.5px] leading-none text-[#374A68] dark:text-[#b8b8bc]">
+              <p className="text-[14px] sm:text-sm md:text-base lg:text-[18.5px] leading-none text-[#374A68] dark:text-[#c5c5c9]">
                 Discover and collaborate with influencers across all platforms
               </p>
               <hr className="h-[0.5px] bg-[#A7A7A7] dark:bg-[#aeaeb2] border-none w-[28%] m-auto mt-4 sm:mt-6 md:mt-7 lg:mt-7" />
             </span>
           </div>
 
-          <div className="absolute right-0 top-1/2 transform translate-x-[70%] lg:translate-x-[60%] xl:translate-x-[50%] -translate-y-1/2 w-[300px] h-[300px] md:w-[390px] md:h-[390px] lg:w-[420px] lg:h-[420px] xl:w-[490px] xl:h-[490px] bg-purple-500 rounded-full filter opacity-[0.4]  blur-[256px] z-0"></div>
+          <div className="absolute right-0 top-1/2 transform translate-x-[70%] lg:translate-x-[60%] xl:translate-x-[50%] -translate-y-1/2 w-[300px] h-[300px] md:w-[390px] md:h-[390px] lg:w-[420px] lg:h-[420px] xl:w-[490px] xl:h-[490px] bg-purple-500 dark:bg-transparent rounded-full filter opacity-[0.4]  blur-[256px] z-0"></div>
         </section>
       )}
 
@@ -114,11 +114,11 @@ export const HomePage = () => {
 
       {authentication.isAuthenticated === false && (
         <section className="relative overflow-hidden">
-          <div className="mr-2 sm:mr-0  pb-20 sm:pb-24 md:pb-40 flex justify-center">
+          <div className="pb-14 sm:pb-20 md:pb-28 flex justify-center">
             <Button variant="outline" asChild>
               <Link
                 href={"/signup"}
-                className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold !rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10"
+                className="py-4 sm:py-6 px-7 sm:px-14 md:px-20 lg:px-20 xl:px-20 border-2 font-bold !rounded-[18px] text-[14px] sm:text-[15px] md:text-lg lg:text-xl z-10 dark:hover:bg-transparent"
               >
                 Sign up
               </Link>
