@@ -13,10 +13,8 @@ import logoCombo from "../../../public/logos/purpleLogo_blackText.svg";
 import logoLightCombo from "../../../public/logos/whiteLogo_blackText.svg";
 import { BiMenuAltLeft } from "react-icons/bi";
 import {
-  IoBookmarkOutline,
   IoMailOpenOutline,
   IoMoonOutline,
-  IoNotificationsOutline,
   IoPersonCircleOutline,
   IoSunnyOutline,
 } from "react-icons/io5";
@@ -29,6 +27,8 @@ import ProfileDropdown from "./ProfileDropdown";
 import { Button } from "@/components/ui/button";
 import { toggleProfileMenu } from "@/store/slice/uiSlice";
 import useMediaQuery from "@/hooks/use-media-query";
+import AvatarComp from "../AvatarComp";
+import { PiBell, PiBookmarkSimple, PiChatCircleText } from "react-icons/pi";
 
 export default function Navbar() {
   const [logo, setLogo] = useState(logoComboDark);
@@ -36,6 +36,8 @@ export default function Navbar() {
   const isMobile = useMediaQuery("(max-width: 768px)");
 
   const dispatch = useDispatch();
+  const userData = useSelector((state: RootState) => state.auth);
+
   const authentication = useSelector((state: RootState) => state.userToken);
   const { isProfileMenuOpen } = useSelector((state: RootState) => state.ui);
   const { theme, setTheme } = useTheme();
@@ -156,7 +158,7 @@ export default function Navbar() {
               }`}
             >
               <Link href={"/notifications"} className="relative inline-block">
-                <IoNotificationsOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+                <PiBell className="w-5 h-5 lg:w-6 lg:h-6" />
                 {notificationCount > 0 && (
                   <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                     {notificationCount}
@@ -168,7 +170,7 @@ export default function Navbar() {
                 className="relative inline-block"
                 id="onboarding-messages"
               >
-                <IoMailOpenOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+                <PiChatCircleText className="w-5 h-5 lg:w-6 lg:h-6" />
                 {messagesCount > 0 && (
                   <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                     {messagesCount}
@@ -180,7 +182,7 @@ export default function Navbar() {
                 className="relative inline-block"
                 id="onboarding-saved"
               >
-                <IoBookmarkOutline className="w-5 h-5 lg:w-6 lg:h-6" />
+                <PiBookmarkSimple className="w-5 h-5 lg:w-6 lg:h-6" />
                 {bookMarkCount > 0 && (
                   <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                     {bookMarkCount}
@@ -196,11 +198,18 @@ export default function Navbar() {
             >
               <DropdownMenuTrigger asChild>
                 <div
-                  className="flex p-1 rounded-3xl border-2 dark:border-gray-300"
+                  className="flex gap-1 cursor-pointer p-1 items-center rounded-full border dark:border-gray-300"
                   id="onboarding-menu"
                 >
-                  <BiMenuAltLeft className="w-6 h-6 lg:w-8 lg:h-8 dark:text-white" />
-                  <IoPersonCircleOutline className="w-6 h-6 lg:w-8 lg:h-8 text-primary" />
+                  <BiMenuAltLeft className="w-4 h-4 lg:w-6 lg:h-6 dark:text-white" />
+                  {userData.avatar === "" ? (
+                    <IoPersonCircleOutline className="w-6 h-6 text-primary" />
+                  ) : (
+                    <AvatarComp
+                      className="h-6 w-6 border border-[#bdbdbd]"
+                      avatar={userData.avatar}
+                    />
+                  )}
                 </div>
               </DropdownMenuTrigger>
 
@@ -240,7 +249,7 @@ export default function Navbar() {
             className="relative inline-block"
             id="onboarding-messages-mobile"
           >
-            <IoMailOpenOutline className="text-[1.8rem]" />
+            <PiChatCircleText className="text-[1.8rem]" />
             {messagesCount > 0 && (
               <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                 {messagesCount}
@@ -253,10 +262,16 @@ export default function Navbar() {
             onOpenChange={() => dispatch(toggleProfileMenu())}
           >
             <DropdownMenuTrigger asChild>
-              <IoPersonCircleOutline
-                className="text-[2rem] text-primary dark:text-white "
-                id="onboarding-menu-mobile"
-              />
+              {userData.avatar === "" ? (
+                <IoPersonCircleOutline
+                  id="onboarding-menu-mobile"
+                  className="w-6 h-6 text-white"
+                />
+              ) : (
+                <div id="onboarding-menu-mobile" className="cursor-pointer">
+                  <AvatarComp className="h-7 w-7 border" avatar={userData.avatar} />
+                </div>
+              )}
             </DropdownMenuTrigger>
             <ProfileDropdown idPrefix="mobile" />
           </DropdownMenu>
