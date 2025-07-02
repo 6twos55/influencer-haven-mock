@@ -508,7 +508,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="bg-[#f1f1f1] dark:bg-[#121212]"
+            className="bg-[#f1f1f1] dark:bg-[#121212] dark:border-gray-500 !rounded-md"
           >
             <DropdownMenuItem asChild>
               <ConfirmPopUp

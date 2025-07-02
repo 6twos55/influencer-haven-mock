@@ -19,7 +19,6 @@ export default function NewLayout({ children }: { children: React.ReactNode }) {
     const hasOnboarded = localStorage.getItem("hasOnboarded");
     if (!hasOnboarded) {
       setShowOnboarding(true);
-      localStorage.setItem("hasOnboarded", "true");
     }
 
     if (authentication.isAuthenticated === true) {

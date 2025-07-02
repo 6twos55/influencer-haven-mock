@@ -166,6 +166,7 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
           <Link
             href={"/payment"}
             className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
+            id={`onboarding-payment-${idPrefix}`}
           >
             <IoWalletOutline className="w-4 h-4 sm:w-5 sm:h-5" />
             <p className="text-sm sm:text-[15px]">Bills and Payment</p>

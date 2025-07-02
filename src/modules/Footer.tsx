@@ -24,35 +24,35 @@ export default function Footer() {
         {/* Column 1 */}
         <div>
           <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Niches</h3>
-          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+          <div className="flex flex-col gap-4 md:gap-6 text-[#bdc0c3]">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Science & Technology</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Fitness</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Crypto</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Finance</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Music & Dance</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Beauty</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Travel</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Sports</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Cooking</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Business</Link>
             </p>
           </div>
@@ -63,17 +63,17 @@ export default function Footer() {
           <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">
             Resources
           </h3>
-          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+          <div className="flex flex-col gap-4 md:gap-6 text-[#bdc0c3]">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/about">About Us</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/#faq">Asked Questions</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/influencers">Our Influencers</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/careers">Careers</Link>
             </p>
           </div>
@@ -82,20 +82,20 @@ export default function Footer() {
         {/* Column 3 */}
         <div>
           <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">Support</h3>
-          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+          <div className="flex flex-col gap-4 md:gap-6 text-[#bdc0c3]">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="#">Contact Us</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/#how-it-works">How it Works</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/services">Our Services</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/terms-and-conditions">Terms & Conditions</Link>
             </p>
-            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+            <p className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
               <Link href="/privacy-policy">Privacy Policy</Link>
             </p>
           </div>
@@ -106,22 +106,22 @@ export default function Footer() {
           <h3 className="text-sm sm:text-base mb-4 sm:mb-6 md:mb-8">
             Get In Touch
           </h3>
-          <div className="flex flex-col gap-4 md:gap-6 text-gray-400">
+          <div className="flex flex-col gap-4 md:gap-6 text-[#bdc0c3]">
             <Link href="#" className="flex gap-2 items-center">
-              <FiSend className="text-[#DA95FF] text-[16px]" />
-              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+              <FiSend className="text-primary text-[16px]" />
+              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
                 Jl Cempaka Wangi No 22 Jakarta - Indonesia
               </span>
             </Link>
             <Link href="#" className="flex gap-2 items-center">
-              <FiMail className="text-[#DA95FF] text-[16px]" />
-              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+              <FiMail className="text-primary text-[16px]" />
+              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
                 support@yourmail.tld
               </span>
             </Link>
             <Link href="#" className="flex gap-2 items-center">
-              <FiPhoneCall className="text-[#DA95FF] text-[16px]" />
-              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-white transition-colors">
+              <FiPhoneCall className="text-primary text-[16px]" />
+              <span className="text-[13px] sm:text-sm md:text-[15px] hover:text-gray-200 transition-colors">
                 +6221.2002.2012
               </span>
             </Link>

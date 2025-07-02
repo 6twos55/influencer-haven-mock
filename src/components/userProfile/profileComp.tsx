@@ -238,14 +238,14 @@ const UserProfileComponent = ({
                   )}
 
                   {userData && userData.profile && (
-                    <span className="text-[#888]">
+                    <span className="text-[#888] dark:text-[#b2b5b8]">
                       @{userData.profile.username}
                     </span>
                   )}
                 </div>
 
                 {userData && userData.category && (
-                  <span className="text-[#888] md:mt-0 text-[14px]">
+                  <span className="text-[#888] dark:text-[#b2b5b8] md:mt-0 text-[14px]">
                     {userData.category.map((index) => index)}
                   </span>
                 )}
@@ -257,7 +257,7 @@ const UserProfileComponent = ({
                       {storeUserData.profile?.averageRating || 0}
                     </span>
                     {getInfluencerRateInfo && (
-                      <span className="text-[#888] text-[14px]">
+                      <span className="text-[#888] dark:text-[#b2b5b8] text-[14px]">
                         ({getInfluencerRateInfo.totalReviews || 0})
                       </span>
                     )}
@@ -328,7 +328,7 @@ const UserProfileComponent = ({
                 <div
                   className={
                     packages.length > 0
-                      ? "grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 md:grid-cols-3 lg:grid-cols-4 "
+                      ? "grid md:px-[2rem] lg:px-0 gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 "
                       : "w-full"
                   }
                 >
@@ -529,7 +529,7 @@ const UserProfileComponent = ({
                       </span>
                     )}
                   </div>
-                  <span className="text-[14px] text-[#888] ">
+                  <span className="text-[14px] text-[#888] dark:text-[#b2b5b8]">
                     Growth in reviews over the years
                   </span>
                 </div>
@@ -549,7 +549,7 @@ const UserProfileComponent = ({
                         rating={getInfluencerRateInfo.averageRating || 0}
                       />
                     </div>
-                    <span className="text-[14px] text-[#888]">
+                    <span className="text-[14px] text-[#888] dark:text-[#b2b5b8]">
                       Average rating over the years
                     </span>
                   </div>
@@ -566,7 +566,7 @@ const UserProfileComponent = ({
                 </div>
               </div>
 
-              <div className="flex w-full overflow-x-scroll scrollable snap-x snap-mandatory gap-4 border-t-0 md:border-t border-[#888888b2] pt-[3rem]">
+              <div className="flex w-full overflow-x-auto scrollable snap-x snap-mandatory gap-4 border-t-0 md:border-t border-[#888888b2] pt-[3rem]">
                 {getInfluencerReviews && getInfluencerReviews.length > 0 ? (
                   <>
                     {getInfluencerReviews.map((review, index) => (

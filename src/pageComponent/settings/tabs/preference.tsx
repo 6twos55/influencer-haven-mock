@@ -30,7 +30,7 @@ const Preference = () => {
     <>
       <span className="flex flex-col gap-1">
         <p className="font-medium">Notifications</p>
-        <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+        <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
           Manage your notifications
         </p>
       </span>
@@ -49,7 +49,7 @@ const Preference = () => {
             <label htmlFor="email" className="font-medium">
               Email notifications
             </label>
-            <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+            <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
               Enable to receive notifications when you add a new email to your
               account
             </p>
@@ -69,7 +69,7 @@ const Preference = () => {
             <label htmlFor="login" className="font-medium">
               Login notifications
             </label>
-            <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+            <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
               Enable to receive notifications when you log in with a new device
             </p>
           </div>
@@ -88,7 +88,7 @@ const Preference = () => {
             <label htmlFor="account" className="font-medium">
               Account notifications
             </label>
-            <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+            <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
               Enable to receive notifications for account actions
             </p>
           </div>
@@ -107,7 +107,7 @@ const Preference = () => {
             <label htmlFor="activity" className="font-medium">
               Activity notifications
             </label>
-            <p className="text-[12px] text-[#736E6E] dark:text-gray-400">
+            <p className="text-[12px] text-[#736E6E] dark:text-gray-300">
               Enable notifications for activities based on posts or other info
             </p>
           </div>

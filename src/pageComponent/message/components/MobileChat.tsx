@@ -107,7 +107,10 @@ const MobileChat: React.FC = () => {
                 <PiDotsThreeBold className="h-5 w-5" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="bg-[#f1f1f1] dark:bg-[#121212]">
+            <DropdownMenuContent
+              align="end"
+              className="bg-[#f1f1f1] dark:bg-[#121212] dark:border-gray-500 !rounded-md"
+            >
               <DropdownMenuItem asChild>
                 <ConfirmPopUp
                   triggerText={

@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { FaChevronDown } from "react-icons/fa6";
-import { FaChevronUp } from "react-icons/fa6";
+import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,54 +10,70 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function InputsAndSearch() {
-  const [platform, setPlatform] = useState("");
-  const [category, setCategory] = useState("");
+  const categories = ["Any", "Crypto"];
+  const platforms = ["Any", "Instagram", "Tiktok", "X", "Youtube"];
 
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedPlatform, setSelectedPlatform] = useState("");
 
-  const triggerRef = useRef<HTMLDivElement>(null);
-  const [triggerWidth, setTriggerWidth] = useState<number>(0);
+  const categoryTriggerRef = useRef<HTMLDivElement>(null);
+  const [categoryTriggerWidth, setCategoryTriggerWidth] = useState<number>(0);
 
+  const platformTriggerRef = useRef<HTMLDivElement>(null);
+  const [platformTriggerWidth, setPlatformTriggerWidth] = useState<number>(0);
 
   useEffect(() => {
-    if (triggerRef.current) {
-      setTriggerWidth(triggerRef.current.offsetWidth);
+    if (categoryTriggerRef.current) {
+      setCategoryTriggerWidth(categoryTriggerRef.current.offsetWidth);
+    }
+
+    if (platformTriggerRef.current) {
+      setPlatformTriggerWidth(platformTriggerRef.current.offsetWidth);
     }
   }, []);
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const [isPlatformOpen, setIsPlatformOpen] = useState(false);
+
+  const handleCategorySelect = (category: string) => {
+    setSelectedCategory(category);
+    setIsCategoryOpen(false);
+  };
+
+  const handlePlatformSelect = (platform: string) => {
+    setSelectedPlatform(platform);
+    setIsPlatformOpen(false);
+  };
 
   return (
     <div className="h-fit w-[100%] md:w-[81%] pl-4 lg:pl-8 xl:pl-16 pr-4 md:pr-0 flex flex-col sm:flex-row gap-0">
-
-      <div className="w-full px-5 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-[#ffffffc4] dark:bg-white flex flex-col gap-[2px] cursor-pointer border border-black shadow-md shadow-black/20">
-        <label htmlFor="search" className="block font-semibold text-black text-sm sm:text-base md:text-[17px]">
-          Niches
-        </label>
-        <input
-          id="search"
-          type="text"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className="w-full focus:outline-none font-semibold text-[13px] sm:text-sm md:text-[17px] bg-transparent"
-          placeholder="Enter any keyword, niches or categories"
-        />
-      </div>
-
-
       <DropdownMenu
         modal={false}
-        open={isOpen}
-        onOpenChange={(open) => setIsOpen(open)}
+        open={isCategoryOpen}
+        onOpenChange={setIsCategoryOpen}
       >
         <DropdownMenuTrigger asChild>
           <div
-            ref={triggerRef}
-            className="w-full lg:w-[60%] px-5 py-3 sm:px-5 sm:py-5 bg-[#ffffffc4] dark:bg-white flex flex-col gap-[2px] cursor-pointer border border-black border-x sm:border-x-0 border-y-0 sm:border-y shadow-md shadow-black/20"
+            ref={categoryTriggerRef}
+            className="w-full px-5 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-[#ffffffc4] dark:bg-white flex flex-col gap-[2px] cursor-pointer border border-black shadow-md shadow-black/20"
           >
-            <span className="block font-semibold text-black text-sm sm:text-base md:text-[17px]">Platform</span>
-            <span className="font-semibold text-gray-400 text-sm sm:text-base flex justify-between">
-              <p className="text-[13px] sm:text-sm md:text-[17px]">Choose Platform</p>
-              {isOpen ? (
+            <span
+              className="block font-semibold text-black text-sm"
+              style={{ fontSize: selectedCategory ? '14px' : '16px' }}
+            >
+              Category
+            </span>
+            <span
+              className={`font-semibold text-sm sm:text-base flex justify-between ${
+                selectedCategory
+                  ? "text-gray-600 dark:text-gray-300"
+                  : "text-gray-400 dark:text-gray-400"
+              }`}
+            >
+              <p className="sm:text-sm md:text-base lg:text-[17px]">
+                {selectedCategory || "Select Category"}
+              </p>
+              {isCategoryOpen ? (
                 <FaChevronUp className="text-black" />
               ) : (
                 <FaChevronDown className="text-black" />
@@ -66,29 +81,78 @@ export default function InputsAndSearch() {
             </span>
           </div>
         </DropdownMenuTrigger>
-
         <DropdownMenuContent
           className="text-black bg-white rounded-xl md:rounded-2xl max-h-72 overflow-y-auto scrollable"
           align="start"
-          style={{ width: `${triggerWidth}px` }}
+          style={{ width: `${categoryTriggerWidth}px` }}
         >
-          <DropdownMenuItem className="cursor-pointer">Any</DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">
-            Instagram
-          </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">Tiktok</DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">
-            Twitter
-          </DropdownMenuItem>
-          <DropdownMenuItem className="cursor-pointer">
-            Youtube
-          </DropdownMenuItem>
+          {categories.map((category, index) => (
+            <DropdownMenuItem
+              key={index}
+              className="cursor-pointer"
+              onClick={() => handleCategorySelect(category)}
+            >
+              {category}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
 
+      <DropdownMenu
+        modal={false}
+        open={isPlatformOpen}
+        onOpenChange={setIsPlatformOpen}
+      >
+        <DropdownMenuTrigger asChild>
+          <div
+            ref={platformTriggerRef}
+            className="w-full lg:w-[60%] px-5 py-3 sm:px-5 sm:py-5 bg-[#ffffffc4] dark:bg-white flex flex-col gap-[2px] cursor-pointer border border-black border-x sm:border-x-0 border-y-0 sm:border-y shadow-md shadow-black/20"
+          >
+            <span
+              className="block font-semibold text-black text-sm"
+              style={{ fontSize: selectedPlatform ? '13px' : '16px' }}
+            >
+              Platform
+            </span>
+            <span
+              className={`font-semibold text-sm sm:text-base flex justify-between ${
+                selectedPlatform
+                  ? "text-gray-600 dark:text-gray-300"
+                  : "text-gray-400 dark:text-gray-400"
+              }`}
+            >
+              <p className="sm:text-sm md:text-base lg:text-[17px]">
+                {selectedPlatform || "Choose Platform"}
+              </p>
+              {isPlatformOpen ? (
+                <FaChevronUp className="text-black" />
+              ) : (
+                <FaChevronDown className="text-black" />
+              )}
+            </span>
+          </div>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          className="text-black bg-white rounded-xl md:rounded-2xl max-h-72 overflow-y-auto scrollable"
+          align="start"
+          style={{ width: `${platformTriggerWidth}px` }}
+        >
+          {platforms.map((platform, index) => (
+            <DropdownMenuItem
+              key={index}
+              className="cursor-pointer"
+              onClick={() => handlePlatformSelect(platform)}
+            >
+              {platform}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       <button className="bg-primary px-6 md:px-8 py-4 sm:py-0 w-full sm:w-auto h-full rounded-b-2xl sm:rounded-e-3xl sm:rounded-none hover:bg-purple-600 transition flex justify-center items-center shadow-md shadow-black/20">
-        <p className="text-white text-sm sm:text-base md:text-xl font-semibold">Search</p>
+        <p className="text-white text-sm sm:text-base md:text-xl font-semibold">
+          Search
+        </p>
       </button>
     </div>
   );

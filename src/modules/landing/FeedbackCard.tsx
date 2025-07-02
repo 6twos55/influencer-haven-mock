@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { FaUserAlt } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
+import { RenderStars } from "../RenderRating";
 interface Feedback {
   name: string;
   picture: string;
@@ -31,7 +32,7 @@ export default function FeedbackCard({
             <h6 className="text-sm sm:text-base font-bold text-white">
               {name}
             </h6>
-            <span className="flex gap-[2px] items-center">
+            {/* <span className="flex gap-[2px] items-center">
               {Array(rating)
                 .fill(0)
                 .map((_, index) => (
@@ -40,14 +41,15 @@ export default function FeedbackCard({
                     className="text-[#FBB138] text-[12px] sm:text-sm md:text-base"
                   />
                 ))}
-            </span>
+            </span> */}
+             <RenderStars rating={rating} />
           </div>
 
           <p className="text-[#e2e1e1] text-xs sm:text-sm">{kind}</p>
         </span>
       </section>
 
-      <p className="text-xs sm:text-sm md:text-base lg:text-lg text-white leading-snug">
+      <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-200 leading-snug">
         {feedback}
       </p>
       

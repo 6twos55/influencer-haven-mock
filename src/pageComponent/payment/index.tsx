@@ -103,7 +103,7 @@ const BillsPaymentPage = () => {
           Bills and Payments
         </div>
 
-        <p className="text-[13px] sm:text-[15px] text-[#5F5F5F] dark:text-gray-400 leading-snug">
+        <p className="text-[13px] sm:text-[15px] text-[#5F5F5F] dark:text-gray-300 leading-snug">
           You'll find all your transactions info here once you receive your
           first payment.
         </p>
@@ -117,7 +117,7 @@ const BillsPaymentPage = () => {
             <div className="flex flex-col justify-between gap-5 sm:gap-0 border border-gray-300 rounded-xl px-3 sm:px-3.5 py-3 h-full dark:bg-[#1a1a1a] dark:border-gray-500">
               <div className="flex flex-col gap-3">
                 <span className="flex items-center gap-2">
-                  <p className="font-bold text-[15px] xl:text-base">
+                  <p className="font-bold text-[15px] xl:text-base dark:text-gray-300">
                     Balance available for use
                   </p>
                   <FaQuestion className="w-3.5 h-3.5 p-1 bg-gray-400 text-white rounded-full" />
@@ -132,7 +132,10 @@ const BillsPaymentPage = () => {
                 <Button className="w-fit text-sm" disabled>
                   Withdraw balance
                 </Button>
-                <Link href="#" className="underline text-sm">
+                <Link
+                  href="#"
+                  className="underline text-sm dark:text-[#b2b5b8]"
+                >
                   Add/Manage payout methods
                 </Link>
               </div>
@@ -148,7 +151,7 @@ const BillsPaymentPage = () => {
             <div className="flex flex-col justify-between gap-5 sm:gap-0 border border-gray-300 rounded-xl px-3 sm:px-3.5 py-3 h-full dark:bg-[#1a1a1a] dark:border-gray-500">
               <div className="flex flex-col gap-3">
                 <span className="flex items-center gap-2">
-                  <p className="font-bold text-[15px] xl:text-base">
+                  <p className="font-bold text-[15px] xl:text-base dark:text-gray-300">
                     Payments being cleared
                   </p>
                   <FaQuestion className="w-3.5 h-3.5 p-1 bg-gray-400 text-white rounded-full" />
@@ -161,7 +164,7 @@ const BillsPaymentPage = () => {
 
               <div className="flex flex-col gap-2 border-t border-gray-300 dark:border-gray-500 pt-3">
                 <span className="flex items-center gap-2">
-                  <p className="font-medium text-sm">
+                  <p className="font-medium text-sm dark:text-gray-300">
                     Payments for active orders
                   </p>
                   <FaQuestion className="w-3.5 h-3.5 p-1 bg-gray-400 text-white rounded-full" />
@@ -169,7 +172,7 @@ const BillsPaymentPage = () => {
 
                 <h3 className="text-3xl font-bold">_</h3>
 
-                <p className="text-[13px]">Coming soon</p>
+                <p className="text-[13px] dark:text-[#b2b5b8]">Coming soon</p>
               </div>
             </div>
           </div>
@@ -342,7 +345,8 @@ const BillsPaymentPage = () => {
           </DropdownMenu>
 
           <p className="text-[13px] xs:text-sm">
-            Showing {transactionList.length} results
+            Showing {transactionList.length}{" "}
+            {transactionList.length === 1 ? "result" : "results"}
           </p>
         </span>
 

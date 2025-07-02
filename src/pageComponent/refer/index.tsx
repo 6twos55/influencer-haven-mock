@@ -31,7 +31,7 @@ export const ReferPage = () => {
             backgroundImage:
               "linear-gradient(rgba(0, 0, 0, 0.289), rgba(0, 0, 0, 0.5))",
           }}
-          className="absolute z-10 inset-0  h-full"
+          className="absolute z-10 inset-0 h-full"
         ></div>
 
         <div className="relative flex flex-col gap-8 sm:gap-12 md:gap-14 justify-center h-full">
@@ -69,8 +69,8 @@ export const ReferPage = () => {
             </span>
             <span className="text-[30px] sm:text-[50px] lg:text-[68px] xl:text-[70px] font-semibold">
               {userData.referrals.totalReferred}{" "}
-              <span className="text-[16px] lg:text-[18px] font-normal text-[#888]">
-                {userData.referrals.totalReferred <= 1
+              <span className="text-[16px] lg:text-[18px] font-normal text-[#888] dark:text-[#b2b5b8]">
+                {userData.referrals.totalReferred === 1
                   ? "Referral"
                   : "Referrals"}
               </span>
@@ -95,7 +95,7 @@ export const ReferPage = () => {
               </span>
             </div>
 
-            <p>
+            <p className="dark:text-gray-300">
               Share your referral code with friends, and if an influencer signs
               up successfully using your code, {`you'll`} earn{" "}
               <b>2% of every sale they make!</b>
@@ -123,7 +123,7 @@ export const ReferPage = () => {
                 </h3>
               </span>
 
-              <p className="text-sm md:text-base text-gray-600 dark:text-gray-400">
+              <p className="text-sm md:text-base text-gray-600 dark:text-gray-300">
                 Invite your friends to join Influencer Haven, share
                 your unique referral code, or simply get the word out on social
                 media platforms.
@@ -144,7 +144,7 @@ export const ReferPage = () => {
                 </h3>
               </span>
 
-              <p className="text-sm md:text-base text-gray-600 dark:text-gray-400">
+              <p className="text-sm md:text-base text-gray-600 dark:text-gray-300">
                 Earn 2% of every influencer&apos;s sales that sign up through
                 your referral,
               </p>

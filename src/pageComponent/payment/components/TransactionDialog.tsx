@@ -52,23 +52,23 @@ const TransactionDialog = () => {
           </span>
         </div>
 
-        <div className="flex flex-col gap-0.5">
-          <p className="text-gray-400">Receiver</p>
+        <div className="flex flex-col gap-1">
+          <p className="text-gray-700 dark:text-gray-400 text-[13px] sm:text-[15px]">Receiver</p>
           <span className="flex gap-1 justify-between">
             <p className="font-semibold">Jet Yinka</p>
-            <p className="text-gray-400 break-all">Lydjdkff.....ieiofj5i</p>
+            <p className="text-gray-700 dark:text-gray-400 break-all">Lydjdkff.....ieiofj5i</p>
           </span>
         </div>
       </section>
 
       <section className="flex flex-col gap-2 border border-gray-400 rounded-xl py-2 sm:py-3 px-4 sm:px-5 text-base md:text-[18px] mb-4">
-        <span className="flex flex-col justify-between border-b border-gray-400 pb-2.5">
-          <p className="text-gray-400">Slot</p>
+        <span className="flex flex-col justify-between border-b border-gray-400 gap-1 pb-2.5">
+          <p className="text-gray-700 dark:text-gray-400 text-[13px] sm:text-[15px]">Slot</p>
           <p className="font-semibold">3499087</p>
         </span>
 
-        <div className="flex flex-col gap-0.5 border-b border-gray-400 pb-2.5">
-          <p className="text-gray-400">Signature</p>
+        <div className="flex flex-col gap-1 border-b border-gray-400 pb-2.5">
+          <p className="text-gray-700 dark:text-gray-400 text-[13px] sm:text-[15px]">Signature</p>
           <span className="flex gap-1 justify-between">
             <p className="font-semibold break-all">
               0dafffkkdjldksdkdjflkdjfldjfldlfkdlfkdfhjkjkjk
@@ -85,8 +85,8 @@ const TransactionDialog = () => {
           </span>
         </div>
 
-        <span className="flex flex-col justify-between">
-          <p className="text-gray-400">Date</p>
+        <span className="flex flex-col justify-between gap-1">
+          <p className="text-gray-700 dark:text-gray-400 text-[13px] sm:text-[15px]">Date</p>
           <p className="font-semibold">Mar 29, 2025 12:43:45 PM</p>
         </span>
       </section>

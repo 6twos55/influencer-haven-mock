@@ -26,7 +26,7 @@ const Header = ({
           {labelButton && (
             <Button
               onClick={labelButtonAction}
-              className="text-[#888] text-[12px] md:text-[14px]"
+              className="text-[#888] dark:text-[#b2b5b8] text-[12px] md:text-[14px]"
               variant="link"
             >
               {labelButton}
@@ -36,7 +36,7 @@ const Header = ({
 
         {rightDisplay && <>{rightDisplay}</>}
       </div>
-      <p className="text-[13px] pt-2">{paragraph}</p>
+      <p className="text-[13px] sm:text-[15px] dark:text-gray-300 pt-2">{paragraph}</p>
     </div>
   );
 };

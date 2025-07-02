@@ -29,7 +29,7 @@ const GetStarted = () => {
     <section className="relative overflow-x-clip overflow-hidden">
       <div className="absolute left-0 top-1/2 blur-[160px] transform -translate-x-[40%] sm:-translate-x-[30%] md:-translate-x-[20%] lg:-translate-x-[15%] -translate-y-64 lg:-translate-y-5 w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] lg:w-[400px] lg:h-[400px] bg-purple-500 rounded-full opacity-[0.4] z-0"></div>
 
-      <div className="flex flex-col lg:flex-row gap-14 md:gap-16 lg:gap-16 xl:gap-[130px] my-28 sm:my-40 items-center px-2 sm:px-12 md:px-20 lg:px-10 xl:px-28 py-20 md:py-36 bg-[#E5E5FF] dark:bg-[#1F2027]">
+      <div className="flex flex-col lg:flex-row gap-14 md:gap-16 lg:gap-16 xl:gap-[130px] mt-20 sm:mt-28 items-center px-2 sm:px-12 md:px-20 lg:px-10 xl:px-28 py-20 md:py-36 bg-[#E5E5FF] dark:bg-[#1F2027]">
         <div className="text-center lg:text-left z-10">
           <p className="text-xs sm:text-sm md:text-base lg:text-[17px] text-[#B464DF] mb-2 lg:mb-3">
             Get Started Today
@@ -38,7 +38,7 @@ const GetStarted = () => {
             Our influencer marketing services
           </h2>
 
-          <p className="text-[13.5px] sm:text-[15px] md:text-base xl:text-[17px] mt-5 lg:mt-7 mb-7 sm:mb-10">
+          <p className="text-[13.5px] sm:text-[15px] md:text-base xl:text-[17px] dark:text-gray-300 mt-5 lg:mt-7 mb-7 sm:mb-10">
             Unlock the potential of influencer marketing with Influencer Haven.
             Whether you are a brand looking to make an impact or an influencer
             seeking new opportunities, we are here to make your journey a
@@ -68,7 +68,7 @@ const GetStarted = () => {
                 <h2 className="text-[16px] sm:text-[22px] md:text-[20px] xl:text-[22px] font-bold w-fit relative after:w-7 after:h-[3px] sm:after:h-[4px] after:bg-primary after:absolute after:left-0 after:bottom-[-2px] sm:after:bottom-[-5px] after:rounded-lg">
                   {item.main}
                 </h2>
-                <p className="text-[13.5px] sm:text-sm md:text-[15px] xl:text-base">
+                <p className="text-[13.5px] sm:text-sm md:text-[15px] xl:text-base dark:text-gray-300">
                   {item.description}
                 </p>
               </div>
@@ -84,7 +84,7 @@ const GetStarted = () => {
                 <h2 className="text-[16px] sm:text-[22px] md:text-[20px] xl:text-[22px] font-bold w-fit relative after:w-7 after:h-[3px] sm:after:h-[4px] after:bg-primary after:absolute after:left-0 after:bottom-[-2px] sm:after:bottom-[-5px] after:rounded-lg">
                   {item.main}
                 </h2>
-                <p className="text-[13.5px] sm:text-sm md:text-[15px] xl:text-base">
+                <p className="text-[13.5px] sm:text-sm md:text-[15px] xl:text-base dark:text-gray-300">
                   {item.description}
                 </p>
               </div>

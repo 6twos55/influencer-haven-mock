@@ -66,11 +66,20 @@ export default function InputsAndSearch({ setFilters }: InputsAndSearchProps) {
             ref={categoryTriggerRef}
             className="w-full px-4 py-3 sm:px-5 sm:py-5 rounded-t-2xl sm:rounded-s-3xl sm:rounded-none bg-white dark:bg-[#101010] flex flex-col gap-[2px] sm:gap-[5px] cursor-pointer border-2 border-primary"
           >
-            <span className="block font-semibold text-black dark:text-white text-sm sm:text-base lg:text-[17px]">
+            <span
+              className="block font-semibold text-black dark:text-white text-sm"
+              style={{ fontSize: selectedCategory ? '14px' : '16px' }}
+            >
               Category
             </span>
-            <span className="font-semibold text-gray-400 text-sm sm:text-base flex justify-between">
-              <p className="text-[13px] sm:text-sm md:text-base lg:text-[17px]">
+            <span
+              className={`font-semibold text-sm sm:text-base flex justify-between ${
+                selectedCategory
+                  ? "text-gray-600 dark:text-gray-300"
+                  : "text-gray-400 dark:text-gray-400"
+              }`}
+            >
+              <p className="sm:text-sm md:text-base lg:text-[17px]">
                 {selectedCategory || "Select Category"}
               </p>
               {isCategoryOpen ? (
@@ -109,11 +118,20 @@ export default function InputsAndSearch({ setFilters }: InputsAndSearchProps) {
             ref={platformTriggerRef}
             className="w-full lg:w-[50%] px-4 py-3 sm:px-5 sm:py-5 bg-white dark:bg-[#101010] flex flex-col gap-[2px] sm:gap-[5px] cursor-pointer border-2 border-primary border-x-2 sm:border-x-0 border-y-0 sm:border-y-2"
           >
-            <span className="block font-semibold text-black dark:text-white text-sm sm:text-base lg:text-[17px]">
+            <span
+              className="block font-semibold text-black dark:text-white text-sm"
+              style={{ fontSize: selectedPlatform ? '14px' : '16px' }}
+            >
               Platform
             </span>
-            <span className="font-semibold text-gray-400 text-sm sm:text-base flex justify-between">
-              <p className="text-[13px] sm:text-sm md:text-base lg:text-[17px]">
+            <span
+              className={`font-semibold text-sm sm:text-base flex justify-between ${
+                selectedPlatform
+                  ? "text-gray-600 dark:text-gray-300"
+                  : "text-gray-400 dark:text-gray-400"
+              }`}
+            >
+              <p className="sm:text-sm md:text-base lg:text-[17px]">
                 {selectedPlatform || "Choose Platform"}
               </p>
               {isPlatformOpen ? (

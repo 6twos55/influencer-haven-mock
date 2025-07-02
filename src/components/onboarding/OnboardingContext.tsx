@@ -33,6 +33,7 @@ export const OnboardingProvider = ({ children }: { children: ReactNode }) => {
     dispatch(closeProfileMenu());
     setIsOnboardingActive(false);
     setStep(0);
+    localStorage.setItem("hasOnboarded", "true");
   };
 
   return (

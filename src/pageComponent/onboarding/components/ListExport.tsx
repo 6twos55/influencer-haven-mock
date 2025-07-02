@@ -216,7 +216,7 @@ export const feedbacks = [
     kind: "User",
     feedback:
       "Working with InfluenceHaven hastransformed our marketing approach. We've seen incredible engagement and ROI from our influencer partnerships",
-    rating: 5,
+    rating: 3.5,
   },
 ];
 
