@@ -115,7 +115,7 @@ export default function ViewPackageDetails({
         <DialogHeader className="p-6 flex-row items-center gap-4 border-b dark:border-[#888]">
           <DialogTitle>Package Details</DialogTitle>
         </DialogHeader>
-        <div className="overflow-y-auto flex flex-col gap-6 p-6">
+        <div className="overflow-y-auto scrollable flex flex-col gap-6 p-6">
           <div className="flex flex-col gap-6 md:flex-row">
             <div className="md:w-[60%] relative space-y-6">
               <Image
