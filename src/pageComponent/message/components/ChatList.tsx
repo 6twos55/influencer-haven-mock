@@ -21,13 +21,25 @@ interface ChatListProps {
     avatar: string,
     firstname: string,
     lastname: string,
-    isActive: boolean,
+    isActive: boolean
   ) => void;
 }
 
 const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
   const [chatList, setChatList] = useState<MessageChatList[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+
+  useEffect(() => {
+    const timerId = setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 500);
+
+    return () => {
+      clearTimeout(timerId);
+    };
+  }, [searchQuery]);
 
   const fetchChatList = async () => {
     try {
@@ -81,6 +93,17 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
     });
   };
 
+  const filteredChatList = chatList.filter((chat) => {
+    const participant = chat.participants[0];
+    const fullName = `${participant?.profile.firstname ?? ""} ${
+      participant?.profile.lastname ?? ""
+    }`.toLowerCase();
+    
+    const lastMessage = (chat.lastMessage.message || "").toLowerCase();
+    const query = debouncedQuery.toLowerCase();
+    return fullName.includes(query) || lastMessage.includes(query);
+  });
+
   return (
     <div className="h-full px-4 md:px-0 flex flex-col">
       <div className="flex-shrink-0">
@@ -89,7 +112,9 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
           <input
             type="text"
             placeholder="Search here..."
-            className="flex-1 outline-none text-[16px] bg-gray-100 dark:bg-[#494949a9] px-3 py-2 rounded-lg"
+            className="w-full outline-none text-[16px] bg-gray-100 dark:bg-[#494949a9] px-3 py-2 rounded-lg"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <div className="border-b dark:border-[#888] my-2"></div>
@@ -99,10 +124,10 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
         {loading ? (
           <ChatListSkeleton />
         ) : (
-          chatList.map((chat, index) => (
+          filteredChatList.map((chat, index) => (
             <div
               key={index}
-              className="flex mb-4 items-start justify-between p-2 hover:bg-gray-100 dark:hover:bg-[#000000a9] rounded-lg cursor-pointer"
+              className="flex gap-3 items-start p-2 mb-4 md:mb-3 lg:mb-4 hover:bg-gray-100 dark:hover:bg-[#000000a9] rounded-lg cursor-pointer"
               onClick={() =>
                 onSelectChat(
                   chat.conversationId,
@@ -110,33 +135,36 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                   chat.participants[0]?.avatar || "",
                   chat.participants[0]?.profile.firstname ?? "",
                   chat.participants[0]?.profile.lastname ?? "",
-                  chat.participants[0]?.isActive || false,
+                  chat.participants[0]?.isActive || false
                 )
               }
             >
-              <div className="flex flex-[4] gap-4 items-center">
-                <AvatarComp
-                  avatar={chat.participants[0]?.avatar || ""}
-                  isActive={chat.participants[0]?.isActive}
-                  className="h-12 w-12 "
-                />
-
-                <div>
+              <AvatarComp
+                avatar={chat.participants[0]?.avatar || ""}
+                isActive={chat.participants[0]?.isActive}
+                className="h-12 w-12 flex-shrink-0"
+              />
+              <div className="flex-grow">
+                <div className="flex justify-between items-center">
                   <h3 className="font-semibold line-clamp-1">
                     {chat.participants[0]?.profile.firstname}{" "}
                     {chat.participants[0]?.profile.lastname}
                   </h3>
+                  <span className="text-[#888] text-[13px] flex-shrink-0">
+                    {formatTime(chat.updatedAt)}
+                  </span>
+                </div>
+                <div className="flex justify-between items-start mt-1">
                   <div className="flex items-center gap-1 text-[13px] text-gray-600 dark:text-gray-300">
                     {chat.lastMessage.lastSender && (
                       <>
                         {chat.lastMessage.unread ? (
-                          <PiChecksBold className="h-3 w-3 text-gray-400" />
+                          <PiChecksBold className="min-h-3 min-w-3 text-gray-400" />
                         ) : (
-                          <PiCheck className="h-3 w-3 text-gray-400" />
+                          <PiCheck className="min-h-3 min-w-3 text-gray-400" />
                         )}
                       </>
                     )}
-
                     {chat.lastMessage.includeImage && (
                       <PiImage className="w-3.5 h-3.5" />
                     )}
@@ -153,17 +181,12 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
                       {getMessagePreview(chat.lastMessage)}
                     </p>
                   </div>
+                  {chat.lastMessage.unreadCount > 0 && (
+                    <p className="text-[12px] text-white h-5 w-fit px-1.5 rounded-full bg-primary flex-shrink-0">
+                      {chat.lastMessage.unreadCount}
+                    </p>
+                  )}
                 </div>
-              </div>
-              <div className="flex flex-[1] flex-col gap-1 items-end">
-                <span className="text-[#888] inline text-[13px]">
-                  {formatTime(chat.updatedAt)}
-                </span>
-                {chat.lastMessage.unreadCount > 0 && (
-                  <p className="text-[12px] text-white h-5 w-fit px-1.5 rounded-full bg-primary">
-                    {chat.lastMessage.unreadCount}
-                  </p>
-                )}
               </div>
             </div>
           ))

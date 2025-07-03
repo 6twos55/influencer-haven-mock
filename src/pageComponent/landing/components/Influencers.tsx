@@ -89,7 +89,7 @@ const Influencers = ({
           <>
             <div className="relative z-10 flex flex-col gap-9 sm:gap-14 md:gap-16">
               <section className="flex overflow-x-auto scrollbar-hide scroll-smooth">
-                {getPackages.slice(0, 11).map((item, index) => (
+                {getPackages.slice(0, 20).map((item, index) => (
                   <div
                     key={item._id}
                     className={`${index === 0 ? "onboarding-package-card" : ""}`}
