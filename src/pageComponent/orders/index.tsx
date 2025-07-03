@@ -74,8 +74,13 @@ const OrdersPage = () => {
         const category =
           order.package.service?.[0]?.category?.toLowerCase() || "";
         const firstName =
-          order.executor.profile?.firstname?.toLowerCase() || "";
-        const lastName = order.executor.profile?.lastname?.toLowerCase() || "";
+          order.executor?.profile?.firstname?.toLowerCase() ||
+          order.createdBy?.profile?.firstname?.toLowerCase() ||
+          "";
+        const lastName =
+          order.executor?.profile?.lastname?.toLowerCase() ||
+          order.createdBy?.profile?.lastname?.toLowerCase() ||
+          "";
         const executorName = `${firstName} ${lastName}`.trim().toLowerCase();
 
         return (
@@ -108,6 +113,7 @@ const OrdersPage = () => {
       setLoading(true);
       const response = await apiRequest("GET", `/order?page=${page}`);
       setOrdersData(response.data.results);
+      console.log(response.data.results);
       setFilteredOrders(response.data.results);
       setPaginationData(response.data.pagination);
     } catch (err) {
@@ -339,7 +345,9 @@ const OrdersPage = () => {
                           <TableCell className="font-semibold py-4 md:py-5 text-[11px] sm:text-[12px] lg:text-[13px]">
                             <Link
                               className="flex items-center  w-fit gap-2 hover:underline"
-                              href={`/user/${item?.executor?._id}`}
+                              href={`/user/${
+                                item?.executor?._id || item?.createdBy?._id
+                              }`}
                             >
                               <span className="flex gap-1 sm:gap-1.5 items-center w-fit">
                                 <AvatarComp
@@ -357,13 +365,25 @@ const OrdersPage = () => {
                             <span className="flex gap-1 sm:gap-1.5 items-center w-fit">
                               <AvatarComp
                                 className="h-5 w-5 sm:h-6 sm:w-6"
-                                isActive={item.executor?.isActive || false}
-                                avatar={item.executor?.avatar || ""}
+                                isActive={
+                                  item.executor?.isActive ||
+                                  item.createdBy?.isActive ||
+                                  false
+                                }
+                                avatar={
+                                  item.executor?.avatar ||
+                                  item.createdBy?.avatar ||
+                                  ""
+                                }
                               />
 
                               <p>
-                                {item.executor?.profile?.firstname || "No name"}{" "}
-                                {item.executor?.profile?.lastname || ""}
+                                {(item.executor?.profile?.firstname ||
+                                  item.createdBy?.profile?.firstname) ??
+                                  "No name"}{" "}
+                                {item.executor?.profile?.lastname ||
+                                  item.createdBy?.profile?.lastname ||
+                                  ""}
                               </p>
                             </span>
                           </TableCell>

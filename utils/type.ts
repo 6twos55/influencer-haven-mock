@@ -273,7 +273,16 @@ export interface MessageChat {
 }
 
 export interface AllBookedOrder {
-  executor: {
+  executor?: {
+    _id: string;
+    avatar: string;
+    isActive: boolean;
+    profile: {
+      firstname: string;
+      lastname: string;
+    };
+  };
+  createdBy?: {
     _id: string;
     avatar: string;
     isActive: boolean;

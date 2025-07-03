@@ -15,7 +15,7 @@ import { TfiReload } from "react-icons/tfi";
 import { PiInfo } from "react-icons/pi";
 
 const OrderDialog = () => {
-  const [user, setUser] = useState("influencer");  // MESHACKKK!!! switch to "customer" to see the dialog's look for customers. You can delete this comment when you're done reading 💘
+  const [user, setUser] = useState("customer");  // MESHACKKK!!! switch to "customer" to see the dialog's look for customers. You can delete this comment when you're done reading 💘
   const [orderStatus, setOrderStatus] = useState("Pending");
 
   const handleOrderInProgress = () => {
