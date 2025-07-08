@@ -208,21 +208,8 @@ const OrderDialog = ({
             </span>
           </div>
         </section>
-        <p className="text-xs sm:text-sm font-semibold text-gray-500">
-          Status:{" "}
-          <span
-            className={`${
-              orderStatus === "Pending"
-                ? "text-yellow-600"
-                : orderStatus === "In Progress"
-                ? "text-blue-600"
-                : "text-green-600"
-            }`}
-          >
-            {orderStatus}
-          </span>
-        </p>
-        <p className="text-xs sm:text-sm font-semibold text-gray-500">
+        
+        <p className="text-xs items-center justify-center flex my-3 sm:text-sm font-semibold text-gray-500">
           Created on:{" "}
           {new Date(orderData.createdAt).toLocaleDateString("en-US", {
             year: "numeric",
@@ -231,10 +218,10 @@ const OrderDialog = ({
           })}
         </p>
 
-        <div className="flex justify-between items-center mt-3 p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
-          <p className="text-xs sm:text-sm font-semibold text-gray-500">
+        <div className="flex justify-between items-center mt-3 p-2 rounded-lg bg-gray-100 dark:bg-gray-900">
+          <p className="text-xs sm:text-sm text-gray-500">
             Your payment of{" "}
-            <span className="text-primary font-semibold">
+            <span className="text-black dark:text-white font-semibold">
               ${(orderData.price ?? 0).toLocaleString()}
             </span>{" "}
             was{" "}
@@ -254,7 +241,7 @@ const OrderDialog = ({
           {orderData.paymentDetails.paymentStatus === "Failed" && (
             <span
               onClick={handleCancelStoreAndRoute}
-              className="flex gap-1.5 items-center text-xs sm:text-sm text-[#FBB138] font-medium cursor-pointer"
+              className="flex hover:underline gap-1 items-center text-xs sm:text-sm text-[#FBB138] font-medium cursor-pointer"
             >
               <p>Try again</p>
               <PiArrowUpRight />
