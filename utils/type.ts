@@ -317,6 +317,15 @@ export interface AllBookedOrder {
   };
 }
 
+export interface OrderStatistics {
+  totalOrders: number;
+  orderPaymentDetailsPaymentStatusPending: number;
+  paymentConfirmed: number;
+  orderAwaitingApproval: number;
+  orderCompleted: number;
+  totalOrderPrice: number;
+}
+
 export interface SingleOrder {
   createdBy?: {
     _id: string;

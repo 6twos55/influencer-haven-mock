@@ -13,7 +13,11 @@ import { FaUserAlt } from "react-icons/fa";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import OrderDialog from "./components/OrderDialog";
-import { AllBookedOrder, PaginationData } from "../../../utils/type";
+import {
+  AllBookedOrder,
+  OrderStatistics,
+  PaginationData,
+} from "../../../utils/type";
 import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../utils/apiRequest";
 import PaginationComp from "@/modules/PaginationComp";
@@ -34,6 +38,14 @@ const OrdersPage = () => {
 
   const [openDialog, setOpenDialog] = useState<string | null>(null);
   const [ordersData, setOrdersData] = useState<AllBookedOrder[]>([]);
+  const [ordersStats, setOrdersStats] = useState<OrderStatistics>({
+    totalOrders: 0,
+    orderPaymentDetailsPaymentStatusPending: 0,
+    orderCompleted: 0,
+    totalOrderPrice: 0,
+    paymentConfirmed: 0,
+    orderAwaitingApproval: 0,
+  });
   const [filteredOrders, setFilteredOrders] = useState<AllBookedOrder[]>([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -128,8 +140,31 @@ const OrdersPage = () => {
     }
   };
 
+  const fetchOrderStats = async () => {
+    try {
+      const response = await apiRequest("GET", `/order/statics`);
+      if (response.success) {
+        setOrdersStats(response.data);
+      } else {
+        toast({
+          title: "Error",
+          description: response.message,
+          variant: "destructive",
+        });
+      }
+    } catch (err) {
+      toast({
+        title: "Error",
+        description: `Failed to fetch order statistics, ${err}`,
+        variant: "destructive",
+      });
+    } finally {
+      setPaginationLoading(false);
+    }
+  };
+
   const initializeData = async () => {
-    await Promise.all([fetchAllOrders()]);
+    await Promise.all([fetchAllOrders(), fetchOrderStats()]);
   };
 
   useEffect(() => {
@@ -171,26 +206,26 @@ const OrdersPage = () => {
 
   const cards = [
     {
-      heading: 137,
+      heading: ordersStats?.totalOrders || 0,
       label: "Total Orders",
       icon: <TbReceipt className="text-lg sm:text-xl lg:text-2xl text-white" />,
     },
     {
-      heading: 29,
-      label: "Orders in Progress",
+      heading: ordersStats?.orderPaymentDetailsPaymentStatusPending || 0,
+      label: "Orders Pending",
       icon: (
         <IoHourglassOutline className="text-base sm:text-lg lg:text-xl text-white" />
       ),
     },
     {
-      heading: 96,
+      heading: ordersStats.orderCompleted || 0,
       label: "Orders Completed",
       icon: (
         <SiTicktick className="text-base sm:text-lg lg:text-xl text-white" />
       ),
     },
     {
-      heading: "$" + (25).toFixed(2),
+      heading: "$" + ordersStats.totalOrderPrice.toFixed(2),
       label: "Total Income",
       icon: (
         <HiOutlineCurrencyDollar className="text-lg sm:text-xl lg:text-2xl text-white" />

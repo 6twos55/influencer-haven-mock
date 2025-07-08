@@ -36,6 +36,7 @@ const OrderDialog = ({
   const [orderStatus, setOrderStatus] = useState("Pending");
   const [orderData, setOrderData] = useState<SingleOrder | null>(null);
   const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const { setSelectedChat } = useChatContext();
   const [messageLoading, setMessageLoading] = useState<boolean>(false);
@@ -59,7 +60,6 @@ const OrderDialog = ({
           setLoading(false);
           setOrderData(response.data);
         }
-        console.log(response.data);
       } catch (error) {
         toast({
           title: "Error",
@@ -76,10 +76,36 @@ const OrderDialog = ({
     }
   }, [isOpen, orderId, toast]);
 
-  const handleOrderInProgress = () => {
-    setOrderStatus("In Progress");
+  const handleAcceptOrDeclineOrder = async (decision: boolean) => {
+    setIsLoading(true);
+    try {
+      const payload = {
+        acceptance: decision,
+      };
+      const response = await apiRequest(
+        "POST",
+        `/order/approval/${orderId}`,
+        payload
+      );
+      if (response.success) {
+        setOrderStatus("In Progress");
+      } else {
+        toast({
+          title: "Error",
+          description: response.message,
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to accept or decline the order.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
-  const handleOrderCancel = () => {};
 
   const handleOrderCompleted = () => {
     setOrderStatus("Completed");
@@ -132,9 +158,7 @@ const OrderDialog = ({
   };
   const handleCancelStoreAndRoute = () => {
     handleClearLocalStore();
-    router.push(
-      `/package-order/${orderData?.createdBy?._id || orderData?.executor?._id}`
-    );
+    router.push(`/package-order/${orderId}`);
   };
 
   if (loading) {
@@ -208,7 +232,7 @@ const OrderDialog = ({
             </span>
           </div>
         </section>
-        
+
         <p className="text-xs items-center justify-center flex my-3 sm:text-sm font-semibold text-gray-500">
           Created on:{" "}
           {new Date(orderData.createdAt).toLocaleDateString("en-US", {
@@ -287,24 +311,22 @@ const OrderDialog = ({
               </span>
               <span className="flex flex-col gap-1">
                 <p className="text-xs md:text-sm text-gray-500">Price</p>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
                   <h3 className="text-[15px] md:text-base font-semibold">
                     ${(orderData.price ?? 0).toLocaleString()}
                   </h3>
 
-                  <div className="flex flex-col items-center sm:flex-row gap-1.5 sm:gap-1">
-                    <p
-                      className={`px-2.5 py-0.5 rounded-2xl font-semibold text-xs sm:text-sm ${
-                        orderData.paymentDetails.paymentStatus === "success"
-                          ? "text-green-700 bg-green-300 dark:bg-green-400"
-                          : orderData.paymentDetails.paymentStatus === "waiting"
-                          ? "text-yellow-700 bg-red-300 dark:bg-yellow-400"
-                          : "text-red-700 bg-red-300 dark:bg-red-400"
-                      }`}
-                    >
-                      {orderData.paymentDetails.paymentStatus}
-                    </p>
-                  </div>
+                  <p
+                    className={`px-2 py-0.5 rounded-full text-xs sm:text-sm ${
+                      orderData.paymentDetails.paymentStatus === "success"
+                        ? "text-green-700 bg-green-300 dark:bg-green-400"
+                        : orderData.paymentDetails.paymentStatus === "waiting"
+                        ? "text-yellow-700 bg-red-300 dark:bg-yellow-400"
+                        : "text-red-700 bg-red-300 dark:bg-red-400"
+                    }`}
+                  >
+                    {orderData.paymentDetails.paymentStatus}
+                  </p>
                 </div>
               </span>
             </div>
@@ -401,15 +423,20 @@ const OrderDialog = ({
             {orderData.canApprove ? (
               <div className="flex flex-col w-full items-center justify-center">
                 <span className="flex gap-2 md:gap-3">
-                  <Button className="flex gap-1.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 h-8 md:h-9 px-3 sm:px-4">
+                  <Button
+                    disabled={isLoading}
+                    onClick={() => handleAcceptOrDeclineOrder(false)}
+                    className="flex gap-1.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 h-8 md:h-9 px-3 sm:px-4"
+                  >
                     <RxCross2 className="text-red-600" />
                     <p className="text-[13px] md:text-sm text-red-600">
                       Decline
                     </p>
                   </Button>
                   <Button
+                    disabled={isLoading}
                     className="flex gap-1.5 bg-green-700 hover:bg-green-600 h-8 md:h-9 px-3 sm:px-4"
-                    onClick={handleOrderInProgress}
+                    onClick={() => handleAcceptOrDeclineOrder(true)}
                   >
                     <MdOutlineDone />
                     <p className="text-[13px] md:text-sm">Approve</p>
