@@ -1,6 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  ReactNode,
+  useCallback,
+} from "react";
 
 export interface SelectedChatData {
   id: string;
@@ -8,7 +14,7 @@ export interface SelectedChatData {
   avatar: string;
   firstName: string;
   lastName: string;
-  isActive: boolean;
+  isActive?: boolean;
 }
 
 interface ChatContextType {
@@ -22,7 +28,7 @@ interface ChatContextType {
     avatar: string | null,
     firstName: string | null,
     lastName: string | null,
-    isActive: boolean
+    isActive?: boolean | null
   ) => void;
 }
 
@@ -36,28 +42,31 @@ export const ChatProvider: React.FC<{ children: ReactNode }> = ({
   const [selectedChatData, setSelectedChatData] =
     useState<SelectedChatData | null>(null);
 
-  const setSelectedChat = (
-    chatId: string | null,
-    id: string | null,
-    avatar: string | null,
-    firstName: string | null,
-    lastName: string | null,
-    isActive: boolean
-  ) => {
-    setSelectedChatId(chatId);
-    if (chatId && id && firstName && lastName) {
-      setSelectedChatData({
-        id,
-        conversationId: chatId,
-        avatar: avatar || "",
-        firstName,
-        lastName,
-        isActive,
-      });
-    } else {
-      setSelectedChatData(null);
-    }
-  };
+  const setSelectedChat = useCallback(
+    (
+      chatId: string | null,
+      id: string | null,
+      avatar: string | null,
+      firstName: string | null,
+      lastName: string | null,
+      isActive?: boolean | null
+    ) => {
+      setSelectedChatId(chatId);
+      if (chatId && id && firstName && lastName) {
+        setSelectedChatData({
+          id,
+          conversationId: chatId,
+          avatar: avatar || "",
+          firstName,
+          lastName,
+          isActive: isActive ?? undefined,
+        });
+      } else {
+        setSelectedChatData(null);
+      }
+    },
+    []
+  );
 
   return (
     <ChatContext.Provider

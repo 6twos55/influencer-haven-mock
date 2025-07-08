@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useRouter } from "next/navigation";
+import { useMediaQuery } from "react-responsive";
+// import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import apiRequest from "../../../../utils/apiRequest";
 import { MessageChatList } from "../../../../utils/type";
-import { IoPersonSharp } from "react-icons/io5";
+// import { IoPersonSharp } from "react-icons/io5";
 import {
   PiCheck,
   PiChecksBold,
@@ -13,6 +15,7 @@ import {
 } from "react-icons/pi";
 import { ChatListSkeleton } from "@/modules/Loading";
 import AvatarComp from "@/modules/AvatarComp";
+import { useToast } from "@/hooks/use-toast";
 
 interface ChatListProps {
   onSelectChat: (
@@ -23,13 +26,22 @@ interface ChatListProps {
     lastname: string,
     isActive: boolean
   ) => void;
+  conversationId: string | null;
 }
 
-const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
+const ChatList: React.FC<ChatListProps> = ({
+  onSelectChat,
+  conversationId,
+}) => {
   const [chatList, setChatList] = useState<MessageChatList[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
+  const router = useRouter();
+  const isMobile = useMediaQuery({ maxWidth: 767 });
+  const { toast } = useToast();
+
+  console.log("ChatList rendered");
 
   useEffect(() => {
     const timerId = setTimeout(() => {
@@ -46,7 +58,11 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
       const response = await apiRequest("GET", "/message/get-message");
       setChatList(response?.data.results);
     } catch (err) {
-      // setError("Failed to fetch chat list");
+      toast({
+        title: "Error",
+        description: "Failed to fetch chat list.",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
@@ -65,6 +81,24 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
       mounted = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (conversationId && chatList.length > 0) {
+      const chat = chatList.find(
+        (chat) => chat.conversationId === conversationId
+      );
+      if (chat) {
+        onSelectChat(
+          chat.conversationId,
+          chat.participants[0]?._id,
+          chat.participants[0]?.avatar || "",
+          chat.participants[0]?.profile.firstname ?? "",
+          chat.participants[0]?.profile.lastname ?? "",
+          chat.participants[0]?.isActive || false
+        );
+      }
+    }
+  }, [conversationId, chatList, onSelectChat]);
 
   const getMessagePreview = (lastMessage: MessageChatList["lastMessage"]) => {
     if (lastMessage.message) {
@@ -98,11 +132,29 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
     const fullName = `${participant?.profile.firstname ?? ""} ${
       participant?.profile.lastname ?? ""
     }`.toLowerCase();
-    
+
     const lastMessage = (chat.lastMessage.message || "").toLowerCase();
     const query = debouncedQuery.toLowerCase();
     return fullName.includes(query) || lastMessage.includes(query);
   });
+
+  const handleChatClick = (chat: MessageChatList) => {
+    const { conversationId, participants } = chat;
+    const participant = participants[0];
+
+    onSelectChat(
+      conversationId,
+      participant?._id,
+      participant?.avatar || "",
+      participant?.profile.firstname ?? "",
+      participant?.profile.lastname ?? "",
+      participant?.isActive || false
+    );
+
+    if (isMobile) {
+      router.push(`/message?conversationId=${conversationId}`);
+    }
+  };
 
   return (
     <div className="h-full px-4 md:px-0 flex flex-col">
@@ -128,16 +180,7 @@ const ChatList: React.FC<ChatListProps> = ({ onSelectChat }) => {
             <div
               key={index}
               className="flex gap-3 items-start p-2 mb-4 md:mb-3 lg:mb-4 hover:bg-gray-100 dark:hover:bg-[#000000a9] rounded-lg cursor-pointer"
-              onClick={() =>
-                onSelectChat(
-                  chat.conversationId,
-                  chat.participants[0]?._id,
-                  chat.participants[0]?.avatar || "",
-                  chat.participants[0]?.profile.firstname ?? "",
-                  chat.participants[0]?.profile.lastname ?? "",
-                  chat.participants[0]?.isActive || false
-                )
-              }
+              onClick={() => handleChatClick(chat)}
             >
               <AvatarComp
                 avatar={chat.participants[0]?.avatar || ""}

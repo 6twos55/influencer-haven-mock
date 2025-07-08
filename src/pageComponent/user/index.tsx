@@ -1,4 +1,5 @@
 import UserProfileComponent from "@/components/userProfile/profileComp";
+import { useChatContext } from "@/components/provider/ChatContext";
 import { useToast } from "@/hooks/use-toast";
 import React, { useEffect, useState } from "react";
 import {
@@ -18,6 +19,7 @@ const ViewUser = () => {
   const params = useParams();
   const id = params.id;
 
+  const { setSelectedChat } = useChatContext();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [messageLoading, setMessageLoading] = useState<boolean>(false);
@@ -183,8 +185,23 @@ const ViewUser = () => {
     setMessageLoading(true);
     try {
       const res = await apiRequest("POST", `/message/${id}`);
-      if (res.success) {
-        router.push("/message");
+      console.log("Conversation starter response:", res);
+      if (res.success && res.data?.conversationId) {
+        setSelectedChat(
+          res.data.conversationId,
+          newUserprofileData.id || null,
+          newUserprofileData.avatar || null,
+          newUserprofileData.profile?.firstname || null,
+          newUserprofileData.profile?.lastname || null,
+          newUserprofileData.isActive || false
+        );
+        router.push(`/message?conversationId=${res.data.conversationId}`);
+      } else {
+        toast({
+          title: "Error",
+          description: "Could not start conversation. Please try again.",
+          variant: "destructive",
+        });
       }
     } finally {
       setMessageLoading(false);

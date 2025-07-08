@@ -14,6 +14,7 @@ import {
   PiFilmStrip,
   PiCheck,
   PiChecksBold,
+  PiMicrophone,
 } from "react-icons/pi";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import {
@@ -35,6 +36,10 @@ import Link from "next/link";
 import AvatarComp from "@/modules/AvatarComp";
 
 import FullScreenImage from "@/modules/FullScreenImage";
+import AttachmentGrid from "@/modules/AttachmentGrid";
+import AttachmentViewer from "@/modules/AttachmentViewer";
+import VideoViewer from "@/modules/VideoViewer";
+import VoiceRecordingUI from "@/modules/VoiceRecordingUI";
 
 interface Attachment {
   id: string;
@@ -45,13 +50,23 @@ interface Attachment {
   base64Data?: string;
 }
 
+interface ViewerAttachment {
+  type: "image" | "video" | "document";
+  url: string;
+  name?: string;
+}
+
 interface ChatWindowProps {
   chatId: string;
   recipientId: string;
   onClearChatSuccess?: () => void;
 }
 
-const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearChatSuccess }) => {
+const ChatWindow: React.FC<ChatWindowProps> = ({
+  chatId,
+  recipientId,
+  onClearChatSuccess,
+}) => {
   const { toast } = useToast();
   const { selectedChatData } = useChatContext();
   const [messages, setMessages] = useState<MessageChat[]>([]);
@@ -65,6 +80,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
   const [sendingMessage, setSendingMessage] = useState(false);
   const [isClearingChat, setIsClearingChat] = useState(false);
   const [fullScreenImage, setFullScreenImage] = useState<string | null>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [isAttachmentViewerOpen, setIsAttachmentViewerOpen] = useState(false);
+  const [viewerAttachments, setViewerAttachments] = useState<
+    ViewerAttachment[]
+  >([]);
+  const [viewerStartIndex, setViewerStartIndex] = useState(0);
+  const [inputMode, setInputMode] = useState<"text" | "voice">("text");
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -168,6 +190,67 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
     });
   };
 
+  const convertBlobToBase64 = async (blob: Blob): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  };
+
+  const handleSendVoiceNote = async (blob: Blob) => {
+    setSendingMessage(true);
+    try {
+      const audioBase64 = await convertBlobToBase64(blob);
+      const audioUploadResponse = await apiRequest("POST", "/upload/any", {
+        file: audioBase64,
+      });
+      const audioSrc = audioUploadResponse.data;
+
+      const messagePayload = {
+        message: "",
+        audio: audioSrc,
+      };
+
+      const sendResponse = await apiRequest(
+        "POST",
+        `/message/send-message/${chatId}`,
+        messagePayload
+      );
+
+      if (!sendResponse.success) {
+        toast({
+          title: "Error",
+          description: `Failed to send message: ${sendResponse.message}`,
+          variant: "destructive",
+        });
+      }
+
+      const currentDate = new Date();
+      const newMessage: MessageChat = {
+        messageId: sendResponse.data?.messageId || Date.now().toString(),
+        role: "user",
+        unread: true,
+        content: "",
+        date: currentDate.toDateString(),
+        time: currentDate.toLocaleTimeString(),
+        audioSrc: audioSrc,
+      };
+
+      setMessages((prevMessages) => [...prevMessages, newMessage]);
+      setInputMode("text");
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: `Failed to send voice note: ${error}`,
+        variant: "destructive",
+      });
+    } finally {
+      setSendingMessage(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if ((input.trim() || selectedAttachments.length > 0) && !sendingMessage) {
@@ -190,14 +273,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
                   file: attachment.base64Data,
                 }
               );
-
-              // console.log(fileUploadResponse);
-              console.log(`Upload response:`, {
-                fileName: attachment.name,
-                response: fileUploadResponse,
-                hasData: !!fileUploadResponse.data,
-                dataValue: fileUploadResponse.data,
-              });
 
               return {
                 type: attachment.type,
@@ -234,20 +309,15 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
           document?: string[];
         } = {};
 
-        // console.log("messagePayload", messagePayload)
-
         if (input.trim()) {
           messagePayload.message = input.trim();
         }
-
         if (imageSrcs.length > 0) {
           messagePayload.image = imageSrcs;
         }
-
         if (videoSrcs.length > 0) {
           messagePayload.video = videoSrcs;
         }
-
         if (documentSrcs.length > 0) {
           messagePayload.document = documentSrcs;
         }
@@ -261,7 +331,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
         if (!sendResponse.success) {
           toast({
             title: "Error",
-            description: `Failed to send message: ${error}`,
+            description: `Failed to send message: ${sendResponse.message}`,
             variant: "destructive",
           });
         }
@@ -279,11 +349,9 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
         if (imageSrcs.length > 0) {
           newMessage.imageSrc = imageSrcs;
         }
-
         if (videoSrcs.length > 0) {
           newMessage.videoSrc = videoSrcs;
         }
-
         if (documentSrcs.length > 0) {
           newMessage.documentSrc = documentSrcs;
         }
@@ -349,14 +417,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
         }
 
         const base64Data = await convertFileToBase64(file);
-
-        console.log(`Video processing result:`, {
-          fileName: file.name,
-          fileSize: file.size,
-          fileType: file.type,
-          base64Length: base64Data?.length,
-          base64Start: base64Data?.substring(0, 50),
-        });
 
         const newAttachment: Attachment = {
           id:
@@ -579,65 +639,66 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
                             : "bg-gray-200 dark:text-[#000] dark:bg-[#cbcbcb] rounded-tr-lg rounded-br-lg rounded-tl-lg"
                         }`}
                       >
-                        {message.imageSrc && message.imageSrc.length > 0 && (
-                          <div className="mb-2 flex flex-wrap gap-2">
-                            {message.imageSrc.map((src, idx) => (
-                              <div
-                                key={idx}
-                                className="cursor-pointer"
-                                onClick={() => setFullScreenImage(src)}
-                              >
-                                <Image
-                                  src={src || "/api/placeholder/80/80"}
-                                  alt="Image"
-                                  height={150}
-                                  width={180}
-                                  className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        )}
+                        {message.audioSrc ? (
+                          <audio src={message.audioSrc} controls />
+                        ) : (
+                          (() => {
+                            const allAttachments = [
+                              ...(message.imageSrc?.map((url) => ({
+                                type: "image" as const,
+                                url,
+                              })) || []),
+                              ...(message.videoSrc?.map((url) => ({
+                                type: "video" as const,
+                                url,
+                              })) || []),
+                              ...(message.documentSrc?.map((url, idx) => ({
+                                type: "document" as const,
+                                url,
+                                name:
+                                  url.split("/").pop() || `Document ${idx + 1}`,
+                              })) || []),
+                            ];
 
-                        {message.videoSrc && message.videoSrc.length > 0 && (
-                          <div className="mb-2 flex flex-wrap gap-2">
-                            {message.videoSrc.map((src, idx) => (
-                              <video
-                                key={idx}
-                                src={src}
-                                controls
-                                className="max-w-[40%] min-w-full h-auto max-h-48 object-cover rounded-md"
-                              />
-                            ))}
-                          </div>
-                        )}
-
-                        {message.documentSrc &&
-                          message.documentSrc.length > 0 && (
-                            <div className="mb-2 flex flex-wrap gap-2">
-                              {message.documentSrc.map((src, idx) => (
-                                <div
-                                  key={idx}
-                                  className="flex items-center gap-2 bg-gray-100 dark:bg-gray-700 p-2 rounded-md w-full"
-                                >
-                                  <PiFile className="h-5 w-5" />
-                                  <a
-                                    href={src}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-blue-500 hover:underline text-sm truncate"
-                                  >
-                                    {src.split("/").pop() ||
-                                      `Document ${idx + 1}`}
-                                  </a>
+                            return (
+                              <>
+                                {allAttachments.length > 0 && (
+                                  <div className="mb-2">
+                                    <AttachmentGrid
+                                      attachments={allAttachments}
+                                      onAttachmentClick={(index) => {
+                                        if (allAttachments.length > 1) {
+                                          setViewerAttachments(allAttachments);
+                                          setViewerStartIndex(index);
+                                          setIsAttachmentViewerOpen(true);
+                                        } else {
+                                          const attachment = allAttachments[0];
+                                          if (attachment.type === "image") {
+                                            setFullScreenImage(attachment.url);
+                                          } else if (
+                                            attachment.type === "video"
+                                          ) {
+                                            setVideoSrc(attachment.url);
+                                          } else if (
+                                            attachment.type === "document"
+                                          ) {
+                                            window.open(
+                                              attachment.url,
+                                              "_blank"
+                                            );
+                                          }
+                                        }
+                                      }}
+                                    />
+                                  </div>
+                                )}
+                                <div className="whitespace-pre-wrap">
+                                  {message.content}
                                 </div>
-                              ))}
-                            </div>
-                          )}
-
-                        <div className="whitespace-pre-wrap">
-                          {message.content}
-                        </div>
+                              </>
+                            );
+                          })()
+                        )}
                       </div>
                       <div className="flex items-center mt-1 text-xs text-gray-500">
                         <span>{formatTime(message.time)}</span>
@@ -670,6 +731,19 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
         />
       )}
 
+      <VideoViewer
+        isOpen={!!videoSrc}
+        onClose={() => setVideoSrc(null)}
+        src={videoSrc || ""}
+      />
+
+      <AttachmentViewer
+        isOpen={isAttachmentViewerOpen}
+        onClose={() => setIsAttachmentViewerOpen(false)}
+        attachments={viewerAttachments}
+        startIndex={viewerStartIndex}
+      />
+
       <div className="mt-auto sticky bottom-0">
         {showMediaSelector && (
           <div className="px-4 py-3 md:w-[50%] flex items-center gap-4">
@@ -698,75 +772,107 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatId, recipientId, onClearCha
         )}
 
         {selectedAttachments.length > 0 && (
-          <div className="px-4 py-2 border-t dark:border-[#888] flex items-center gap-2 flex-wrap">
-            {selectedAttachments.map((attachment) => (
-              <div
-                key={attachment.id}
-                className="relative border rounded-md p-1 flex items-center gap-2"
-              >
-                {attachment.type === "image" && <PiImage className="h-4 w-4" />}
-                {attachment.type === "video" && (
-                  <PiFilmStrip className="h-4 w-4" />
-                )}
-                {attachment.type === "document" && (
-                  <PiFile className="h-4 w-4" />
-                )}
-                <span className="text-sm mr-6 truncate max-w-32">
-                  {attachment.name}
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-4 w-4 p-0 absolute right-1"
-                  onClick={() => removeAttachment(attachment.id)}
+          <div className="px-4 py-2 border-t dark:border-[#888] w-full">
+            <div
+              className="flex items-center gap-2 overflow-x-auto scrollable pb-2"
+              style={{ scrollbarWidth: "thin" }}
+            >
+              {selectedAttachments.map((attachment) => (
+                <div
+                  key={attachment.id}
+                  className="relative border rounded-md p-1 flex flex-col items-center gap-2 flex-none"
                 >
-                  <PiX className="h-3 w-3" />
-                </Button>
-              </div>
-            ))}
+                  {attachment.type === "image" && attachment.previewUrl && (
+                    <Image
+                      src={attachment.previewUrl}
+                      alt={attachment.name}
+                      width={80}
+                      height={80}
+                      className="object-cover w-14 h-14 rounded-md"
+                    />
+                  )}
+                  {attachment.type === "video" && attachment.previewUrl && (
+                    <video
+                      src={attachment.previewUrl}
+                      controls
+                      className="w-20 h-14"
+                    />
+                  )}
+                  {attachment.type === "document" && (
+                    <div className="flex flex-col overflow-hidden items-center justify-center w-12 h-14">
+                      <PiFile className="h-8 w-8" />
+                      <span className="text-xs px-2 truncate line-clamp-1 text-gray-600 dark:text-gray-300">
+                        {attachment.name}
+                      </span>
+                    </div>
+                  )}
+                  <button
+                    className="pointer-events-auto absolute top-1 right-1 bg-black bg-opacity-50 hover:bg-opacity-70 text-white rounded-full p-1 transition-all duration-200"
+                    onClick={() => removeAttachment(attachment.id)}
+                  >
+                    <PiX className="h-2.5 w-2.5 text-white" />
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
         <div className="p-2 mx-4 md:mx-0 mb-4 rounded-xl border dark:border-[#888]">
-          <form onSubmit={handleSubmit} className="flex items-center gap-2">
-            <Button
-              size="icon"
-              variant="ghost"
-              type="button"
-              onClick={toggleMediaSelector}
-              disabled={sendingMessage}
-            >
-              <PiPlus
-                className={`transform transition-transform duration-200 ${
-                  showMediaSelector ? "rotate-45" : "rotate-0"
-                }`}
-              />
-            </Button>
-
-            <textarea
-              ref={inputRef}
-              value={input}
-              onChange={handleInputChange}
-              placeholder="Type your message..."
-              className="flex-grow p-2 outline-none rounded-md text-[16px] resize-none overflow-hidden"
-              disabled={sendingMessage}
-              rows={1}
+          {inputMode === "voice" ? (
+            <VoiceRecordingUI
+              onCancel={() => setInputMode("text")}
+              onSend={handleSendVoiceNote}
             />
-            <Button
-              type="submit"
-              size={"icon"}
-              disabled={
-                (inputLength === 0 && selectedAttachments.length === 0) ||
-                sendingMessage
-              }
-            >
-              {sendingMessage ? (
-                <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+          ) : (
+            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+              <Button
+                size="icon"
+                variant="ghost"
+                type="button"
+                onClick={toggleMediaSelector}
+                disabled={sendingMessage}
+              >
+                <PiPlus
+                  className={`transform transition-transform duration-200 ${
+                    showMediaSelector ? "rotate-45" : "rotate-0"
+                  }`}
+                />
+              </Button>
+
+              <textarea
+                ref={inputRef}
+                value={input}
+                onChange={handleInputChange}
+                placeholder="Type your message..."
+                className="flex-grow p-2 outline-none rounded-md text-[16px] resize-none overflow-hidden"
+                disabled={sendingMessage}
+                rows={1}
+              />
+              {inputLength > 0 || selectedAttachments.length > 0 ? (
+                <Button
+                  type="submit"
+                  size={"icon"}
+                  disabled={sendingMessage}
+                >
+                  {sendingMessage ? (
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                  ) : (
+                    <PiPaperPlaneRight />
+                  )}
+                </Button>
               ) : (
-                <PiPaperPlaneRight />
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  type="button"
+                  onClick={() => setInputMode("voice")}
+                >
+                  <PiMicrophone />
+                </Button>
               )}
-            </Button>
-          </form>
+            </form>
+          )}
         </div>
       </div>
     </div>

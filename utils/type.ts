@@ -251,6 +251,7 @@ export interface LastMessage {
   unread: boolean;
   unreadCount: number;
   message?: string;
+  audio?: boolean;
 }
 
 export interface MessageChatList {
@@ -270,6 +271,7 @@ export interface MessageChat {
   imageSrc?: string[];
   videoSrc?: string[];
   documentSrc?: string[];
+  audioSrc?: string;
 }
 
 export interface AllBookedOrder {
@@ -313,4 +315,65 @@ export interface AllBookedOrder {
     service?: Service[];
     description: string;
   };
+}
+
+export interface SingleOrder {
+  createdBy?: {
+    _id: string;
+    avatar: string;
+    profile: {
+      username: string;
+      firstname: string;
+      lastname: string;
+      mobileNumber: string;
+      gender: string;
+      averageRating: number;
+    };
+  };
+  executor?: {
+    _id: string;
+    avatar: string;
+    profile: {
+      username: string;
+      firstname: string;
+      lastname: string;
+      mobileNumber: string;
+      gender: string;
+      averageRating: number;
+    };
+  };
+  package: {
+    isEnabled: boolean;
+    display: string;
+    service: {
+      platform: string;
+      category: string;
+    }[];
+    description: string;
+  };
+  referenceId: string;
+  price: number;
+  status: string;
+  accepted: string | null;
+  completed: string | null;
+  paymentCreated: boolean;
+  duration: number;
+  paymentDetails: {
+    paymentType: string | null;
+    cryptoPayments: string | null;
+    paymentStatus: string;
+    paid: boolean;
+    expirationTimeSet: boolean;
+    expirationTime: string | null;
+  };
+  metaData: {
+    note: string;
+  };
+  createdAt: string;
+  orderId: string;
+  canAcceptOrder: boolean;
+  canApprove: boolean;
+  canCompleteOrder: boolean;
+  canMakePayment: boolean;
+  packageImage: string;
 }

@@ -32,7 +32,7 @@ import Link from "next/link";
 const OrdersPage = () => {
   const userData = useSelector((state: RootState) => state.auth);
 
-  const [user, setUser] = useState("customer");
+  const [openDialog, setOpenDialog] = useState<string | null>(null);
   const [ordersData, setOrdersData] = useState<AllBookedOrder[]>([]);
   const [filteredOrders, setFilteredOrders] = useState<AllBookedOrder[]>([]);
   const [loading, setLoading] = useState(false);
@@ -82,11 +82,13 @@ const OrdersPage = () => {
           order.createdBy?.profile?.lastname?.toLowerCase() ||
           "";
         const executorName = `${firstName} ${lastName}`.trim().toLowerCase();
+        const orderId = order.orderId.toLowerCase();
 
         return (
           platform.includes(lowerSearchTerm) ||
           category.includes(lowerSearchTerm) ||
-          executorName.includes(lowerSearchTerm)
+          executorName.includes(lowerSearchTerm) ||
+          orderId.includes(lowerSearchTerm)
         );
       });
     }
@@ -113,7 +115,6 @@ const OrdersPage = () => {
       setLoading(true);
       const response = await apiRequest("GET", `/order?page=${page}`);
       setOrdersData(response.data.results);
-      console.log(response.data.results);
       setFilteredOrders(response.data.results);
       setPaginationData(response.data.pagination);
     } catch (err) {
@@ -310,8 +311,7 @@ const OrdersPage = () => {
                     ORDER DETAILS
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    {user === "influencer" && "CUSTOMER"}
-                    {user === "customer" && "INFLUENCER"}
+                    CUSTOMER/INFLUENCER
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
                     DATE & TIME
@@ -339,9 +339,20 @@ const OrdersPage = () => {
                   </TableRow>
                 ) : filteredOrders.length > 0 ? (
                   filteredOrders.map((item, index) => (
-                    <Dialog key={index}>
+                    <Dialog
+                      key={index}
+                      open={openDialog === item.orderId}
+                      onOpenChange={(isOpen) => {
+                        if (!isOpen) {
+                          setOpenDialog(null);
+                        }
+                      }}
+                    >
                       <DialogTrigger asChild>
-                        <TableRow className="cursor-pointer">
+                        <TableRow
+                          className="cursor-pointer"
+                          onClick={() => setOpenDialog(item.orderId)}
+                        >
                           <TableCell className="font-semibold py-4 md:py-5 text-[11px] sm:text-[12px] lg:text-[13px]">
                             <Link
                               className="flex items-center  w-fit gap-2 hover:underline"
@@ -385,6 +396,11 @@ const OrdersPage = () => {
                                   item.createdBy?.profile?.lastname ||
                                   ""}
                               </p>
+                              {item.createdBy?._id === userData.id && (
+                                <span className="text-[10px] bg-primary text-white px-2 py-1 rounded-full">
+                                  My Order
+                                </span>
+                              )}
                             </span>
                           </TableCell>
 
@@ -438,7 +454,10 @@ const OrdersPage = () => {
                         </TableRow>
                       </DialogTrigger>
 
-                      <OrderDialog />
+                      <OrderDialog
+                        orderId={item.orderId}
+                        isOpen={openDialog === item.orderId}
+                      />
                     </Dialog>
                   ))
                 ) : (

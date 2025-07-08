@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import React from "react";
 import { useMediaQuery } from "react-responsive";
 import MobileChat from "./components/MobileChat";
@@ -12,16 +13,24 @@ const MessagingUI: React.FC = () => {
   const { selectedChat, selectedChatData, setIsChatOpen, setSelectedChat } =
     useChatContext();
   const isMobile = useMediaQuery({ maxWidth: 767 });
+  const searchParams = useSearchParams();
+  const conversationId = searchParams.get("conversationId");
 
   React.useEffect(() => {
-    setIsChatOpen(true);
-    return () => setIsChatOpen(false);
-  }, [setIsChatOpen]);
+    if (isMobile) {
+      setIsChatOpen(!!conversationId);
+    } else {
+      setIsChatOpen(false);
+    }
+    return () => {
+      setIsChatOpen(false);
+    };
+  }, [isMobile, conversationId, setIsChatOpen]);
 
   if (isMobile) {
     return (
       <div className="h-screen flex flex-col">
-        <MobileChat />
+        <MobileChat conversationId={conversationId} />
       </div>
     );
   }
@@ -29,7 +38,10 @@ const MessagingUI: React.FC = () => {
   return (
     <div className="flex h-[90.4vh] lg:h-[87.4dvh] md:gap-6 px-4 lg:px-8 xl:px-16">
       <div className="w-[30%] overflow-hidden">
-        <ChatList onSelectChat={setSelectedChat} />
+        <ChatList
+          onSelectChat={setSelectedChat}
+          conversationId={conversationId}
+        />
       </div>
       <div className="border-r dark:border-[#888]"></div>
       <div className="w-[70%] flex flex-col overflow-hidden">

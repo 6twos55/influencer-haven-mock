@@ -35,7 +35,7 @@ const StarRating: React.FC<StarRatingProps> = ({ rating, onRatingChange }) => {
 
 export default StarRating;
 
-export function RenderStars({ rating }: { rating: number }) {
+export function RenderStars({ rating ,size }: { rating: number, size?: number }) {
   const fullStars = Math.floor(rating);
   const hasHalfStar = rating % 1 !== 0;
   const emptyStars = Math.floor(5 - rating);
@@ -45,7 +45,7 @@ export function RenderStars({ rating }: { rating: number }) {
       {Array(fullStars)
         .fill(0)
         .map((_, index) => (
-          <FaStar color="#ffa72c" key={`full-star-${index}`} />
+          <FaStar size={size} color="#ffa72c" key={`full-star-${index}`} />
         ))}
 
       {hasHalfStar && <FaStarHalfAlt color="#ffa72c" />}
@@ -53,7 +53,7 @@ export function RenderStars({ rating }: { rating: number }) {
       {Array(emptyStars)
         .fill(0)
         .map((_, index) => (
-          <FaStar color="#888" key={`empty-star-${index}`} />
+          <FaStar size={size} color="#888" key={`empty-star-${index}`} />
         ))}
     </div>
   );
@@ -134,24 +134,14 @@ export function ReviewCard({
             className="h-[4.5rem] w-[4.5rem]"
           />
           <div className="flex flex-col gap-1">
-            {/* <Link
-              className="hover:underline"
-              href={
-                userData.id === id
-                  ? { pathname: "/profile" }
-                  : { pathname: `/user/${id}` }
-              }
-            > */}
-              <span className="font-medium">{userName}</span>
-            {/* </Link> */}
+            <span className="font-medium">{userName}</span>
 
             <RenderStars rating={rating} />
-            <span className="text-[13px] text-[#888] dark:text-[#b2b5b8]">{formattedDate}</span>
+            <span className="text-[13px] text-[#888] dark:text-[#b2b5b8]">
+              {formattedDate}
+            </span>
           </div>
         </div>
-        {/* <Button onClick={onButtonClick} variant="ghost">
-          {buttonLabel}
-        </Button> */}
       </div>
       <span className="text-[13px]">{comment}</span>
     </div>

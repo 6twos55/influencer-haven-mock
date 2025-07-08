@@ -88,7 +88,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[200] backdrop-blur-2xl box-border ${
+      className={`w-full px-4 py-4 lg:px-8 lg:py-6 xl:px-16 xl:py-6 flex justify-between items-center text-[14.08px] z-[150] backdrop-blur-2xl box-border ${
         isHomePage
           ? scrolling
             ? "fixed shadow-sm bg-[rgba(229,229,229,0.46)] dark:bg-[rgba(44,44,44,0.4)]"

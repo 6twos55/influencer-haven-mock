@@ -78,7 +78,7 @@ export const ChatSkeletonLoader = () => {
 
 export const ChatListSkeleton = () => (
   <>
-    {[1, 2, 3, 4, 5].map((index) => (
+    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((index) => (
       <div
         key={index}
         className="flex mb-4 items-start justify-between p-2 rounded-lg"
