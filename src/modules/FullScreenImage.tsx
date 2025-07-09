@@ -139,32 +139,16 @@ const FullScreenImage: React.FC<FullScreenImageProps> = ({
       onTouchEnd={handlePanEnd}
     >
       <div
-        ref={imageContainerRef}
-        className="relative flex items-center justify-center"
-        style={{
-          cursor: isDraggable ? (isPanning ? 'grabbing' : 'grab') : 'default',
-        }}
-        onMouseDown={handleMouseDown}
-        onMouseLeave={handlePanEnd}
-        onTouchStart={handleTouchStart}
+        className="relative w-full h-full max-w-4xl max-h-4xl"
+        onClick={(e) => e.stopPropagation()}
       >
-        <div
-          className="transition-transform duration-200"
-          style={{
-            transform: `scale(${zoom}) translate(${panOffset.x / zoom}px, ${panOffset.y / zoom}px)`,
-          }}
-        >
-          {dimensions.width > 0 && (
-            <Image
-              src={src}
-              alt="Full screen"
-              width={dimensions.width}
-              height={dimensions.height}
-              className="max-w-none max-h-none"
-              draggable="false"
-            />
-          )}
-        </div>
+        <Image
+          src={src}
+          alt="Full screen image"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-contain"
+        />
       </div>
       <div className="absolute top-4 right-4 flex items-center gap-2">
         <button

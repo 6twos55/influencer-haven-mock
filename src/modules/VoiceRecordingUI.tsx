@@ -34,7 +34,6 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const { toast } = useToast();
 
-  // Request microphone permission on mount
   useEffect(() => {
     const requestMicPermission = async () => {
       try {
@@ -53,7 +52,6 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
     requestMicPermission();
   }, [onCancel, toast]);
 
-  // Timer for recording duration
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (isRecording) {
@@ -63,6 +61,30 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
     }
     return () => clearInterval(timer);
   }, [isRecording]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handleTimeUpdate = () => setPlaybackTime(audio.currentTime);
+    const handleDurationChange = () => setAudioDuration(audio.duration);
+    const handlePlaybackEnd = () => {
+      setIsPlaying(false);
+      setPlaybackTime(0);
+    };
+
+    audio.addEventListener("timeupdate", handleTimeUpdate);
+    audio.addEventListener("durationchange", handleDurationChange);
+    audio.addEventListener("loadedmetadata", handleDurationChange);
+    audio.addEventListener("ended", handlePlaybackEnd);
+
+    return () => {
+      audio.removeEventListener("timeupdate", handleTimeUpdate);
+      audio.removeEventListener("durationchange", handleDurationChange);
+      audio.removeEventListener("loadedmetadata", handleDurationChange);
+      audio.removeEventListener("ended", handlePlaybackEnd);
+    };
+  }, [isPreview]);
 
   const handleStopRecording = (blob: ReactMicStopEvent) => {
     setRecordedBlob(blob);
@@ -89,10 +111,14 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
       } else {
         if (audioRef.current.currentTime >= audioDuration) {
           audioRef.current.currentTime = 0;
+          setPlaybackTime(0);
         }
         const playPromise = audioRef.current.play();
         if (playPromise !== undefined) {
-          playPromise.catch(() => setIsPlaying(false));
+          playPromise.catch((error) => {
+            console.error("Error playing audio:", error);
+            setIsPlaying(false);
+          });
         }
       }
       setIsPlaying(!isPlaying);
@@ -112,7 +138,7 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
   };
 
   const formatTime = (timeInSeconds: number) => {
-    if (isNaN(timeInSeconds) || !isFinite(timeInSeconds) || timeInSeconds < 0) {
+    if (isNaN(timeInSeconds) || timeInSeconds < 0) {
       return "00:00";
     }
     const minutes = Math.floor(timeInSeconds / 60)
@@ -124,38 +150,16 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
     return `${minutes}:${seconds}`;
   };
 
-  const totalDuration = audioDuration > 0 ? audioDuration : recordingDuration;
+  const displayDuration = audioDuration > 0 ? audioDuration : recordingDuration;
+  const remainingTime = displayDuration - playbackTime;
 
   return (
-    <div className="flex items-center justify-between w-full h-full p-2">
-      {/* Hidden audio element for playback control */}
-      {isPreview && recordedBlob?.blobURL && (
-        <audio
-          ref={audioRef}
-          src={recordedBlob.blobURL}
-          onLoadedMetadata={() => {
-            if (audioRef.current) setAudioDuration(audioRef.current.duration);
-          }}
-          onTimeUpdate={() => {
-            if (audioRef.current) setPlaybackTime(audioRef.current.currentTime);
-          }}
-          onEnded={() => {
-            setIsPlaying(false);
-            setPlaybackTime(0);
-            if (audioRef.current) audioRef.current.currentTime = 0;
-          }}
-        />
-      )}
-
+    <div className="flex items-center gap-2 justify-between w-full h-full">
       {!isPreview ? (
-        <>
-          <Button
-            size="icon"
-            variant="destructive"
-            onClick={() => setIsRecording(false)} // This will trigger onStop
-          >
-            <PiStop className="h-5 w-5" />
-          </Button>
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-sm w-fit text-right">
+            {formatTime(recordingDuration)}
+          </span>
           <ReactMic
             record={isRecording}
             className="sound-wave w-full h-10"
@@ -163,12 +167,16 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
             strokeColor="#6b46c1"
             backgroundColor="transparent"
           />
-          <span className="font-mono text-sm w-24 text-right">
-            {formatTime(recordingDuration)}
-          </span>
-        </>
+          <Button
+            size="icon"
+            variant="destructive"
+            onClick={() => setIsRecording(false)}
+          >
+            <PiStop className="h-5 w-5" />
+          </Button>
+        </div>
       ) : (
-        <>
+        <div className="flex items-center gap-2">
           <Button size="icon" variant="ghost" onClick={handleDiscard}>
             <PiTrash className="h-5 w-5" />
           </Button>
@@ -188,19 +196,22 @@ const VoiceRecordingUI: React.FC<VoiceRecordingUIProps> = ({
                 <div
                   className="h-full bg-primary rounded-full absolute top-0 left-0"
                   style={{
-                    width: `${(playbackTime / totalDuration) * 100 || 0}%`,
+                    width: `${(playbackTime / displayDuration) * 100 || 0}%`,
                   }}
                 />
               </div>
               <span className="text-xs font-mono w-16 text-right">
-                {formatTime(totalDuration)}
+                {formatTime(remainingTime)}
               </span>
             </div>
+            {recordedBlob?.blobURL && (
+              <audio ref={audioRef} src={recordedBlob.blobURL} />
+            )}
           </div>
           <Button size="icon" variant="ghost" onClick={handleSend}>
             <PiPaperPlaneRight className="h-5 w-5" />
           </Button>
-        </>
+        </div>
       )}
     </div>
   );

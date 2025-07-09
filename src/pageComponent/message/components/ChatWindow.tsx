@@ -34,6 +34,7 @@ import { RootState } from "@/store/index";
 import { ChatSkeletonLoader } from "@/modules/Loading";
 import Link from "next/link";
 import AvatarComp from "@/modules/AvatarComp";
+import { convertBlobToDataURI } from "../../../../utils/fileConverter";
 
 import FullScreenImage from "@/modules/FullScreenImage";
 import AttachmentGrid from "@/modules/AttachmentGrid";
@@ -47,7 +48,6 @@ interface Attachment {
   name: string;
   file: File;
   previewUrl?: string;
-  base64Data?: string;
 }
 
 interface ViewerAttachment {
@@ -118,17 +118,28 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
     setError(null);
 
     try {
+      console.log("🔵 Fetching messages for chatId:", chatId);
+
       const response = await apiRequest(
         "GET",
         `/message/get-message/${chatId}`
       );
 
+      console.log("🟢 Fetch messages response:", response);
+
       if (response?.data && Array.isArray(response.data)) {
         setMessages(response.data);
+        console.log(
+          "✅ Messages set successfully:",
+          response.data.length,
+          "messages"
+        );
       } else {
+        console.error("❌ Invalid data format received:", response);
         setError("Invalid data format received from server");
       }
     } catch (err) {
+      console.error("❌ Error fetching messages:", err);
       toast({
         title: "Error",
         description: `Error fetching messages: ${err}`,
@@ -143,19 +154,25 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleClearChat = async () => {
     setIsClearingChat(true);
     try {
+      console.log("🔵 Clearing chat for chatId:", chatId);
+
       const response = await apiRequest(
         "DELETE",
         `/message/delete-message/${chatId}`
       );
 
+      console.log("🟢 Clear chat response:", response);
+
       if (response.success) {
         setMessages([]);
+        console.log("✅ Chat cleared successfully");
         toast({
           title: "Success",
           description: "Chat cleared successfully",
         });
         onClearChatSuccess?.();
       } else {
+        console.error("❌ Failed to clear chat:", response);
         toast({
           title: "Error",
           description: response.message || "Failed to clear chat",
@@ -163,6 +180,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
         });
       }
     } catch (err) {
+      console.error("❌ Error clearing chat:", err);
       toast({
         title: "Error",
         description: `Failed to clear chat: ${err}`,
@@ -181,37 +199,41 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
     setInput(e.target.value);
   };
 
-  const convertFileToBase64 = async (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  };
-
-  const convertBlobToBase64 = async (blob: Blob): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-  };
-
   const handleSendVoiceNote = async (blob: Blob) => {
     setSendingMessage(true);
     try {
-      const audioBase64 = await convertBlobToBase64(blob);
-      const audioUploadResponse = await apiRequest("POST", "/upload/any", {
+      console.log(
+        "🔵 Converting voice blob to data URI, blob size:",
+        blob.size
+      );
+
+      const audioBase64 = await convertBlobToDataURI(blob);
+      console.log("🟡 Audio base64 created, length:", audioBase64.length);
+
+      const uploadPayload = {
         file: audioBase64,
-      });
+      };
+      console.log("🔵 Uploading audio with payload:", uploadPayload);
+
+      const audioUploadResponse = await apiRequest(
+        "POST",
+        "/upload/any",
+        uploadPayload
+      );
+      console.log("🟢 Audio upload response:", audioUploadResponse);
+
       const audioSrc = audioUploadResponse.data;
 
       const messagePayload = {
-        message: "",
+        message: "", // Ensure message is not empty
         audio: audioSrc,
+        image: [],
+        video: [],
+        document: [],
       };
+
+      console.log("🔵 Sending voice message with payload:", messagePayload);
+      console.log("🔵 Sending to endpoint:", `/message/send-message/${chatId}`);
 
       const sendResponse = await apiRequest(
         "POST",
@@ -219,7 +241,10 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
         messagePayload
       );
 
+      console.log("🟢 Send voice message response:", sendResponse);
+
       if (!sendResponse.success) {
+        console.error("❌ Failed to send voice message:", sendResponse);
         toast({
           title: "Error",
           description: `Failed to send message: ${sendResponse.message}`,
@@ -238,9 +263,14 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
         audioSrc: audioSrc,
       };
 
+      console.log(
+        "✅ Voice message sent successfully, new message:",
+        newMessage
+      );
       setMessages((prevMessages) => [...prevMessages, newMessage]);
       setInputMode("text");
     } catch (error) {
+      console.error("❌ Error sending voice note:", error);
       toast({
         title: "Error",
         description: `Failed to send voice note: ${error}`,
@@ -257,21 +287,45 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
       setSendingMessage(true);
 
       try {
+        console.log("🔵 Starting message submission");
+        console.log("🔵 Input text:", input.trim());
+        console.log("🔵 Selected attachments:", selectedAttachments);
+
         const fileUploads = await Promise.all(
           selectedAttachments.map(async (attachment) => {
             try {
-              if (!attachment.base64Data) {
-                attachment.base64Data = await convertFileToBase64(
-                  attachment.file
-                );
-              }
+              console.log(
+                "🔵 Processing attachment:",
+                attachment.name,
+                "type:",
+                attachment.type
+              );
+
+              const dataUri = await convertBlobToDataURI(attachment.file);
+              console.log(
+                "🟡 Converted attachment to data URI, length:",
+                dataUri.length
+              );
+
+              const uploadPayload = {
+                file: dataUri,
+              };
+              console.log(
+                "🔵 Uploading attachment with payload:",
+                uploadPayload
+              );
 
               const fileUploadResponse = await apiRequest(
                 "POST",
                 "/upload/any",
-                {
-                  file: attachment.base64Data,
-                }
+                uploadPayload
+              );
+
+              console.log(
+                "🟢 File upload response for",
+                attachment.name,
+                ":",
+                fileUploadResponse
               );
 
               return {
@@ -280,6 +334,11 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
                 name: attachment.name,
               };
             } catch (error) {
+              console.error(
+                "❌ Error uploading attachment:",
+                attachment.name,
+                error
+              );
               toast({
                 title: "Error",
                 description: `Error uploading ${attachment.type}: ${error}`,
@@ -289,6 +348,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
             }
           })
         );
+
+        console.log("🟢 All file uploads completed:", fileUploads);
 
         const imageSrcs = fileUploads
           .filter((file) => file.type === "image")
@@ -322,13 +383,22 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
           messagePayload.document = documentSrcs;
         }
 
+        console.log("🔵 Final message payload:", messagePayload);
+        console.log(
+          "🔵 Sending to endpoint:",
+          `/message/send-message/${chatId}`
+        );
+
         const sendResponse = await apiRequest(
           "POST",
           `/message/send-message/${chatId}`,
           messagePayload
         );
 
+        console.log("🟢 Send message response:", sendResponse);
+
         if (!sendResponse.success) {
+          console.error("❌ Failed to send message:", sendResponse);
           toast({
             title: "Error",
             description: `Failed to send message: ${sendResponse.message}`,
@@ -356,6 +426,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
           newMessage.documentSrc = documentSrcs;
         }
 
+        console.log("✅ Message sent successfully, new message:", newMessage);
         setMessages((prevMessages) => [...prevMessages, newMessage]);
 
         setInput("");
@@ -397,12 +468,35 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
+    console.log(
+      "🔵 File selection changed, type:",
+      type,
+      "files count:",
+      files.length
+    );
+
     for (const file of Array.from(files)) {
       try {
+        console.log(
+          "🔵 Processing file:",
+          file.name,
+          "size:",
+          file.size,
+          "type:",
+          file.type
+        );
+
         const maxSize = type === "video" ? 50 * 1024 * 1024 : 10 * 1024 * 1024; // 50MB for video, 10MB for others
         if (file.size > maxSize) {
           const sizeInMB = Math.round(file.size / 1024 / 1024);
           const maxSizeInMB = Math.round(maxSize / 1024 / 1024);
+          console.warn(
+            "⚠️ File too large:",
+            file.name,
+            sizeInMB + "MB",
+            "max:",
+            maxSizeInMB + "MB"
+          );
           toast({
             title: "File too large",
             description: `${file.name} (${sizeInMB}MB) exceeds the maximum size of ${maxSizeInMB}MB`,
@@ -414,9 +508,8 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
         let previewUrl;
         if (type === "image" || type === "video") {
           previewUrl = URL.createObjectURL(file);
+          console.log("🟡 Created preview URL for", file.name, ":", previewUrl);
         }
-
-        const base64Data = await convertFileToBase64(file);
 
         const newAttachment: Attachment = {
           id:
@@ -425,11 +518,12 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
           name: file.name,
           file: file,
           previewUrl,
-          base64Data,
         };
 
+        console.log("✅ File processed successfully:", newAttachment);
         setSelectedAttachments((prev) => [...prev, newAttachment]);
       } catch (error) {
+        console.error("❌ Error processing file:", file.name, error);
         toast({
           title: "Error",
           description: `Failed to process file: ${error}`,
@@ -442,10 +536,12 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
   };
 
   const removeAttachment = (id: string) => {
+    console.log("🔵 Removing attachment with id:", id);
     setSelectedAttachments((prev) => {
       const attachment = prev.find((a) => a.id === id);
       if (attachment?.previewUrl) {
         URL.revokeObjectURL(attachment.previewUrl);
+        console.log("🟡 Revoked preview URL for:", attachment.name);
       }
       return prev.filter((a) => a.id !== id);
     });
@@ -850,11 +946,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
                 rows={1}
               />
               {inputLength > 0 || selectedAttachments.length > 0 ? (
-                <Button
-                  type="submit"
-                  size={"icon"}
-                  disabled={sendingMessage}
-                >
+                <Button type="submit" size={"icon"} disabled={sendingMessage}>
                   {sendingMessage ? (
                     <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                   ) : (
