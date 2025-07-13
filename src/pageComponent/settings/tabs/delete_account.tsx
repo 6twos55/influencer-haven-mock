@@ -10,44 +10,7 @@ const DeleteAccount = () => {
 
   return (
     <>
-      <p className="font-semibold text-[15px] mb-8">Activity Log</p>
-
-      <div className="flex flex-col gap-10">
-        <span className="flex justify-between">
-          <div className="flex flex-col gap-1.5">
-            <p className="font-medium">Google Chrome 112</p>
-            <p className="text-[#5F5F5F] dark:text-gray-300 text-[13px]">
-              Active 2h ago
-            </p>
-          </div>
-
-          <Button className="text-[13px] xl:text-sm">Remove</Button>
-        </span>
-
-        <span className="flex justify-between">
-          <div className="flex flex-col gap-1.5">
-            <p className="font-medium">iPhone 12</p>
-            <p className="text-[#5F5F5F] dark:text-gray-300 text-[13px]">
-              Active 30m ago
-            </p>
-          </div>
-
-          <Button className="text-[13px] xl:text-sm">Remove</Button>
-        </span>
-
-        <span className="flex justify-between">
-          <div className="flex flex-col gap-1.5">
-            <p className="font-medium">Google Chrome 130</p>
-            <p className="text-[#5F5F5F] dark:text-gray-300 text-[13px]">
-              Active 24h ago
-            </p>
-          </div>
-
-          <Button className="text-[13px] xl:text-sm">Remove</Button>
-        </span>
-      </div>
-
-      <div className="my-16">
+      <div className="mb-16">
         <p className="text-[#5F5F5F] dark:text-gray-300 text-[13px] mb-8">
           When you delete your account, you lose access to IH account services,
           and we permanently delete your personal data. You can cancel the
@@ -68,7 +31,6 @@ const DeleteAccount = () => {
             Confirm that I want to delete my account
           </label>
         </span>
-
         <DeleteAccountDialog disabled={!isChecked} />
       </div>
     </>

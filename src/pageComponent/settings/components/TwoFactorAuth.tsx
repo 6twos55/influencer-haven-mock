@@ -44,6 +44,16 @@ const TwoFactorAuth = () => {
       setIsQrCodeLoading(false);
       if (response?.message === "2FA already set") {
         setIs2FASet(true);
+        dispatch(
+          setUser({
+            settings: {
+              ...userData.settings,
+              isTwoFactorAuth: {
+                is2FAEnabled: true,
+              },
+            },
+          })
+        );
         return;
       }
       if (response?.data?.code) {
@@ -83,7 +93,6 @@ const TwoFactorAuth = () => {
         code: code.trim(),
       });
       if (response.success) {
-        // Update Redux store with new 2FA state
         dispatch(
           setUser({
             settings: {
@@ -94,7 +103,7 @@ const TwoFactorAuth = () => {
             },
           })
         );
-        
+
         toast({
           title: "Success",
           description:

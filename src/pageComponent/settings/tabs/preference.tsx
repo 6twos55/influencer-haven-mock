@@ -3,27 +3,56 @@ import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { setUser } from "@/store/slice/authSlice";
+import apiRequest from "../../../../utils/apiRequest";
+import { useToast } from "@/hooks/use-toast";
 
 const Preference = () => {
   const dispatch = useDispatch();
+  const { toast } = useToast();
   const { settings } = useSelector((state: RootState) => state.auth);
   const { notification } = settings;
+
+  const handleUpdateSettings = async (updatedSettings: any) => {
+    const originalSettings = settings;
+    dispatch(setUser({ settings: updatedSettings }));
+
+    try {
+      const { isTwoFactorAuth, ...payload } = updatedSettings;
+      const response = await apiRequest("PATCH", "/user/settings", payload);
+      if (!response.success) {
+        dispatch(setUser({ settings: originalSettings }));
+        toast({
+          title: "Error",
+          description: "Failed to update settings.",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          description: "Settings updated.",
+        });
+      }
+    } catch (error) {
+      dispatch(setUser({ settings: originalSettings }));
+      toast({
+        title: "Error",
+        description: "An error occurred while updating settings.",
+        variant: "destructive",
+      });
+    }
+  };
 
   const handleNotificationChange = (
     notificationType: keyof typeof notification,
     checked: boolean
   ) => {
-    dispatch(
-      setUser({
-        settings: {
-          ...settings,
-          notification: {
-            ...notification,
-            [notificationType]: checked,
-          },
-        },
-      })
-    );
+    const updatedSettings = {
+      ...settings,
+      notification: {
+        ...notification,
+        [notificationType]: checked,
+      },
+    };
+    handleUpdateSettings(updatedSettings);
   };
 
   return (

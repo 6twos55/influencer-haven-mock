@@ -208,7 +208,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
       );
 
       const audioBase64 = await convertBlobToDataURI(blob);
-      console.log("🟡 Audio base64 created, length:", audioBase64.length);
+      console.log("🟡 Audio base64 created, length:", audioBase64);
 
       const uploadPayload = {
         file: audioBase64,
@@ -281,64 +281,29 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSendMessage = async () => {
     if ((input.trim() || selectedAttachments.length > 0) && !sendingMessage) {
       setSendingMessage(true);
 
       try {
-        console.log("🔵 Starting message submission");
-        console.log("🔵 Input text:", input.trim());
-        console.log("🔵 Selected attachments:", selectedAttachments);
-
         const fileUploads = await Promise.all(
           selectedAttachments.map(async (attachment) => {
             try {
-              console.log(
-                "🔵 Processing attachment:",
-                attachment.name,
-                "type:",
-                attachment.type
-              );
-
               const dataUri = await convertBlobToDataURI(attachment.file);
-              console.log(
-                "🟡 Converted attachment to data URI, length:",
-                dataUri.length
-              );
-
               const uploadPayload = {
                 file: dataUri,
               };
-              console.log(
-                "🔵 Uploading attachment with payload:",
-                uploadPayload
-              );
-
               const fileUploadResponse = await apiRequest(
                 "POST",
                 "/upload/any",
                 uploadPayload
               );
-
-              console.log(
-                "🟢 File upload response for",
-                attachment.name,
-                ":",
-                fileUploadResponse
-              );
-
               return {
                 type: attachment.type,
                 url: fileUploadResponse.data,
                 name: attachment.name,
               };
             } catch (error) {
-              console.error(
-                "❌ Error uploading attachment:",
-                attachment.name,
-                error
-              );
               toast({
                 title: "Error",
                 description: `Error uploading ${attachment.type}: ${error}`,
@@ -348,8 +313,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
             }
           })
         );
-
-        console.log("🟢 All file uploads completed:", fileUploads);
 
         const imageSrcs = fileUploads
           .filter((file) => file.type === "image")
@@ -383,22 +346,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
           messagePayload.document = documentSrcs;
         }
 
-        console.log("🔵 Final message payload:", messagePayload);
-        console.log(
-          "🔵 Sending to endpoint:",
-          `/message/send-message/${chatId}`
-        );
-
         const sendResponse = await apiRequest(
           "POST",
           `/message/send-message/${chatId}`,
           messagePayload
         );
 
-        console.log("🟢 Send message response:", sendResponse);
-
         if (!sendResponse.success) {
-          console.error("❌ Failed to send message:", sendResponse);
           toast({
             title: "Error",
             description: `Failed to send message: ${sendResponse.message}`,
@@ -425,8 +379,6 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
         if (documentSrcs.length > 0) {
           newMessage.documentSrc = documentSrcs;
         }
-
-        console.log("✅ Message sent successfully, new message:", newMessage);
         setMessages((prevMessages) => [...prevMessages, newMessage]);
 
         setInput("");
@@ -921,7 +873,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
               onSend={handleSendVoiceNote}
             />
           ) : (
-            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <Button
                 size="icon"
                 variant="ghost"
@@ -946,7 +898,12 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
                 rows={1}
               />
               {inputLength > 0 || selectedAttachments.length > 0 ? (
-                <Button type="submit" size={"icon"} disabled={sendingMessage}>
+                <Button
+                  type="button"
+                  size={"icon"}
+                  disabled={sendingMessage}
+                  onClick={handleSendMessage}
+                >
                   {sendingMessage ? (
                     <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                   ) : (
@@ -963,7 +920,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
                   <PiMicrophone />
                 </Button>
               )}
-            </form>
+            </div>
           )}
         </div>
       </div>

@@ -29,7 +29,7 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
     } else {
       setBanner(bannerLight);
     }
-  }, [setBanner, theme]);
+  }, [theme]);
 
   const authorization = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
@@ -78,16 +78,19 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
       href: "/refer",
       buttonLabel: "Refer",
     },
-    {
-      heading: "Find your first client",
+  ];
+
+  if (userData?.accountType === "searching") {
+    cards.push({
+      heading: "Find an influencer",
       label: "Explore opportunities to get started.",
       icon: (
         <PiMagnifyingGlass className="text-[12px] sm:text-lg lg:text-xl text-white" />
       ),
       href: "/discover",
       buttonLabel: "Discover",
-    },
-  ].filter(Boolean);
+    });
+  }
 
   return (
     <section
@@ -111,9 +114,9 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
           </div>
 
           <div className="flex w-full h-fit overflow-x-scroll scrollable lg:flex-row lg:overflow-x-auto gap-4 md:gap-6 xl:gap-8  px-3 sm:px-5 md:px-7 lg:px-8 xl:px-16">
-            {cards.map((card, index) => (
+            {cards.map((card) => (
               <div
-                key={index}
+                key={card.href}
                 className="w-[80%] lg:w-[90%] bg-white dark:bg-[#1a1a1a] flex flex-col justify-between items-start gap-4 p-4 rounded-2xl border border-gray-400 dark:border-gray-500 flex-shrink-0 lg:flex-shrink"
               >
                 <div className="flex gap-2 items-center">
@@ -154,7 +157,8 @@ export default function TopBanner({ setFilters }: TopBannerProps) {
               className="text-white md:text-[18px] lg:text-[20px] md:w-[70%] font-inter font-[500] leading-6"
               style={{ letterSpacing: "0.2px" }}
             >
-              A space where influencers and brand owners can connect, collaborate, and grow together.
+              A space where influencers and brand owners can connect,
+              collaborate, and grow together.
             </p>
           </div>
 

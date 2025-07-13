@@ -5,17 +5,7 @@ import ChatList from "./ChatList";
 import ChatWindow from "./ChatWindow";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import {
-  PiDotsThreeBold,
-  PiPaperPlaneRight,
-  PiPlus,
-  PiX,
-  PiFile,
-  PiImage,
-  PiFilmStrip,
-  PiCheck,
-  PiChecksBold,
-} from "react-icons/pi";
+import { PiDotsThreeBold } from "react-icons/pi";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import {
   DropdownMenu,
@@ -79,7 +69,10 @@ const MobileChat: React.FC<{ conversationId: string | null }> = ({
 
   if (!conversationId) {
     return (
-      <ChatList onSelectChat={setSelectedChat} conversationId={conversationId} />
+      <ChatList
+        onSelectChat={setSelectedChat}
+        conversationId={conversationId}
+      />
     );
   }
 

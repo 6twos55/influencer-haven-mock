@@ -104,6 +104,7 @@ const Onboarding = () => {
       toast({
         description:
           "Error occurred while selecting use case. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -190,7 +191,12 @@ const Onboarding = () => {
             onComplete={handleOnboardingComplete}
           />
         )}
-        {selectedComponent === "searching" && <FindInfluencer />}
+        {selectedComponent === "searching" && (
+          <FindInfluencer
+            goBack={handleGoBack}
+            onComplete={handleOnboardingComplete}
+          />
+        )}
       </div>
     </div>
   );

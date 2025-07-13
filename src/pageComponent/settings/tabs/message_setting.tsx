@@ -1,7 +1,7 @@
 import React from "react";
 
 const MessageSetting = () => {
-  return <div>No message settings available yet</div>;
+  return <div>Coming Soon!</div>;
 };
 
 export default MessageSetting;
