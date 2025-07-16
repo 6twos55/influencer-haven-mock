@@ -87,14 +87,14 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
           </AvatarFallback>
         </Avatar>
 
-        <span className="flex flex-col">
+        <span className="flex flex-col gap-0.5 md:gap-1">
           <h6 className="text-sm sm:text-[15px] font-semibold dark:text-white">
             {userData.profile.firstname} {userData.profile.lastname}
           </h6>
           <p className="text-gray-500 bg-gray-300 dark:bg-gray-800 font-light px-1.5 py-0.5 rounded-full w-fit dark:text-gray-300 text-xs sm:text-[13px] leading-tight">
             {userData.accountType === "influencing"
-              ? "influencer"
-              : "Seeker"}
+              ? "Influencer"
+              : "Brand Rep"}
           </p>
         </span>
       </DropdownMenuLabel>
@@ -131,7 +131,7 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
             <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
             <p className="text-sm sm:text-[15px]">
               {userData.accountType === "influencing"
-                ? "Switch to Customer"
+                ? "Switch to Brand Rep"
                 : "Switch to Influencer"}
             </p>
           </Link>

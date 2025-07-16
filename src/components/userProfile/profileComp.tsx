@@ -225,12 +225,18 @@ const UserProfileComponent = ({
                   avatar={userData?.avatar || "/Profile_avatar_placeholder.png"}
                   isActive={userData?.isActive}
                   isShowActiveWord={true}
-                  className="h-[6rem] w-[6rem] border border-[#888] md:h-[10rem] md:w-[10rem] lg:h-[12rem] lg:w-[12rem] group-hover:scale-[1.1] transition-transform duration-200"
+                  className="h-[6rem] w-[6rem] border border-[#888] md:h-[10rem] md:w-[10rem] lg:h-[11rem] lg:w-[11rem] group-hover:scale-[1.1] transition-transform duration-200"
                 />
               </div>
 
-              <div className="flex flex-col gap-2 items-center justify-center md:items-start md:justify-normal">
-                <div className="flex flex-col md:flex-row md:gap-2 md:items-center text-center md:text-start ">
+              <div className="flex flex-col gap-2 items-center justify-center md:items-start h-full">
+                <div
+                  className={`flex flex-col ${
+                    userData &&
+                    userData.accountType === "influencing" &&
+                    "md:flex-row md:items-center"
+                  } md:gap-2 justify-center text-center md:text-start`}
+                >
                   {userData && userData.profile && (
                     <span className="font-medium line-clamp-1 text-[16px] font-raleway">
                       {userData.profile.firstname} {userData.profile.lastname}
@@ -250,49 +256,49 @@ const UserProfileComponent = ({
                   </span>
                 )}
 
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-2">
-                    <PiStarFill color="#ffa72c" />
-                    <span className="font-medium text-[16px]">
-                      {storeUserData.profile?.averageRating || 0}
-                    </span>
-                    {getInfluencerRateInfo && (
-                      <span className="text-[#888] dark:text-[#b2b5b8] text-[14px]">
-                        ({getInfluencerRateInfo.totalReviews || 0})
+                {userData && userData.accountType === "influencing" && (
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2">
+                      <PiStarFill color="#ffa72c" />
+                      <span className="font-medium text-[16px]">
+                        {storeUserData.profile?.averageRating || 0}
                       </span>
-                    )}
-                  </div>
-                  <div className=" border border-r h-5"></div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {SocialMediaIcons()}
-                  </div>
-                </div>
-
-                {userData &&
-                  userData.accountType === "influencing" &&
-                  userData.description && (
-                    <div className="mt-4 relative flex flex-col items-start w-full">
-                      <div
-                        ref={descriptionRef}
-                        className={`text-[14px] overflow-hidden ${
-                          isExpanded ? "" : "line-clamp-2"
-                        }`}
-                      >
-                        {userData.description}
-                      </div>
-
-                      {isOverflowing && (
-                        <Button
-                          variant={"link"}
-                          onClick={() => setIsExpanded(!isExpanded)}
-                          className="p-0 h-auto text-sm font-medium"
-                        >
-                          {isExpanded ? "Show Less" : "Show More"}
-                        </Button>
+                      {getInfluencerRateInfo && (
+                        <span className="text-[#888] dark:text-[#b2b5b8] text-[14px]">
+                          ({getInfluencerRateInfo.totalReviews || 0})
+                        </span>
                       )}
                     </div>
-                  )}
+                    <div className=" border border-r h-5"></div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {SocialMediaIcons()}
+                    </div>
+                  </div>
+                )}
+
+                {userData && userData.description && (
+                  <div className="mt-4 relative flex flex-col items-center md:items-start text-center md:text-start w-full">
+                    <div
+                      ref={descriptionRef}
+                      className={`text-[14px] overflow-hidden ${
+                        isExpanded ? "" : "line-clamp-2"
+                      }`}
+                    >
+                      {userData.description}
+                    </div>
+
+                    {isOverflowing && (
+                      <Button
+                        variant={"link"}
+                        onClick={() => setIsExpanded(!isExpanded)}
+                        className="p-0 h-auto text-sm font-medium"
+                      >
+                        {isExpanded ? "Show Less" : "Show More"}
+                      </Button>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -444,46 +450,48 @@ const UserProfileComponent = ({
           </>
         )}
 
-        <div className="flex flex-col gap-[1rem]">
-          <Header
-            label={owned ? "My FAQ" : `${userData?.profile?.username} FAQ`}
-            rightDisplay={
+        {userData && userData.accountType === "influencing" && (
+          <div className="flex flex-col gap-[1rem]">
+            <Header
+              label={owned ? "My FAQs" : `${userData?.profile?.username} FAQs`}
+              rightDisplay={
+                <>
+                  {owned && (
+                    <CreateFAQ
+                      onClose={() => {
+                        fetchFaqs?.();
+                      }}
+                    />
+                  )}
+                </>
+              }
+              paragraph={
+                owned
+                  ? "Frequently asked questions are listed on your profile and make it easy for brands to find answers to common questions."
+                  : "Frequently asked questions are listed on this profile."
+              }
+            />
+            <FaqTiles
+              faqs={getFaqs}
+              isEdit={owned && canEdit}
+              editAction={(faqId, question, answer) =>
+                handleFaqEdit(faqId, question, answer)
+              }
+            />
+            {owned && canEdit && (
               <>
-                {owned && (
-                  <CreateFAQ
-                    onClose={() => {
-                      fetchFaqs?.();
-                    }}
+                {isEditDialogOpen && selectedFaqId && (
+                  <EditFAQ
+                    faqId={selectedFaq?.faqId || ""}
+                    initialQuestion={selectedFaq?.question || ""}
+                    initialAnswer={selectedFaq?.answer || ""}
+                    onClose={handleCloseEditDialog}
                   />
                 )}
               </>
-            }
-            paragraph={
-              owned
-                ? "Frequently asked questions are listed on your profile and make it easy for brands to find answers to common questions."
-                : "Frequently asked questions are listed on this profile."
-            }
-          />
-          <FaqTiles
-            faqs={getFaqs}
-            isEdit={owned && canEdit}
-            editAction={(faqId, question, answer) =>
-              handleFaqEdit(faqId, question, answer)
-            }
-          />
-          {owned && canEdit && (
-            <>
-              {isEditDialogOpen && selectedFaqId && (
-                <EditFAQ
-                  faqId={selectedFaq?.faqId || ""}
-                  initialQuestion={selectedFaq?.question || ""}
-                  initialAnswer={selectedFaq?.answer || ""}
-                  onClose={handleCloseEditDialog}
-                />
-              )}
-            </>
-          )}
-        </div>
+            )}
+          </div>
+        )}
 
         {userData && userData.accountType === "influencing" && (
           <>

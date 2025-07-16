@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useState, createElement } from "react";
+import { useState, createElement, useEffect } from "react";
 import { GoPerson, GoShieldLock, GoTrash } from "react-icons/go";
 import {
   HiOutlineQuestionMarkCircle,
@@ -18,6 +18,8 @@ import SecurityManagement from "./tabs/security_management";
 import Preference from "./tabs/preference";
 import DeleteAccount from "./tabs/delete_account";
 import { IconType } from "react-icons";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 interface TabItem {
   id: number;
@@ -30,8 +32,9 @@ interface TabItem {
 const SettingsPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { accountType } = useSelector((state: RootState) => state.auth);
 
-  const tabs: TabItem[] = [
+  let tabs: TabItem[] = [
     {
       id: 1,
       title: "Account Information",
@@ -83,6 +86,10 @@ const SettingsPage = () => {
     },
   ];
 
+  if (accountType !== "influencing") {
+    tabs = tabs.filter((tab) => tab.title !== "Social Accounts");
+  }
+
   const handlePageChange = (page: number) => {
     if (page <= tabs.length) {
       setCurrentPage(page);
@@ -91,6 +98,13 @@ const SettingsPage = () => {
   };
 
   const currentTab = tabs.find((tab) => tab.id === currentPage) || tabs[0];
+
+  useEffect(() => {
+    if (accountType !== "influencing" && currentPage === 2) {
+      setCurrentPage(1);
+    }
+  }, [accountType, currentPage]);
+
 
   const TabItem = ({
     tab,

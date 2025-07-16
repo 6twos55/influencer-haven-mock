@@ -42,7 +42,7 @@ export default function Hamburger() {
     },
     { href: "/discover", icon: PiMagnifyingGlass, label: "Discover" },
     { href: "/#how-it-works", icon: PiInfo, label: "How it Works" },
-    { href: "/#faq", icon: RiQuestionLine, label: "FAQ" },
+    { href: "/#faq", icon: RiQuestionLine, label: "FAQs" },
     // { href: "/job-board", icon: PiBriefcase, label: "Job Board" },
   ].filter((item) => item.show !== false);
 

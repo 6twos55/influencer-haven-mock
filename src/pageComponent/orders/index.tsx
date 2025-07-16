@@ -346,7 +346,9 @@ const OrdersPage = () => {
                     ORDER DETAILS
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
-                    CUSTOMER/INFLUENCER
+                    {userData.accountType === "influencing"
+                      ? "BRAND"
+                      : "INFLUENCER"}
                   </TableHead>
                   <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
                     DATE & TIME

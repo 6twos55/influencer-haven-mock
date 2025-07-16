@@ -141,7 +141,7 @@ export default function Navbar() {
         >
           <Link href="/discover">Discover</Link>
           <Link href="/#how-it-works">How it Works</Link>
-          <Link href="/#faq">FAQ</Link>
+          <Link href="/#faq">FAQs</Link>
 
           {/* <Link href="/job-board">Job Board</Link> */}
         </span>

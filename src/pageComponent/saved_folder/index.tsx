@@ -95,9 +95,11 @@ const SavedFolder = () => {
                         width={200}
                         src={item.display}
                         alt={"placeholder"}
-                        className={`w-full border dark:border-[#888] transition-all duration-300 ease-in-out rounded-lg shadow-lg h-full object-cover    
-            ${index === 1 ? "group-hover:-rotate-2" : ""}
-            ${index === 2 ? "group-hover:rotate-2" : ""}`}
+                        className={
+                          `w-full border dark:border-[#888] transition-all duration-300 ease-in-out rounded-lg shadow-lg h-full object-cover    
+                          ${index === 1 ? "group-hover:-rotate-2" : ""}
+                          ${index === 2 ? "group-hover:rotate-2" : ""}`
+                        }
                       />
                     </div>
                   ))}
@@ -106,7 +108,7 @@ const SavedFolder = () => {
               <div className="flex items-start mt-[1rem] flex-col">
                 <span className="text-[1.4rem]">{folder.folderName}</span>
                 <span className="text-[14px] text-[#888]">
-                  ({folder?.savedContent?.length || 0} Influencer)
+                  ({folder?.savedContent?.length || 0} {folder?.savedContent?.length === 1 ? "Influencer" : "Influencers"})
                 </span>
               </div>
             </Link>

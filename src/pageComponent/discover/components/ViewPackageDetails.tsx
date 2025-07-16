@@ -169,7 +169,7 @@ export default function ViewPackageDetails({
                   </div>
                 </div>
 
-                {userData.id === createdById ? null : (
+                {userData.accountType === "influencing" || userData.id === createdById ? null : (
                   <div className="space-y-3">
                     <Button
                       onClick={handleCancelStoreAndRoute}

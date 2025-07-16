@@ -117,19 +117,17 @@ const AllFolder = ({ packageId }: AllFolderProps) => {
           ) : (
             <>
               {folderData && folderData.folders.length > 0 ? (
-                <>
-                  {folderData.folders.map((folder) => (
-                    <div className="flex gap-2" key={folder._id}>
-                      <Radio
-                        checked={selectedFolderId === folder._id}
-                        onChange={() => setSelectedFolderId(folder._id)}
-                      />
-                      <label className="cursor-pointer">
-                        {folder.folderName}
-                      </label>
-                    </div>
-                  ))}
-                </>
+                folderData.folders.map((folder) => (
+                  <div className="flex gap-2" key={folder._id}>
+                    <Radio
+                      checked={selectedFolderId === folder._id}
+                      onChange={() => setSelectedFolderId(folder._id)}
+                    />
+                    <label className="cursor-pointer">
+                      {folder.folderName}
+                    </label>
+                  </div>
+                ))
               ) : (
                 <>
                   <div className="flex justify-center items-center h-32">

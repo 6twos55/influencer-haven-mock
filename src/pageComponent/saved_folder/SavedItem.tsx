@@ -35,7 +35,7 @@ const SavedItem = () => {
     } catch (err) {
       toast({
         title: "Error",
-        description: `Failed to fetch Folders. ${err}`,
+        description: `Failed to fetch folders. ${err}`,
         variant: "destructive",
       });
     } finally {
