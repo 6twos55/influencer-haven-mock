@@ -277,7 +277,7 @@ export const FiltersAndCards = ({
               </span>
             </div>
 
-            <aside className="border h-[75vh] overflow-y-scroll border-b-0 border-l-0 border-r-0 lg:border-r border-[#cccccc97] p-4 sm:p-5 xl:p-7">
+            <aside className="border h-[75vh] overflow-y-scroll scrollable border-b-0 border-l-0 border-r-0 lg:border-r border-[#cccccc97] p-4 sm:p-5 xl:p-7">
               <FilterOptions />
               <div className="flex flex-col gap-2 mt-6">
                 <Button onClick={() => applyFilters()} className="flex-1">
