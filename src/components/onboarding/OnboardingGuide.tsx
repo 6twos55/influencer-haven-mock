@@ -17,6 +17,7 @@ const OnboardingGuide = () => {
       content: <Intro />,
       selector: null,
     },
+
     {
       title: "Messages",
       description: "Click here to view your messages and conversations.",
@@ -35,7 +36,8 @@ const OnboardingGuide = () => {
     },
     {
       title: "Search Bar",
-      description: "Search for influencer packages by their niches or social media categories.",
+      description:
+        "Search for influencer packages by their niches or social media categories.",
       selector: "#onboarding-search",
       position: "top",
     },
@@ -71,7 +73,8 @@ const OnboardingGuide = () => {
     },
     {
       title: "Bills and Payment",
-      description: "Track your earnings, manage your funds, and view your transaction history.",
+      description:
+        "Track your earnings, manage your funds, and view your transaction history.",
       selector: isMobile
         ? "#onboarding-payment-mobile"
         : "#onboarding-payment-desktop",
@@ -89,7 +92,7 @@ const OnboardingGuide = () => {
     } else {
       dispatch(closeProfileMenu());
     }
-  }, [step, dispatch, steps]);
+  }, [step, dispatch, steps, isMobile]);
 
   if (!isOnboardingActive || !currentStep) {
     return null;

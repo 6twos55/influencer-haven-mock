@@ -99,7 +99,7 @@ const UserProfileComponent = ({
   }, [fetchFaqs]);
 
   const ratingCounts = Object.values(
-    getInfluencerRateInfo.ratingDistribution || {}
+    getInfluencerRateInfo?.ratingDistribution || {}
   ).reverse();
 
   if (loading) {
@@ -554,7 +554,7 @@ const UserProfileComponent = ({
                         </span>
                       )}
                       <RenderStars
-                        rating={getInfluencerRateInfo.averageRating || 0}
+                        rating={getInfluencerRateInfo?.averageRating || 0}
                       />
                     </div>
                     <span className="text-[14px] text-[#888] dark:text-[#b2b5b8]">
