@@ -32,6 +32,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
 import { clearToken } from "@/store/slice/userTokenSlice";
 import { clearFolders } from "@/store/slice/folderSlice";
+import ConfirmPopUp from "../ConfirmPopUp";
 
 export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
   const { theme, setTheme } = useTheme();
@@ -204,13 +205,17 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
         </DropdownMenuItem>
 
         <DropdownMenuItem asChild>
-          <div
-            onClick={handleLogout}
-            className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2 cursor-pointer"
-          >
-            <IoLogOutOutline className="w-4 h-4 sm:w-5 sm:h-5" />
-            <p className="text-sm sm:text-[15px]">Log out</p>
-          </div>
+          <ConfirmPopUp
+            handleConfirm={handleLogout}
+            title="Logout"
+            description="Are you sure you want to logout?" 
+            triggerText={
+              <div className="dark:hover:bg-gray-700 flex gap-2 w-full rounded-xl items-center !p-2 cursor-pointer">
+                <IoLogOutOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+                <p className="text-sm sm:text-[15px]">Log out</p>
+              </div>
+            }
+          />
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>

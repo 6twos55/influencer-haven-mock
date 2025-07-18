@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { MdOutlineDone } from "react-icons/md";
+import { MdOutlineDone, MdCheckCircle } from "react-icons/md";
 import { RxCross2 } from "react-icons/rx";
 import { TfiReload } from "react-icons/tfi";
 import { PiInfo, PiChatCircleText, PiArrowUpRight } from "react-icons/pi";
@@ -24,6 +24,7 @@ import Link from "next/link";
 import { useChatContext } from "@/components/provider/ChatContext";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import OrderDialogSkeleton from "./OrderDialogSkeleton";
 
 const OrderDialog = ({
   orderId,
@@ -32,7 +33,6 @@ const OrderDialog = ({
   orderId: string;
   isOpen: boolean;
 }) => {
-  // const { accountType } = useSelector((state: RootState) => state.auth);
   const [orderStatus, setOrderStatus] = useState("Pending");
   const [orderData, setOrderData] = useState<SingleOrder | null>(null);
   const [loading, setLoading] = useState(false);
@@ -41,15 +41,7 @@ const OrderDialog = ({
   const { setSelectedChat } = useChatContext();
   const [messageLoading, setMessageLoading] = useState<boolean>(false);
   const router = useRouter();
-  const localstorageFunction = () => {
-    const savedStep =
-      typeof window !== "undefined" ? localStorage.getItem("orderStep") : null;
-    return savedStep ? Number(savedStep) : 1;
-  };
-
-  const [currentStep, setCurrentStep] = useState<number>(
-    localstorageFunction()
-  );
+  const [clamCode, setClamCode] = useState<string>("");
 
   useEffect(() => {
     const fetchOrderData = async () => {
@@ -57,7 +49,6 @@ const OrderDialog = ({
       try {
         const response = await apiRequest("GET", `/order/${orderId}`);
         if (response.success) {
-          setLoading(false);
           setOrderData(response.data);
         }
       } catch (error) {
@@ -76,6 +67,20 @@ const OrderDialog = ({
     }
   }, [isOpen, orderId, toast]);
 
+  useEffect(() => {
+    if (orderData) {
+      if (orderData.accepted === null && orderData.completed === null) {
+        setOrderStatus("Pending");
+      } else if (orderData.accepted === true && orderData.completed === null) {
+        setOrderStatus("In Progress");
+      } else if (orderData.accepted === true && orderData.completed === true) {
+        setOrderStatus("Completed");
+      } else if (orderData.accepted === false) {
+        setOrderStatus("Declined");
+      }
+    }
+  }, [orderData]);
+
   const handleAcceptOrDeclineOrder = async (decision: boolean) => {
     setIsLoading(true);
     try {
@@ -88,7 +93,8 @@ const OrderDialog = ({
         payload
       );
       if (response.success) {
-        setOrderStatus("In Progress");
+        const updatedOrder = await apiRequest("GET", `/order/${orderId}`);
+        setOrderData(updatedOrder.data);
       } else {
         toast({
           title: "Error",
@@ -107,11 +113,40 @@ const OrderDialog = ({
     }
   };
 
-  const handleOrderCompleted = () => {
-    setOrderStatus("Completed");
-  };
-  const handleOrderDeclined = () => {
-    setOrderStatus("Declined");
+  const handleOrderCompleted = async () => {
+    setIsLoading(true);
+    try {
+      const payload = {
+        finalizationCode: clamCode,
+      };
+      const response = await apiRequest(
+        "POST",
+        `/order/claim/${orderId}`,
+        payload
+      );
+      if (response.success) {
+        toast({
+          title: "Success",
+          description: response.message,
+        });
+        const updatedOrder = await apiRequest("GET", `/order/${orderId}`);
+        setOrderData(updatedOrder.data);
+      } else {
+        toast({
+          title: "Error",
+          description: response.message,
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to complete the order.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const conversationStarter = async () => {
@@ -122,7 +157,6 @@ const OrderDialog = ({
         "POST",
         `/message/${orderData?.createdBy?._id || orderData?.executor?._id}`
       );
-      console.log("Conversation starter response:", res);
       if (res.success && res.data?.conversationId) {
         setSelectedChat(
           res.data.conversationId,
@@ -148,29 +182,12 @@ const OrderDialog = ({
     }
   };
 
-  const handleClearLocalStore = () => {
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("orderStep");
-      localStorage.removeItem("paymentMethod");
-      localStorage.removeItem("orderNote");
-      setCurrentStep(1);
-    }
-  };
   const handleCancelStoreAndRoute = () => {
-    handleClearLocalStore();
     router.push(`/package-order/${orderId}`);
   };
 
   if (loading) {
-    return (
-      <DialogContent className="max-w-full sm:max-w-xl md:max-w-2xl lg:max-w-2xl py-3 sm:py-6 px-4 xs:px-7 sm:px-9 md:px-12 sm:!rounded-3xl">
-        <DialogTitle />
-        <DialogDescription />
-        <div className="flex justify-center items-center h-40">
-          <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full"></div>
-        </div>
-      </DialogContent>
-    );
+    return <OrderDialogSkeleton />;
   }
 
   if (!orderData) {
@@ -233,6 +250,13 @@ const OrderDialog = ({
           </div>
         </section>
 
+        {orderStatus === "Completed" && (
+          <div className="flex items-center justify-center gap-2 text-green-600 my-3">
+            <MdCheckCircle className="text-lg" />
+            <p className="text-sm font-semibold">Completed successfully</p>
+          </div>
+        )}
+
         <p className="text-xs items-center justify-center flex my-3 sm:text-sm font-semibold text-gray-500">
           Created on:{" "}
           {new Date(orderData.createdAt).toLocaleDateString("en-US", {
@@ -251,7 +275,7 @@ const OrderDialog = ({
             was{" "}
             <span
               className={`${
-                orderData.paymentDetails.paymentStatus === "success"
+                orderData.paymentDetails.paymentStatus === "paid"
                   ? "text-green-600"
                   : orderData.paymentDetails.paymentStatus === "waiting"
                   ? "text-yellow-600"
@@ -278,7 +302,7 @@ const OrderDialog = ({
         </p>
 
         <section className="flex flex-col gap-5 sm:flex-row">
-          <div className="sm:h-full h-48 w-full sm:w-48 relative">
+          <div className="h-48 w-full sm:w-48 relative">
             <Image
               src={orderData.packageImage || "/dummy_image.jpg"}
               height={1000}
@@ -318,7 +342,7 @@ const OrderDialog = ({
 
                   <p
                     className={`px-2 py-0.5 rounded-full text-xs sm:text-sm ${
-                      orderData.paymentDetails.paymentStatus === "success"
+                      orderData.paymentDetails.paymentStatus === "paid"
                         ? "text-green-700 bg-green-300 dark:bg-green-400"
                         : orderData.paymentDetails.paymentStatus === "waiting"
                         ? "text-yellow-700 bg-red-300 dark:bg-yellow-400"
@@ -405,13 +429,13 @@ const OrderDialog = ({
           </Button>
         </section>
 
-        {orderData.metaData.note && (
+        {orderData?.metaData?.note && (
           <>
             <p className="text-xs font-bold md:text-sm text-primary mt-5 mb-2 opacity-[0.7]">
               NOTE
             </p>
             <p className="text-xs sm:text-[13px] font-medium mb-3">
-              {orderData.metaData.note}
+              {orderData?.metaData?.note}
             </p>
           </>
         )}
@@ -464,13 +488,16 @@ const OrderDialog = ({
               <span className="flex flex-col gap-2">
                 <div className="flex gap-2 sm:gap-3">
                   <input
-                    type="number"
+                    type="text"
+                    value={clamCode}
+                    onChange={(e) => setClamCode(e.target.value)}
                     className="rounded-md border-2 border-gray-300 dark:border-gray-500 outline-gray-400 dark:outline-none  text-[16px] h-8 md:h-9 px-2"
                     placeholder="Enter 6-digit code"
                   />
                   <Button
                     className="bg-green-700 hover:bg-green-600 h-8 md:h-9 px-3 sm:px-4"
                     onClick={handleOrderCompleted}
+                    disabled={isLoading}
                   >
                     <p className="text-[13px] sm:text-sm">Complete</p>
                   </Button>
@@ -489,6 +516,8 @@ const OrderDialog = ({
               </p>
             )}
           </>
+        ) : orderStatus === "Declined" ? (
+          <p className="text-center text-red-600">Order Declined</p>
         ) : null}
       </DialogFooter>
     </DialogContent>

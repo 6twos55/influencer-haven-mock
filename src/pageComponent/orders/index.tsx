@@ -225,6 +225,20 @@ const OrdersPage = () => {
       ),
     },
     {
+      heading: ordersStats.orderAwaitingApproval || 0,
+      label: "Orders Awaiting Approval",
+      icon: (
+        <SiTicktick className="text-base sm:text-lg lg:text-xl text-white" />
+      ),
+    },
+    {
+      heading: ordersStats.paymentConfirmed || 0,
+      label: "Orders Payment Confirmed",
+      icon: (
+        <SiTicktick className="text-base sm:text-lg lg:text-xl text-white" />
+      ),
+    },
+    {
       heading: "$" + ordersStats.totalOrderPrice.toFixed(2),
       label: "Total Income",
       icon: (
@@ -263,11 +277,11 @@ const OrdersPage = () => {
             Hey, {userData?.profile?.firstname}!
           </h3>
           <p className="text-[13px] sm:text-[15px] text-[#5F5F5F] dark:text-gray-300 leading-snug">
-            Start your day by checking today&apos;s tasks and updates
+            {`Start your day by checking today's orders and updates`}
           </p>
         </span>
 
-        <span className="flex flex-wrap xs:grid xs:grid-cols-2 lg:flex lg:flex-nowrap gap-4 lg:gap-6 pb-4">
+        <span className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6 pb-4">
           {cards.map((card, index) => (
             <div
               key={index}
@@ -448,7 +462,7 @@ const OrdersPage = () => {
                           <TableCell className="text-[11px] sm:text-[12px] lg:text-[13px]">
                             <span
                               className={`px-3 py-1.5 rounded-2xl font-medium ${
-                                item.paymentDetails.paymentStatus === "success"
+                                item.paymentDetails.paymentStatus === "paid"
                                   ? "text-green-600 bg-green-100 dark:bg-green-300"
                                   : item.paymentDetails.paymentStatus ===
                                     "pending"
@@ -498,12 +512,15 @@ const OrdersPage = () => {
                     </Dialog>
                   ))
                 ) : (
-                  <TableRow>
+                  <TableRow className="border  w-full ">
                     <TableCell
                       colSpan={6}
-                      className="text-[11px] sm:text-[12px] lg:text-[13px] font-medium sm:text-center py-4 md:py-5"
+                      className="text-[11px] border border-[red] w-full flex items-center flex-col justify-center sm:text-[12px] lg:text-[13px] font-medium py-4 md:py-5"
                     >
                       No available orders
+                      <Button variant={"ghost"} onClick={initializeData}>
+                        Refresh
+                      </Button>
                     </TableCell>
                   </TableRow>
                 )}

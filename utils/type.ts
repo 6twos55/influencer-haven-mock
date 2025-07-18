@@ -365,8 +365,8 @@ export interface SingleOrder {
   referenceId: string;
   price: number;
   status: string;
-  accepted: string | null;
-  completed: string | null;
+  accepted: boolean | null;
+  completed: boolean | null;
   paymentCreated: boolean;
   duration: number;
   paymentDetails: {
