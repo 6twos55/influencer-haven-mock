@@ -194,6 +194,7 @@ const OrdersPage = () => {
     },
     []
   );
+  
 
   const clearFilters = useCallback(() => {
     setFilterOptions({
