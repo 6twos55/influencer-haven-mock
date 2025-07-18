@@ -53,7 +53,7 @@ const DeleteFolder = ({ folderId }: { folderId: string  }) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      <DialogTrigger asChild>
         <Button variant={"ghost"} className="bg-[#f9f9f9] dark:bg-[#313131ae] lg:bg-transparent">
           <div className="text-[#db1a1a] flex items-center gap-2">
             <FiTrash /> <span className="hidden lg:flex">Delete All</span>

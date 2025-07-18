@@ -360,7 +360,7 @@ const OrdersPage = () => {
                     ORDER STATUS
                   </TableHead>
                   <TableHead className="text-right text-[11px] sm:text-[12px] lg:text-[13px]">
-                    AMOUNT PAID
+                    AMOUNT
                   </TableHead>
                 </TableRow>
               </TableHeader>

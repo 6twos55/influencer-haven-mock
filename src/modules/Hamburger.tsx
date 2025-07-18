@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/index";
 import {
@@ -20,13 +20,13 @@ import {
   PiMagnifyingGlass,
   PiInfo,
   PiBriefcase,
+  PiUsers,
 } from "react-icons/pi";
 import { RiQuestionLine } from "react-icons/ri";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { IoPersonSharp } from "react-icons/io5";
 
 export default function Hamburger() {
-  const [open, setOpen] = useState(false);
 
   const authentication = useSelector((state: RootState) => state.userToken);
   const userData = useSelector((state: RootState) => state.auth);
@@ -40,6 +40,7 @@ export default function Hamburger() {
       label: "Notifications",
       show: showNavLink,
     },
+    { href: "/influencers", icon: PiUsers, label: "Influencers" },
     { href: "/discover", icon: PiMagnifyingGlass, label: "Discover" },
     { href: "/#how-it-works", icon: PiInfo, label: "How it Works" },
     { href: "/#faq", icon: RiQuestionLine, label: "FAQs" },
@@ -47,11 +48,10 @@ export default function Hamburger() {
   ].filter((item) => item.show !== false);
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet>
       <SheetTrigger asChild>
         <div
           className="p-2 rounded-full bg-[#d1aeffad] cursor-pointer"
-          onClick={() => setOpen(true)}
         >
           <FiMenu className="w-[1rem] h-[1rem]" />
         </div>
@@ -68,7 +68,7 @@ export default function Hamburger() {
                 key={index}
                 href={href}
                 className="text-[15px] capitalize sm:text-base flex gap-3 items-center hover:bg-gray-200 dark:hover:bg-gray-800 hover:rounded-md px-3 py-2 transition-all duration-300"
-                onClick={() => setOpen(false)}
+                onClick={() => {}}
               >
                 <Icon className="text-lg" />
                 <p>{label}</p>
@@ -84,7 +84,7 @@ export default function Hamburger() {
               <Link
                 href={"/profile"}
                 className="flex pt-[1rem] items-start gap-3"
-                onClick={() => setOpen(false)}
+                onClick={() => {}}
               >
                 <Avatar className="h-12 w-12">
                   <AvatarImage src={userData.avatar} className="object-cover" />
@@ -104,10 +104,10 @@ export default function Hamburger() {
             </>
           ) : (
             <div className="flex gap-3 flex-col">
-              <Button asChild onClick={() => setOpen(false)}>
+              <Button asChild>
                 <Link href="/signup">Create an account</Link>
               </Button>
-              <Button asChild variant="outline" onClick={() => setOpen(false)}>
+              <Button asChild variant="outline">
                 <Link href="/signin">Login</Link>
               </Button>
             </div>

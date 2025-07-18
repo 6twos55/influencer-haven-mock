@@ -30,7 +30,7 @@ const CheckByPlatform = () => {
         <section>
           <div className="flex flex-col gap-3 sm:gap-0 sm:relative rounded-lg sm:max-w-none sm:w-[574px] md:w-[674px] xl:w-[754px] h-fit sm:h-[464px] md:h-[564px] xl:h-[644px] m-auto">
             <Link
-              href={"/influencers/twitter"}
+              href={"/influencers?platform=twitter"}
               className="relative w-full sm:max-w-full sm:absolute sm:top-0 sm:left-0 sm:w-[394px] md:w-[444px] xl:w-[484px] h-[240px] sm:h-[242px] md:h-[302px] xl:h-[342px] rounded-2xl bg-cover bg-center"
               style={{ backgroundImage: `url(${platforms[0].coverImg})` }}
             >
@@ -49,7 +49,7 @@ const CheckByPlatform = () => {
             <div className="hidden sm:block absolute top-0 right-0 w-[170px] md:w-[220px] xl:w-[260px] h-[74px] md:h-[104px] xl:h-[124px] bg-primary rounded-2xl"></div>
 
             <Link
-              href={"/influencers/instagram"}
+              href={"/influencers?platform=tiktok"}
               className="relative sm:max-w-full sm:absolute sm:top-[74px] md:top-[104px] xl:top-[124px] sm:-right-3 sm:w-[291px] md:w-[341px] xl:w-[381px] h-[240px] sm:h-[225px] md:h-[260px] xl:h-[290px] rounded-2xl sm:rounded-3xl sm:border-[10px] border-white dark:border-[#121212] bg-cover bg-center"
               style={{ backgroundImage: `url(${platforms[3].coverImg})` }}
             >
@@ -66,7 +66,7 @@ const CheckByPlatform = () => {
             </Link>
 
             <Link
-              href={"/influencers/tiktok"}
+              href={"/influencers?platform=instagram"}
               className="relative sm:max-w-full sm:absolute sm:top-[203px] md:top-[243px] xl:top-[283px] sm:right-[150px] md:right-[180px] xl:right-[205px] sm:w-[200px] md:w-[230px] xl:w-[250px] h-[240px] sm:h-[180px] md:h-[210px] xl:h-[240px] rounded-2xl sm:rounded-3xl sm:border-[10px] border-white dark:border-[#121212] sm:z-10 bg-cover bg-center"
               style={{ backgroundImage: `url(${platforms[2].coverImg})` }}
             >
@@ -83,7 +83,7 @@ const CheckByPlatform = () => {
             </Link>
 
             <Link
-              href={"/influencers/youtube"}
+              href={"/influencers?platform=youtube"}
               className="relative sm:max-w-full sm:absolute sm:bottom-0 sm:left-0 sm:w-[324px] md:w-[374px] xl:w-[414px] h-[240px] sm:h-[212px] md:h-[252px] xl:h-[292px] rounded-2xl bg-cover bg-center"
               style={{ backgroundImage: `url(${platforms[1].coverImg})` }}
             >

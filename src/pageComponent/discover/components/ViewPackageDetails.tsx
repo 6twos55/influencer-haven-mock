@@ -14,7 +14,7 @@ import AvatarComp from "@/modules/AvatarComp";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { InfluencerReviewsProps } from "../../../../utils/type";
 import apiRequest from "../../../../utils/apiRequest";
@@ -72,7 +72,7 @@ export default function ViewPackageDetails({
 
   const pathname = usePathname();
 
-  const fetchReviews = async (createdById: string | undefined) => {
+  const fetchReviews = useCallback(async (createdById: string | undefined) => {
     if (!createdById) return;
     setLoadingReviews(true);
     try {
@@ -87,14 +87,13 @@ export default function ViewPackageDetails({
     } finally {
       setLoadingReviews(false);
     }
-  };
+  }, [toast]);
 
   useEffect(() => {
     if (open && createdById) {
       fetchReviews(createdById);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, createdById]);
+    }, [open, createdById, fetchReviews]);
 
   const handleClearLocalStore = () => {
     if (typeof window !== "undefined") {

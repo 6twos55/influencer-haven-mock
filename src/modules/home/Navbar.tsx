@@ -34,6 +34,7 @@ export default function Navbar() {
   const [logo, setLogo] = useState(logoComboDark);
   const [scrolling, setScrolling] = useState(false);
   const isMobile = useMediaQuery("(max-width: 768px)");
+  
 
   const dispatch = useDispatch();
   const userData = useSelector((state: RootState) => state.auth);
@@ -139,6 +140,7 @@ export default function Navbar() {
           className="flex space-x-7 lg:space-x-12 md:text-[13px] lg:text-[14.5px]"
           style={{ letterSpacing: "0.3px" }}
         >
+          <Link href="/influencers">Influencers</Link>
           <Link href="/discover">Discover</Link>
           <Link href="/#how-it-works">How it Works</Link>
           <Link href="/#faq">FAQs</Link>

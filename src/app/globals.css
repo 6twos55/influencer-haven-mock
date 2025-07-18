@@ -110,6 +110,8 @@ h3 {
 .scrollable {
   scrollbar-width: thin;
   scrollbar-color: #888 transparent;
+  max-height: 200px; /* Adjust as needed */
+  overflow-y: auto;
 }
 .scrollable:hover {
   scrollbar-color: #555 transparent;

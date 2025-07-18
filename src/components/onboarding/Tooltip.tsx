@@ -126,7 +126,6 @@ const Tooltip = ({
     <div className="fixed inset-0 z-[10000]">
       <div
         className="fixed inset-0 bg-black bg-opacity-65"
-        onClick={closeOnboarding}
       ></div>
       <div
         ref={tooltipRef}

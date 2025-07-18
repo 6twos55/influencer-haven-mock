@@ -50,7 +50,9 @@ export interface PaymentData {
 export interface UserProfileDataProps {
   email?: string;
   id?: string;
+  _id?: string;
   profile?: {
+    averageRating?: number;
     username?: string;
     firstname?: string;
     lastname?: string;
