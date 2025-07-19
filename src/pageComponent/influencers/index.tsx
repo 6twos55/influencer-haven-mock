@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/select";
 import { PiUsers } from "react-icons/pi";
 
-const InfluencersComponent = () => {
+const InfluencersComponent = ({ username }: { username?: string }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -32,7 +32,7 @@ const InfluencersComponent = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [searchTerm, setSearchTerm] = useState(searchParams.get("query") || "");
+  const [searchTerm, setSearchTerm] = useState(username || searchParams.get("username") || "");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
   const [platform, setPlatform] = useState(searchParams.get("platform") || "all");
   const [niche, setNiche] = useState(searchParams.get("niche") || "all");
@@ -61,14 +61,14 @@ const InfluencersComponent = () => {
         const queryParams = new URLSearchParams();
         queryParams.set("page", page);
         if (debouncedSearchTerm) {
-          queryParams.set("query", debouncedSearchTerm);
+          queryParams.set("username", debouncedSearchTerm);
         }
-        if (platform !== "all") {
-          queryParams.set("platform", platform);
-        }
-        if (niche !== "all") {
-          queryParams.set("niche", niche);
-        }
+        // if (platform !== "all") {
+        //   queryParams.set("platform", platform);
+        // }
+        // if (niche !== "all") {
+        //   queryParams.set("niche", niche);
+        // }
         const response = await apiRequest("GET", `/public/users?${queryParams.toString()}`);
         setInfluencers(response.data.data.results);
         setPaginationData(response.data.data.pagination);
@@ -86,20 +86,20 @@ const InfluencersComponent = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (debouncedSearchTerm) {
-      params.set("query", debouncedSearchTerm);
+      params.set("username", debouncedSearchTerm);
     } else {
-      params.delete("query");
+      params.delete("username");
     }
-    if (platform !== "all") {
-      params.set("platform", platform);
-    } else {
-      params.delete("platform");
-    }
-    if (niche !== "all") {
-      params.set("niche", niche);
-    } else {
-      params.delete("niche");
-    }
+    // if (platform !== "all") {
+    //   params.set("platform", platform);
+    // } else {
+    //   params.delete("platform");
+    // }
+    // if (niche !== "all") {
+    //   params.set("niche", niche);
+    // } else {
+    //   params.delete("niche");
+    // }
     params.set("page", "1");
     router.push(`?${params.toString()}`);
   }, [debouncedSearchTerm, platform, niche, router]);
@@ -108,8 +108,6 @@ const InfluencersComponent = () => {
     setSearchTerm(e.target.value);
   };
 
-  
-  
   const handlePageChange = (newPage: number) => {
     const params = new URLSearchParams(searchParams);
     params.set("page", newPage.toString());
@@ -133,7 +131,7 @@ const InfluencersComponent = () => {
             </label>
             <Input
               id="search"
-              placeholder="e.g. 'John Doe'"
+              placeholder="e.g. 'john'"
               value={searchTerm}
               onChange={handleSearch}
             />
@@ -208,9 +206,9 @@ const InfluencersComponent = () => {
 
 };
 
-const InfluencersPage = () => (
+const InfluencersPage = ({ username }: { username?: string }) => (
   <Suspense fallback={<Loading />}>
-    <InfluencersComponent />
+    <InfluencersComponent username={username} />
   </Suspense>
 );
 

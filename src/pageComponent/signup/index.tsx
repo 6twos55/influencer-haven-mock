@@ -44,6 +44,7 @@ const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [referral, setReferral] = useState("");
+  const [isReferralFromUrl, setIsReferralFromUrl] = useState(false);
   const [loading, setLoading] = useState(false);
   const [value, setValue] = useState("");
   const [firstname, setfirstname] = useState("");
@@ -72,6 +73,14 @@ const SignUp = () => {
       setCurrentStep(2);
     }
   }, [searchParams, verify]);
+
+  useEffect(() => {
+    const referralCode = searchParams.get("referralCode");
+    if (referralCode) {
+      setReferral(referralCode);
+      setIsReferralFromUrl(true);
+    }
+  }, [searchParams]);
 
   const { toast } = useToast();
   const router = useRouter();
@@ -452,6 +461,7 @@ const SignUp = () => {
                 type="text"
                 value={referral}
                 onChange={handleReferralCodeChange}
+                disabled={isReferralFromUrl}
               />
             </div>
 

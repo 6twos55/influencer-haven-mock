@@ -110,11 +110,11 @@ export default function ViewPackageDetails({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="md:h-[80vh] h-[100dvh] md:max-w-[90%] lg:max-w-[75%] max-h-[100dvh] md:max-h-[80vh] p-0">
+      <DialogContent className="h-[100dvh] xs:h-[90vh] sm:h-[80vh] md:max-w-[90%] lg:max-w-[75%] max-h-[100dvh] md:max-h-[80vh] p-0 flex flex-col">
         <DialogHeader className="p-6 flex-row items-center gap-4 border-b dark:border-[#888]">
           <DialogTitle>Package Details</DialogTitle>
         </DialogHeader>
-        <div className="overflow-y-auto scrollable flex flex-col gap-6 p-6">
+        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6 min-h-0 custom-scrollbar">
           <div className="flex flex-col gap-6 md:flex-row">
             <div className="md:w-[60%] relative space-y-6">
               <Image

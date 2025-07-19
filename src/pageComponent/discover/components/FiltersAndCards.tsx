@@ -229,12 +229,12 @@ export const FiltersAndCards = ({
 
             <DrawerFooter className="border-t border-[#cccccc97] sticky bottom-0 z-10 flex justify-between p-4">
               <div className="flex gap-2">
-                <DrawerClose>
+                <DrawerClose asChild>
                   <Button variant="ghost" onClick={clearFilters}>
                     Clear Filters
                   </Button>
                 </DrawerClose>
-                <DrawerClose>
+                <DrawerClose asChild>
                   <Button className="flex-1" onClick={() => applyFilters()}>
                     Apply Filter
                   </Button>
@@ -277,7 +277,7 @@ export const FiltersAndCards = ({
               </span>
             </div>
 
-            <aside className="border h-[75vh] overflow-y-scroll scrollable border-b-0 border-l-0 border-r-0 lg:border-r border-[#cccccc97] p-4 sm:p-5 xl:p-7">
+            <aside className="border min-h-[75dvh] overflow-y-scroll scrollable border-b-0 border-l-0 border-r-0 lg:border-r border-[#cccccc97] p-4 sm:p-5 xl:p-7">
               <FilterOptions />
               <div className="flex flex-col gap-2 mt-6">
                 <Button onClick={() => applyFilters()} className="flex-1">

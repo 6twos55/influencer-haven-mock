@@ -34,18 +34,19 @@ export default function Hamburger() {
   const showNavLink = authentication.isAuthenticated === true;
 
   const navItems = [
-    {
-      href: "/notifications",
-      icon: PiBell,
-      label: "Notifications",
-      show: showNavLink,
-    },
+    // {
+    //   href: "/notifications",
+    //   icon: PiBell,
+    //   label: "Notifications",
+    //   show: showNavLink,
+    // },
     { href: "/influencers", icon: PiUsers, label: "Influencers" },
     { href: "/discover", icon: PiMagnifyingGlass, label: "Discover" },
     { href: "/#how-it-works", icon: PiInfo, label: "How it Works" },
     { href: "/#faq", icon: RiQuestionLine, label: "FAQs" },
     // { href: "/job-board", icon: PiBriefcase, label: "Job Board" },
-  ].filter((item) => item.show !== false);
+  ];
+  // ].filter((item) => item.show !== false);
 
   return (
     <Sheet>

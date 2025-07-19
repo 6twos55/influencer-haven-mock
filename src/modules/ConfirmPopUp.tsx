@@ -49,9 +49,9 @@ const ConfirmPopUp = ({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogOverlay zIndex="z-[500]" />
 
-      <DialogTrigger>
-        <div>
-          <span className="text-[#db1a1a] flex-1 flex gap-2 items-center">
+      <DialogTrigger className="w-full">
+        <div className="w-full">
+          <span className="text-[#db1a1a] flex-1 flex gap-2 items-center w-full">
             {triggerText}
           </span>
         </div>
