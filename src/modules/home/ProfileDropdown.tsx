@@ -204,13 +204,16 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem
+          className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2 cursor-pointer"
+          onClick={(e) => e.preventDefault()}
+        >
           <ConfirmPopUp
             handleConfirm={handleLogout}
             title="Logout"
-            description="Are you sure you want to logout?" 
+            description="Are you sure you want to logout?"
             triggerText={
-              <div className="dark:hover:bg-gray-700 flex gap-2 w-full rounded-xl items-center !p-2 cursor-pointer">
+              <div className="flex gap-2 items-center w-full">
                 <IoLogOutOutline className="w-4 h-4 sm:w-5 sm:h-5" />
                 <p className="text-sm sm:text-[15px]">Log out</p>
               </div>

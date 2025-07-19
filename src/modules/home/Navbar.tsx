@@ -159,14 +159,14 @@ export default function Navbar() {
                   : "text-black"
               }`}
             >
-              <Link href={"/notifications"} className="relative inline-block">
+              {/* <Link href={"/notifications"} className="relative inline-block">
                 <PiBell className="w-5 h-5 lg:w-6 lg:h-6" />
                 {notificationCount > 0 && (
                   <Badge className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 bg-primary text-white rounded-full p-0 lg:p-[0.655rem] w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[11px] lg:text-xs">
                     {notificationCount}
                   </Badge>
                 )}
-              </Link>
+              </Link> */}
               <Link
                 href={"/message"}
                 className="relative inline-block"
@@ -193,11 +193,7 @@ export default function Navbar() {
               </Link>
             </span>
 
-            <DropdownMenu
-              modal={false}
-              open={!isMobile && isProfileMenuOpen}
-              onOpenChange={() => dispatch(toggleProfileMenu())}
-            >
+            <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <div
                   className="flex gap-1 cursor-pointer p-1 items-center rounded-full border dark:border-gray-300"

@@ -68,10 +68,10 @@ const InfluencerCard = ({ influencer }: InfluencerCardProps) => {
             <p className="text-sm text-muted-foreground">@{profile?.username}</p>
           </div>
 
-          <div className="flex items-center justify-center gap-2 mt-2">
+          <div className="flex items-center justify-center gap-1.5 mt-2">
             <PiStarFill className="text-yellow-500" />
-            <span className="font-semibold">{profile?.averageRating?.toFixed(1) || "N/A"}</span>
-            <span className="text-sm text-muted-foreground">({"_"} reviews)</span>
+            <span className="font-semibold">{profile?.averageRating === 0 ? profile?.averageRating : profile?.averageRating?.toFixed(1) || "N/A"}</span>
+            {/* <span className="text-sm text-muted-foreground">({"_"} reviews)</span> */}
           </div>
 
           <p className="text-sm text-muted-foreground text-center my-2">

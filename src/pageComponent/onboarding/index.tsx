@@ -133,7 +133,7 @@ const Onboarding = () => {
         <div className="absolute border right-[-10%] bottom-[-10%] w-[25vw] h-[35vh] rounded-[100%] bg-primary/50 blur-3xl"></div>
         <div className="absolute border left-[-10%] top-1/2 w-[25vw] h-[35vh] rounded-[100%] bg-primary/50 blur-3xl"></div>
       </div>
-      <div className="flex z-[3] w-full items-center justify-center h-[90dvh] overflow-scroll">
+      <div className="flex z-[3] w-full items-center justify-center h-[90dvh]">
         {selectedComponent === null && (
           <div className="flex w-full gap-[2rem] md:w-[65%] lg:w-[40%] items-center justify-center flex-col p-3.5 md:p-0">
             <div className="flex-col md:gap-2 flex">

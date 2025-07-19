@@ -441,7 +441,7 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
   };
 
   return (
-    <div className="flex items-center justify-center md:h-[90dvh] overflow-scroll w-full">
+    <div className="flex items-center justify-center md:h-[90dvh] overflow-auto w-full">
       {currentStep === 1 && (
         <div className="flex w-full md:gap-[1.5rem] gap-[1rem] md:w-[60%] lg:w-[35%] items-center justify-center flex-col p-3.5 md:p-0">
           <div className="flex-col gap-3 flex w-full">

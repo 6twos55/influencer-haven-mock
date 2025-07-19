@@ -176,7 +176,7 @@ const SettingsPage = () => {
         </div>
       </aside>
 
-      <section className="w-full md:w-[70%] xl:w-full h-fit max-h-full overflow-y-auto scrollable flex flex-col py-8 px-5 sm:px-6 lg:p-8 sm:rounded-xl bg-[#EDEDED] dark:bg-[#121212]">
+      <section className="w-full md:w-[70%] xl:w-full flex flex-col py-8 px-5 sm:px-6 lg:p-8 sm:rounded-xl bg-[#EDEDED] dark:bg-[#121212]">
         <header className="lg:w-[70%] flex flex-col gap-1 lg:gap-2 pb-5 border-b border-b-[#BCBCBC]">
           <h2 className="text-base sm:text-lg md:text-xl font-bold !leading-none">
             {currentTab.title}
@@ -186,7 +186,7 @@ const SettingsPage = () => {
           </sub>
         </header>
 
-        <div className="lg:w-[70%] mt-8 text-sm">
+        <div className="lg:w-[70%] mt-8 text-sm overflow-y-auto">
           {currentTab && createElement(currentTab.component)}
         </div>
       </section>
