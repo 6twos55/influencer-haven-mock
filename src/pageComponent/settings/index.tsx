@@ -91,10 +91,8 @@ const SettingsPage = () => {
   }
 
   const handlePageChange = (page: number) => {
-    if (page <= tabs.length) {
-      setCurrentPage(page);
-      setSidebarOpen(false);
-    }
+    setCurrentPage(page);
+    setSidebarOpen(false);
   };
 
   const currentTab = tabs.find((tab) => tab.id === currentPage) || tabs[0];

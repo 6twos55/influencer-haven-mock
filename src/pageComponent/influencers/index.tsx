@@ -123,11 +123,11 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
         </p>
       </header>
 
-      <div className="mb-6 sm:mb-8 p-4 bg-card rounded-lg shadow-sm">
+      <div className="mb-6 sm:mb-8 sm:p-4 rounded-lg shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
           <div className="md:col-span-1">
             <label htmlFor="search" className="block text-sm font-medium mb-1">
-              Search by name or keyword
+              Search by username 
             </label>
             <Input
               id="search"
@@ -158,7 +158,7 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
             <label htmlFor="niche" className="block text-sm font-medium mb-1">
               Niche
             </label>
-            <Select value={niche} onValueChange={setNiche}>
+            <Select value={niche} onValueChange={setNiche} disabled>
               <SelectTrigger id="niche">
                 <SelectValue placeholder="All Niches" />
               </SelectTrigger>
@@ -181,12 +181,12 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
         <EmptyState icon={<PiUsers size={40} />} header="Couldn't fetch influencers" paragraph={error} />
       ) : influencers.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
             {influencers.map((influencer, index) => (
               <InfluencerCard key={index} influencer={influencer} />
             ))}
           </div>
-          <div className="mt-8 flex justify-center">
+          <div className="my-8 sm:my-10 flex justify-center">
             <PaginationComp
               currentPage={paginationData.currentPage}
               totalPages={paginationData.totalPages}
