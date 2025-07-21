@@ -209,7 +209,7 @@ const BillsPaymentPage = () => {
               </div>
             </span>
 
-            <span className="max-w-auto overflow-auto scrollable">
+            <span className="max-w-auto overflow-x-auto scrollable">
               <ChartContainer
                 config={chartConfig}
                 className={`h-64 mb-1.5 sm:mb-2 ${
@@ -350,8 +350,8 @@ const BillsPaymentPage = () => {
           </p>
         </span>
 
-        <span>
-          <Table className="min-w-[650px] xs:min-w-[700px] sm:min-w-[850px] mb-2">
+        <>
+          <Table className="min-w-[650px] xs:min-w-[700px] sm:min-w-[850px] mb-2 overflow-x-auto scrollable">
             <TableHeader>
               <TableRow className="text-gray-400 text-[11px] sm:text-[12px] lg:text-[13px]">
                 <TableHead className="text-[11px] sm:text-[12px] lg:text-[13px]">
@@ -438,7 +438,7 @@ const BillsPaymentPage = () => {
               </span>
             </div>
           )}
-        </span>
+        </>
       </section>
     </main>
   );

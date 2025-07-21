@@ -41,7 +41,7 @@ const InfluencerCard = ({ influencer }: InfluencerCardProps) => {
 
   return (
     <Link href={isOwnProfile ? "/profile" : `/user/${_id}`}>
-      <div className="bg-gray-50 dark:bg-[#1a1a1a] rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 group h-full flex flex-col">
+      <div className="bg-[#edecec] dark:bg-[#191919] rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 group h-full flex flex-col">
         <div className="relative h-32 w-full overflow-hidden">
           <Image
             src={backdrop || "/dummy_image.jpg"}

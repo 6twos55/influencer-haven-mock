@@ -482,6 +482,7 @@ const SignUp = () => {
             <Button
               onClick={signInWithGoogle}
               variant="outline"
+              disabled
               className="py-5 hover:bg-[#e6c0ff4a] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
             >
               <Image

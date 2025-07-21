@@ -140,8 +140,8 @@ export default function Navbar() {
           className="flex space-x-7 lg:space-x-12 md:text-[13px] lg:text-[14.5px]"
           style={{ letterSpacing: "0.3px" }}
         >
-          <Link href="/influencers">Influencers</Link>
           <Link href="/discover">Discover</Link>
+          <Link href="/influencers">Influencers</Link>
           <Link href="/#how-it-works">How it Works</Link>
           <Link href="/#faq">FAQs</Link>
 
