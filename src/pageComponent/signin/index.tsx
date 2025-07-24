@@ -62,6 +62,18 @@ const SignIn = () => {
             const userData = await apiRequest("GET", "/user");
 
             if (userData.success) {
+              dispatch(setUser({ ...userData.data, isAuthenticated: true }));
+              dispatch(
+                setToken({
+                  token: response.token?.access,
+                  expiresIn: response.token?.expiresIn,
+                  isAuthenticated: true,
+                })
+              );
+              const expirationInSeconds =
+                Math.floor(Date.now() / 1000) + response.token.expiresIn;
+              document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
+
               if (!userData.data.verified) {
                 setLoading(false);
                 toast({
@@ -80,10 +92,6 @@ const SignIn = () => {
                 });
               } else if (userData.data.accountType === "") {
                 setLoading(false);
-                const expirationInSeconds =
-                  Math.floor(Date.now() / 1000) + response.token.expiresIn;
-                document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
-
                 router.push("/onboarding?isAccountType=accountType");
                 toast({
                   title: "Setup your account type",
@@ -99,10 +107,6 @@ const SignIn = () => {
                 userData.data.socialMedia.tiktok === false
               ) {
                 setLoading(false);
-                const expirationInSeconds =
-                  Math.floor(Date.now() / 1000) + response.token.expiresIn;
-                document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
-
                 router.push("/onboarding?isSocialSelected=socialSelected");
                 toast({
                   title: "Select social media",
@@ -110,18 +114,6 @@ const SignIn = () => {
                   variant: "destructive",
                 });
               } else {
-                dispatch(setUser({ ...userData.data, isAuthenticated: true }));
-                dispatch(
-                  setToken({
-                    token: response.token?.access,
-                    expiresIn: response.token?.expiresIn,
-                    isAuthenticated: true,
-                  })
-                );
-                const expirationInSeconds =
-                  Math.floor(Date.now() / 1000) + response.token.expiresIn;
-                document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
-
                 toast({
                   title: "Success",
                   description: "Sign-in successful! Redirecting...",
