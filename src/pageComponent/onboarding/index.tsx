@@ -8,10 +8,11 @@ import FindInfluencer from "./components/FindInfluencer";
 import { useToast } from "@/hooks/use-toast";
 import apiRequest from "../../../utils/apiRequest";
 import { LoaderCircle } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 
 const Onboarding = () => {
   const searchParams = useSearchParams();
+  const router = useRouter()
 
   const [selectedComponent, setSelectedComponent] = useState<
     "influencing" | "searching" | null
@@ -95,6 +96,23 @@ const Onboarding = () => {
       const response = await apiRequest("PATCH", "/setup", payload);
       if (response.success) {
         toast({ description: "Use case selected" });
+
+        // Fetch updated user data after use case selection
+        const userDataResponse = await apiRequest("GET", "/user");
+        if (userDataResponse.success && payload.useCase === "influencing") {
+          const userData = userDataResponse.data;
+          const hasSocialMedia =
+            userData.socialMedia.instagram ||
+            userData.socialMedia.tiktok ||
+            userData.socialMedia.twitter ||
+            userData.socialMedia.youtube;
+
+          if (!userData.isProfileComplete.influencerSet && !hasSocialMedia) {
+            // Redirect to influencer onboarding if it's their first time as an influencer
+            router.replace("/onboarding?influencerOnboarding=true");
+          }
+        }
+
       } else {
         toast({
           description: response.message || "Failed to set up use case.",

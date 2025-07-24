@@ -13,7 +13,7 @@ import apiRequest from "../../../../utils/apiRequest";
 import { coinOptions, categories } from "./ListExport";
 import { CoinOption, PaymentData } from "../../../../utils/type";
 import { useRouter } from "next/navigation";
-import { useAppDispatch } from "@/store/hooks";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setUser } from "@/store/slice/authSlice";
 import { setToken } from "@/store/slice/userTokenSlice";
 import { useSearchParams } from "next/navigation";
@@ -22,6 +22,7 @@ import instagramIcon from "../../../../public/icons-instagram.svg";
 import tiktokIcon from "../../../../public/icons-tiktok.svg";
 import twitterIcon from "../../../../public/icons-twitterx.svg";
 import youtubeIcon from "../../../../public/icons-youtube.svg";
+import { RootState } from "@/store";
 
 interface InfluencerProps {
   goBack: () => void;
@@ -36,6 +37,9 @@ const platforms = [
 ];
 
 const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
+  const searchParams = useSearchParams();
+  const userData = useAppSelector((state: RootState) => state.auth);
+
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("Crypto");
   const [loading, setLoading] = useState(false);
@@ -54,9 +58,30 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     return savedStep ? Number(savedStep) : 1;
   };
 
-  const [currentStep, setCurrentStep] = useState<number>(
-    localstorageFunction()
-  );
+  const [currentStep, setCurrentStep] = useState<number>(1);
+
+  useEffect(() => {
+    const influencerOnboarding = searchParams.get("influencerOnboarding");
+
+    if (influencerOnboarding === "true") {
+      if (userData.profile.gender === "") {
+        setCurrentStep(1);
+      } else if (
+        !userData.socialMedia.instagram &&
+        !userData.socialMedia.tiktok &&
+        !userData.socialMedia.twitter &&
+        !userData.socialMedia.youtube
+      ) {
+        setCurrentStep(2);
+      } else if (userData.category.length === 0) {
+        setCurrentStep(3);
+      } else {
+        setCurrentStep(localstorageFunction());
+      }
+    } else {
+      setCurrentStep(localstorageFunction());
+    }
+  }, [userData, searchParams]);
   const [timeLeft, setTimeLeft] = useState(15 * 60);
   const [isTimeActive, setIsTimeActive] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -65,7 +90,6 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
   const { toast } = useToast();
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const searchParams = useSearchParams();
 
   const steps = [
     "Gender",
@@ -432,11 +456,15 @@ const Influencer = ({ goBack, onComplete }: InfluencerProps) => {
     onComplete();
     router.replace("/");
 
-    const userData = await apiRequest("GET", "/user");
+    const userDataResponse = await apiRequest("GET", "/user");
 
-    if (userData.success) {
-      dispatch(setUser({ ...userData.data, isAuthenticated: true }));
-      dispatch(setToken({ ...userData.data, isAuthenticated: true }));
+    if (userDataResponse.success) {
+      const updatedUserData = { ...userDataResponse.data, isAuthenticated: true };
+      dispatch(setUser(updatedUserData));
+      dispatch(setToken({ ...updatedUserData, isAuthenticated: true }));
+
+      // Mark influencer setup as complete
+      await apiRequest("PATCH", "/setup", { isProfileComplete: { influencerSet: true } });
     }
   };
 

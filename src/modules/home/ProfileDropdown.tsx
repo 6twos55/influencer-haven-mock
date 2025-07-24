@@ -33,13 +33,18 @@ import { RootState } from "@/store/index";
 import { clearToken } from "@/store/slice/userTokenSlice";
 import { clearFolders } from "@/store/slice/folderSlice";
 import ConfirmPopUp from "../ConfirmPopUp";
+import apiRequest from "../../../utils/apiRequest";
+
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const userData = useSelector((state: RootState) => state.auth);
+  const userData = useSelector((state: RootState) => state.auth) || null;
+  const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     setMounted(true);
@@ -66,6 +71,46 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
     dispatch(clearFolders());
     router.push("/signin");
   };
+
+  const handleSwitch = async () => {
+    setLoading(true);
+    const newUseCase =
+      userData.accountType === "influencing" ? "searching" : "influencing";
+    const response = await apiRequest("PATCH", "/setup", {
+      useCase: newUseCase,
+    });
+    if (response.success) {
+      if (newUseCase === "influencing") {
+        const userDataResponse = await apiRequest("GET", "/user");
+        if (userDataResponse.success) {
+          const userData = userDataResponse.data;
+          const hasSocialMedia =
+            userData.socialMedia.instagram ||
+            userData.socialMedia.tiktok ||
+            userData.socialMedia.twitter ||
+            userData.socialMedia.youtube;
+
+          if (!userData.isProfileComplete.influencerSet && !hasSocialMedia) {
+            router.replace("/onboarding?influencerOnboarding=true");
+          } else {
+            window.location.reload();
+          }
+        } else {
+          window.location.reload(); // Fallback if user data fetch fails
+        }
+      } else {
+        window.location.reload();
+      }
+    } else {
+      toast({
+        title: "Error",
+        description: response.message || "Failed to switch role",
+        variant: "destructive",
+      });
+    }
+    setLoading(false);
+  };
+
   if (!mounted) {
     return null;
   }
@@ -124,18 +169,30 @@ export default function ProfileDropdown({ idPrefix }: { idPrefix: string }) {
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuItem asChild>
-          <Link
-            href={"/signup"}
-            className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2"
-          >
-            <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
-            <p className="text-sm sm:text-[15px]">
-              {userData.accountType === "influencing"
-                ? "Switch to Brand Rep"
-                : "Switch to Influencer"}
-            </p>
-          </Link>
+        <DropdownMenuItem
+          className="dark:hover:bg-gray-700 flex gap-2 items-center !p-2 cursor-pointer"
+          onClick={(e) => e.preventDefault()}
+        >
+          <ConfirmPopUp
+            handleConfirm={handleSwitch}
+            title="Switch Role"
+            description={`Are you sure you want to switch to ${ 
+              userData.accountType === "influencing"
+                ? "Brand Rep"
+                : "Influencer"
+            }?`}
+            triggerText={
+              <div className="flex gap-2 items-center w-full text-black dark:text-white">
+                <IoSwapHorizontalOutline className="w-4 h-4 sm:w-5 sm:h-5" />
+                <p className="text-sm sm:text-[15px]">
+                  {userData.accountType === "influencing"
+                    ? "Switch to Brand Rep"
+                    : "Switch to Influencer"}
+                </p>
+              </div>
+            }
+            loading={loading}
+          />
         </DropdownMenuItem>
 
         <DropdownMenuItem asChild>

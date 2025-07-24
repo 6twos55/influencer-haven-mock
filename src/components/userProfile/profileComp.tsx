@@ -72,7 +72,7 @@ const UserProfileComponent = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const descriptionRef = useRef<HTMLDivElement>(null);
-  const storeUserData = useSelector((state: RootState) => state.auth);
+  const storeUserData = useSelector((state: RootState) => state.auth) || null;
 
   useEffect(() => {
     if (descriptionRef.current) {
@@ -261,7 +261,7 @@ const UserProfileComponent = ({
                     <div className="flex items-center gap-2">
                       <PiStarFill color="#ffa72c" />
                       <span className="font-medium text-[16px]">
-                        {storeUserData.profile?.averageRating || 0}
+                        {storeUserData?.profile?.averageRating || 0}
                       </span>
                       {getInfluencerRateInfo && (
                         <span className="text-[#888] dark:text-[#b2b5b8] text-[14px]">
