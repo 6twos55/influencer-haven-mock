@@ -72,28 +72,34 @@ export default function ViewPackageDetails({
 
   const pathname = usePathname();
 
-  const fetchReviews = useCallback(async (createdById: string | undefined) => {
-    if (!createdById) return;
-    setLoadingReviews(true);
-    try {
-      const response = await apiRequest("GET", `/rate/reviews/${createdById}`);
-      setReviews(response.data.results);
-    } catch (err) {
-      toast({
-        title: "Error",
-        description: `Failed to fetch reviews, ${err}`,
-        variant: "destructive",
-      });
-    } finally {
-      setLoadingReviews(false);
-    }
-  }, [toast]);
+  const fetchReviews = useCallback(
+    async (createdById: string | undefined) => {
+      if (!createdById) return;
+      setLoadingReviews(true);
+      try {
+        const response = await apiRequest(
+          "GET",
+          `/rate/reviews/${createdById}`
+        );
+        setReviews(response?.data?.results);
+      } catch (err) {
+        toast({
+          title: "Error",
+          description: `Failed to fetch reviews, ${err}`,
+          variant: "destructive",
+        });
+      } finally {
+        setLoadingReviews(false);
+      }
+    },
+    [toast]
+  );
 
   useEffect(() => {
     if (open && createdById) {
       fetchReviews(createdById);
     }
-    }, [open, createdById, fetchReviews]);
+  }, [open, createdById, fetchReviews]);
 
   const handleClearLocalStore = () => {
     if (typeof window !== "undefined") {
@@ -168,11 +174,11 @@ export default function ViewPackageDetails({
                   </div>
                 </div>
 
-                {userData.accountType === "influencing" || userData.id === createdById ? null : (
+                {userData.accountType === "influencing" ||
+                userData.id === createdById ? null : (
                   <div className="space-y-3">
                     <Button
                       onClick={handleCancelStoreAndRoute}
-                      
                       className="w-full bg-[#9333EA] hover:bg-[#7928CA]"
                     >
                       Book now
@@ -190,7 +196,7 @@ export default function ViewPackageDetails({
                   <div className="flex w-full items-center gap-2">
                     <div className="flex items-center w-full justify-between ">
                       <h3 className="text-lg font-semibold">Reviews</h3>
-                      {reviews.length >= 1 && (
+                      {reviews && reviews.length >= 1 && (
                         <Button size={"sm"} asChild variant="link">
                           <Link href={`/user/${createdById}#reviews`}>
                             View All
@@ -203,46 +209,57 @@ export default function ViewPackageDetails({
                     )}
                   </div>
                   <div className="space-y-4">
-                    {reviews.length === 0 && !loadingReviews && (
+                    {!reviews && (
+                      <div className="text-sm text-muted-foreground flex items-center gap-3">
+                        <AvatarComp
+                          avatar=""
+                          isActive={false}
+                          className="group-hover:scale-[1.1] transition-transform duration-200"
+                        />
+                        <p>Couldn't fetch reviews</p>
+                      </div>
+                    )}
+                    {reviews && reviews.length === 0 && !loadingReviews && (
                       <div className="text-sm text-muted-foreground">
                         No reviews yet.
                       </div>
                     )}
-                    {reviews.slice(0, 1).map((review, i) => (
-                      <div key={i} className="space-y-2">
-                        <div
-                          className="flex gap-2 items-center group hover:scale-[1.02] transition-transform duration-100 cursor-pointer"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                          }}
-                        >
-                          <AvatarComp
-                            avatar={review.createdBy.avatar}
-                            isActive={review.createdBy.isActive}
-                            className="group-hover:scale-[1.1] transition-transform duration-200"
-                          />
+                    {reviews &&
+                      reviews.slice(0, 1).map((review, i) => (
+                        <div key={i} className="space-y-2">
+                          <div
+                            className="flex gap-2 items-center group hover:scale-[1.02] transition-transform duration-100 cursor-pointer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                            }}
+                          >
+                            <AvatarComp
+                              avatar={review.createdBy.avatar}
+                              isActive={review.createdBy.isActive}
+                              className="group-hover:scale-[1.1] transition-transform duration-200"
+                            />
 
-                          <div>
-                            <h6 className="font-[500] text-[12.5px] sm:text-[13.5px] md:text-sm group-hover:underline">
-                              {review.createdBy.profile.firstname}{" "}
-                              {review.createdBy.profile.lastname}
-                            </h6>
-                            <p className="text-[10px] sm:text-[11px] leading-none md:leading-snug tracking-widest group-hover:underline">
-                              @{review.createdBy.profile.username}
-                            </p>
+                            <div>
+                              <h6 className="font-[500] text-[12.5px] sm:text-[13.5px] md:text-sm group-hover:underline">
+                                {review.createdBy.profile.firstname}{" "}
+                                {review.createdBy.profile.lastname}
+                              </h6>
+                              <p className="text-[10px] sm:text-[11px] leading-none md:leading-snug tracking-widest group-hover:underline">
+                                @{review.createdBy.profile.username}
+                              </p>
+                            </div>
                           </div>
+                          <div className="flex">
+                            <RenderStars rating={review.rating} />
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            {review.message}
+                          </p>
+                          <span className="text-[12px] text-[#888] text-muted-foreground">
+                            {new Date(review.createdAt).toLocaleDateString()}
+                          </span>
                         </div>
-                        <div className="flex">
-                          <RenderStars rating={review.rating} />
-                        </div>
-                        <p className="text-sm text-muted-foreground">
-                          {review.message}
-                        </p>
-                        <span className="text-[12px] text-[#888] text-muted-foreground">
-                          {new Date(review.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
-                    ))}
+                      ))}
                   </div>
                 </div>
                 <div className="flex flex-col w-full md:w-[50%] gap-6">

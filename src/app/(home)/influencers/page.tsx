@@ -1,7 +1,12 @@
-import InfluencersPage from "@/pageComponent/influencers";
+"use client";
 
-const Page = ({ searchParams }: { searchParams: { username: string } }) => {
-  return <InfluencersPage username={searchParams.username} />;
+import InfluencersPage from "@/pageComponent/influencers";
+import { useSearchParams } from "next/navigation";
+
+const Page = () => {
+  const searchParams = useSearchParams();
+  const username = searchParams.get("username") || "";
+  return <InfluencersPage username={username} />;
 };
 
 export default Page;

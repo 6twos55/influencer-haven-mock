@@ -52,7 +52,7 @@ const Profile = () => {
   const fetchUserData = async () => {
     try {
       const response = await apiRequest("GET", "/user");
-      setNewUserProfileData(response.data);
+      setNewUserProfileData(response?.data);
     } catch (err) {
       setError("Failed to fetch user data");
     } finally {
@@ -66,7 +66,8 @@ const Profile = () => {
         "GET",
         `/rate/${profileId}`
       );
-      setGetInfluencerRateInfo(response.data);
+      setGetInfluencerRateInfo(response?.data);
+      
     } catch (err) {
       setError("Failed to fetch reviews data");
     } finally {
@@ -78,14 +79,14 @@ const Profile = () => {
     apiRequest("GET", `/rate/reviews/${profileId}?page=${page}`)
       .then((res) => {
         if (res.success === true) {
-          setGetInfluencerReviews(res.data.results);
-          setPaginationReviewsData(res.data.pagination);
+          setGetInfluencerReviews(res?.data?.results);
+          setPaginationReviewsData(res?.data?.pagination);
         }
 
         if (res.success === false) {
           toast({
             title: "Error",
-            description: `An unexpected error occurred. Please try again. ${res.message}`,
+            description: `${res.message}`,
             variant: "destructive",
           });
         }
@@ -93,7 +94,7 @@ const Profile = () => {
       .catch((err) => {
         toast({
           title: "Error",
-          description: `An unexpected error occurred. Please try again. ${err}`,
+          description: `${err}`,
           variant: "destructive",
         });
       })
@@ -109,9 +110,9 @@ const Profile = () => {
         `/package/user?includeUser=true&page=${page}`
       );
 
-      if (response.data) {
-        setGetPackage(response.data.results);
-        setPaginationData(response.data.pagination);
+      if (response?.data) {
+        setGetPackage(response?.data?.results);
+        setPaginationData(response?.data?.pagination);
       }
     } catch (err) {
       toast({
