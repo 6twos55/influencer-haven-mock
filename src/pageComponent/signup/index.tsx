@@ -64,11 +64,13 @@ const SignUp = () => {
   const verify = searchParams.get("verify");
 
   useEffect(() => {
-    const type = searchParams.get("isRegularProfile");
+    const type = searchParams.get("type");
 
-    if (type === "regularProfile") {
+    if (type === "regularProfile" || type === "setName") {
       setCurrentStep(3);
+      console.log(type);
     }
+    
     if (verify === "verifyEmail") {
       setCurrentStep(2);
     }
@@ -482,7 +484,6 @@ const SignUp = () => {
             <Button
               onClick={signInWithGoogle}
               variant="outline"
-              disabled
               className="py-5 hover:bg-[#e6c0ff4a] border-[#888] cursor-pointer w-full md:w-[80%] rounded-lg flex gap-2 items-center"
             >
               <Image

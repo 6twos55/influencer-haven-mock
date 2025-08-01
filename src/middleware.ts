@@ -50,7 +50,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/signin", request.url));
   }
 
-  if ((path === "/signin" || path === "/signup") && isTokenValid) {
+  if ((path === "/signin") && isTokenValid) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 

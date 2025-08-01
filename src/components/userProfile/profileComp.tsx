@@ -563,13 +563,19 @@ const UserProfileComponent = ({
                   </div>
 
                   <div className="flex flex-1 md:gap-2 flex-col">
-                    {ratingCounts.map((count, index) => (
-                      <RatingRow
-                        key={index}
-                        rating={5 - index}
-                        count={count.toString()}
-                      />
-                    )) || []}
+                    {ratingCounts && ratingCounts.length > 0 ? (
+                      <>
+                        {ratingCounts.map((count, index) => (
+                          <RatingRow
+                            key={index}
+                            rating={5 - index}
+                            count={count.toString()}
+                          />
+                        ))}
+                      </>
+                    ) : (
+                      <></>
+                    )}
                   </div>
                 </div>
               </div>

@@ -69,7 +69,9 @@ export default function RedirectPage() {
           if (type === "login") {
             if (regularProfile === "false") {
               router.push("/signup?type=setName");
-            } else if (regularProfile === "true") {
+            }
+            
+            if (regularProfile === "true") {
               try {
                 const response = await apiRequest("GET", "/user");
 
@@ -89,8 +91,6 @@ export default function RedirectPage() {
                   });
 
                   router.push("/");
-                } else {
-                  throw new Error(response.message);
                 }
               } catch (error) {
                 toast({
@@ -100,12 +100,14 @@ export default function RedirectPage() {
                 });
               }
             }
-          } else if (type === "signup") {
-            router.push("/signup?type=setName");
           }
-        } else {
-          throw new Error("Invalid redirect type");
+          
+          if (type === "signup") {
+            router.push("/signup?type=setName");
+            console.log(type);
+          }
         }
+
       } catch (err) {
         toast({
           title: "Error",
