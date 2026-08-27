@@ -100,8 +100,10 @@ const SignUp = () => {
   }, [currentStep, steps.length]);
 
   const signInWithGoogle = () => {
-    const url = getUrl();
-    window.location.href = `${url}/googleOauth/google`;
+    toast({
+      title: "Demo Mode",
+      description: "Google Sign up is disabled in portfolio preview mode.",
+    });
   };
 
   const handleNext = () => {
@@ -128,155 +130,17 @@ const SignUp = () => {
   };
 
   const handleSignUpSubmit = async () => {
-    try {
-      const errors = validateInputs({ email, password });
-      const requiredFields = ["email", "password"];
-
-      if (!isValidInput(errors, requiredFields)) {
-        setError(errors);
-        return;
-      }
-
-      setError({});
-      setLoading(true);
-
-      const payload: {
-        email: string;
-        password: string;
-        referralCode?: string;
-      } = {
-        email: email.trim(),
-        password: password.trim(),
-      };
-
-      if (referral && referral.trim() !== "") {
-        payload.referralCode = referral.trim();
-      }
-
-      const res = await apiRequest("POST", "/auth/sign-up", payload);
-
-      if (res.success) {
-        document.cookie = `Access=${
-          res.data.token.access
-        }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
-
-        dispatch(
-          setUser({
-            id: res.data.id,
-            email: res.data.email,
-          })
-        );
-        dispatch(
-          setToken({
-            token: res.data.token?.access,
-            expiresIn: res.data.token?.expiresIn,
-          })
-        );
-
-        toast({
-          title: "Success",
-          description: res.message || "Sign-up successful!",
-        });
-
-        handleNext();
-      } else {
-        toast({
-          title: "Sign-up Failed",
-          description:
-            res.message ||
-            "Please check your email and password and try again.",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Sign-up Error",
-        description:
-          error.message ||
-          "Network error. Please check your connection and try again.",
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: "Demo Mode",
+      description: "Sign up is disabled in portfolio preview mode.",
+    });
   };
 
   const handleEmailVerification = async () => {
-    try {
-      const errors = validateInputs({ otpInput: value });
-      const requiredFields = ["otpInput"];
-
-      if (!isValidInput(errors, requiredFields)) {
-        setError(errors);
-        return;
-      }
-
-      setError({});
-      setLoading(true);
-
-      const otpCode = Number(value);
-      if (isNaN(otpCode) || value.length !== 6) {
-        toast({
-          title: "Invalid OTP",
-          description: "Please enter a valid 6-digit OTP code",
-        });
-        setLoading(false);
-        return;
-      }
-
-      const payload = {
-        code: otpCode,
-      };
-
-      const res = await apiRequest("POST", "/otp/verify", payload);
-
-      if (res.success) {
-        setError({});
-
-        dispatch(
-          setUser({
-            verified: true,
-          })
-        );
-
-        toast({
-          title: "Verification Successful",
-          description: "Your email has been verified",
-        });
-
-        handleNext();
-      } else {
-        switch (res.message) {
-          case "OTP CODE NOT MATCH":
-            toast({
-              title: "Verification Failed",
-              description:
-                "The OTP code you entered is incorrect. Please try again.",
-            });
-            break;
-          case "OTP Code Expired":
-            toast({
-              title: "OTP Expired",
-              description:
-                "The verification code has expired. Please request a new code.",
-            });
-            break;
-          default:
-            toast({
-              title: "Verification Error",
-              description:
-                res.message || "Failed to verify your email. Please try again.",
-            });
-        }
-      }
-    } catch (error: any) {
-      toast({
-        title: "Verification Error",
-        description:
-          error.message ||
-          "Network error during verification. Please try again.",
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: "Demo Mode",
+      description: "Email verification is disabled in portfolio preview mode.",
+    });
   };
 
   useEffect(() => {
@@ -292,141 +156,24 @@ const SignUp = () => {
   }, [timer]);
 
   const handleResendOtp = async () => {
-    try {
-      setIsResending(true);
-
-      const res = await apiRequest("POST", "/otp/resend");
-
-      if (res.success === true) {
-        setTimer(20);
-        toast({
-          title: "OTP Sent",
-          description: "A new verification code has been sent to your email",
-        });
-      } else {
-        toast({
-          title: "Failed to Send OTP",
-          description:
-            res.message ||
-            "Could not send verification code. Please try again.",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "OTP Error",
-        description:
-          error.message ||
-          "Network error while sending verification code. Please try again.",
-      });
-    } finally {
-      setIsResending(false);
-    }
+    toast({
+      title: "Demo Mode",
+      description: "OTP Resend is disabled in portfolio preview mode.",
+    });
   };
 
   const handleImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) {
-      toast({
-        title: "Upload Error",
-        description: "Please select an image file to upload",
-      });
-      return;
-    }
-
-    setAvatarLoading(true);
-
-    try {
-      const base64String = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result as string);
-        reader.readAsDataURL(file);
-      });
-
-      const uploadResponse = await apiRequest("POST", "/upload/any", {
-        file: base64String,
-      });
-
-      if (!uploadResponse.success) {
-        throw new Error(uploadResponse.message || "Failed to upload image");
-      }
-
-      setAvatar(base64String);
-      setAvatarUpload(uploadResponse.data);
-    } catch (error: any) {
-      toast({
-        title: "Upload Failed",
-        description:
-          error.message ||
-          "Failed to upload image. Please try a different image or try again later.",
-      });
-      setAvatar(null);
-    } finally {
-      setAvatarLoading(false);
-    }
+    toast({
+      title: "Demo Mode",
+      description: "Image upload is disabled in portfolio preview mode.",
+    });
   };
 
   const handleProfileSubmit = async () => {
-    try {
-      const errors = validateInputs({
-        firstname,
-        lastname,
-        username,
-      });
-      const requiredFields = ["firstname", "lastname", "username"];
-
-      if (!isValidInput(errors, requiredFields)) {
-        setError(errors);
-        return;
-      }
-
-      setError({});
-      setLoading(true);
-
-      const payload = {
-        avatar: avatarUpload,
-        firstname: firstname.trim(),
-        lastname: lastname.trim(),
-        username: username.trim(),
-      };
-
-      const res = await apiRequest("PATCH", "/user", payload);
-
-      if (res.success) {
-        toast({
-          title: "Profile Complete",
-          description: "Your profile has been set up successfully!",
-        });
-        if (res.success) {
-          dispatch(setUser({ ...res.data, isAuthenticated: true }));
-          dispatch(setToken({ ...res.data, isAuthenticated: true }));
-        }
-        if (typeof window !== "undefined") {
-          localStorage.removeItem("signupStep");
-        }
-
-        const expirationInSeconds =
-          Math.floor(Date.now() / 1000) + `${userToken.expiresIn}`;
-        document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${userToken.expiresIn}; samesite=strict`;
-
-        router.replace("/onboarding");
-      } else {
-        toast({
-          title: "Profile Update Failed",
-          description:
-            res.message ||
-            "Could not complete your profile. Please check your information and try again.",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Profile Error",
-        description:
-          error.message ||
-          "Network error while updating profile. Please try again.",
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: "Demo Mode",
+      description: "Profile setup is disabled in portfolio preview mode.",
+    });
   };7
 
   return (

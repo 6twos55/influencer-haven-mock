@@ -51,11 +51,7 @@ export default function ProductCard({
   const pathname = usePathname();
 
   const handleCardClick = () => {
-    if (authentication.isAuthenticated === true) {
-      setIsDialogOpen(true);
-    } else {
-      setIsAuthenticatedDialogOpen(true);
-    }
+    setIsDialogOpen(true);
   };
 
   const handleRemoveContent = (e: React.MouseEvent) => {

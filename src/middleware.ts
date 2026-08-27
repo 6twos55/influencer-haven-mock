@@ -20,6 +20,7 @@ export function middleware(request: NextRequest) {
     "/signin",
     "/signup",
     "/discover",
+    "/influencers",
     "/forgot_password",
     "/reset-password",
     "/redirect",
@@ -27,7 +28,7 @@ export function middleware(request: NextRequest) {
     "/terms-and-condition",
   ];
 
-  const isPublicPath = publicPaths.includes(path);
+  const isPublicPath = publicPaths.includes(path) || path.startsWith("/user/");
 
   const token = request.cookies.get("Access")?.value;
   const expirationDate = request.cookies.get("expiresIn")?.value;

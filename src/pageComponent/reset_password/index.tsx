@@ -34,55 +34,10 @@ const ResetPasswordPage = () => {
   }, [token, toast, router]);
 
   const handleResetPassword = async () => {
-    setLoading(true);
-    try {
-      const errors = validateInputs({ newPassword, confirmPassword });
-
-      if (newPassword !== confirmPassword) {
-        errors.confirmPassword = "Passwords do not match";
-      }
-
-      const requiredFields = ["newPassword", "confirmPassword"];
-      if (!isValidInput(errors, requiredFields)) {
-        setError(errors);
-        setLoading(false);
-        return;
-      }
-
-      setError({});
-
-      const payload = {
-        token,
-        newPassword: newPassword.trim(),
-      };
-
-      const res = await apiRequest("PATCH", "/password/reset", payload);
-
-      if (res.success) {
-        setSuccess(true);
-        toast({
-          title: "Success",
-          description: "Your password has been reset successfully.",
-        });
-        setTimeout(() => {
-          router.push("/signin");
-        }, 5000);
-      } else {
-        toast({
-          title: "Error",
-          variant: "destructive",
-          description: res.message || "Failed to reset password",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        variant: "destructive",
-        description: error.message || "An unexpected error occurred",
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: "Demo Mode",
+      description: "Password reset is disabled in portfolio preview mode.",
+    });
   };
 
   return (

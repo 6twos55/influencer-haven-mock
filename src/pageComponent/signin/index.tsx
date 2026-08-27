@@ -33,134 +33,17 @@ const SignIn = () => {
   const dispatch = useAppDispatch();
 
   const handleSigninSubmit = () => {
-    try {
-      const errors = validateInputs({ email, password });
-      const requiredFields = ["email", "password"];
-      if (!isValidInput(errors, requiredFields)) {
-        setError(errors);
-        return;
-      }
-
-      setError({});
-      const payload = { email: email.trim(), password: password.trim() };
-      setLoading(true);
-
-      apiRequest("POST", "/auth/sign-in", payload)
-        .then(async (response) => {
-          if (response.require === "2FA") {
-            setLoading(false);
-            setTwoFactorToken(response.token.access);
-            setShow2FADialog(true);
-            return;
-          }
-
-          if (response.success) {
-            document.cookie = `Access=${
-              response.token.access
-            }; path=/; secure; max-age=${2 * 24 * 60 * 60}; samesite=strict`;
-
-            const userData = await apiRequest("GET", "/user");
-
-            if (userData.success) {
-              dispatch(setUser({ ...userData.data, isAuthenticated: true }));
-              dispatch(
-                setToken({
-                  token: response.token?.access,
-                  expiresIn: response.token?.expiresIn,
-                  isAuthenticated: true,
-                })
-              );
-              const expirationInSeconds =
-                Math.floor(Date.now() / 1000) + response.token.expiresIn;
-              document.cookie = `expiresIn=${expirationInSeconds}; path=/; secure; max-age=${response.token.expiresIn}; samesite=strict`;
-
-              if (!userData.data.verified) {
-                setLoading(false);
-                toast({
-                  title: "Verify Email",
-                  description: "Please verify your email to continue.",
-                  variant: "destructive",
-                });
-                router.push("/signup?verify=verifyEmail");
-              } else if (!userData.data.isProfileComplete.regularProfile) {
-                setLoading(false);
-                router.push("/signup?isRegularProfile=regularProfile");
-                toast({
-                  title: "Setup your profile",
-                  description: "Please setup your profile to continue.",
-                  variant: "destructive",
-                });
-              } else if (userData.data.accountType === "") {
-                setLoading(false);
-                router.push("/onboarding?isAccountType=accountType");
-                toast({
-                  title: "Setup your account type",
-                  description: "Please setup your account type to continue.",
-                  variant: "destructive",
-                });
-              } else if (
-                userData.data.accountType === "influencing" &&
-                !userData.data.isProfileComplete.influencerSet &&
-                userData.data.socialMedia.twitter === false &&
-                userData.data.socialMedia.instagram === false &&
-                userData.data.socialMedia.youtube === false &&
-                userData.data.socialMedia.tiktok === false
-              ) {
-                setLoading(false);
-                router.push("/onboarding?isSocialSelected=socialSelected");
-                toast({
-                  title: "Select social media",
-                  description: "Please select at least one social media.",
-                  variant: "destructive",
-                });
-              } else {
-                toast({
-                  title: "Success",
-                  description: "Sign-in successful! Redirecting...",
-                });
-                setLoading(false);
-                router.push("/");
-              }
-            } else {
-              setLoading(false);
-              toast({
-                title: "Error",
-                description: response.message,
-                variant: "destructive",
-              });
-            }
-          } else {
-            setLoading(false);
-            toast({
-              title: "Error",
-              description:
-                response.message || "Sign-in failed. Please try again.",
-              variant: "destructive",
-            });
-          }
-        })
-        .catch((error) => {
-          setLoading(false);
-          toast({
-            title: "Error",
-            description: "An unexpected error occurred. Please try again.",
-            variant: "destructive",
-          });
-        });
-    } catch (error) {
-      setLoading(false);
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred.",
-        variant: "destructive",
-      });
-    }
+    toast({
+      title: "Demo Mode",
+      description: "Sign in is disabled in portfolio preview mode.",
+    });
   };
 
   const signInWithGoogle = () => {
-    setGoogleLoading(true);
-    const url = getUrl();
-    window.location.href = `${url}/googleOauth/google`;
+    toast({
+      title: "Demo Mode",
+      description: "Google Sign in is disabled in portfolio preview mode.",
+    });
   };
 
   return (

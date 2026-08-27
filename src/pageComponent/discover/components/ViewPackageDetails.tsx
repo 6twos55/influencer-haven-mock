@@ -14,12 +14,12 @@ import AvatarComp from "@/modules/AvatarComp";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
-import { useEffect, useState, useCallback } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { useEffect, useState } from "react";
 import { InfluencerReviewsProps } from "../../../../utils/type";
-import apiRequest from "../../../../utils/apiRequest";
 import AllFolder from "@/pageComponent/saved_folder/components/AllFolder";
 import { usePathname, useRouter } from "next/navigation";
+import { getMockReviewsByUserId } from "@/lib/mockData";
+import { useToast } from "@/hooks/use-toast";
 
 interface ViewPackageDetailsProps {
   open: boolean;
@@ -72,34 +72,17 @@ export default function ViewPackageDetails({
 
   const pathname = usePathname();
 
-  const fetchReviews = useCallback(
-    async (createdById: string | undefined) => {
-      if (!createdById) return;
-      setLoadingReviews(true);
-      try {
-        const response = await apiRequest(
-          "GET",
-          `/rate/reviews/${createdById}`
-        );
-        setReviews(response?.data?.results);
-      } catch (err) {
-        toast({
-          title: "Error",
-          description: `Failed to fetch reviews, ${err}`,
-          variant: "destructive",
-        });
-      } finally {
-        setLoadingReviews(false);
-      }
-    },
-    [toast]
-  );
-
+  // Load mock reviews when dialog opens
   useEffect(() => {
     if (open && createdById) {
-      fetchReviews(createdById);
+      setLoadingReviews(true);
+      const timer = setTimeout(() => {
+        setReviews(getMockReviewsByUserId(createdById));
+        setLoadingReviews(false);
+      }, 400);
+      return () => clearTimeout(timer);
     }
-  }, [open, createdById, fetchReviews]);
+  }, [open, createdById]);
 
   const handleClearLocalStore = () => {
     if (typeof window !== "undefined") {
@@ -178,7 +161,7 @@ export default function ViewPackageDetails({
                 userData.id === createdById ? null : (
                   <div className="space-y-3">
                     <Button
-                      onClick={handleCancelStoreAndRoute}
+                      onClick={() => toast({ title: "Demo Mode", description: "Booking is disabled in portfolio preview mode." })}
                       className="w-full bg-[#9333EA] hover:bg-[#7928CA]"
                     >
                       Book now

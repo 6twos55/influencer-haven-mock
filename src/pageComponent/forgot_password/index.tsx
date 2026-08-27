@@ -18,43 +18,10 @@ const ForgotPasswordPage = () => {
   const [error, setError] = useState<ValidationErrors>({});
 
   const handleForgetPassword = async () => {
-    setLoading(true);
-
-    try {
-      const errors = validateInputs({ email });
-      const requiredFields = ["email"];
-      if (!isValidInput(errors, requiredFields)) {
-        setError(errors);
-        return;
-      }
-
-      setError({});
-      const payload = { email: email.trim() };
-
-      const res = await apiRequest("POST", "/password/forgot", payload);
-
-      if (res.success) {
-        toast({
-          title: "Check your email",
-          description: res.message,
-        });
-        setDialogOpen(true);
-      } else {
-        toast({
-          title: "Error",
-          variant: "destructive",
-          description: res.message,
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        variant: "destructive",
-        description: error.message,
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: "Demo Mode",
+      description: "Password reset is disabled in portfolio preview mode.",
+    });
   };
 
   return (

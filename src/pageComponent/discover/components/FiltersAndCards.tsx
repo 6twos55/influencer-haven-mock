@@ -1,18 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { LuSettings2 } from "react-icons/lu";
 import { FiX } from "react-icons/fi";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import ProductCard from "@/modules/landing/ProductCard";
-import apiRequest from "../../../../utils/apiRequest";
-import {
-  Filters,
-  packageCardProps,
-  PaginationData,
-} from "../../../../utils/type";
-import { useToast } from "@/hooks/use-toast";
-import { Loading, PackageLoading } from "@/modules/Loading";
+import { Filters, PaginationData } from "../../../../utils/type";
+import { PackageLoading } from "@/modules/Loading";
 import {
   Drawer,
   DrawerTrigger,
@@ -28,7 +22,9 @@ import { Button } from "@/components/ui/button";
 import PaginationComp from "@/modules/PaginationComp";
 import EmptyState from "@/modules/EmptyState";
 import { Package2 } from "lucide-react";
-import { categories } from "@/pageComponent/onboarding/components/ListExport";
+import { MOCK_PACKAGES } from "@/lib/mockData";
+
+const PAGE_SIZE = 10;
 
 const priceRanges = [
   { min: 0, max: 50, label: "Up to $50" },
@@ -58,79 +54,58 @@ export const FiltersAndCards = ({
   filters,
   setFilters,
 }: FiltersAndCardsProps) => {
-  const { toast } = useToast();
-  const [getPackage, setGetPackage] = useState<packageCardProps[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<PaginationData>({
     totalItems: 0,
     currentPage: 1,
     totalPages: 1,
-    pageSize: 10,
+    pageSize: PAGE_SIZE,
   });
-  const [paginationLoading, setPaginationLoading] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
 
-  const fetchPackages = useCallback(
-    async (currentFilters: typeof defaultFilters, page: number) => {
-      try {
-        setPaginationLoading(true);
-        const queryParams = new URLSearchParams();
+  // Client-side filtering + pagination — no API needed
+  const filteredPackages = useMemo(() => {
+    let results = [...MOCK_PACKAGES];
 
-        if (currentFilters.priceRange) {
-          const selectedRange = priceRanges.find(
-            (range) => range.label === currentFilters.priceRange
-          );
-          if (selectedRange) {
-            queryParams.append("min", selectedRange.min.toString());
-            if (selectedRange.max) {
-              queryParams.append("max", selectedRange.max.toString());
-            }
-          }
-        }
-
-        if (currentFilters.duration) {
-          queryParams.append("duration", currentFilters.duration);
-        }
-
-        if (currentFilters.platform) {
-          queryParams.append("platform", currentFilters.platform);
-        }
-
-        if (currentFilters.category) {
-          queryParams.append("category", currentFilters.category);
-        }
-
-        queryParams.append("page", page.toString());
-
-        const response = await apiRequest(
-          "GET",
-          `/package?includeUser=true&${queryParams.toString()}`
+    if (filters.priceRange) {
+      const range = priceRanges.find((r) => r.label === filters.priceRange);
+      if (range) {
+        results = results.filter((p) =>
+          range.max ? p.price >= range.min && p.price <= range.max : p.price >= range.min
         );
-
-        if (response.success) {
-          setGetPackage(response?.data?.results);
-          setPaginationData(response?.data?.pagination);
-        }
-      } catch (err) {
-        toast({
-          title: "Error",
-          description: `An unexpected error occurred. Please try again. ${err}`,
-          variant: "destructive",
-        });
-      } finally {
-        setLoading(false);
-        setPaginationLoading(false);
       }
-    },
-    [toast]
+    }
+
+    if (filters.duration) {
+      results = results.filter(
+        (p) => p.duration === parseInt(filters.duration, 10)
+      );
+    }
+
+    if (filters.platform) {
+      results = results.filter(
+        (p) => p.service?.[0]?.platform === filters.platform
+      );
+    }
+
+    if (filters.category) {
+      results = results.filter(
+        (p) => p.service?.[0]?.category === filters.category
+      );
+    }
+
+    return results;
+  }, [filters]);
+
+  // Derived pagination
+  const totalPages = Math.max(1, Math.ceil(filteredPackages.length / PAGE_SIZE));
+  const currentPage = Math.min(paginationData.currentPage, totalPages);
+  const pagedPackages = filteredPackages.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
   );
 
-  useEffect(() => {
-    fetchPackages(filters, paginationData.currentPage);
-  }, [fetchPackages, filters, paginationData.currentPage]);
-
   const handlePageChange = (newPage: number) => {
-    if (newPage >= 1 && newPage <= paginationData.totalPages) {
+    if (newPage >= 1 && newPage <= totalPages) {
       setPaginationData((prev) => ({ ...prev, currentPage: newPage }));
     }
   };
@@ -199,8 +174,6 @@ export const FiltersAndCards = ({
       </div>
     </div>
   );
-
-  if (loading) return <Loading />;
 
   return (
     <section>
@@ -295,81 +268,77 @@ export const FiltersAndCards = ({
           </div>
         )}
 
-        {paginationLoading ? (
-          <PackageLoading open={open} />
-        ) : (
-          <div className={`flex w-[100%] flex-col ${open ? "w-[75%]" : ""}`}>
-            <div>
-              {getPackage && getPackage.length > 0 ? (
-                <div
-                  className={`w-[100%] gap-3 grid grid-cols-1 ${
-                    open
-                      ? "lg:gap-3 md:grid-cols-2 lg:grid-cols-3"
-                      : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
-                  }`}
-                >
-                  {getPackage.map((item, index) => (
-                    <ProductCard
-                      key={index}
-                      id={item._id}
-                      createdById={item.createdBy?._id}
-                      isActive={item.createdBy?.isActive}
-                      avatar={item.createdBy?.avatar || ""}
-                      name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
-                      username={
-                        item.createdBy?.profile?.username || "Anonymous"
-                      }
-                      description={item.description}
-                      socials={
-                        item.service && item.service.length > 0
-                          ? item.service[0].platform
-                          : "No Platform"
-                      }
-                      coverImg={item.display || item.createdBy?.avatar || ""}
-                      price={item.price}
-                      width="w-full"
-                      market={
-                        item.service && item.service.length > 0
-                          ?  item.service[0].category
-                          : "No Title"
-                      }
-                    />
-                  ))}
-                </div>
-              ) : (
-                <EmptyState
-                  icon={<Package2 className="h-8 w-8" />}
-                  header="No packages found"
-                  paragraph={
-                    filters.priceRange || filters.duration
-                      ? "Try adjusting your filters or clear them to see more results"
-                      : "We couldn't find any packages. Please check back later."
-                  }
-                  button={
-                    (filters.priceRange || filters.duration) && (
-                      <Button
-                        variant="outline"
-                        onClick={clearFilters}
-                        className="mt-4"
-                      >
-                        Clear Filters
-                      </Button>
-                    )
-                  }
-                />
-              )}
-            </div>
-            {getPackage && getPackage.length > 0 && (
-              <div className="mt-8 flex justify-center">
-                <PaginationComp
-                  currentPage={paginationData.currentPage}
-                  totalPages={paginationData.totalPages}
-                  onPageChange={handlePageChange}
-                />
+        <div className={`flex w-[100%] flex-col ${open ? "w-[75%]" : ""}`}>
+          <div>
+            {pagedPackages.length > 0 ? (
+              <div
+                className={`w-[100%] gap-3 grid grid-cols-1 ${
+                  open
+                    ? "lg:gap-3 md:grid-cols-2 lg:grid-cols-3"
+                    : "lg:gap-4 md:grid-cols-3 lg:grid-cols-4"
+                }`}
+              >
+                {pagedPackages.map((item, index) => (
+                  <ProductCard
+                    key={index}
+                    id={item._id}
+                    createdById={item.createdBy?._id}
+                    isActive={item.createdBy?.isActive}
+                    avatar={item.createdBy?.avatar || ""}
+                    name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
+                    username={
+                      item.createdBy?.profile?.username || "Anonymous"
+                    }
+                    description={item.description}
+                    socials={
+                      item.service && item.service.length > 0
+                        ? item.service[0].platform
+                        : "No Platform"
+                    }
+                    coverImg={item.display || item.createdBy?.avatar || ""}
+                    price={item.price}
+                    width="w-full"
+                    market={
+                      item.service && item.service.length > 0
+                        ? item.service[0].category
+                        : "No Title"
+                    }
+                  />
+                ))}
               </div>
+            ) : (
+              <EmptyState
+                icon={<Package2 className="h-8 w-8" />}
+                header="No packages found"
+                paragraph={
+                  filters.priceRange || filters.duration
+                    ? "Try adjusting your filters or clear them to see more results"
+                    : "We couldn't find any packages. Please check back later."
+                }
+                button={
+                  (filters.priceRange || filters.duration) && (
+                    <Button
+                      variant="outline"
+                      onClick={clearFilters}
+                      className="mt-4"
+                    >
+                      Clear Filters
+                    </Button>
+                  )
+                }
+              />
             )}
           </div>
-        )}
+          {pagedPackages.length > 0 && (
+            <div className="mt-8 flex justify-center">
+              <PaginationComp
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

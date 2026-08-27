@@ -1,16 +1,15 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { BsArrowRight } from "react-icons/bs";
 import ProductCard from "@/modules/landing/ProductCard";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Filters, packageCardProps } from "../../../../utils/type";
-import { useToast } from "@/hooks/use-toast";
-import apiRequest from "../../../../utils/apiRequest";
+import { Filters } from "../../../../utils/type";
 import { Loading, PackageLoading } from "@/modules/Loading";
 import EmptyState from "@/modules/EmptyState";
 import { Package2 } from "lucide-react";
+import { MOCK_PACKAGES } from "@/lib/mockData";
 
 interface InfluencerCardsProps {
   defaultFilters: Filters;
@@ -23,50 +22,43 @@ const Influencers = ({
   filters,
   setFilters,
 }: InfluencerCardsProps) => {
-  const { toast } = useToast();
-  const [getPackages, setGetPackages] = useState<packageCardProps[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [packageLoading, setPackageLoading] = useState<boolean>(false);
 
-  const fetchPackages = useCallback(
-    async (currentFilters: typeof defaultFilters) => {
-      try {
-        setPackageLoading(true);
-        const queryParams = new URLSearchParams();
-
-        if (currentFilters.platform) {
-          queryParams.append("platform", currentFilters.platform);
-        }
-
-        if (currentFilters.category) {
-          queryParams.append("category", currentFilters.category);
-        }
-
-        const response = await apiRequest(
-          "GET",
-          `/package?includeUser=true&${queryParams.toString()}`
-        );
-
-        if (response.success) {
-          setGetPackages(response?.data?.results);
-        }
-      } catch (err) {
-        toast({
-          title: "Error",
-          description: `An unexpected error occurred. Please try again. ${err}`,
-          variant: "destructive",
-        });
-      } finally {
-        setLoading(false);
-        setPackageLoading(false);
-      }
-    },
-    [toast]
-  );
-
+  // Simulate initial data load
   useEffect(() => {
-    fetchPackages(filters);
-  }, [fetchPackages, filters]);
+    const timer = setTimeout(() => setLoading(false), 600);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Simulate filter-change loading
+  const prevFiltersRef = React.useRef(filters);
+  useEffect(() => {
+    if (
+      prevFiltersRef.current.platform !== filters.platform ||
+      prevFiltersRef.current.category !== filters.category
+    ) {
+      prevFiltersRef.current = filters;
+      setPackageLoading(true);
+      const timer = setTimeout(() => setPackageLoading(false), 400);
+      return () => clearTimeout(timer);
+    }
+    prevFiltersRef.current = filters;
+  }, [filters]);
+
+  // Client-side filtering — no API needed
+  const filteredPackages = useMemo(() => {
+    return MOCK_PACKAGES.filter((pkg) => {
+      const service = pkg.service?.[0];
+      if (filters.platform && service?.platform !== filters.platform) {
+        return false;
+      }
+      if (filters.category && service?.category !== filters.category) {
+        return false;
+      }
+      return true;
+    }).slice(0, 20);
+  }, [filters]);
 
   const clearFilters = () => {
     setFilters(defaultFilters);
@@ -85,11 +77,11 @@ const Influencers = ({
           <Loading />
         ) : packageLoading ? (
           <PackageLoading />
-        ) : getPackages && getPackages.length > 0 ? (
+        ) : filteredPackages.length > 0 ? (
           <>
             <div className="relative z-10 flex flex-col gap-9 sm:gap-14 md:gap-16">
               <section className="flex overflow-x-auto scrollbar-hide scroll-smooth">
-                {getPackages.slice(0, 20).map((item, index) => (
+                {filteredPackages.map((item, index) => (
                   <div
                     key={item._id}
                     className={`${index === 0 ? "onboarding-package-card" : ""}`}
@@ -120,33 +112,6 @@ const Influencers = ({
                   </div>
                 ))}
               </section>
-
-              {/* <section className="flex overflow-x-auto scrollbar-hide scroll-smooth">
-                {getPackages.slice(6, 11).map((item, index) => (
-                  <ProductCard
-                    key={index}
-                    id={item._id}
-                    createdById={item.createdBy?._id}
-                    isActive={item.createdBy?.isActive}
-                    avatar={item.createdBy?.avatar || ""}
-                    name={` ${item.createdBy?.profile?.firstname} ${item.createdBy?.profile?.lastname} `}
-                    username={item.createdBy?.profile?.username || "Anonymous"}
-                    description={item.description}
-                    socials={
-                      item.service && item.service.length > 0
-                        ? item.service[0].platform
-                        : "No Platform"
-                    }
-                    coverImg={item.display || item.createdBy?.avatar || ""}
-                    price={item.price}
-                    market={
-                      item.service && item.service.length > 0
-                        ? item.service[0].category
-                        : "No Title"
-                    }
-                  />
-                ))}
-              </section> */}
             </div>
           </>
         ) : (

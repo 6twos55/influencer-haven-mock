@@ -1,8 +1,7 @@
 "use client";
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useMemo, Suspense } from "react";
 import useDebounce from "@/hooks/use-debounce";
 import { useSearchParams, useRouter } from "next/navigation";
-import apiRequest from "../../../utils/apiRequest";
 import { UserProfileDataProps, PaginationData } from "../../../utils/type";
 import InfluencerCard from "@/components/cards/InfluencerCard";
 import { Loading } from "@/modules/Loading";
@@ -17,101 +16,82 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PiUsers } from "react-icons/pi";
+import { MOCK_INFLUENCERS } from "@/lib/mockData";
+
+const PAGE_SIZE = 12;
+
+const platforms = ["instagram", "twitter", "tiktok", "youtube"];
 
 const InfluencersComponent = ({ username }: { username?: string }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const [influencers, setInfluencers] = useState<UserProfileDataProps[]>([]);
-  const [paginationData, setPaginationData] = useState<PaginationData>({
-    totalItems: 0,
-    currentPage: 1,
-    totalPages: 1,
-    pageSize: 12,
-  });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const [searchTerm, setSearchTerm] = useState(username || searchParams.get("username") || "");
-  const debouncedSearchTerm = useDebounce(searchTerm, 500);
-  const [platform, setPlatform] = useState(searchParams.get("platform") || "all");
+  const [searchTerm, setSearchTerm] = useState(
+    username || searchParams.get("username") || ""
+  );
+  const debouncedSearchTerm = useDebounce(searchTerm, 300);
+  const [platform, setPlatform] = useState(
+    searchParams.get("platform") || "all"
+  );
   const [niche, setNiche] = useState(searchParams.get("niche") || "all");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const niches = [
-    // "Science & Technology",
-    // "Fitness",
-    "Crypto",
-    // "Finance",
-    // "Music & Dance",
-    // "Beauty",
-    // "Travel",
-    // "Sports",
-    // "Cooking",
-    // "Business",
-  ];
+  // Client-side search + platform filter
+  const filteredInfluencers = useMemo<UserProfileDataProps[]>(() => {
+    let results = [...MOCK_INFLUENCERS];
 
-  const platforms = ["instagram", "twitter", "tiktok", "youtube"];
-
-  useEffect(() => {
-    const fetchInfluencers = async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const page = searchParams.get("page") || "1";
-        const queryParams = new URLSearchParams();
-        queryParams.set("page", page);
-        if (debouncedSearchTerm) {
-          queryParams.set("username", debouncedSearchTerm);
-        }
-        // if (platform !== "all") {
-        //   queryParams.set("platform", platform);
-        // }
-        // if (niche !== "all") {
-        //   queryParams.set("niche", niche);
-        // }
-        const response = await apiRequest("GET", `/public/users?${queryParams.toString()}`);
-        setInfluencers(response.data.data.results);
-        setPaginationData(response.data.data.pagination);
-        
-      } catch (err: any) {
-        setError(err.message || "An error occurred while fetching influencers.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchInfluencers();
-  }, [searchParams, debouncedSearchTerm, platform, niche]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
     if (debouncedSearchTerm) {
-      params.set("username", debouncedSearchTerm);
-    } else {
-      params.delete("username");
+      const term = debouncedSearchTerm.toLowerCase();
+      results = results.filter(
+        (u) =>
+          u.profile?.username?.toLowerCase().includes(term) ||
+          u.profile?.firstname?.toLowerCase().includes(term) ||
+          u.profile?.lastname?.toLowerCase().includes(term)
+      );
     }
-    // if (platform !== "all") {
-    //   params.set("platform", platform);
-    // } else {
-    //   params.delete("platform");
-    // }
-    // if (niche !== "all") {
-    //   params.set("niche", niche);
-    // } else {
-    //   params.delete("niche");
-    // }
-    params.set("page", "1");
-    router.push(`?${params.toString()}`);
-  }, [debouncedSearchTerm, platform, niche, router]);
+
+    return results;
+  }, [debouncedSearchTerm]);
+
+  // Derived pagination
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredInfluencers.length / PAGE_SIZE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const pagedInfluencers = filteredInfluencers.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  );
+
+  const paginationData: PaginationData = {
+    totalItems: filteredInfluencers.length,
+    currentPage: safePage,
+    totalPages,
+    pageSize: PAGE_SIZE,
+  };
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
+    setCurrentPage(1);
+    // Keep URL in sync
+    const params = new URLSearchParams(window.location.search);
+    if (e.target.value) {
+      params.set("username", e.target.value);
+    } else {
+      params.delete("username");
+    }
+    params.set("page", "1");
+    router.push(`?${params.toString()}`, { scroll: false });
   };
 
   const handlePageChange = (newPage: number) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("page", newPage.toString());
-    router.push(`?${params.toString()}`);
+    if (newPage >= 1 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+      const params = new URLSearchParams(searchParams);
+      params.set("page", newPage.toString());
+      router.push(`?${params.toString()}`, { scroll: false });
+    }
   };
 
   return (
@@ -119,7 +99,8 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
       <header className="text-center mb-8">
         <h1 className="text-3xl md:text-4xl font-bold">Our Influencers</h1>
         <p className="text-muted-foreground mt-2">
-          Discover and connect with talented influencers across various platforms and niches.
+          Discover and connect with talented influencers across various platforms
+          and niches.
         </p>
       </header>
 
@@ -127,7 +108,7 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
           <div className="md:col-span-1">
             <label htmlFor="search" className="block text-sm font-medium mb-1">
-              Search by username 
+              Search by username
             </label>
             <Input
               id="search"
@@ -137,7 +118,10 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
             />
           </div>
           <div>
-            <label htmlFor="platform" className="block text-sm font-medium mb-1">
+            <label
+              htmlFor="platform"
+              className="block text-sm font-medium mb-1"
+            >
               Platform
             </label>
             <Select value={platform} onValueChange={setPlatform} disabled>
@@ -164,35 +148,31 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
               </SelectTrigger>
               <SelectContent className="overflow-hidden scrollable">
                 <SelectItem value="all">All Niches</SelectItem>
-                {niches.map((n) => (
-                  <SelectItem key={n} value={n}>
-                    {n}
-                  </SelectItem>
-                ))}
               </SelectContent>
             </Select>
           </div>
         </div>
       </div>
 
-      {loading ? (
-        <Loading />
-      ) : error ? (
-        <EmptyState icon={<PiUsers size={40} />} header="Couldn't fetch influencers" paragraph={error} />
-      ) : influencers.length > 0 ? (
+      {pagedInfluencers.length > 0 ? (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-            {influencers.map((influencer, index) => (
-              <InfluencerCard key={index} influencer={influencer} />
+            {pagedInfluencers.map((influencer) => (
+              <InfluencerCard
+                key={influencer._id}
+                influencer={influencer}
+              />
             ))}
           </div>
-          <div className="my-8 sm:my-10 flex justify-center">
-            <PaginationComp
-              currentPage={paginationData.currentPage}
-              totalPages={paginationData.totalPages}
-              onPageChange={handlePageChange}
-            />
-          </div>
+          {totalPages > 1 && (
+            <div className="my-8 sm:my-10 flex justify-center">
+              <PaginationComp
+                currentPage={paginationData.currentPage}
+                totalPages={paginationData.totalPages}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
         </>
       ) : (
         <EmptyState
@@ -203,7 +183,6 @@ const InfluencersComponent = ({ username }: { username?: string }) => {
       )}
     </div>
   );
-
 };
 
 const InfluencersPage = ({ username }: { username?: string }) => (
@@ -211,6 +190,5 @@ const InfluencersPage = ({ username }: { username?: string }) => (
     <InfluencersComponent username={username} />
   </Suspense>
 );
-
 
 export default InfluencersPage;
